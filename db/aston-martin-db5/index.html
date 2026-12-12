@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aston Martin DB5, Construct database</title>
+<meta name="description" content="Aston Martin DB5: Cars and motorcycles, made with Claude Opus 5.5. Its record, its stills and the live construct.">
+<meta property="og:site_name" content="Construct">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Aston Martin DB5, Construct">
+<meta property="og:description" content="The 1963-65 Aston Martin DB5 coupe: a Touring Superleggera fastback grand tourer on wire wheels.">
+<meta property="og:url" content="https://rtmandreyev.github.io/construct/db/aston-martin-db5/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Aston Martin DB5, Construct">
+<meta name="twitter:description" content="The 1963-65 Aston Martin DB5 coupe: a Touring Superleggera fastback grand tourer on wire wheels.">
+<meta property="og:image" content="https://rtmandreyev.github.io/construct/db/aston-martin-db5/hero.jpg">
+<meta property="og:image:width" content="1440">
+<meta property="og:image:height" content="900">
+<meta property="og:image:alt" content="Aston Martin DB5, Construct">
+<meta name="twitter:image" content="https://rtmandreyev.github.io/construct/db/aston-martin-db5/hero.jpg">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/db.css">
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="mark" href="../../">Construct <b>database</b></a><nav><a href="../../tour.html">Tour</a><a href="../../tour.html#worlds">Worlds</a><a href="../../tour.html#films">Films</a><a href="../../tour.html#kits">Kits</a><a href="../../tour.html#models">Models come alive</a><a href="../../">All constructs</a></nav></div></header><main class="wrap"><div class="entry"><div class="stage" id="stage" data-src="construct.html"><img src="hero.jpg" alt="Aston Martin DB5, a still of the construct" width="1440" height="900"><button type="button" class="play" id="play"><span>Load the live construct</span><small>drag to turn it · R replays the assembly · S shows it solid</small></button></div><aside class="record"><p class="crumbs"><a href="../../">Constructs</a></p><h1>Aston Martin DB5</h1><div class="actions"><a class="btn primary" href="construct.html" id="open">Open full screen</a><a class="btn" href="https://github.com/rtmandreyev/construct/tree/main/examples/aston-martin-db5">How it was made</a><a class="btn" href="scene.json" download>Scene (.json)</a><a class="btn" href="https://github.com/rtmandreyev/construct/tree/main/database/aston-martin-db5">Files</a></div><dl class="rec"><div><dt>Author</dt><dd>the Construct project</dd></div><div><dt>Licence</dt><dd>CC BY 4.0 · may be used to train models</dd></div><div><dt>Model</dt><dd>Claude Opus 5.5</dd></div><div><dt>Made</dt><dd>masterpiece tier, 5 rounds</dd></div><div><dt>Critic</dt><dd>no independent verdict recorded</dd></div><div><dt>Group</dt><dd>Cars and motorcycles</dd></div><div><dt>Category</dt><dd>vehicle, approximate</dd></div><div><dt>Added</dt><dd>2026-11-24</dd></div><div><dt>Curation</dt><dd>SHIP: the only GT car; clean check</dd></div></dl></aside></div><section><h2>Sources <span>5</span></h2><ol class="src"><li>The request: a construct of an Aston Martin DB5 <span>(user_request)</span></li><li><a href="https://en.wikipedia.org/wiki/Aston_Martin_DB5" rel="nofollow noopener">Wikipedia: Aston Martin DB5 (specifications)</a> <span>(document)</span></li><li><a href="https://commons.wikimedia.org/wiki/File:Aston_Martin_DB5.svg" rel="nofollow noopener">Wikimedia Commons: File:Aston_Martin_DB5.svg (side-elevation illustration), viewed and measured, not copied</a> <span>(reference_image)</span></li><li><a href="https://supercarnostalgia.com/blog/aston-martin-db5" rel="nofollow noopener">Classic-car spec sites (supercars.net, supercarnostalgia.com, thoroughbred-cars.com): height, track, tyres</a> <span>(document)</span></li><li><a href="https://commons.wikimedia.org/wiki/File:1964_Aston_Martin_DB5_Blue.jpg" rel="nofollow noopener">Wikimedia Commons photos of 1964 DB5 coupes (front, three-quarter): viewed and measured, not copied</a> <span>(reference_image)</span></li></ol></section></main><footer class="wrap foot">Aston Martin DB5 by the Construct project, from the Construct database, CC BY 4.0. Product and place names belong to their owners, and no endorsement is implied.</footer>
+<script>
+(function () {
+  var stage = document.getElementById('stage'), play = document.getElementById('play');
+  if (!stage || !play) return;
+  function load() {
+    if (stage.classList.contains('on')) return;
+    var f = document.createElement('iframe');
+    f.src = stage.dataset.src; f.title = 'The live construct'; f.allow = 'fullscreen';
+    f.setAttribute('allowfullscreen', '');
+    stage.appendChild(f); stage.classList.add('on'); f.focus();
+  }
+  play.onclick = load;
+  document.addEventListener('keydown', function (ev) {
+    if (ev.target === document.body && (ev.key === 'l' || ev.key === 'L')) load();
+  });
+  if (location.hash === '#live') load();
+})();
+</script>
+</body>
+</html>

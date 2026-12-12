@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Villa Savoye, Les Heures Claires, Construct database</title>
+<meta name="description" content="Villa Savoye, Les Heures Claires: Buildings and places, made with GPT-6.1 Sol; the 7 Dec gap fix (entry glass to the slab, terrace, ramp well and stair head declared courts) made by Claude Opus 5.5. Its record, its stills and the live construct.">
+<meta property="og:site_name" content="Construct">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Villa Savoye, Les Heures Claires, Construct">
+<meta property="og:description" content="Le Corbusier and Pierre Jeanneret, Poissy, 1928–1931.">
+<meta property="og:url" content="https://rtmandreyev.github.io/construct/db/villa-savoye/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Villa Savoye, Les Heures Claires, Construct">
+<meta name="twitter:description" content="Le Corbusier and Pierre Jeanneret, Poissy, 1928–1931.">
+<meta property="og:image" content="https://rtmandreyev.github.io/construct/db/villa-savoye/hero.jpg">
+<meta property="og:image:width" content="1440">
+<meta property="og:image:height" content="900">
+<meta property="og:image:alt" content="Villa Savoye, Les Heures Claires, Construct">
+<meta name="twitter:image" content="https://rtmandreyev.github.io/construct/db/villa-savoye/hero.jpg">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/db.css">
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="mark" href="../../">Construct <b>database</b></a><nav><a href="../../tour.html">Tour</a><a href="../../tour.html#worlds">Worlds</a><a href="../../tour.html#films">Films</a><a href="../../tour.html#kits">Kits</a><a href="../../tour.html#models">Models come alive</a><a href="../../">All constructs</a></nav></div></header><main class="wrap"><div class="entry"><div class="stage" id="stage" data-src="construct.html"><img src="hero.jpg" alt="Villa Savoye, Les Heures Claires, a still of the construct" width="1440" height="900"><button type="button" class="play" id="play"><span>Load the live construct</span><small>drag to turn it · R replays the assembly · S shows it solid</small></button></div><aside class="record"><p class="crumbs"><a href="../../">Constructs</a></p><h1>Villa Savoye, Les Heures Claires</h1><div class="actions"><a class="btn primary" href="construct.html" id="open">Open full screen</a><a class="btn" href="../../examples/villa-savoye/kit/assembly.html">The model kit in 3D</a><a class="btn" href="../../examples/villa-savoye/kit/booklet.html">Kit booklet</a><a class="btn" href="https://github.com/rtmandreyev/construct/tree/main/examples/villa-savoye">How it was made</a><a class="btn" href="scene.json" download>Scene (.json)</a><a class="btn" href="https://github.com/rtmandreyev/construct/tree/main/database/villa-savoye">Files</a></div><dl class="rec"><div><dt>Author</dt><dd>the Construct project</dd></div><div><dt>Licence</dt><dd>CC BY 4.0 · may be used to train models</dd></div><div><dt>Model</dt><dd>GPT-6.1 Sol; the 7 Dec gap fix (entry glass to the slab, terrace, ramp well and stair head declared courts) made by Claude Opus 5.5</dd></div><div><dt>Made</dt><dd>masterpiece tier, 12 rounds</dd></div><div><dt>Critic</dt><dd>no independent verdict recorded</dd></div><div><dt>Group</dt><dd>Buildings and places</dd></div><div><dt>Category</dt><dd>architecture, approximate</dd></div><div><dt>Added</dt><dd>2026-11-24</dd></div></dl></aside></div><section><h2>Sources <span>7</span></h2><ol class="src"><li>Villa Savoye, masterpiece reconstruction <span>(user_request)</span></li><li><a href="https://archeyes.com/the-villa-savoye-le-corbusier/ — Villa-Savoye-Le-Corbusier-Poissy-floorplans.jpg" rel="nofollow noopener">Ground, first and roof plans, © Fondation Le Corbusier, reproduced by ArchEyes</a> <span>(drawing)</span></li><li><a href="https://lecorbusier-worldheritage.org/villa-savoye-et-loge-du-jardinier" rel="nofollow noopener">Le Corbusier World Heritage: Villa Savoye et loge du jardinier</a> <span>(document)</span></li><li><a href="https://fr.wikipedia.org/wiki/Villa_Savoye#Plan_de_la_villa" rel="nofollow noopener">Villa Savoye, Plan de la villa: 9.40 × 21.50 × 19 m</a> <span>(document)</span></li><li><a href="https://inexhibit.com/case-studies/le-corbusier-villa-savoye-part-2-architecture" rel="nofollow noopener">Riccardo Bianchini, Inexhibit: architecture, 4.75 m reduced structural module</a> <span>(document)</span></li><li><a href="https://archeyes.com/the-villa-savoye-le-corbusier/" rel="nofollow noopener">ArchEyes exterior, rear and terrace photographs of the restored villa</a> <span>(reference_image)</span></li><li><a href="https://archeyes.com/wp-content/uploads/2020/09/Villa-Savoye-House-Le-Corbusier-building-Poissy-France-ArchEyes-Section.jpg" rel="nofollow noopener">Published Villa Savoye section reproduced by ArchEyes; four ramp flights</a> <span>(drawing)</span></li></ol></section></main><footer class="wrap foot">Villa Savoye, Les Heures Claires by the Construct project, from the Construct database, CC BY 4.0. Product and place names belong to their owners, and no endorsement is implied.</footer>
+<script>
+(function () {
+  var stage = document.getElementById('stage'), play = document.getElementById('play');
+  if (!stage || !play) return;
+  function load() {
+    if (stage.classList.contains('on')) return;
+    var f = document.createElement('iframe');
+    f.src = stage.dataset.src; f.title = 'The live construct'; f.allow = 'fullscreen';
+    f.setAttribute('allowfullscreen', '');
+    stage.appendChild(f); stage.classList.add('on'); f.focus();
+  }
+  play.onclick = load;
+  document.addEventListener('keydown', function (ev) {
+    if (ev.target === document.body && (ev.key === 'l' || ev.key === 'L')) load();
+  });
+  if (location.hash === '#live') load();
+})();
+</script>
+</body>
+</html>

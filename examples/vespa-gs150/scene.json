@@ -2,7 +2,7 @@
   "format": "construct-scene",
   "version": 2,
   "id": "vespa-gs150-1960",
-  "title": "1960 · Piaggio Vespa GS 150 — the owner's scooter",
+  "title": "1960, Piaggio Vespa GS 150 — the owner's scooter",
   "subject": {
     "category": "vehicle",
     "summary": "Approximate GS 150 / VS5 reconstruction from two supplied perspective photographs and published nominal dimensions. Owner-specified whitewalls, protection bars, rack, extra legshield badges and spare are distinguished from factory parts. Not a measured restoration drawing or a print-certified kit.",
@@ -187,812 +187,812 @@
     },
     {
       "key": "monocoque.presence",
-      "value": "Factory · pressed-steel monocoque body",
+      "value": "Factory, pressed-steel monocoque body",
       "certainty": "inferred",
       "source": "photo-rear",
       "note": "Identified from supplied perspective photographs; hidden engine internals are schematic."
     },
     {
       "key": "floorboard-left.presence",
-      "value": "Factory · left floorboard",
+      "value": "Factory, left floorboard",
       "certainty": "inferred",
       "source": "photo-front",
       "note": "Identified from supplied perspective photographs; hidden engine internals are schematic."
     },
     {
       "key": "runner-left-0.presence",
-      "value": "Factory · rubber floor runner left 1",
+      "value": "Factory, rubber floor runner left 1",
       "certainty": "inferred",
       "source": "photo-front",
       "note": "Identified from supplied perspective photographs; hidden engine internals are schematic."
     },
     {
       "key": "runner-left-1.presence",
-      "value": "Factory · rubber floor runner left 2",
+      "value": "Factory, rubber floor runner left 2",
       "certainty": "inferred",
       "source": "photo-front",
       "note": "Identified from supplied perspective photographs; hidden engine internals are schematic."
     },
     {
       "key": "runner-left-2.presence",
-      "value": "Factory · rubber floor runner left 3",
+      "value": "Factory, rubber floor runner left 3",
       "certainty": "inferred",
       "source": "photo-front",
       "note": "Identified from supplied perspective photographs; hidden engine internals are schematic."
     },
     {
       "key": "floorboard-right.presence",
-      "value": "Factory · right floorboard",
+      "value": "Factory, right floorboard",
       "certainty": "inferred",
       "source": "photo-front",
       "note": "Identified from supplied perspective photographs; hidden engine internals are schematic."
     },
     {
       "key": "runner-right-0.presence",
-      "value": "Factory · rubber floor runner right 1",
+      "value": "Factory, rubber floor runner right 1",
       "certainty": "inferred",
       "source": "photo-front",
       "note": "Identified from supplied perspective photographs; hidden engine internals are schematic."
     },
     {
       "key": "runner-right-1.presence",
-      "value": "Factory · rubber floor runner right 2",
+      "value": "Factory, rubber floor runner right 2",
       "certainty": "inferred",
       "source": "photo-front",
       "note": "Identified from supplied perspective photographs; hidden engine internals are schematic."
     },
     {
       "key": "runner-right-2.presence",
-      "value": "Factory · rubber floor runner right 3",
+      "value": "Factory, rubber floor runner right 3",
       "certainty": "inferred",
       "source": "photo-front",
       "note": "Identified from supplied perspective photographs; hidden engine internals are schematic."
     },
     {
       "key": "legshield.presence",
-      "value": "Factory · aerodynamic pressed-steel legshield",
+      "value": "Factory, aerodynamic pressed-steel legshield",
       "certainty": "inferred",
       "source": "photo-front",
       "note": "Identified from supplied perspective photographs; hidden engine internals are schematic."
     },
     {
       "key": "shield-edge-left.presence",
-      "value": "Factory · rolled legshield edge left",
+      "value": "Factory, rolled legshield edge left",
       "certainty": "inferred",
       "source": "photo-front",
       "note": "Identified from supplied perspective photographs; hidden engine internals are schematic."
     },
     {
       "key": "shield-edge-right.presence",
-      "value": "Factory · rolled legshield edge right",
+      "value": "Factory, rolled legshield edge right",
       "certainty": "inferred",
       "source": "photo-front",
       "note": "Identified from supplied perspective photographs; hidden engine internals are schematic."
     },
     {
       "key": "cowl-engine.presence",
-      "value": "Factory · removable engine side cowl",
+      "value": "Factory, removable engine side cowl",
       "certainty": "inferred",
       "source": "photo-rear",
       "note": "Identified from supplied perspective photographs; hidden engine internals are schematic."
     },
     {
       "key": "cowl-seam-engine.presence",
-      "value": "Factory · cowl upper panel seam engine",
+      "value": "Factory, cowl upper panel seam engine",
       "certainty": "inferred",
       "source": "photo-rear",
       "note": "Identified from supplied perspective photographs; hidden engine internals are schematic."
     },
     {
       "key": "engine-louvre-0.presence",
-      "value": "Factory · engine cowl ventilation slot 1",
+      "value": "Factory, engine cowl ventilation slot 1",
       "certainty": "inferred",
       "source": "photo-rear",
       "note": "Identified from supplied perspective photographs; hidden engine internals are schematic."
     },
     {
       "key": "engine-louvre-1.presence",
-      "value": "Factory · engine cowl ventilation slot 2",
+      "value": "Factory, engine cowl ventilation slot 2",
       "certainty": "inferred",
       "source": "photo-rear",
       "note": "Identified from supplied perspective photographs; hidden engine internals are schematic."
     },
     {
       "key": "engine-louvre-2.presence",
-      "value": "Factory · engine cowl ventilation slot 3",
+      "value": "Factory, engine cowl ventilation slot 3",
       "certainty": "inferred",
       "source": "photo-rear",
       "note": "Identified from supplied perspective photographs; hidden engine internals are schematic."
     },
     {
       "key": "engine-louvre-3.presence",
-      "value": "Factory · engine cowl ventilation slot 4",
+      "value": "Factory, engine cowl ventilation slot 4",
       "certainty": "inferred",
       "source": "photo-rear",
       "note": "Identified from supplied perspective photographs; hidden engine internals are schematic."
     },
     {
       "key": "engine-louvre-4.presence",
-      "value": "Factory · engine cowl ventilation slot 5",
+      "value": "Factory, engine cowl ventilation slot 5",
       "certainty": "inferred",
       "source": "photo-rear",
       "note": "Identified from supplied perspective photographs; hidden engine internals are schematic."
     },
     {
       "key": "cowl-spare-wheel.presence",
-      "value": "Factory · removable spare-wheel side cowl",
+      "value": "Factory, removable spare-wheel side cowl",
       "certainty": "inferred",
       "source": "photo-front",
       "note": "Identified from supplied perspective photographs; hidden engine internals are schematic."
     },
     {
       "key": "cowl-seam-spare-wheel.presence",
-      "value": "Factory · cowl upper panel seam spare-wheel",
+      "value": "Factory, cowl upper panel seam spare-wheel",
       "certainty": "inferred",
       "source": "photo-front",
       "note": "Identified from supplied perspective photographs; hidden engine internals are schematic."
     },
     {
       "key": "tyre-rear.presence",
-      "value": "Factory · rear tyre carcass (owner whitewall separate)",
+      "value": "Factory, rear tyre carcass (owner whitewall separate)",
       "certainty": "inferred",
       "source": "photo-rear",
       "note": "Identified from supplied perspective photographs; hidden engine internals are schematic."
     },
     {
       "key": "wheel-rear.presence",
-      "value": "Factory · rear 10-inch split wheel and finned drum",
+      "value": "Factory, rear 10-inch split wheel and finned drum",
       "certainty": "inferred",
       "source": "photo-rear",
       "note": "Identified from supplied perspective photographs; hidden engine internals are schematic."
     },
     {
       "key": "whitewall-rear-left.presence",
-      "value": "MINE / NOT FACTORY · whitewall insert rear left",
+      "value": "MINE / NOT FACTORY, whitewall insert rear left",
       "certainty": "user_supplied",
       "source": "request",
       "note": "Owner explicitly requested this non-factory equipment."
     },
     {
       "key": "hubcap-rear-left.presence",
-      "value": "Factory · stainless hubcap rear left",
+      "value": "Factory, stainless hubcap rear left",
       "certainty": "inferred",
       "source": "photo-rear",
       "note": "Identified from supplied perspective photographs; hidden engine internals are schematic."
     },
     {
       "key": "whitewall-rear-right.presence",
-      "value": "MINE / NOT FACTORY · whitewall insert rear right",
+      "value": "MINE / NOT FACTORY, whitewall insert rear right",
       "certainty": "user_supplied",
       "source": "request",
       "note": "Owner explicitly requested this non-factory equipment."
     },
     {
       "key": "hubcap-rear-right.presence",
-      "value": "Factory · stainless hubcap rear right",
+      "value": "Factory, stainless hubcap rear right",
       "certainty": "inferred",
       "source": "photo-rear",
       "note": "Identified from supplied perspective photographs; hidden engine internals are schematic."
     },
     {
       "key": "tyre-front.presence",
-      "value": "Factory · front tyre carcass (owner whitewall separate)",
+      "value": "Factory, front tyre carcass (owner whitewall separate)",
       "certainty": "inferred",
       "source": "photo-rear",
       "note": "Identified from supplied perspective photographs; hidden engine internals are schematic."
     },
     {
       "key": "wheel-front.presence",
-      "value": "Factory · front 10-inch split wheel and finned drum",
+      "value": "Factory, front 10-inch split wheel and finned drum",
       "certainty": "inferred",
       "source": "photo-rear",
       "note": "Identified from supplied perspective photographs; hidden engine internals are schematic."
     },
     {
       "key": "whitewall-front-left.presence",
-      "value": "MINE / NOT FACTORY · whitewall insert front left",
+      "value": "MINE / NOT FACTORY, whitewall insert front left",
       "certainty": "user_supplied",
       "source": "request",
       "note": "Owner explicitly requested this non-factory equipment."
     },
     {
       "key": "hubcap-front-left.presence",
-      "value": "Factory · stainless hubcap front left",
+      "value": "Factory, stainless hubcap front left",
       "certainty": "inferred",
       "source": "photo-rear",
       "note": "Identified from supplied perspective photographs; hidden engine internals are schematic."
     },
     {
       "key": "whitewall-front-right.presence",
-      "value": "MINE / NOT FACTORY · whitewall insert front right",
+      "value": "MINE / NOT FACTORY, whitewall insert front right",
       "certainty": "user_supplied",
       "source": "request",
       "note": "Owner explicitly requested this non-factory equipment."
     },
     {
       "key": "hubcap-front-right.presence",
-      "value": "Factory · stainless hubcap front right",
+      "value": "Factory, stainless hubcap front right",
       "certainty": "inferred",
       "source": "photo-rear",
       "note": "Identified from supplied perspective photographs; hidden engine internals are schematic."
     },
     {
       "key": "front-mudguard.presence",
-      "value": "Factory · low front mudguard",
+      "value": "Factory, low front mudguard",
       "certainty": "inferred",
       "source": "photo-front",
       "note": "Identified from supplied perspective photographs; hidden engine internals are schematic."
     },
     {
       "key": "mudguard-crest.presence",
-      "value": "Factory · delicate front mudguard crest",
+      "value": "Factory, delicate front mudguard crest",
       "certainty": "inferred",
       "source": "photo-front",
       "note": "Identified from supplied perspective photographs; hidden engine internals are schematic."
     },
     {
       "key": "fork-steerer.presence",
-      "value": "Factory · fork and steering column",
+      "value": "Factory, fork and steering column",
       "certainty": "inferred",
       "source": "photo-rear",
       "note": "Identified from supplied perspective photographs; hidden engine internals are schematic."
     },
     {
       "key": "front-swing-link.presence",
-      "value": "Factory · front suspension trailing link",
+      "value": "Factory, front suspension trailing link",
       "certainty": "inferred",
       "source": "photo-rear",
       "note": "Identified from supplied perspective photographs; hidden engine internals are schematic."
     },
     {
       "key": "front-damper.presence",
-      "value": "Factory · front hydraulic damper",
+      "value": "Factory, front hydraulic damper",
       "certainty": "inferred",
       "source": "photo-rear",
       "note": "Identified from supplied perspective photographs; hidden engine internals are schematic."
     },
     {
       "key": "front-coil-spring.presence",
-      "value": "Factory · front suspension coil spring",
+      "value": "Factory, front suspension coil spring",
       "certainty": "inferred",
       "source": "photo-rear",
       "note": "Identified from supplied perspective photographs; hidden engine internals are schematic."
     },
     {
       "key": "handlebar-casting.presence",
-      "value": "Factory · cast GS handlebar / headset",
+      "value": "Factory, cast GS handlebar / headset",
       "certainty": "inferred",
       "source": "photo-front",
       "note": "Identified from supplied perspective photographs; hidden engine internals are schematic."
     },
     {
       "key": "grip-gear.presence",
-      "value": "Factory · gear handlebar grip",
+      "value": "Factory, gear handlebar grip",
       "certainty": "inferred",
       "source": "photo-front",
       "note": "Identified from supplied perspective photographs; hidden engine internals are schematic."
     },
     {
       "key": "lever-gear.presence",
-      "value": "Factory · gear control lever",
+      "value": "Factory, gear control lever",
       "certainty": "inferred",
       "source": "photo-front",
       "note": "Identified from supplied perspective photographs; hidden engine internals are schematic."
     },
     {
       "key": "grip-throttle.presence",
-      "value": "Factory · throttle handlebar grip",
+      "value": "Factory, throttle handlebar grip",
       "certainty": "inferred",
       "source": "photo-front",
       "note": "Identified from supplied perspective photographs; hidden engine internals are schematic."
     },
     {
       "key": "lever-throttle.presence",
-      "value": "Factory · throttle control lever",
+      "value": "Factory, throttle control lever",
       "certainty": "inferred",
       "source": "photo-front",
       "note": "Identified from supplied perspective photographs; hidden engine internals are schematic."
     },
     {
       "key": "headlamp-bowl.presence",
-      "value": "Factory · round headlamp housing",
+      "value": "Factory, round headlamp housing",
       "certainty": "inferred",
       "source": "photo-front",
       "note": "Identified from supplied perspective photographs; hidden engine internals are schematic."
     },
     {
       "key": "headlamp-glass.presence",
-      "value": "Factory · 115 mm headlamp glass",
+      "value": "Factory, 115 mm headlamp glass",
       "certainty": "inferred",
       "source": "photo-front",
       "note": "Identified from supplied perspective photographs; hidden engine internals are schematic."
     },
     {
       "key": "headlamp-rim.presence",
-      "value": "Factory · SIEM headlamp trim ring",
+      "value": "Factory, SIEM headlamp trim ring",
       "certainty": "inferred",
       "source": "photo-front",
       "note": "Identified from supplied perspective photographs; hidden engine internals are schematic."
     },
     {
       "key": "speedometer.presence",
-      "value": "Factory · shell-shaped VS5 speedometer",
+      "value": "Factory, shell-shaped VS5 speedometer",
       "certainty": "inferred",
       "source": "photo-rear",
       "note": "Identified from supplied perspective photographs; hidden engine internals are schematic."
     },
     {
       "key": "speedometer-needle.presence",
-      "value": "Factory · speedometer needle and dial baseline",
+      "value": "Factory, speedometer needle and dial baseline",
       "certainty": "inferred",
       "source": "photo-rear",
       "note": "Identified from supplied perspective photographs; hidden engine internals are schematic."
     },
     {
       "key": "horn-cover.presence",
-      "value": "Factory · central horn cover",
+      "value": "Factory, central horn cover",
       "certainty": "inferred",
       "source": "photo-front",
       "note": "Identified from supplied perspective photographs; hidden engine internals are schematic."
     },
     {
       "key": "horn-slat-0.presence",
-      "value": "Factory · horn cover grille slat 1",
+      "value": "Factory, horn cover grille slat 1",
       "certainty": "inferred",
       "source": "photo-front",
       "note": "Identified from supplied perspective photographs; hidden engine internals are schematic."
     },
     {
       "key": "horn-slat-1.presence",
-      "value": "Factory · horn cover grille slat 2",
+      "value": "Factory, horn cover grille slat 2",
       "certainty": "inferred",
       "source": "photo-front",
       "note": "Identified from supplied perspective photographs; hidden engine internals are schematic."
     },
     {
       "key": "horn-slat-2.presence",
-      "value": "Factory · horn cover grille slat 3",
+      "value": "Factory, horn cover grille slat 3",
       "certainty": "inferred",
       "source": "photo-front",
       "note": "Identified from supplied perspective photographs; hidden engine internals are schematic."
     },
     {
       "key": "horn-slat-3.presence",
-      "value": "Factory · horn cover grille slat 4",
+      "value": "Factory, horn cover grille slat 4",
       "certainty": "inferred",
       "source": "photo-front",
       "note": "Identified from supplied perspective photographs; hidden engine internals are schematic."
     },
     {
       "key": "seat-pan.presence",
-      "value": "Factory · dual seat steel pan",
+      "value": "Factory, dual seat steel pan",
       "certainty": "inferred",
       "source": "photo-rear",
       "note": "Identified from supplied perspective photographs; hidden engine internals are schematic."
     },
     {
       "key": "dual-seat.presence",
-      "value": "Factory · dual seat (visible upholstery pattern is photo-derived)",
+      "value": "Factory, dual seat (visible upholstery pattern is photo-derived)",
       "certainty": "inferred",
       "source": "photo-rear",
       "note": "Identified from supplied perspective photographs; hidden engine internals are schematic."
     },
     {
       "key": "seat-piping--1.presence",
-      "value": "Factory · dual seat edge piping",
+      "value": "Factory, dual seat edge piping",
       "certainty": "inferred",
       "source": "photo-rear",
       "note": "Identified from supplied perspective photographs; hidden engine internals are schematic."
     },
     {
       "key": "seat-piping-1.presence",
-      "value": "Factory · dual seat edge piping",
+      "value": "Factory, dual seat edge piping",
       "certainty": "inferred",
       "source": "photo-rear",
       "note": "Identified from supplied perspective photographs; hidden engine internals are schematic."
     },
     {
       "key": "engine-crankcase.presence",
-      "value": "Factory · engine / four-speed transmission crankcase",
+      "value": "Factory, engine / four-speed transmission crankcase",
       "certainty": "inferred",
       "source": "photo-rear",
       "note": "Identified from supplied perspective photographs; hidden engine internals are schematic."
     },
     {
       "key": "engine-fan-housing.presence",
-      "value": "Factory · forced-air flywheel fan housing",
+      "value": "Factory, forced-air flywheel fan housing",
       "certainty": "inferred",
       "source": "photo-rear",
       "note": "Identified from supplied perspective photographs; hidden engine internals are schematic."
     },
     {
       "key": "engine-cylinder.presence",
-      "value": "Factory · finned single cylinder",
+      "value": "Factory, finned single cylinder",
       "certainty": "inferred",
       "source": "photo-rear",
       "note": "Identified from supplied perspective photographs; hidden engine internals are schematic."
     },
     {
       "key": "rear-suspension.presence",
-      "value": "Factory · rear engine suspension damper",
+      "value": "Factory, rear engine suspension damper",
       "certainty": "inferred",
       "source": "photo-rear",
       "note": "Identified from supplied perspective photographs; hidden engine internals are schematic."
     },
     {
       "key": "exhaust-box.presence",
-      "value": "Factory · exhaust silencer",
+      "value": "Factory, exhaust silencer",
       "certainty": "inferred",
       "source": "photo-rear",
       "note": "Identified from supplied perspective photographs; hidden engine internals are schematic."
     },
     {
       "key": "exhaust-header.presence",
-      "value": "Factory · exhaust header pipe",
+      "value": "Factory, exhaust header pipe",
       "certainty": "inferred",
       "source": "photo-rear",
       "note": "Identified from supplied perspective photographs; hidden engine internals are schematic."
     },
     {
       "key": "exhaust-tailpipe.presence",
-      "value": "Factory · exhaust tailpipe",
+      "value": "Factory, exhaust tailpipe",
       "certainty": "inferred",
       "source": "photo-rear",
       "note": "Identified from supplied perspective photographs; hidden engine internals are schematic."
     },
     {
       "key": "rear-light-housing.presence",
-      "value": "Factory · rear stop/tail light housing",
+      "value": "Factory, rear stop/tail light housing",
       "certainty": "inferred",
       "source": "photo-rear",
       "note": "Identified from supplied perspective photographs; hidden engine internals are schematic."
     },
     {
       "key": "rear-light-lens.presence",
-      "value": "Factory · rear light lens",
+      "value": "Factory, rear light lens",
       "certainty": "inferred",
       "source": "photo-rear",
       "note": "Identified from supplied perspective photographs; hidden engine internals are schematic."
     },
     {
       "key": "centre-stand.presence",
-      "value": "Factory · folding centre stand",
+      "value": "Factory, folding centre stand",
       "certainty": "inferred",
       "source": "photo-front",
       "note": "Identified from supplied perspective photographs; hidden engine internals are schematic."
     },
     {
       "key": "stand-shoe--1.presence",
-      "value": "Factory · stand rubber shoe",
+      "value": "Factory, stand rubber shoe",
       "certainty": "inferred",
       "source": "photo-front",
       "note": "Identified from supplied perspective photographs; hidden engine internals are schematic."
     },
     {
       "key": "stand-shoe-1.presence",
-      "value": "Factory · stand rubber shoe",
+      "value": "Factory, stand rubber shoe",
       "certainty": "inferred",
       "source": "photo-front",
       "note": "Identified from supplied perspective photographs; hidden engine internals are schematic."
     },
     {
       "key": "owner-cowl-bar-left.presence",
-      "value": "MINE / NOT FACTORY · chrome side-cowl protection bar left",
+      "value": "MINE / NOT FACTORY, chrome side-cowl protection bar left",
       "certainty": "user_supplied",
       "source": "request",
       "note": "Owner explicitly requested this non-factory equipment."
     },
     {
       "key": "owner-floor-bar-left.presence",
-      "value": "MINE / NOT FACTORY · chrome floor protection rail left",
+      "value": "MINE / NOT FACTORY, chrome floor protection rail left",
       "certainty": "user_supplied",
       "source": "request",
       "note": "Owner explicitly requested this non-factory equipment."
     },
     {
       "key": "owner-shield-bar-left.presence",
-      "value": "MINE / NOT FACTORY · chrome legshield protection left",
+      "value": "MINE / NOT FACTORY, chrome legshield protection left",
       "certainty": "user_supplied",
       "source": "request",
       "note": "Owner explicitly requested this non-factory equipment."
     },
     {
       "key": "owner-cowl-bar-right.presence",
-      "value": "MINE / NOT FACTORY · chrome side-cowl protection bar right",
+      "value": "MINE / NOT FACTORY, chrome side-cowl protection bar right",
       "certainty": "user_supplied",
       "source": "request",
       "note": "Owner explicitly requested this non-factory equipment."
     },
     {
       "key": "owner-floor-bar-right.presence",
-      "value": "MINE / NOT FACTORY · chrome floor protection rail right",
+      "value": "MINE / NOT FACTORY, chrome floor protection rail right",
       "certainty": "user_supplied",
       "source": "request",
       "note": "Owner explicitly requested this non-factory equipment."
     },
     {
       "key": "owner-shield-bar-right.presence",
-      "value": "MINE / NOT FACTORY · chrome legshield protection right",
+      "value": "MINE / NOT FACTORY, chrome legshield protection right",
       "certainty": "user_supplied",
       "source": "request",
       "note": "Owner explicitly requested this non-factory equipment."
     },
     {
       "key": "owner-rear-rack.presence",
-      "value": "MINE / NOT FACTORY · chrome rear luggage rack",
+      "value": "MINE / NOT FACTORY, chrome rear luggage rack",
       "certainty": "user_supplied",
       "source": "request",
       "note": "Owner explicitly requested this non-factory equipment."
     },
     {
       "key": "owner-rack-stay--1.presence",
-      "value": "MINE / NOT FACTORY · rear rack mounting stay",
+      "value": "MINE / NOT FACTORY, rear rack mounting stay",
       "certainty": "user_supplied",
       "source": "request",
       "note": "Owner explicitly requested this non-factory equipment."
     },
     {
       "key": "owner-rack-stay-1.presence",
-      "value": "MINE / NOT FACTORY · rear rack mounting stay",
+      "value": "MINE / NOT FACTORY, rear rack mounting stay",
       "certainty": "user_supplied",
       "source": "request",
       "note": "Owner explicitly requested this non-factory equipment."
     },
     {
       "key": "owner-rack-slat-0.presence",
-      "value": "MINE / NOT FACTORY · rear rack cross rail 1",
+      "value": "MINE / NOT FACTORY, rear rack cross rail 1",
       "certainty": "user_supplied",
       "source": "request",
       "note": "Owner explicitly requested this non-factory equipment."
     },
     {
       "key": "owner-rack-slat-1.presence",
-      "value": "MINE / NOT FACTORY · rear rack cross rail 2",
+      "value": "MINE / NOT FACTORY, rear rack cross rail 2",
       "certainty": "user_supplied",
       "source": "request",
       "note": "Owner explicitly requested this non-factory equipment."
     },
     {
       "key": "owner-rack-slat-2.presence",
-      "value": "MINE / NOT FACTORY · rear rack cross rail 3",
+      "value": "MINE / NOT FACTORY, rear rack cross rail 3",
       "certainty": "user_supplied",
       "source": "request",
       "note": "Owner explicitly requested this non-factory equipment."
     },
     {
       "key": "owner-spare-tyre.presence",
-      "value": "MINE / NOT FACTORY · legshield-mounted spare tyre",
+      "value": "MINE / NOT FACTORY, legshield-mounted spare tyre",
       "certainty": "user_supplied",
       "source": "request",
       "note": "Owner explicitly requested this non-factory equipment."
     },
     {
       "key": "owner-spare-wheel.presence",
-      "value": "MINE / NOT FACTORY · spare wheel",
+      "value": "MINE / NOT FACTORY, spare wheel",
       "certainty": "user_supplied",
       "source": "request",
       "note": "Owner explicitly requested this non-factory equipment."
     },
     {
       "key": "owner-spare-whitewall.presence",
-      "value": "MINE / NOT FACTORY · spare wheel whitewall",
+      "value": "MINE / NOT FACTORY, spare wheel whitewall",
       "certainty": "user_supplied",
       "source": "request",
       "note": "Owner explicitly requested this non-factory equipment."
     },
     {
       "key": "owner-spare-bracket.presence",
-      "value": "MINE / NOT FACTORY · spare-wheel mounting bracket",
+      "value": "MINE / NOT FACTORY, spare-wheel mounting bracket",
       "certainty": "user_supplied",
       "source": "request",
       "note": "Owner explicitly requested this non-factory equipment."
     },
     {
       "key": "owner-badge-bar.presence",
-      "value": "MINE / NOT FACTORY · legshield badge carrier",
+      "value": "MINE / NOT FACTORY, legshield badge carrier",
       "certainty": "user_supplied",
       "source": "request",
       "note": "Owner explicitly requested this non-factory equipment."
     },
     {
       "key": "owner-legshield-badge-0.presence",
-      "value": "MINE / NOT FACTORY · additional legshield badge 1 (outline only)",
+      "value": "MINE / NOT FACTORY, additional legshield badge 1 (outline only)",
       "certainty": "user_supplied",
       "source": "request",
       "note": "Owner explicitly requested this non-factory equipment."
     },
     {
       "key": "owner-legshield-badge-1.presence",
-      "value": "MINE / NOT FACTORY · additional legshield badge 2 (outline only)",
+      "value": "MINE / NOT FACTORY, additional legshield badge 2 (outline only)",
       "certainty": "user_supplied",
       "source": "request",
       "note": "Owner explicitly requested this non-factory equipment."
     },
     {
       "key": "owner-legshield-badge-2.presence",
-      "value": "MINE / NOT FACTORY · additional legshield badge 3 (outline only)",
+      "value": "MINE / NOT FACTORY, additional legshield badge 3 (outline only)",
       "certainty": "user_supplied",
       "source": "request",
       "note": "Owner explicitly requested this non-factory equipment."
     },
     {
       "key": "factory-piaggio-badge.presence",
-      "value": "Factory · Piaggio crest position (not reproduced artwork)",
+      "value": "Factory, Piaggio crest position (not reproduced artwork)",
       "certainty": "inferred",
       "source": "photo-front",
       "note": "Identified from supplied perspective photographs; hidden engine internals are schematic."
     },
     {
       "key": "fork-upper-steerer.presence",
-      "value": "Factory · upper steering column",
+      "value": "Factory, upper steering column",
       "certainty": "inferred",
       "source": "photo-rear",
       "note": "Identified from supplied perspective photographs; hidden engine internals are schematic."
     },
     {
       "key": "seat-cushion-seam-left.presence",
-      "value": "Factory · saddle inset cushion seam left",
+      "value": "Factory, saddle inset cushion seam left",
       "certainty": "inferred",
       "source": "photo-rear",
       "note": "Photo-derived external feature, dimensions and shape remain inferred."
     },
     {
       "key": "seat-lower-valance-left.presence",
-      "value": "Factory · upholstered lower seat valance left",
+      "value": "Factory, upholstered lower seat valance left",
       "certainty": "inferred",
       "source": "photo-rear",
       "note": "Photo-derived external feature, dimensions and shape remain inferred."
     },
     {
       "key": "seat-cushion-seam-right.presence",
-      "value": "Factory · saddle inset cushion seam right",
+      "value": "Factory, saddle inset cushion seam right",
       "certainty": "inferred",
       "source": "photo-rear",
       "note": "Photo-derived external feature, dimensions and shape remain inferred."
     },
     {
       "key": "seat-lower-valance-right.presence",
-      "value": "Factory · upholstered lower seat valance right",
+      "value": "Factory, upholstered lower seat valance right",
       "certainty": "inferred",
       "source": "photo-rear",
       "note": "Photo-derived external feature, dimensions and shape remain inferred."
     },
     {
       "key": "owner-badge-frame-0.presence",
-      "value": "MINE / NOT FACTORY · badge mounting frame",
+      "value": "MINE / NOT FACTORY, badge mounting frame",
       "certainty": "user_supplied",
       "source": "request",
       "note": "Photo-derived external feature, dimensions and shape remain inferred."
     },
     {
       "key": "owner-upper-ornament.presence",
-      "value": "MINE / NOT FACTORY · upper legshield medallion (outline only)",
+      "value": "MINE / NOT FACTORY, upper legshield medallion (outline only)",
       "certainty": "user_supplied",
       "source": "request",
       "note": "Photo-derived external feature, dimensions and shape remain inferred."
     },
     {
       "key": "owner-clover.presence",
-      "value": "MINE / NOT FACTORY · legshield clover outline",
+      "value": "MINE / NOT FACTORY, legshield clover outline",
       "certainty": "user_supplied",
       "source": "request",
       "note": "Photo-derived external feature, dimensions and shape remain inferred."
     },
     {
       "key": "owner-front-mudguard-hoop-left.presence",
-      "value": "MINE / NOT FACTORY · chrome front mudguard guard left",
+      "value": "MINE / NOT FACTORY, chrome front mudguard guard left",
       "certainty": "user_supplied",
       "source": "request",
       "note": "Photo-derived external feature, dimensions and shape remain inferred."
     },
     {
       "key": "owner-front-mudguard-hoop-right.presence",
-      "value": "MINE / NOT FACTORY · chrome front mudguard guard right",
+      "value": "MINE / NOT FACTORY, chrome front mudguard guard right",
       "certainty": "user_supplied",
       "source": "request",
       "note": "Photo-derived external feature, dimensions and shape remain inferred."
     },
     {
       "key": "cowl-lower-return-engine.presence",
-      "value": "Factory · engine cowl lower skirt and return",
+      "value": "Factory, engine cowl lower skirt and return",
       "certainty": "inferred",
       "source": "photo-rear",
       "note": "External photo-derived detail; model relief and dimensions are inferred."
     },
     {
       "key": "cowl-lower-return-spare-wheel.presence",
-      "value": "Factory · spare-wheel cowl lower skirt and return",
+      "value": "Factory, spare-wheel cowl lower skirt and return",
       "certainty": "inferred",
       "source": "photo-rear",
       "note": "External photo-derived detail; model relief and dimensions are inferred."
     },
     {
       "key": "cowl-access-trim-engine-0.presence",
-      "value": "Factory · engine cowl upper access trim",
+      "value": "Factory, engine cowl upper access trim",
       "certainty": "inferred",
       "source": "photo-rear",
       "note": "External photo-derived detail; model relief and dimensions are inferred."
     },
     {
       "key": "cowl-access-trim-engine-1.presence",
-      "value": "Factory · engine cowl upper access trim",
+      "value": "Factory, engine cowl upper access trim",
       "certainty": "inferred",
       "source": "photo-rear",
       "note": "External photo-derived detail; model relief and dimensions are inferred."
     },
     {
       "key": "cowl-latch-engine.presence",
-      "value": "Factory · engine cowl latch handle",
+      "value": "Factory, engine cowl latch handle",
       "certainty": "inferred",
       "source": "photo-rear",
       "note": "External photo-derived detail; model relief and dimensions are inferred."
     },
     {
       "key": "cowl-access-trim-spare-wheel-0.presence",
-      "value": "Factory · spare-wheel cowl upper access trim",
+      "value": "Factory, spare-wheel cowl upper access trim",
       "certainty": "inferred",
       "source": "photo-rear",
       "note": "External photo-derived detail; model relief and dimensions are inferred."
     },
     {
       "key": "cowl-access-trim-spare-wheel-1.presence",
-      "value": "Factory · spare-wheel cowl upper access trim",
+      "value": "Factory, spare-wheel cowl upper access trim",
       "certainty": "inferred",
       "source": "photo-rear",
       "note": "External photo-derived detail; model relief and dimensions are inferred."
     },
     {
       "key": "cowl-latch-spare-wheel.presence",
-      "value": "Factory · spare-wheel cowl latch handle",
+      "value": "Factory, spare-wheel cowl latch handle",
       "certainty": "inferred",
       "source": "photo-rear",
       "note": "External photo-derived detail; model relief and dimensions are inferred."
     },
     {
       "key": "speedometer-bezel.presence",
-      "value": "Factory · shell-shaped speedometer bezel",
+      "value": "Factory, shell-shaped speedometer bezel",
       "certainty": "inferred",
       "source": "photo-front",
       "note": "External photo-derived detail; model relief and dimensions are inferred."
     },
     {
       "key": "speedometer-scale.presence",
-      "value": "Factory · speedometer dial scale strokes (no invented reading)",
+      "value": "Factory, speedometer dial scale strokes (no invented reading)",
       "certainty": "inferred",
       "source": "photo-front",
       "note": "External photo-derived detail; model relief and dimensions are inferred."
     },
     {
       "key": "wheel-fasteners-hubcap-rear-left.presence",
-      "value": "Factory · hubcap-rear-left five wheel fasteners (simplified)",
+      "value": "Factory, hubcap-rear-left five wheel fasteners (simplified)",
       "certainty": "inferred",
       "source": "photo-rear",
       "note": "External photo-derived detail; model relief and dimensions are inferred."
     },
     {
       "key": "wheel-fasteners-hubcap-rear-right.presence",
-      "value": "Factory · hubcap-rear-right five wheel fasteners (simplified)",
+      "value": "Factory, hubcap-rear-right five wheel fasteners (simplified)",
       "certainty": "inferred",
       "source": "photo-rear",
       "note": "External photo-derived detail; model relief and dimensions are inferred."
     },
     {
       "key": "wheel-fasteners-hubcap-front-left.presence",
-      "value": "Factory · hubcap-front-left five wheel fasteners (simplified)",
+      "value": "Factory, hubcap-front-left five wheel fasteners (simplified)",
       "certainty": "inferred",
       "source": "photo-rear",
       "note": "External photo-derived detail; model relief and dimensions are inferred."
     },
     {
       "key": "wheel-fasteners-hubcap-front-right.presence",
-      "value": "Factory · hubcap-front-right five wheel fasteners (simplified)",
+      "value": "Factory, hubcap-front-right five wheel fasteners (simplified)",
       "certainty": "inferred",
       "source": "photo-rear",
       "note": "External photo-derived detail; model relief and dimensions are inferred."
     },
     {
       "key": "headlamp-refractor.presence",
-      "value": "Factory · headlamp lens refractor strokes",
+      "value": "Factory, headlamp lens refractor strokes",
       "certainty": "inferred",
       "source": "photo-front",
       "note": "External photo-derived detail; model relief and dimensions are inferred."
@@ -1006,56 +1006,56 @@
     },
     {
       "key": "cowl-engine-upper-locating-tab.presence",
-      "value": "Factory · engine cowl upper locating tab (inferred interface)",
+      "value": "Factory, engine cowl upper locating tab (inferred interface)",
       "certainty": "inferred",
       "source": "photo-rear",
       "note": "Visible interface represented schematically; size and shape inferred."
     },
     {
       "key": "cowl-engine-upper-receiver.presence",
-      "value": "Factory · chassis receiver for engine cowl upper tab (inferred interface)",
+      "value": "Factory, chassis receiver for engine cowl upper tab (inferred interface)",
       "certainty": "inferred",
       "source": "photo-rear",
       "note": "Visible interface represented schematically; size and shape inferred."
     },
     {
       "key": "cowl-engine-front-locating-tab.presence",
-      "value": "Factory · engine cowl front locating tab (inferred interface)",
+      "value": "Factory, engine cowl front locating tab (inferred interface)",
       "certainty": "inferred",
       "source": "photo-rear",
       "note": "Visible interface represented schematically; size and shape inferred."
     },
     {
       "key": "cowl-engine-front-receiver.presence",
-      "value": "Factory · chassis receiver for engine cowl front tab (inferred interface)",
+      "value": "Factory, chassis receiver for engine cowl front tab (inferred interface)",
       "certainty": "inferred",
       "source": "photo-rear",
       "note": "Visible interface represented schematically; size and shape inferred."
     },
     {
       "key": "cowl-spare-wheel-upper-locating-tab.presence",
-      "value": "Factory · spare-wheel cowl upper locating tab (inferred interface)",
+      "value": "Factory, spare-wheel cowl upper locating tab (inferred interface)",
       "certainty": "inferred",
       "source": "photo-rear",
       "note": "Visible interface represented schematically; size and shape inferred."
     },
     {
       "key": "cowl-spare-wheel-upper-receiver.presence",
-      "value": "Factory · chassis receiver for spare-wheel cowl upper tab (inferred interface)",
+      "value": "Factory, chassis receiver for spare-wheel cowl upper tab (inferred interface)",
       "certainty": "inferred",
       "source": "photo-rear",
       "note": "Visible interface represented schematically; size and shape inferred."
     },
     {
       "key": "cowl-spare-wheel-front-locating-tab.presence",
-      "value": "Factory · spare-wheel cowl front locating tab (inferred interface)",
+      "value": "Factory, spare-wheel cowl front locating tab (inferred interface)",
       "certainty": "inferred",
       "source": "photo-rear",
       "note": "Visible interface represented schematically; size and shape inferred."
     },
     {
       "key": "cowl-spare-wheel-front-receiver.presence",
-      "value": "Factory · chassis receiver for spare-wheel cowl front tab (inferred interface)",
+      "value": "Factory, chassis receiver for spare-wheel cowl front tab (inferred interface)",
       "certainty": "inferred",
       "source": "photo-rear",
       "note": "Visible interface represented schematically; size and shape inferred."
@@ -1069,49 +1069,49 @@
     },
     {
       "key": "seat-grab-loop-left.presence",
-      "value": "Seat side grab loop · photo-derived; factory status not asserted",
+      "value": "Seat side grab loop, photo-derived; factory status not asserted",
       "certainty": "inferred",
       "source": "photo-rear",
       "note": "Reference-derived outline and inferred dimensions, not exact lettering or measurements."
     },
     {
       "key": "seat-grab-loop-right.presence",
-      "value": "Seat side grab loop · photo-derived; factory status not asserted",
+      "value": "Seat side grab loop, photo-derived; factory status not asserted",
       "certainty": "inferred",
       "source": "photo-rear",
       "note": "Reference-derived outline and inferred dimensions, not exact lettering or measurements."
     },
     {
       "key": "owner-badge-left-border.presence",
-      "value": "MINE / NOT FACTORY · left plaque inset shield border",
+      "value": "MINE / NOT FACTORY, left plaque inset shield border",
       "certainty": "user_supplied",
       "source": "request",
       "note": "Reference-derived outline and inferred dimensions, not exact lettering or measurements."
     },
     {
       "key": "owner-badge-centre-relief.presence",
-      "value": "MINE / NOT FACTORY · simplified photo-derived central plaque silhouette",
+      "value": "MINE / NOT FACTORY, simplified photo-derived central plaque silhouette",
       "certainty": "user_supplied",
       "source": "request",
       "note": "Reference-derived outline and inferred dimensions, not exact lettering or measurements."
     },
     {
       "key": "owner-badge-right-relief.presence",
-      "value": "MINE / NOT FACTORY · simplified building silhouette on right plaque",
+      "value": "MINE / NOT FACTORY, simplified building silhouette on right plaque",
       "certainty": "user_supplied",
       "source": "request",
       "note": "Reference-derived outline and inferred dimensions, not exact lettering or measurements."
     },
     {
       "key": "cowl-script-engine.presence",
-      "value": "Factory · Vespa G.S. cowl identification (typeset approximation)",
+      "value": "Factory, Vespa G.S. cowl identification (typeset approximation)",
       "certainty": "inferred",
       "source": "photo-rear",
       "note": "Reference-derived outline and inferred dimensions, not exact lettering or measurements."
     },
     {
       "key": "cowl-script-spare-wheel.presence",
-      "value": "Factory · Vespa G.S. cowl identification (typeset approximation)",
+      "value": "Factory, Vespa G.S. cowl identification (typeset approximation)",
       "certainty": "inferred",
       "source": "photo-rear",
       "note": "Reference-derived outline and inferred dimensions, not exact lettering or measurements."
@@ -1128,7 +1128,7 @@
   "parts": [
     {
       "id": "monocoque",
-      "label": "Factory · pressed-steel monocoque body",
+      "label": "Factory, pressed-steel monocoque body",
       "role": "mass",
       "certainty": {
         "size": "inferred",
@@ -1250,7 +1250,7 @@
     },
     {
       "id": "floorboard-left",
-      "label": "Factory · left floorboard",
+      "label": "Factory, left floorboard",
       "role": "mass",
       "certainty": {
         "size": "inferred",
@@ -1318,7 +1318,7 @@
     },
     {
       "id": "runner-left-0",
-      "label": "Factory · rubber floor runner left 1",
+      "label": "Factory, rubber floor runner left 1",
       "role": "detail",
       "certainty": {
         "size": "inferred",
@@ -1369,7 +1369,7 @@
     },
     {
       "id": "runner-left-1",
-      "label": "Factory · rubber floor runner left 2",
+      "label": "Factory, rubber floor runner left 2",
       "role": "detail",
       "certainty": {
         "size": "inferred",
@@ -1420,7 +1420,7 @@
     },
     {
       "id": "runner-left-2",
-      "label": "Factory · rubber floor runner left 3",
+      "label": "Factory, rubber floor runner left 3",
       "role": "detail",
       "certainty": {
         "size": "inferred",
@@ -1471,7 +1471,7 @@
     },
     {
       "id": "floorboard-right",
-      "label": "Factory · right floorboard",
+      "label": "Factory, right floorboard",
       "role": "mass",
       "certainty": {
         "size": "inferred",
@@ -1539,7 +1539,7 @@
     },
     {
       "id": "runner-right-0",
-      "label": "Factory · rubber floor runner right 1",
+      "label": "Factory, rubber floor runner right 1",
       "role": "detail",
       "certainty": {
         "size": "inferred",
@@ -1590,7 +1590,7 @@
     },
     {
       "id": "runner-right-1",
-      "label": "Factory · rubber floor runner right 2",
+      "label": "Factory, rubber floor runner right 2",
       "role": "detail",
       "certainty": {
         "size": "inferred",
@@ -1641,7 +1641,7 @@
     },
     {
       "id": "runner-right-2",
-      "label": "Factory · rubber floor runner right 3",
+      "label": "Factory, rubber floor runner right 3",
       "role": "detail",
       "certainty": {
         "size": "inferred",
@@ -1692,7 +1692,7 @@
     },
     {
       "id": "legshield",
-      "label": "Factory · aerodynamic pressed-steel legshield",
+      "label": "Factory, aerodynamic pressed-steel legshield",
       "role": "mass",
       "certainty": {
         "size": "inferred",
@@ -1842,7 +1842,7 @@
     },
     {
       "id": "shield-edge-left",
-      "label": "Factory · rolled legshield edge left",
+      "label": "Factory, rolled legshield edge left",
       "role": "detail",
       "certainty": {
         "size": "inferred",
@@ -1903,7 +1903,7 @@
     },
     {
       "id": "shield-edge-right",
-      "label": "Factory · rolled legshield edge right",
+      "label": "Factory, rolled legshield edge right",
       "role": "detail",
       "certainty": {
         "size": "inferred",
@@ -1964,7 +1964,7 @@
     },
     {
       "id": "cowl-engine",
-      "label": "Factory · deep-skirt removable engine cowl (open-backed pressed shell)",
+      "label": "Factory, deep-skirt removable engine cowl (open-backed pressed shell)",
       "role": "mass",
       "certainty": {
         "size": "inferred",
@@ -2058,7 +2058,7 @@
     },
     {
       "id": "cowl-seam-engine",
-      "label": "Factory · cowl upper panel seam engine",
+      "label": "Factory, cowl upper panel seam engine",
       "role": "detail",
       "certainty": {
         "size": "inferred",
@@ -2112,7 +2112,7 @@
     },
     {
       "id": "engine-louvre-0",
-      "label": "Factory · engine cowl louvre pressed slot edge 1",
+      "label": "Factory, engine cowl louvre pressed slot edge 1",
       "role": "detail",
       "certainty": {
         "size": "inferred",
@@ -2199,7 +2199,7 @@
     },
     {
       "id": "engine-louvre-1",
-      "label": "Factory · engine cowl louvre pressed slot edge 2",
+      "label": "Factory, engine cowl louvre pressed slot edge 2",
       "role": "detail",
       "certainty": {
         "size": "inferred",
@@ -2286,7 +2286,7 @@
     },
     {
       "id": "engine-louvre-2",
-      "label": "Factory · engine cowl louvre pressed slot edge 3",
+      "label": "Factory, engine cowl louvre pressed slot edge 3",
       "role": "detail",
       "certainty": {
         "size": "inferred",
@@ -2373,7 +2373,7 @@
     },
     {
       "id": "engine-louvre-3",
-      "label": "Factory · engine cowl louvre pressed slot edge 4",
+      "label": "Factory, engine cowl louvre pressed slot edge 4",
       "role": "detail",
       "certainty": {
         "size": "inferred",
@@ -2460,7 +2460,7 @@
     },
     {
       "id": "engine-louvre-4",
-      "label": "Factory · engine cowl louvre pressed slot edge 5",
+      "label": "Factory, engine cowl louvre pressed slot edge 5",
       "role": "detail",
       "certainty": {
         "size": "inferred",
@@ -2547,7 +2547,7 @@
     },
     {
       "id": "cowl-spare-wheel",
-      "label": "Factory · deep-skirt removable spare-wheel cowl (open-backed pressed shell)",
+      "label": "Factory, deep-skirt removable spare-wheel cowl (open-backed pressed shell)",
       "role": "mass",
       "certainty": {
         "size": "inferred",
@@ -2641,7 +2641,7 @@
     },
     {
       "id": "cowl-seam-spare-wheel",
-      "label": "Factory · cowl upper panel seam spare-wheel",
+      "label": "Factory, cowl upper panel seam spare-wheel",
       "role": "detail",
       "certainty": {
         "size": "inferred",
@@ -2695,7 +2695,7 @@
     },
     {
       "id": "tyre-rear",
-      "label": "Factory · rear tyre carcass (owner whitewall separate)",
+      "label": "Factory, rear tyre carcass (owner whitewall separate)",
       "role": "mass",
       "certainty": {
         "size": "inferred",
@@ -2735,7 +2735,7 @@
     },
     {
       "id": "wheel-rear",
-      "label": "Factory · rear 10-inch split wheel and finned drum",
+      "label": "Factory, rear 10-inch split wheel and finned drum",
       "role": "identity",
       "certainty": {
         "size": "inferred",
@@ -2806,7 +2806,7 @@
     },
     {
       "id": "whitewall-rear-left",
-      "label": "MINE / NOT FACTORY · whitewall insert rear left",
+      "label": "MINE / NOT FACTORY, whitewall insert rear left",
       "role": "identity",
       "certainty": {
         "size": "inferred",
@@ -2850,7 +2850,7 @@
     },
     {
       "id": "hubcap-rear-left",
-      "label": "Factory · stainless hubcap rear left",
+      "label": "Factory, stainless hubcap rear left",
       "role": "identity",
       "certainty": {
         "size": "inferred",
@@ -3127,7 +3127,7 @@
     },
     {
       "id": "whitewall-rear-right",
-      "label": "MINE / NOT FACTORY · whitewall insert rear right",
+      "label": "MINE / NOT FACTORY, whitewall insert rear right",
       "role": "identity",
       "certainty": {
         "size": "inferred",
@@ -3171,7 +3171,7 @@
     },
     {
       "id": "hubcap-rear-right",
-      "label": "Factory · stainless hubcap rear right",
+      "label": "Factory, stainless hubcap rear right",
       "role": "identity",
       "certainty": {
         "size": "inferred",
@@ -3448,7 +3448,7 @@
     },
     {
       "id": "tyre-front",
-      "label": "Factory · front tyre carcass (owner whitewall separate)",
+      "label": "Factory, front tyre carcass (owner whitewall separate)",
       "role": "mass",
       "certainty": {
         "size": "inferred",
@@ -3488,7 +3488,7 @@
     },
     {
       "id": "wheel-front",
-      "label": "Factory · front 10-inch split wheel and finned drum",
+      "label": "Factory, front 10-inch split wheel and finned drum",
       "role": "identity",
       "certainty": {
         "size": "inferred",
@@ -3559,7 +3559,7 @@
     },
     {
       "id": "whitewall-front-left",
-      "label": "MINE / NOT FACTORY · whitewall insert front left",
+      "label": "MINE / NOT FACTORY, whitewall insert front left",
       "role": "identity",
       "certainty": {
         "size": "inferred",
@@ -3603,7 +3603,7 @@
     },
     {
       "id": "hubcap-front-left",
-      "label": "Factory · stainless hubcap front left",
+      "label": "Factory, stainless hubcap front left",
       "role": "identity",
       "certainty": {
         "size": "inferred",
@@ -3880,7 +3880,7 @@
     },
     {
       "id": "whitewall-front-right",
-      "label": "MINE / NOT FACTORY · whitewall insert front right",
+      "label": "MINE / NOT FACTORY, whitewall insert front right",
       "role": "identity",
       "certainty": {
         "size": "inferred",
@@ -3924,7 +3924,7 @@
     },
     {
       "id": "hubcap-front-right",
-      "label": "Factory · stainless hubcap front right",
+      "label": "Factory, stainless hubcap front right",
       "role": "identity",
       "certainty": {
         "size": "inferred",
@@ -4201,7 +4201,7 @@
     },
     {
       "id": "front-mudguard",
-      "label": "Factory · low front mudguard",
+      "label": "Factory, low front mudguard",
       "role": "mass",
       "certainty": {
         "size": "inferred",
@@ -4297,7 +4297,7 @@
     },
     {
       "id": "mudguard-crest",
-      "label": "Factory · delicate front mudguard crest",
+      "label": "Factory, delicate front mudguard crest",
       "role": "detail",
       "certainty": {
         "size": "inferred",
@@ -4373,7 +4373,7 @@
     },
     {
       "id": "fork-steerer",
-      "label": "Factory · fork and steering column",
+      "label": "Factory, fork and steering column",
       "role": "structure",
       "certainty": {
         "size": "inferred",
@@ -4429,7 +4429,7 @@
     },
     {
       "id": "front-swing-link",
-      "label": "Factory · front suspension trailing link",
+      "label": "Factory, front suspension trailing link",
       "role": "structure",
       "certainty": {
         "size": "inferred",
@@ -4490,7 +4490,7 @@
     },
     {
       "id": "front-damper",
-      "label": "Factory · front hydraulic damper",
+      "label": "Factory, front hydraulic damper",
       "role": "identity",
       "certainty": {
         "size": "inferred",
@@ -4528,7 +4528,7 @@
     },
     {
       "id": "front-coil-spring",
-      "label": "Factory · front suspension coil spring",
+      "label": "Factory, front suspension coil spring",
       "role": "detail",
       "certainty": {
         "size": "inferred",
@@ -4699,7 +4699,7 @@
     },
     {
       "id": "handlebar-casting",
-      "label": "Factory · cast GS handlebar / headset",
+      "label": "Factory, cast GS handlebar / headset",
       "role": "mass",
       "certainty": {
         "size": "inferred",
@@ -4741,7 +4741,7 @@
     },
     {
       "id": "grip-gear",
-      "label": "Factory · gear handlebar grip",
+      "label": "Factory, gear handlebar grip",
       "role": "identity",
       "certainty": {
         "size": "inferred",
@@ -4875,7 +4875,7 @@
     },
     {
       "id": "lever-gear",
-      "label": "Factory · gear control lever",
+      "label": "Factory, gear control lever",
       "role": "detail",
       "certainty": {
         "size": "inferred",
@@ -4931,7 +4931,7 @@
     },
     {
       "id": "grip-throttle",
-      "label": "Factory · throttle handlebar grip",
+      "label": "Factory, throttle handlebar grip",
       "role": "identity",
       "certainty": {
         "size": "inferred",
@@ -5065,7 +5065,7 @@
     },
     {
       "id": "lever-throttle",
-      "label": "Factory · throttle control lever",
+      "label": "Factory, throttle control lever",
       "role": "detail",
       "certainty": {
         "size": "inferred",
@@ -5121,7 +5121,7 @@
     },
     {
       "id": "headlamp-bowl",
-      "label": "Factory · round headlamp housing",
+      "label": "Factory, round headlamp housing",
       "role": "identity",
       "certainty": {
         "size": "inferred",
@@ -5198,7 +5198,7 @@
     },
     {
       "id": "headlamp-glass",
-      "label": "Factory · 115 mm headlamp glass",
+      "label": "Factory, 115 mm headlamp glass",
       "role": "data",
       "certainty": {
         "size": "inferred",
@@ -5236,7 +5236,7 @@
     },
     {
       "id": "headlamp-rim",
-      "label": "Factory · SIEM headlamp trim ring",
+      "label": "Factory, SIEM headlamp trim ring",
       "role": "identity",
       "certainty": {
         "size": "inferred",
@@ -5293,7 +5293,7 @@
     },
     {
       "id": "speedometer",
-      "label": "Factory · shell-shaped VS5 speedometer",
+      "label": "Factory, shell-shaped VS5 speedometer",
       "role": "identity",
       "certainty": {
         "size": "inferred",
@@ -5374,7 +5374,7 @@
     },
     {
       "id": "speedometer-needle",
-      "label": "Factory · schematic dial pointer with raised central pivot",
+      "label": "Factory, schematic dial pointer with raised central pivot",
       "role": "identity",
       "certainty": {
         "size": "inferred",
@@ -5431,7 +5431,7 @@
     },
     {
       "id": "horn-cover",
-      "label": "Factory · central horn cover",
+      "label": "Factory, central horn cover",
       "role": "identity",
       "certainty": {
         "size": "inferred",
@@ -5471,7 +5471,7 @@
     },
     {
       "id": "horn-slat-0",
-      "label": "Factory · horn cover grille slat 1",
+      "label": "Factory, horn cover grille slat 1",
       "role": "detail",
       "certainty": {
         "size": "inferred",
@@ -5515,7 +5515,7 @@
     },
     {
       "id": "horn-slat-1",
-      "label": "Factory · horn cover grille slat 2",
+      "label": "Factory, horn cover grille slat 2",
       "role": "detail",
       "certainty": {
         "size": "inferred",
@@ -5559,7 +5559,7 @@
     },
     {
       "id": "horn-slat-2",
-      "label": "Factory · horn cover grille slat 3",
+      "label": "Factory, horn cover grille slat 3",
       "role": "detail",
       "certainty": {
         "size": "inferred",
@@ -5603,7 +5603,7 @@
     },
     {
       "id": "horn-slat-3",
-      "label": "Factory · horn cover grille slat 4",
+      "label": "Factory, horn cover grille slat 4",
       "role": "detail",
       "certainty": {
         "size": "inferred",
@@ -5647,7 +5647,7 @@
     },
     {
       "id": "seat-pan",
-      "label": "Factory · dual seat steel pan",
+      "label": "Factory, dual seat steel pan",
       "role": "structure",
       "certainty": {
         "size": "inferred",
@@ -5707,7 +5707,7 @@
     },
     {
       "id": "dual-seat",
-      "label": "Factory · dual seat (visible upholstery pattern is photo-derived)",
+      "label": "Factory, dual seat (visible upholstery pattern is photo-derived)",
       "role": "mass",
       "certainty": {
         "size": "inferred",
@@ -5810,7 +5810,7 @@
     },
     {
       "id": "seat-piping--1",
-      "label": "Factory · dual seat edge piping",
+      "label": "Factory, dual seat edge piping",
       "role": "identity",
       "certainty": {
         "size": "inferred",
@@ -5885,7 +5885,7 @@
     },
     {
       "id": "seat-piping-1",
-      "label": "Factory · dual seat edge piping",
+      "label": "Factory, dual seat edge piping",
       "role": "identity",
       "certainty": {
         "size": "inferred",
@@ -5960,7 +5960,7 @@
     },
     {
       "id": "engine-crankcase",
-      "label": "Factory · engine / four-speed transmission crankcase",
+      "label": "Factory, engine / four-speed transmission crankcase",
       "role": "structure",
       "certainty": {
         "size": "inferred",
@@ -6002,7 +6002,7 @@
     },
     {
       "id": "engine-fan-housing",
-      "label": "Factory · forced-air flywheel fan housing",
+      "label": "Factory, forced-air flywheel fan housing",
       "role": "structure",
       "certainty": {
         "size": "inferred",
@@ -6040,7 +6040,7 @@
     },
     {
       "id": "engine-cylinder",
-      "label": "Factory · single-cylinder barrel with integral cast cooling fins",
+      "label": "Factory, single-cylinder barrel with integral cast cooling fins",
       "role": "structure",
       "certainty": {
         "size": "inferred",
@@ -6159,7 +6159,7 @@
     },
     {
       "id": "rear-suspension",
-      "label": "Factory · rear engine suspension damper",
+      "label": "Factory, rear engine suspension damper",
       "role": "structure",
       "certainty": {
         "size": "inferred",
@@ -6215,7 +6215,7 @@
     },
     {
       "id": "exhaust-box",
-      "label": "Factory · exhaust silencer",
+      "label": "Factory, exhaust silencer",
       "role": "structure",
       "certainty": {
         "size": "inferred",
@@ -6255,7 +6255,7 @@
     },
     {
       "id": "exhaust-header",
-      "label": "Factory · exhaust header pipe",
+      "label": "Factory, exhaust header pipe",
       "role": "structure",
       "certainty": {
         "size": "inferred",
@@ -6316,7 +6316,7 @@
     },
     {
       "id": "exhaust-tailpipe",
-      "label": "Factory · exhaust tailpipe",
+      "label": "Factory, exhaust tailpipe",
       "role": "detail",
       "certainty": {
         "size": "inferred",
@@ -6372,7 +6372,7 @@
     },
     {
       "id": "rear-light-housing",
-      "label": "Factory · rear stop/tail light housing",
+      "label": "Factory, rear stop/tail light housing",
       "role": "identity",
       "certainty": {
         "size": "inferred",
@@ -6412,7 +6412,7 @@
     },
     {
       "id": "rear-light-lens",
-      "label": "Factory · rear light lens",
+      "label": "Factory, rear light lens",
       "role": "data",
       "certainty": {
         "size": "inferred",
@@ -6452,7 +6452,7 @@
     },
     {
       "id": "centre-stand",
-      "label": "Factory · folding centre stand",
+      "label": "Factory, folding centre stand",
       "role": "structure",
       "certainty": {
         "size": "inferred",
@@ -6508,7 +6508,7 @@
     },
     {
       "id": "stand-shoe--1",
-      "label": "Factory · stand rubber shoe",
+      "label": "Factory, stand rubber shoe",
       "role": "detail",
       "certainty": {
         "size": "inferred",
@@ -6546,7 +6546,7 @@
     },
     {
       "id": "stand-shoe-1",
-      "label": "Factory · stand rubber shoe",
+      "label": "Factory, stand rubber shoe",
       "role": "detail",
       "certainty": {
         "size": "inferred",
@@ -6584,7 +6584,7 @@
     },
     {
       "id": "owner-cowl-bar-left",
-      "label": "MINE / NOT FACTORY · chrome side-cowl protection bar left",
+      "label": "MINE / NOT FACTORY, chrome side-cowl protection bar left",
       "role": "identity",
       "certainty": {
         "size": "inferred",
@@ -6675,7 +6675,7 @@
     },
     {
       "id": "owner-shield-bar-left",
-      "label": "MINE / NOT FACTORY · chrome legshield and floor protection bar left",
+      "label": "MINE / NOT FACTORY, chrome legshield and floor protection bar left",
       "role": "identity",
       "certainty": {
         "size": "inferred",
@@ -6768,7 +6768,7 @@
     },
     {
       "id": "owner-cowl-bar-right",
-      "label": "MINE / NOT FACTORY · chrome side-cowl protection bar right",
+      "label": "MINE / NOT FACTORY, chrome side-cowl protection bar right",
       "role": "identity",
       "certainty": {
         "size": "inferred",
@@ -6859,7 +6859,7 @@
     },
     {
       "id": "owner-shield-bar-right",
-      "label": "MINE / NOT FACTORY · chrome legshield and floor protection bar right",
+      "label": "MINE / NOT FACTORY, chrome legshield and floor protection bar right",
       "role": "identity",
       "certainty": {
         "size": "inferred",
@@ -6952,7 +6952,7 @@
     },
     {
       "id": "owner-rear-rack",
-      "label": "MINE / NOT FACTORY · chrome rear luggage rack",
+      "label": "MINE / NOT FACTORY, chrome rear luggage rack",
       "role": "identity",
       "certainty": {
         "size": "inferred",
@@ -7044,7 +7044,7 @@
     },
     {
       "id": "owner-rack-stay--1",
-      "label": "MINE / NOT FACTORY · rear rack mounting stay",
+      "label": "MINE / NOT FACTORY, rear rack mounting stay",
       "role": "identity",
       "certainty": {
         "size": "inferred",
@@ -7101,7 +7101,7 @@
     },
     {
       "id": "owner-rack-stay-1",
-      "label": "MINE / NOT FACTORY · rear rack mounting stay",
+      "label": "MINE / NOT FACTORY, rear rack mounting stay",
       "role": "identity",
       "certainty": {
         "size": "inferred",
@@ -7158,7 +7158,7 @@
     },
     {
       "id": "owner-rack-slat-0",
-      "label": "MINE / NOT FACTORY · rear rack cross rail 1",
+      "label": "MINE / NOT FACTORY, rear rack cross rail 1",
       "role": "identity",
       "certainty": {
         "size": "inferred",
@@ -7210,7 +7210,7 @@
     },
     {
       "id": "owner-rack-slat-1",
-      "label": "MINE / NOT FACTORY · rear rack cross rail 2",
+      "label": "MINE / NOT FACTORY, rear rack cross rail 2",
       "role": "identity",
       "certainty": {
         "size": "inferred",
@@ -7262,7 +7262,7 @@
     },
     {
       "id": "owner-rack-slat-2",
-      "label": "MINE / NOT FACTORY · rear rack cross rail 3",
+      "label": "MINE / NOT FACTORY, rear rack cross rail 3",
       "role": "identity",
       "certainty": {
         "size": "inferred",
@@ -7314,7 +7314,7 @@
     },
     {
       "id": "owner-spare-tyre",
-      "label": "MINE / NOT FACTORY · legshield-mounted spare tyre",
+      "label": "MINE / NOT FACTORY, legshield-mounted spare tyre",
       "role": "identity",
       "certainty": {
         "size": "inferred",
@@ -7354,7 +7354,7 @@
     },
     {
       "id": "owner-spare-wheel",
-      "label": "MINE / NOT FACTORY · spare wheel ventilated outer rim",
+      "label": "MINE / NOT FACTORY, spare wheel ventilated outer rim",
       "role": "identity",
       "certainty": {
         "size": "inferred",
@@ -7413,7 +7413,7 @@
     },
     {
       "id": "owner-spare-whitewall",
-      "label": "MINE / NOT FACTORY · spare wheel whitewall",
+      "label": "MINE / NOT FACTORY, spare wheel whitewall",
       "role": "identity",
       "certainty": {
         "size": "inferred",
@@ -7457,7 +7457,7 @@
     },
     {
       "id": "owner-spare-bracket",
-      "label": "MINE / NOT FACTORY · spare-wheel mounting bracket",
+      "label": "MINE / NOT FACTORY, spare-wheel mounting bracket",
       "role": "structure",
       "certainty": {
         "size": "inferred",
@@ -7514,7 +7514,7 @@
     },
     {
       "id": "owner-badge-bar",
-      "label": "MINE / NOT FACTORY · legshield badge carrier",
+      "label": "MINE / NOT FACTORY, legshield badge carrier",
       "role": "identity",
       "certainty": {
         "size": "inferred",
@@ -7553,7 +7553,7 @@
     },
     {
       "id": "owner-badge-bar-arm-right",
-      "label": "MINE / NOT FACTORY · badge carrier arm right",
+      "label": "MINE / NOT FACTORY, badge carrier arm right",
       "role": "identity",
       "certainty": {
         "size": "inferred",
@@ -7610,7 +7610,7 @@
     },
     {
       "id": "owner-badge-bar-arm-left",
-      "label": "MINE / NOT FACTORY · badge carrier arm left",
+      "label": "MINE / NOT FACTORY, badge carrier arm left",
       "role": "identity",
       "certainty": {
         "size": "inferred",
@@ -7667,7 +7667,7 @@
     },
     {
       "id": "owner-legshield-badge-0",
-      "label": "MINE / NOT FACTORY · additional legshield badge 1 (outline only)",
+      "label": "MINE / NOT FACTORY, additional legshield badge 1 (outline only)",
       "role": "identity",
       "certainty": {
         "size": "inferred",
@@ -7725,7 +7725,7 @@
     },
     {
       "id": "owner-legshield-badge-1",
-      "label": "MINE / NOT FACTORY · additional legshield badge 2 (outline only)",
+      "label": "MINE / NOT FACTORY, additional legshield badge 2 (outline only)",
       "role": "identity",
       "certainty": {
         "size": "inferred",
@@ -7764,7 +7764,7 @@
     },
     {
       "id": "owner-legshield-badge-2",
-      "label": "MINE / NOT FACTORY · additional legshield badge 3 (outline only)",
+      "label": "MINE / NOT FACTORY, additional legshield badge 3 (outline only)",
       "role": "identity",
       "certainty": {
         "size": "inferred",
@@ -7803,7 +7803,7 @@
     },
     {
       "id": "factory-piaggio-badge",
-      "label": "Factory · Piaggio crest position (not reproduced artwork)",
+      "label": "Factory, Piaggio crest position (not reproduced artwork)",
       "role": "detail",
       "certainty": {
         "size": "inferred",
@@ -7841,7 +7841,7 @@
     },
     {
       "id": "fork-upper-steerer",
-      "label": "Factory · upper steering column",
+      "label": "Factory, upper steering column",
       "role": "structure",
       "certainty": {
         "size": "inferred",
@@ -7892,7 +7892,7 @@
     },
     {
       "id": "runner-left-0-section-2",
-      "label": "Factory · rubber floor runner left 1 · section 2",
+      "label": "Factory, rubber floor runner left 1, section 2",
       "role": "detail",
       "certainty": {
         "size": "inferred",
@@ -7943,7 +7943,7 @@
     },
     {
       "id": "runner-left-1-section-2",
-      "label": "Factory · rubber floor runner left 2 · section 2",
+      "label": "Factory, rubber floor runner left 2, section 2",
       "role": "detail",
       "certainty": {
         "size": "inferred",
@@ -7994,7 +7994,7 @@
     },
     {
       "id": "runner-left-2-section-2",
-      "label": "Factory · rubber floor runner left 3 · section 2",
+      "label": "Factory, rubber floor runner left 3, section 2",
       "role": "detail",
       "certainty": {
         "size": "inferred",
@@ -8045,7 +8045,7 @@
     },
     {
       "id": "runner-right-0-section-2",
-      "label": "Factory · rubber floor runner right 1 · section 2",
+      "label": "Factory, rubber floor runner right 1, section 2",
       "role": "detail",
       "certainty": {
         "size": "inferred",
@@ -8096,7 +8096,7 @@
     },
     {
       "id": "runner-right-1-section-2",
-      "label": "Factory · rubber floor runner right 2 · section 2",
+      "label": "Factory, rubber floor runner right 2, section 2",
       "role": "detail",
       "certainty": {
         "size": "inferred",
@@ -8147,7 +8147,7 @@
     },
     {
       "id": "runner-right-2-section-2",
-      "label": "Factory · rubber floor runner right 3 · section 2",
+      "label": "Factory, rubber floor runner right 3, section 2",
       "role": "detail",
       "certainty": {
         "size": "inferred",
@@ -8198,7 +8198,7 @@
     },
     {
       "id": "shield-edge-left-section-2",
-      "label": "Factory · rolled legshield edge left · section 2",
+      "label": "Factory, rolled legshield edge left, section 2",
       "role": "detail",
       "certainty": {
         "size": "inferred",
@@ -8259,7 +8259,7 @@
     },
     {
       "id": "shield-edge-left-section-3",
-      "label": "Factory · rolled legshield edge left · section 3",
+      "label": "Factory, rolled legshield edge left, section 3",
       "role": "detail",
       "certainty": {
         "size": "inferred",
@@ -8310,7 +8310,7 @@
     },
     {
       "id": "shield-edge-right-section-2",
-      "label": "Factory · rolled legshield edge right · section 2",
+      "label": "Factory, rolled legshield edge right, section 2",
       "role": "detail",
       "certainty": {
         "size": "inferred",
@@ -8371,7 +8371,7 @@
     },
     {
       "id": "shield-edge-right-section-3",
-      "label": "Factory · rolled legshield edge right · section 3",
+      "label": "Factory, rolled legshield edge right, section 3",
       "role": "detail",
       "certainty": {
         "size": "inferred",
@@ -8422,7 +8422,7 @@
     },
     {
       "id": "front-coil-spring-section-2",
-      "label": "Factory · front suspension coil spring · section 2",
+      "label": "Factory, front suspension coil spring, section 2",
       "role": "detail",
       "certainty": {
         "size": "inferred",
@@ -8593,7 +8593,7 @@
     },
     {
       "id": "front-coil-spring-section-3",
-      "label": "Factory · front suspension coil spring · section 3",
+      "label": "Factory, front suspension coil spring, section 3",
       "role": "detail",
       "certainty": {
         "size": "inferred",
@@ -8689,7 +8689,7 @@
     },
     {
       "id": "centre-stand-section-2",
-      "label": "Factory · folding centre stand · section 2",
+      "label": "Factory, folding centre stand, section 2",
       "role": "structure",
       "certainty": {
         "size": "inferred",
@@ -8740,7 +8740,7 @@
     },
     {
       "id": "centre-stand-section-3",
-      "label": "Factory · folding centre stand · section 3",
+      "label": "Factory, folding centre stand, section 3",
       "role": "structure",
       "certainty": {
         "size": "inferred",
@@ -8796,7 +8796,7 @@
     },
     {
       "id": "fork-upper-steerer-section-2",
-      "label": "Factory · upper steering column · section 2",
+      "label": "Factory, upper steering column, section 2",
       "role": "structure",
       "certainty": {
         "size": "inferred",
@@ -8852,7 +8852,7 @@
     },
     {
       "id": "seat-cushion-seam-left",
-      "label": "Factory · saddle inset cushion seam left",
+      "label": "Factory, saddle inset cushion seam left",
       "shape": {
         "type": "curve",
         "points": [
@@ -8927,7 +8927,7 @@
     },
     {
       "id": "seat-lower-valance-left",
-      "label": "Factory configuration · deep upholstered seat side valance left",
+      "label": "Factory configuration, deep upholstered seat side valance left",
       "shape": {
         "type": "tube",
         "path": [
@@ -9004,7 +9004,7 @@
     },
     {
       "id": "seat-cushion-seam-right",
-      "label": "Factory · saddle inset cushion seam right",
+      "label": "Factory, saddle inset cushion seam right",
       "shape": {
         "type": "curve",
         "points": [
@@ -9079,7 +9079,7 @@
     },
     {
       "id": "seat-lower-valance-right",
-      "label": "Factory configuration · deep upholstered seat side valance right",
+      "label": "Factory configuration, deep upholstered seat side valance right",
       "shape": {
         "type": "tube",
         "path": [
@@ -9156,7 +9156,7 @@
     },
     {
       "id": "owner-badge-frame-0",
-      "label": "MINE / NOT FACTORY · welded rectangular badge frame",
+      "label": "MINE / NOT FACTORY, welded rectangular badge frame",
       "shape": {
         "type": "tube",
         "path": [
@@ -9223,7 +9223,7 @@
     },
     {
       "id": "owner-upper-ornament",
-      "label": "MINE / NOT FACTORY · upper legshield medallion (outline only)",
+      "label": "MINE / NOT FACTORY, upper legshield medallion (outline only)",
       "shape": {
         "type": "cylinder",
         "radius": 0.037,
@@ -9261,7 +9261,7 @@
     },
     {
       "id": "owner-clover",
-      "label": "MINE / NOT FACTORY · legshield clover outline",
+      "label": "MINE / NOT FACTORY, legshield clover outline",
       "shape": {
         "type": "curve",
         "points": [
@@ -9271,158 +9271,158 @@
             0.386
           ],
           [
-            0.13694649468058293,
-            0.7068509808833613,
+            0.13695,
+            0.70685,
             0.386
           ],
           [
-            0.13397637411919103,
-            0.7091670220719879,
+            0.13398,
+            0.70917,
             0.386
           ],
           [
-            0.129619388590139,
-            0.7105581698304371,
+            0.12962,
+            0.71056,
             0.386
           ],
           [
-            0.12462983158520316,
-            0.7108883017825716,
+            0.12463,
+            0.71089,
             0.386
           ],
           [
-            0.11982462288007133,
-            0.7103203926078167,
+            0.11982,
+            0.71032,
             0.386
           ],
           [
-            0.11591119940692966,
-            0.7092860944440302,
+            0.11591,
+            0.70929,
             0.386
           ],
           [
-            0.11334416572518002,
-            0.7083858434653286,
+            0.11334,
+            0.70839,
             0.386
           ],
           [
-            0.11224264068711928,
-            0.7082426406871193,
+            0.11224,
+            0.70824,
             0.386
           ],
           [
-            0.1123858434653287,
-            0.70934416572518,
+            0.11239,
+            0.70934,
             0.386
           ],
           [
-            0.11328609444403022,
-            0.7119111994069296,
+            0.11329,
+            0.71191,
             0.386
           ],
           [
-            0.11432039260781665,
-            0.7158246228800713,
+            0.11432,
+            0.71582,
             0.386
           ],
           [
-            0.11488830178257162,
-            0.7206298315852031,
+            0.11489,
+            0.72063,
             0.386
           ],
           [
-            0.11455816983043708,
-            0.725619388590139,
-            0.386
+            0.11288,
+            0.72066,
+            0.3698
           ],
           [
-            0.11316702207198796,
-            0.729976374119191,
-            0.386
+            0.11258,
+            0.72472,
+            0.36858
           ],
           [
-            0.1108509808833613,
-            0.7329464946805829,
-            0.386
+            0.11085,
+            0.72747,
+            0.36776
           ],
           [
             0.108,
-            0.734,
+            0.72844,
+            0.36747
+          ],
+          [
+            0.10515,
+            0.72747,
+            0.36776
+          ],
+          [
+            0.10283,
+            0.72475,
+            0.36858
+          ],
+          [
+            0.10144,
+            0.72075,
+            0.36977
+          ],
+          [
+            0.10111,
+            0.72063,
             0.386
           ],
           [
-            0.1051490191166387,
-            0.7329464946805829,
+            0.10168,
+            0.71582,
             0.386
           ],
           [
-            0.10283297792801203,
-            0.729976374119191,
+            0.10271,
+            0.71191,
             0.386
           ],
           [
-            0.10144183016956292,
-            0.725619388590139,
+            0.10361,
+            0.70934,
             0.386
           ],
           [
-            0.10111169821742838,
-            0.7206298315852031,
+            0.10376,
+            0.70824,
             0.386
           ],
           [
-            0.10167960739218335,
-            0.7158246228800713,
+            0.10266,
+            0.70839,
             0.386
           ],
           [
-            0.10271390555596976,
-            0.7119111994069296,
+            0.10009,
+            0.70929,
             0.386
           ],
           [
-            0.10361415653467128,
-            0.70934416572518,
+            0.09618,
+            0.71032,
             0.386
           ],
           [
-            0.10375735931288071,
-            0.7082426406871193,
+            0.09137,
+            0.71089,
             0.386
           ],
           [
-            0.10265583427481997,
-            0.7083858434653286,
+            0.08638,
+            0.71056,
             0.386
           ],
           [
-            0.10008880059307033,
-            0.7092860944440302,
+            0.08202,
+            0.70917,
             0.386
           ],
           [
-            0.09617537711992867,
-            0.7103203926078167,
-            0.386
-          ],
-          [
-            0.09137016841479684,
-            0.7108883017825716,
-            0.386
-          ],
-          [
-            0.086380611409861,
-            0.7105581698304371,
-            0.386
-          ],
-          [
-            0.08202362588080898,
-            0.7091670220719879,
-            0.386
-          ],
-          [
-            0.07905350531941707,
-            0.7068509808833613,
+            0.07905,
+            0.70685,
             0.386
           ],
           [
@@ -9431,158 +9431,158 @@
             0.386
           ],
           [
-            0.07905350531941707,
-            0.7011490191166386,
+            0.07905,
+            0.70115,
             0.386
           ],
           [
-            0.08202362588080897,
-            0.698832977928012,
+            0.08202,
+            0.69883,
             0.386
           ],
           [
-            0.08638061140986099,
-            0.6974418301695628,
+            0.08638,
+            0.69744,
             0.386
           ],
           [
-            0.09137016841479684,
-            0.6971116982174284,
+            0.09137,
+            0.69711,
             0.386
           ],
           [
-            0.09617537711992867,
-            0.6976796073921833,
+            0.09618,
+            0.69768,
             0.386
           ],
           [
-            0.10008880059307032,
-            0.6987139055559697,
+            0.10009,
+            0.69871,
             0.386
           ],
           [
-            0.10265583427481997,
-            0.6996141565346713,
+            0.10266,
+            0.69961,
             0.386
           ],
           [
-            0.10375735931288071,
-            0.6997573593128806,
+            0.10376,
+            0.69976,
             0.386
           ],
           [
-            0.10361415653467129,
-            0.6986558342748199,
+            0.10361,
+            0.69866,
             0.386
           ],
           [
-            0.10271390555596976,
-            0.6960888005930703,
+            0.10271,
+            0.69609,
             0.386
           ],
           [
-            0.10167960739218335,
-            0.6921753771199286,
+            0.10168,
+            0.69218,
             0.386
           ],
           [
-            0.10111169821742838,
-            0.6873701684147968,
+            0.10111,
+            0.68737,
             0.386
           ],
           [
-            0.10144183016956292,
-            0.682380611409861,
+            0.10144,
+            0.68238,
             0.386
           ],
           [
-            0.10283297792801202,
-            0.678023625880809,
+            0.10283,
+            0.67802,
             0.386
           ],
           [
-            0.1051490191166387,
-            0.675053505319417,
+            0.10515,
+            0.67505,
             0.386
           ],
           [
             0.108,
-            0.6739999999999999,
+            0.674,
             0.386
           ],
           [
-            0.11085098088336129,
-            0.675053505319417,
+            0.11085,
+            0.67505,
             0.386
           ],
           [
-            0.11316702207198796,
-            0.6780236258808089,
+            0.11317,
+            0.67802,
             0.386
           ],
           [
-            0.11455816983043708,
-            0.682380611409861,
+            0.11456,
+            0.68238,
             0.386
           ],
           [
-            0.11488830178257162,
-            0.6873701684147968,
+            0.11489,
+            0.68737,
             0.386
           ],
           [
-            0.11432039260781665,
-            0.6921753771199286,
+            0.11432,
+            0.69218,
             0.386
           ],
           [
-            0.11328609444403023,
-            0.6960888005930703,
+            0.11329,
+            0.69609,
             0.386
           ],
           [
-            0.1123858434653287,
-            0.6986558342748199,
+            0.11239,
+            0.69866,
             0.386
           ],
           [
-            0.11224264068711928,
-            0.6997573593128806,
+            0.11224,
+            0.69976,
             0.386
           ],
           [
-            0.11334416572518001,
-            0.6996141565346713,
+            0.11334,
+            0.69961,
             0.386
           ],
           [
-            0.11591119940692966,
-            0.6987139055559697,
+            0.11591,
+            0.69871,
             0.386
           ],
           [
-            0.11982462288007131,
-            0.6976796073921833,
+            0.11982,
+            0.69768,
             0.386
           ],
           [
-            0.12462983158520313,
-            0.6971116982174284,
+            0.12463,
+            0.69711,
             0.386
           ],
           [
-            0.129619388590139,
-            0.6974418301695628,
+            0.12962,
+            0.69744,
             0.386
           ],
           [
-            0.133976374119191,
-            0.698832977928012,
+            0.13398,
+            0.69883,
             0.386
           ],
           [
-            0.13694649468058293,
-            0.7011490191166386,
+            0.13695,
+            0.70115,
             0.386
           ],
           [
@@ -9620,7 +9620,7 @@
     },
     {
       "id": "owner-front-mudguard-hoop-left",
-      "label": "MINE / NOT FACTORY · front mudguard protection hoop",
+      "label": "MINE / NOT FACTORY, front mudguard protection hoop",
       "shape": {
         "type": "tube",
         "path": [
@@ -9696,7 +9696,7 @@
     },
     {
       "id": "cowl-lower-return-engine",
-      "label": "Factory · engine cowl lower skirt and return",
+      "label": "Factory, engine cowl lower skirt and return",
       "shape": {
         "type": "extrude",
         "profile": [
@@ -9797,7 +9797,7 @@
     },
     {
       "id": "cowl-lower-return-spare-wheel",
-      "label": "Factory · spare-wheel cowl lower skirt and return",
+      "label": "Factory, spare-wheel cowl lower skirt and return",
       "shape": {
         "type": "extrude",
         "profile": [
@@ -9898,7 +9898,7 @@
     },
     {
       "id": "cowl-access-trim-engine-0",
-      "label": "Factory · engine cowl upper access trim",
+      "label": "Factory, engine cowl upper access trim",
       "shape": {
         "type": "tube",
         "path": [
@@ -9954,7 +9954,7 @@
     },
     {
       "id": "cowl-access-trim-engine-1",
-      "label": "Factory · engine cowl upper access trim",
+      "label": "Factory, engine cowl upper access trim",
       "shape": {
         "type": "tube",
         "path": [
@@ -10010,7 +10010,7 @@
     },
     {
       "id": "cowl-latch-engine",
-      "label": "Factory · engine cowl latch handle",
+      "label": "Factory, engine cowl latch handle",
       "shape": {
         "type": "tube",
         "path": [
@@ -10066,7 +10066,7 @@
     },
     {
       "id": "cowl-access-trim-spare-wheel-0",
-      "label": "Factory · spare-wheel cowl upper access trim",
+      "label": "Factory, spare-wheel cowl upper access trim",
       "shape": {
         "type": "tube",
         "path": [
@@ -10122,7 +10122,7 @@
     },
     {
       "id": "cowl-access-trim-spare-wheel-1",
-      "label": "Factory · spare-wheel cowl upper access trim",
+      "label": "Factory, spare-wheel cowl upper access trim",
       "shape": {
         "type": "tube",
         "path": [
@@ -10178,7 +10178,7 @@
     },
     {
       "id": "cowl-latch-spare-wheel",
-      "label": "Factory · spare-wheel cowl latch handle",
+      "label": "Factory, spare-wheel cowl latch handle",
       "shape": {
         "type": "tube",
         "path": [
@@ -10234,7 +10234,7 @@
     },
     {
       "id": "speedometer-bezel",
-      "label": "Factory · shell-shaped speedometer bezel",
+      "label": "Factory, shell-shaped speedometer bezel",
       "shape": {
         "type": "tube",
         "path": [
@@ -10335,7 +10335,7 @@
     },
     {
       "id": "speedometer-scale",
-      "label": "Factory · speedometer dial scale strokes (no invented reading)",
+      "label": "Factory, speedometer dial scale strokes (no invented reading)",
       "shape": {
         "type": "paths",
         "paths": [
@@ -10527,7 +10527,7 @@
     },
     {
       "id": "wheel-fasteners-hubcap-rear-left",
-      "label": "Factory · hubcap-rear-left five wheel fasteners (simplified)",
+      "label": "Factory, hubcap-rear-left five wheel fasteners (simplified)",
       "shape": {
         "type": "cylinder",
         "radius": 0.013,
@@ -10577,7 +10577,7 @@
     },
     {
       "id": "wheel-fasteners-hubcap-rear-right",
-      "label": "Factory · hubcap-rear-right five wheel fasteners (simplified)",
+      "label": "Factory, hubcap-rear-right five wheel fasteners (simplified)",
       "shape": {
         "type": "cylinder",
         "radius": 0.013,
@@ -10627,7 +10627,7 @@
     },
     {
       "id": "wheel-fasteners-hubcap-front-left",
-      "label": "Factory · hubcap-front-left five wheel fasteners (simplified)",
+      "label": "Factory, hubcap-front-left five wheel fasteners (simplified)",
       "shape": {
         "type": "cylinder",
         "radius": 0.013,
@@ -10677,7 +10677,7 @@
     },
     {
       "id": "wheel-fasteners-hubcap-front-right",
-      "label": "Factory · hubcap-front-right five wheel fasteners (simplified)",
+      "label": "Factory, hubcap-front-right five wheel fasteners (simplified)",
       "shape": {
         "type": "cylinder",
         "radius": 0.013,
@@ -10727,7 +10727,7 @@
     },
     {
       "id": "headlamp-refractor",
-      "label": "Factory · headlamp lens refractor strokes",
+      "label": "Factory, headlamp lens refractor strokes",
       "shape": {
         "type": "paths",
         "paths": [
@@ -10796,7 +10796,7 @@
     },
     {
       "id": "cowl-engine-upper-locating-tab",
-      "label": "Factory · engine cowl upper locating tab (inferred interface)",
+      "label": "Factory, engine cowl upper locating tab (inferred interface)",
       "shape": {
         "type": "box",
         "size": [
@@ -10829,7 +10829,7 @@
     },
     {
       "id": "cowl-engine-upper-receiver",
-      "label": "Factory · chassis receiver for engine cowl upper tab (inferred interface)",
+      "label": "Factory, chassis receiver for engine cowl upper tab (inferred interface)",
       "shape": {
         "type": "box",
         "size": [
@@ -10862,7 +10862,7 @@
     },
     {
       "id": "cowl-engine-front-locating-tab",
-      "label": "Factory · engine cowl front locating tab (inferred interface)",
+      "label": "Factory, engine cowl front locating tab (inferred interface)",
       "shape": {
         "type": "box",
         "size": [
@@ -10895,7 +10895,7 @@
     },
     {
       "id": "cowl-engine-front-receiver",
-      "label": "Factory · chassis receiver for engine cowl front tab (inferred interface)",
+      "label": "Factory, chassis receiver for engine cowl front tab (inferred interface)",
       "shape": {
         "type": "box",
         "size": [
@@ -10928,7 +10928,7 @@
     },
     {
       "id": "cowl-spare-wheel-upper-locating-tab",
-      "label": "Factory · spare-wheel cowl upper locating tab (inferred interface)",
+      "label": "Factory, spare-wheel cowl upper locating tab (inferred interface)",
       "shape": {
         "type": "box",
         "size": [
@@ -10961,7 +10961,7 @@
     },
     {
       "id": "cowl-spare-wheel-upper-receiver",
-      "label": "Factory · chassis receiver for spare-wheel cowl upper tab (inferred interface)",
+      "label": "Factory, chassis receiver for spare-wheel cowl upper tab (inferred interface)",
       "shape": {
         "type": "box",
         "size": [
@@ -10994,7 +10994,7 @@
     },
     {
       "id": "cowl-spare-wheel-front-locating-tab",
-      "label": "Factory · spare-wheel cowl front locating tab (inferred interface)",
+      "label": "Factory, spare-wheel cowl front locating tab (inferred interface)",
       "shape": {
         "type": "box",
         "size": [
@@ -11027,7 +11027,7 @@
     },
     {
       "id": "cowl-spare-wheel-front-receiver",
-      "label": "Factory · chassis receiver for spare-wheel cowl front tab (inferred interface)",
+      "label": "Factory, chassis receiver for spare-wheel cowl front tab (inferred interface)",
       "shape": {
         "type": "box",
         "size": [
@@ -11060,7 +11060,7 @@
     },
     {
       "id": "seat-grab-loop-left",
-      "label": "Seat side grab loop · photo-derived; factory status not asserted",
+      "label": "Seat side grab loop, photo-derived; factory status not asserted",
       "shape": {
         "type": "tube",
         "path": [
@@ -11126,7 +11126,7 @@
     },
     {
       "id": "seat-grab-loop-right",
-      "label": "Seat side grab loop · photo-derived; factory status not asserted",
+      "label": "Seat side grab loop, photo-derived; factory status not asserted",
       "shape": {
         "type": "tube",
         "path": [
@@ -11192,7 +11192,7 @@
     },
     {
       "id": "owner-badge-left-border",
-      "label": "MINE / NOT FACTORY · left plaque inset shield border",
+      "label": "MINE / NOT FACTORY, left plaque inset shield border",
       "shape": {
         "type": "tube",
         "path": [
@@ -11264,7 +11264,7 @@
     },
     {
       "id": "owner-badge-centre-relief",
-      "label": "MINE / NOT FACTORY · simplified photo-derived central plaque silhouette",
+      "label": "MINE / NOT FACTORY, simplified photo-derived central plaque silhouette",
       "shape": {
         "type": "extrude",
         "axis": "z",
@@ -11369,7 +11369,7 @@
     },
     {
       "id": "owner-badge-right-relief",
-      "label": "MINE / NOT FACTORY · simplified building silhouette on right plaque",
+      "label": "MINE / NOT FACTORY, simplified building silhouette on right plaque",
       "shape": {
         "type": "extrude",
         "axis": "z",
@@ -11426,7 +11426,7 @@
     },
     {
       "id": "cowl-script-engine",
-      "label": "Factory · Vespa G.S. cowl identification (typeset approximation)",
+      "label": "Factory, Vespa G.S. cowl identification (typeset approximation)",
       "shape": {
         "type": "plane",
         "size": [
@@ -11461,7 +11461,7 @@
     },
     {
       "id": "cowl-script-spare-wheel",
-      "label": "Factory · Vespa G.S. cowl identification (typeset approximation)",
+      "label": "Factory, Vespa G.S. cowl identification (typeset approximation)",
       "shape": {
         "type": "plane",
         "size": [
@@ -11496,7 +11496,7 @@
     },
     {
       "id": "engine-pivot-cross-shaft",
-      "label": "Factory architecture · engine pivot cross-shaft (schematic)",
+      "label": "Factory architecture, engine pivot cross-shaft (schematic)",
       "shape": {
         "type": "cylinder",
         "radius": 0.026,
@@ -11534,7 +11534,7 @@
     },
     {
       "id": "engine-pivot-arm",
-      "label": "Factory architecture · engine swing-unit mounting arm (schematic)",
+      "label": "Factory architecture, engine swing-unit mounting arm (schematic)",
       "shape": {
         "type": "tube",
         "path": [
@@ -11590,7 +11590,7 @@
     },
     {
       "id": "engine-service-cover",
-      "label": "Factory architecture · separate flywheel service cover (schematic)",
+      "label": "Factory architecture, separate flywheel service cover (schematic)",
       "shape": {
         "type": "lathe",
         "profile": [
@@ -11651,7 +11651,7 @@
     },
     {
       "id": "handlebar-casting-shoulder-left",
-      "label": "Factory · cast headset swept left shoulder",
+      "label": "Factory, cast headset swept left shoulder",
       "role": "mass",
       "stage": 3,
       "source": "photo-front",
@@ -11711,7 +11711,7 @@
     },
     {
       "id": "handlebar-casting-shoulder-right",
-      "label": "Factory · cast headset swept right shoulder",
+      "label": "Factory, cast headset swept right shoulder",
       "role": "mass",
       "stage": 3,
       "source": "photo-front",
@@ -11771,7 +11771,7 @@
     },
     {
       "id": "owner-guard-endplate-left",
-      "label": "MINE / NOT FACTORY · lower cowl protection rail left",
+      "label": "MINE / NOT FACTORY, lower cowl protection rail left",
       "role": "identity",
       "stage": 5,
       "source": "photo-rear",
@@ -11837,7 +11837,7 @@
     },
     {
       "id": "owner-guard-collar-left",
-      "label": "MINE / NOT FACTORY · cowl-guard mounting collar left",
+      "label": "MINE / NOT FACTORY, cowl-guard mounting collar left",
       "role": "identity",
       "stage": 5,
       "source": "photo-rear",
@@ -11902,7 +11902,7 @@
     },
     {
       "id": "owner-guard-endplate-right",
-      "label": "MINE / NOT FACTORY · lower cowl protection rail right",
+      "label": "MINE / NOT FACTORY, lower cowl protection rail right",
       "role": "identity",
       "stage": 5,
       "source": "photo-rear",
@@ -11968,7 +11968,7 @@
     },
     {
       "id": "owner-guard-collar-right",
-      "label": "MINE / NOT FACTORY · cowl-guard mounting collar right",
+      "label": "MINE / NOT FACTORY, cowl-guard mounting collar right",
       "role": "identity",
       "stage": 5,
       "source": "photo-rear",
@@ -12033,7 +12033,7 @@
     },
     {
       "id": "lever-pivot-left",
-      "label": "Factory · left hand-lever pivot boss (inferred detail)",
+      "label": "Factory, left hand-lever pivot boss (inferred detail)",
       "role": "identity",
       "stage": 4,
       "source": "photo-front",
@@ -12066,7 +12066,7 @@
     },
     {
       "id": "lever-pivot-right",
-      "label": "Factory · right hand-lever pivot boss (inferred detail)",
+      "label": "Factory, right hand-lever pivot boss (inferred detail)",
       "role": "identity",
       "stage": 4,
       "source": "photo-front",
@@ -12099,7 +12099,7 @@
     },
     {
       "id": "seat-front-piping",
-      "label": "Factory configuration · rounded upholstery nose piping",
+      "label": "Factory configuration, rounded upholstery nose piping",
       "role": "identity",
       "stage": 5,
       "source": "photo-rear",
@@ -12187,7 +12187,7 @@
         "glow": 0.2
       },
       "id": "owner-spare-hub",
-      "label": "MINE / NOT FACTORY · spare wheel dished central hub",
+      "label": "MINE / NOT FACTORY, spare wheel dished central hub",
       "shape": {
         "type": "lathe",
         "profile": [
@@ -12253,7 +12253,7 @@
         "glow": 0.2
       },
       "id": "owner-spare-rim-webs",
-      "label": "MINE / NOT FACTORY · spare rim webs and open vent spaces (inferred)",
+      "label": "MINE / NOT FACTORY, spare rim webs and open vent spaces (inferred)",
       "shape": {
         "type": "tube",
         "path": [
@@ -12511,7 +12511,7 @@
     {
       "id": "note-legshield",
       "part": "legshield",
-      "text": "Legshield · inferred shape",
+      "text": "Legshield, inferred shape",
       "offset": [
         0,
         0,
@@ -12521,7 +12521,7 @@
     {
       "id": "note-owner-spare-tyre",
       "part": "owner-spare-tyre",
-      "text": "MINE · spare wheel · not factory",
+      "text": "MINE, spare wheel, not factory",
       "offset": [
         0,
         0,
@@ -12531,7 +12531,7 @@
     {
       "id": "note-owner-rear-rack",
       "part": "owner-rear-rack",
-      "text": "MINE · rack · not factory",
+      "text": "MINE, rack, not factory",
       "offset": [
         0,
         0,
@@ -12541,7 +12541,7 @@
     {
       "id": "note-owner-legshield-badge-1",
       "part": "owner-legshield-badge-1",
-      "text": "MINE · extra badges · not factory",
+      "text": "MINE, extra badges, not factory",
       "offset": [
         0,
         0,
@@ -12551,7 +12551,7 @@
     {
       "id": "note-whitewall-front-left",
       "part": "whitewall-front-left",
-      "text": "MINE · whitewalls · not factory",
+      "text": "MINE, whitewalls, not factory",
       "offset": [
         0,
         0,
@@ -12561,7 +12561,7 @@
     {
       "id": "note-owner-cowl-bar-left",
       "part": "owner-cowl-bar-left",
-      "text": "MINE · protection bars · not factory",
+      "text": "MINE, protection bars, not factory",
       "offset": [
         0,
         0,
@@ -12633,7 +12633,7 @@
     "views": [
       {
         "id": "open",
-        "label": "Service · cowls removed",
+        "label": "Service, cowls removed",
         "yaw": 125,
         "pitch": 22,
         "distance": 1.15
@@ -12648,7 +12648,7 @@
       },
       {
         "id": "engine",
-        "label": "Engine side · service view",
+        "label": "Engine side, service view",
         "yaw": 90,
         "pitch": 12,
         "target": "engine-crankcase",
@@ -12656,14 +12656,14 @@
       },
       {
         "id": "owner",
-        "label": "Owner equipment · spare & badges",
+        "label": "Owner equipment, spare & badges",
         "yaw": -42,
         "pitch": 20,
         "distance": 1.1
       },
       {
         "id": "cowl-seating",
-        "label": "Cowl seating lands · inferred interfaces",
+        "label": "Cowl seating lands, inferred interfaces",
         "yaw": 100,
         "pitch": 24,
         "target": "cowl-engine-upper-receiver",
@@ -12934,8 +12934,8 @@
   },
   "reading": {
     "how": [
-      "APPROXIMATE · 1960 Piaggio Vespa GS 150",
-      "L: part annotations · S: solid surfaces · drag: orbit",
+      "APPROXIMATE, 1960 Piaggio Vespa GS 150",
+      "L: part annotations, S: solid surfaces, drag: orbit",
       "Opening steers the complete front assembly, folds the stand and removes both cowls.",
       "OWNER / NOT FACTORY identifies the requested personal equipment.",
       "Published nominal dimensions are facts; perspective-derived component geometry is inferred.",

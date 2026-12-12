@@ -131,7 +131,7 @@
     },
     {
       "key": "model.text",
-      "value": "A 77  ·  STEREO  ·  TAPERECORDER",
+      "value": "A 77 ,  STEREO ,  TAPERECORDER",
       "certainty": "verified",
       "source": "photo-front",
       "note": "Lettering under the REVOX name on the MK III/IV trim band."
@@ -1028,6 +1028,10 @@
           [
             0.104,
             0
+          ],
+          [
+            0.032,
+            0
           ]
         ],
         "segments": 64,
@@ -1573,6 +1577,10 @@
           ],
           [
             0.072,
+            0
+          ],
+          [
+            0.032,
             0
           ]
         ],

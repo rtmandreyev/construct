@@ -21,7 +21,7 @@
   {
    "id": "photo",
    "kind": "reference_image",
-   "title": "Stortorget Christmas Market December 2022 — Ximonic (Simo Räsänen), CC BY-SA 4.0; derived visual reconstruction",
+   "title": "Stortorget Christmas Market December 2022 \u2014 Ximonic (Simo R\u00e4s\u00e4nen), CC BY-SA 4.0; derived visual reconstruction",
    "rights": "permitted",
    "ref": "https://creativecommons.org/licenses/by-sa/4.0/"
   },
@@ -384,15 +384,17 @@
      ],
      [
       -8.5,
-      4.18,
+      5,
       16.5,
-      20.45
+      20.45,
+      4.18
      ],
      [
       -3,
-      4.18,
+      5,
       16.5,
-      20.45
+      20.45,
+      4.18
      ],
      [
       0,

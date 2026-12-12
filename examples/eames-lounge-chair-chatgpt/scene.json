@@ -2,7 +2,7 @@
   "format": "construct-scene",
   "version": 2,
   "id": "eames-670-671",
-  "title": "Eames · 670 / 671",
+  "title": "Eames, 670 / 671",
   "subject": {
     "category": "object",
     "summary": "Charles and Ray Eames — Lounge Chair and Ottoman. Three molded plywood shells, buttoned cushions, five-star chair and four-star ottoman. Classic nominal dimensions; photograph-derived curves.",
@@ -33766,7 +33766,7 @@
   "annotations": [
     {
       "id": "chair-nominal-size",
-      "text": "670 · nominal 33½ × 35 × 31½ in (W × D × H)",
+      "text": "670, nominal 33½ × 35 × 31½ in (W × D × H)",
       "part": "chair-head-shell",
       "offset": [
         0,
@@ -33776,7 +33776,7 @@
     },
     {
       "id": "ottoman-nominal-size",
-      "text": "671 · nominal 26 × 20¾ × 17¼ in (W × D × H)",
+      "text": "671, nominal 26 × 20¾ × 17¼ in (W × D × H)",
       "part": "ottoman-shell",
       "offset": [
         0,
@@ -33787,13 +33787,13 @@
   ],
   "reading": {
     "how": [
-      "670 · Lounge Chair / 671 · Ottoman",
-      "Charles and Ray Eames · Herman Miller · 1956",
-      "Classic chair · 33½ × 35 × 31½ in (W × D × H)",
-      "Ottoman · 26 × 20¾ × 17¼ in (W × D × H)",
+      "670, Lounge Chair / 671, Ottoman",
+      "Charles and Ray Eames, Herman Miller, 1956",
+      "Classic chair, 33½ × 35 × 31½ in (W × D × H)",
+      "Ottoman, 26 × 20¾ × 17¼ in (W × D × H)",
       "Dimensions: Herman Miller product sheet. Contours inferred from two supplied photos.",
       "Photo references: Casey Marshall (CC BY 2.0) and sailko (CC BY 2.5).",
-      "Drag to orbit · scroll to zoom · 1–6 views · S solid · P provenance · H notes",
+      "Drag to orbit, scroll to zoom, 1–6 views, S solid, P provenance, H notes",
       "L toggles published nominal dimensions; these are not measurements of the photographed examples."
     ]
   },

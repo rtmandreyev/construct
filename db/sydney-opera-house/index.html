@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sydney Opera House, Construct database</title>
+<meta name="description" content="Sydney Opera House: Buildings and places, made with GPT-6.1 Sol. Its record, its stills and the live construct.">
+<meta property="og:site_name" content="Construct">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sydney Opera House, Construct">
+<meta property="og:description" content="Bennelong Point: two unequal processions of vaulted shells and the smaller restaurant group, on a stepped podium.">
+<meta property="og:url" content="https://rtmandreyev.github.io/construct/db/sydney-opera-house/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sydney Opera House, Construct">
+<meta name="twitter:description" content="Bennelong Point: two unequal processions of vaulted shells and the smaller restaurant group, on a stepped podium.">
+<meta property="og:image" content="https://rtmandreyev.github.io/construct/db/sydney-opera-house/hero.jpg">
+<meta property="og:image:width" content="1440">
+<meta property="og:image:height" content="900">
+<meta property="og:image:alt" content="Sydney Opera House, Construct">
+<meta name="twitter:image" content="https://rtmandreyev.github.io/construct/db/sydney-opera-house/hero.jpg">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/db.css">
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="mark" href="../../">Construct <b>database</b></a><nav><a href="../../tour.html">Tour</a><a href="../../tour.html#worlds">Worlds</a><a href="../../tour.html#films">Films</a><a href="../../tour.html#kits">Kits</a><a href="../../tour.html#models">Models come alive</a><a href="../../">All constructs</a></nav></div></header><main class="wrap"><div class="entry"><div class="stage" id="stage" data-src="construct.html"><img src="hero.jpg" alt="Sydney Opera House, a still of the construct" width="1440" height="900"><button type="button" class="play" id="play"><span>Load the live construct</span><small>drag to turn it · R replays the assembly · S shows it solid</small></button></div><aside class="record"><p class="crumbs"><a href="../../">Constructs</a></p><h1>Sydney Opera House</h1><div class="actions"><a class="btn primary" href="construct.html" id="open">Open full screen</a><a class="btn" href="https://github.com/rtmandreyev/construct/tree/main/examples/sydney-opera-house">How it was made</a><a class="btn" href="scene.json" download>Scene (.json)</a><a class="btn" href="https://github.com/rtmandreyev/construct/tree/main/database/sydney-opera-house">Files</a></div><dl class="rec"><div><dt>Author</dt><dd>the Construct project</dd></div><div><dt>Licence</dt><dd>CC BY 4.0 · may be used to train models</dd></div><div><dt>Model</dt><dd>GPT-6.1 Sol</dd></div><div><dt>Made</dt><dd>masterpiece tier, 3 rounds</dd></div><div><dt>Critic</dt><dd>improve</dd></div><div><dt>Group</dt><dd>Buildings and places</dd></div><div><dt>Category</dt><dd>architecture, approximate</dd></div><div><dt>Added</dt><dd>2026-11-24</dd></div><div><dt>Curation</dt><dd>NO: the weakest recorded verdict in the gallery; rebuild before shipping</dd></div></dl><dl class="scores"><div><dt>silhouette</dt><dd><span class="bar"><i style="width:33%"></i></span>1</dd></div><div><dt>proportions</dt><dd><span class="bar"><i style="width:33%"></i></span>1</dd></div><div><dt>identity</dt><dd><span class="bar"><i style="width:33%"></i></span>1</dd></div><div><dt>depth</dt><dd><span class="bar"><i style="width:33%"></i></span>1</dd></div><div><dt>composition</dt><dd><span class="bar"><i style="width:67%"></i></span>2</dd></div><div><dt>assembly</dt><dd><span class="bar"><i style="width:67%"></i></span>2</dd></div><div><dt>motion</dt><dd><span class="bar"><i style="width:67%"></i></span>2</dd></div><div><dt>density</dt><dd><span class="bar"><i style="width:33%"></i></span>1</dd></div><div><dt>honesty</dt><dd><span class="bar"><i style="width:67%"></i></span>2</dd></div></dl></aside></div><section><h2>Sources <span>6</span></h2><ol class="src"><li>Masterpiece Sydney Opera House construct; references private <span>(user_request)</span></li><li><a href="https://commons.wikimedia.org/wiki/File:Sydney_opera_house_side_view.jpg" rel="nofollow noopener">Western elevation; Sydney opera house side view</a> <span>(reference_image)</span></li><li><a href="https://commons.wikimedia.org/wiki/File:Waiting_for_Jessica_Watson.jpg" rel="nofollow noopener">High aerial; Waiting for Jessica Watson</a> <span>(reference_image)</span></li><li><a href="https://commons.wikimedia.org/wiki/File:Sydney_Opera_House_-_Dec_2008.jpg" rel="nofollow noopener">Sydney Opera House from Harbour Bridge, December 2008</a> <span>(reference_image)</span></li><li><a href="https://whc.unesco.org/uploads/nominations/166rev.pdf" rel="nofollow noopener">UNESCO nomination: podium 183 by 95 metres, three shell groups</a> <span>(document)</span></li><li><a href="https://www.sydneyoperahouse.com/our-story/the-spherical-solution" rel="nofollow noopener">Sydney Opera House: The spherical solution</a> <span>(document)</span></li></ol></section></main><footer class="wrap foot">Sydney Opera House by the Construct project, from the Construct database, CC BY 4.0. Product and place names belong to their owners, and no endorsement is implied.</footer>
+<script>
+(function () {
+  var stage = document.getElementById('stage'), play = document.getElementById('play');
+  if (!stage || !play) return;
+  function load() {
+    if (stage.classList.contains('on')) return;
+    var f = document.createElement('iframe');
+    f.src = stage.dataset.src; f.title = 'The live construct'; f.allow = 'fullscreen';
+    f.setAttribute('allowfullscreen', '');
+    stage.appendChild(f); stage.classList.add('on'); f.focus();
+  }
+  play.onclick = load;
+  document.addEventListener('keydown', function (ev) {
+    if (ev.target === document.body && (ev.key === 'l' || ev.key === 'L')) load();
+  });
+  if (location.hash === '#live') load();
+})();
+</script>
+</body>
+</html>

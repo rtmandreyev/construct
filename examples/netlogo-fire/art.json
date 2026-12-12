@@ -35,7 +35,7 @@
  "parts": [
   {
    "id": "half-burned",
-   "label": "Half the burn · tick 220",
+   "label": "Half the burn, tick 220",
    "role": "data",
    "certainty": "inferred",
    "source": "art",
@@ -80,7 +80,7 @@
   },
   {
    "id": "far-edge",
-   "label": "The far edge · tick 392",
+   "label": "The far edge, tick 392",
    "role": "data",
    "certainty": "inferred",
    "source": "art",
@@ -125,7 +125,7 @@
   },
   {
    "id": "last-tree",
-   "label": "The last tree catches · tick 664",
+   "label": "The last tree catches, tick 664",
    "role": "data",
    "certainty": "inferred",
    "source": "art",
@@ -163,7 +163,7 @@
   {
    "id": "half-note",
    "part": "half-burned",
-   "text": "half the burn · tick 220",
+   "text": "half the burn, tick 220",
    "offset": [
     5.0,
     0,
@@ -173,7 +173,7 @@
   {
    "id": "edge-note",
    "part": "far-edge",
-   "text": "far edge reached · tick 392",
+   "text": "far edge reached, tick 392",
    "offset": [
     5.0,
     0,

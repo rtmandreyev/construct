@@ -2867,6 +2867,82 @@
    "note": "Photo-crop motif only; complete facade/bay count not verified. All dimensions, fine profiles and hidden continuation inferred; archival comparison exposes a possible omitted bay."
   },
   {
+   "role": "structure",
+   "certainty": "inferred",
+   "source": "production-estimate",
+   "stage": 1,
+   "look": {
+    "alpha": 0.55,
+    "fill": "dark",
+    "tone": "faint",
+    "weight": 0.45,
+    "color": "#c99b50"
+   },
+   "id": "gable-wall-right",
+   "shape": {
+    "type": "extrude",
+    "profile": [
+     [
+      -10.129,
+      0.0
+     ],
+     [
+      0.129,
+      0.0
+     ],
+     [
+      -5,
+      3.763
+     ]
+    ],
+    "height": 0.37,
+    "axis": "x"
+   },
+   "at": [
+    2.8,
+    18,
+    0
+   ]
+  },
+  {
+   "role": "structure",
+   "certainty": "inferred",
+   "source": "production-estimate",
+   "stage": 1,
+   "look": {
+    "alpha": 0.55,
+    "fill": "dark",
+    "tone": "faint",
+    "weight": 0.45,
+    "color": "#c99b50"
+   },
+   "id": "gable-wall-left",
+   "shape": {
+    "type": "extrude",
+    "profile": [
+     [
+      -10.129,
+      0.0
+     ],
+     [
+      0.129,
+      0.0
+     ],
+     [
+      -5,
+      3.763
+     ]
+    ],
+    "height": 0.37,
+    "axis": "x"
+   },
+   "at": [
+    -3.17,
+    18,
+    0
+   ]
+  },
+  {
    "id": "roof-standing-seams",
    "label": "Roof sheet seams",
    "role": "detail",
@@ -4315,21 +4391,22 @@
   ],
   "provenance_note": "Provenance-only audit; physical payload unchanged; historical independent judgement preserved in before backup and sealed checkpoints, not a fresh critique.",
   "critic": {
-   "scene_sha256": "41d5cc43640f022ba274164f09dbbf1131efd59e1313dc464baaeb5eef56f667",
+   "scene_sha256": "dc7f60a40c4ff6d31dcfbca29c6c8445fb63e8a3c87c2ee95577f0b86535500b",
    "verdict": "improve",
    "scores": {
-    "silhouette": 3,
+    "silhouette": 2,
     "proportions": 2,
     "identity": 2,
-    "depth": 2,
-    "composition": 3,
-    "assembly": 3,
-    "motion": 3,
-    "density": 2,
-    "honesty": 3
+    "depth": 1,
+    "composition": 2,
+    "assembly": 2,
+    "motion": 1,
+    "density": 1,
+    "honesty": 2
    },
-   "round": 2,
-   "defects": 4
+   "round": 3,
+   "defects": 10,
+   "model": "claude-opus-5-5"
   }
  },
  "annotations": [

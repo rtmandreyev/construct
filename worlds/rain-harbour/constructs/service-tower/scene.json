@@ -1561,10 +1561,10 @@
       0
      ]
     ],
-    "height": 2.53
+    "height": 2.687
    },
    "at": [
-    -8.54,
+    -8.635,
     0.2,
     -0.44
    ],
@@ -1697,7 +1697,7 @@
    "shape": {
     "type": "box",
     "size": [
-     2.5,
+     2.686,
      2.4,
      0.08
     ],
@@ -1761,7 +1761,63 @@
    "look": {
     "fill": "dark",
     "weight": 0.85
-   }
+   },
+   "opening": "door"
+  },
+  {
+   "role": "structure",
+   "certainty": "inferred",
+   "stage": 4,
+   "look": {
+    "fill": "dark",
+    "weight": 0.85
+   },
+   "id": "entry-door-surround",
+   "label": "Entry Door Surround",
+   "shape": {
+    "type": "extrude",
+    "axis": "z",
+    "height": 0.08,
+    "profile": [
+     [
+      6.122,
+      0.17
+     ],
+     [
+      6.73,
+      0.17
+     ],
+     [
+      6.73,
+      2.41
+     ],
+     [
+      7.77,
+      2.41
+     ],
+     [
+      7.77,
+      0.17
+     ],
+     [
+      8.462,
+      0.17
+     ],
+     [
+      8.462,
+      2.61
+     ],
+     [
+      6.122,
+      2.61
+     ]
+    ]
+   },
+   "at": [
+    0.0,
+    0.0,
+    -0.825
+   ]
   },
   {
    "id": "window-door-cool",
@@ -5345,7 +5401,8 @@
    },
    "look": {
     "fill": "dark"
-   }
+   },
+   "opening": "window"
   },
   {
    "id": "r5-display-counter-plinth",
@@ -5390,7 +5447,8 @@
    ],
    "look": {
     "fill": "dark"
-   }
+   },
+   "opening": "window"
   },
   {
    "id": "r5-display-internal-shelf",

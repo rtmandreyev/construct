@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voyager 1, Construct database</title>
+<meta name="description" content="Voyager 1: Spacecraft, made with DeepSeek V4.1 Flash. Its record, its stills and the live construct.">
+<meta property="og:site_name" content="Construct">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Voyager 1, Construct">
+<meta property="og:description" content="The Voyager 1 robotic interstellar probe: a 3.66 m high-gain dish on a ten-sided bus, with the three-RTG power boom, the science boom and its two-axis scan…">
+<meta property="og:url" content="https://rtmandreyev.github.io/construct/db/voyager-1/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Voyager 1, Construct">
+<meta name="twitter:description" content="The Voyager 1 robotic interstellar probe: a 3.66 m high-gain dish on a ten-sided bus, with the three-RTG power boom, the science boom and its two-axis scan…">
+<meta property="og:image" content="https://rtmandreyev.github.io/construct/db/voyager-1/poster.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="750">
+<meta property="og:image:alt" content="Voyager 1, Construct">
+<meta name="twitter:image" content="https://rtmandreyev.github.io/construct/db/voyager-1/poster.jpg">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/db.css">
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="mark" href="../../">Construct <b>database</b></a><nav><a href="../../tour.html">Tour</a><a href="../../tour.html#worlds">Worlds</a><a href="../../tour.html#films">Films</a><a href="../../tour.html#kits">Kits</a><a href="../../tour.html#models">Models come alive</a><a href="../../">All constructs</a></nav></div></header><main class="wrap"><div class="entry"><div class="stage" id="stage" data-src="construct.html"><img src="poster.jpg" alt="Voyager 1, a still of the construct" width="1440" height="900"><button type="button" class="play" id="play"><span>Load the live construct</span><small>drag to turn it · R replays the assembly · S shows it solid</small></button></div><aside class="record"><p class="crumbs"><a href="../../">Constructs</a></p><h1>Voyager 1</h1><div class="actions"><a class="btn primary" href="construct.html" id="open">Open full screen</a><a class="btn" href="../../films/voyager-1/#film">Watch the film</a><a class="btn" href="scene.json" download>Scene (.json)</a><a class="btn" href="https://github.com/rtmandreyev/construct/tree/main/database/voyager-1">Files</a></div><dl class="rec"><div><dt>Author</dt><dd>the Construct project</dd></div><div><dt>Licence</dt><dd>CC BY 4.0 · may be used to train models</dd></div><div><dt>Model</dt><dd>DeepSeek V4.1 Flash</dd></div><div><dt>Made</dt><dd>masterpiece tier, 5 rounds</dd></div><div><dt>Critic</dt><dd>no independent verdict recorded</dd></div><div><dt>Group</dt><dd>Spacecraft</dd></div><div><dt>Category</dt><dd>machine, approximate</dd></div><div><dt>Added</dt><dd>2026-11-24</dd></div><div><dt>Curation</dt><dd>MAYBE: its most iconic feature, the Golden Record, is unbuilt</dd></div></dl></aside></div><section><h2>Notes</h2><p>Made in film mode: it assembles across a piece of music; the video is in the gallery&#x27;s film section.</p></section><section><h2>Sources <span>12</span></h2><ol class="src"><li>The user&#x27;s request: Voyager 1, dish above the bus, RTG boom, science boom with the scan platform, the 13 m magnetometer boom, the Golden Record on the bus <span>(user_request)</span></li><li><a href="https://helio.data.nasa.gov/mission/Voyager1" rel="nofollow noopener">NASA Heliophysics Data Portal: Voyager 1 spacecraft description</a> <span>(document)</span></li><li><a href="https://archive.org/details/NASA_NTRS_Archive_19790008720" rel="nofollow noopener">The Voyager Spacecraft (NASA NTRS 19790008720): structure, dish support ring, booms, RTGs</a> <span>(document)</span></li><li><a href="https://pds.nasa.gov/ds-view/pds/viewHostProfile.jsp?INSTRUMENT_HOST_ID=VG1" rel="nofollow noopener">NASA PDS instrument host profile: Voyager 1 (bus, booms, magnetometer boom)</a> <span>(document)</span></li><li><a href="https://space.jpl.nasa.gov/msl/QuickLooks/voyagerQL.html" rel="nofollow noopener">JPL Voyager Quicklook: 3.7 m HGA, 13 m mag boom, 2-DOF scan platform</a> <span>(document)</span></li><li><a href="https://www.jpl.nasa.gov/images/pia14113-voyagers-special-cargo-the-golden-record/" rel="nofollow noopener">JPL PIA14113: Voyager&#x27;s special cargo, the 12-inch Golden Record and its cover</a> <span>(document)</span></li><li>Voyager side elevation, JPL photograph (Wikimedia Commons, Voyager.jpg) <span>(reference_image)</span></li><li>Voyager spacecraft model, three-quarter (Wikimedia Commons) <span>(reference_image)</span></li><li>Voyager spacecraft structure, annotated schematic (Wikimedia Commons) <span>(drawing)</span></li><li>Voyager science boom and scan platform, JPL close-up <span>(reference_image)</span></li><li>Voyager magnetometer mast, deployment (JPL PIA21738) <span>(reference_image)</span></li><li>Installing the Golden Record cover on the Voyager bus, 1977 (JPL) <span>(reference_image)</span></li></ol></section></main><footer class="wrap foot">Voyager 1 by the Construct project, from the Construct database, CC BY 4.0. Product and place names belong to their owners, and no endorsement is implied.</footer>
+<script>
+(function () {
+  var stage = document.getElementById('stage'), play = document.getElementById('play');
+  if (!stage || !play) return;
+  function load() {
+    if (stage.classList.contains('on')) return;
+    var f = document.createElement('iframe');
+    f.src = stage.dataset.src; f.title = 'The live construct'; f.allow = 'fullscreen';
+    f.setAttribute('allowfullscreen', '');
+    stage.appendChild(f); stage.classList.add('on'); f.focus();
+  }
+  play.onclick = load;
+  document.addEventListener('keydown', function (ev) {
+    if (ev.target === document.body && (ev.key === 'l' || ev.key === 'L')) load();
+  });
+  if (location.hash === '#live') load();
+})();
+</script>
+</body>
+</html>

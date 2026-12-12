@@ -179,7 +179,7 @@
 <div id="labels"></div>
 
 <aside id="rail">
-  <div class="kicker">NetLogo · IABM ch. 8 · Wilensky 2012</div>
+  <div class="kicker">NetLogo, IABM ch. 8, Wilensky 2012</div>
   <h1>Simple Viral<br><em>Marketing</em></h1>
   <p class="lede">Five hundred people and one product. The floor is who knows whom. Height is when each person adopted.</p>
 
@@ -218,7 +218,7 @@
     <button class="link" id="mcbtn">∑ 100 runs</button>
   </section>
   <p class="fine" id="srcnote"></p>
-  <p class="fine">space go · → step · S setup<br>click any light to trace who convinced whom</p>
+  <p class="fine">space go, → step, S setup<br>click any light to trace who convinced whom</p>
   <p class="fine">Model: <b>Simple Viral Marketing</b> © 2012 Uri Wilensky, NetLogo Models Library (Wilensky &amp; Rand, <i>An Introduction to Agent-Based Modeling</i>, MIT Press, 2015). This page, its port of the model and the NetLogo run: <a href="https://creativecommons.org/licenses/by-nc-sa/3.0/">CC BY-NC-SA 3.0</a>. Drawn with <a href="https://rtmandreyev.github.io/construct/">Construct</a>.</p>
 </aside>
 
@@ -228,7 +228,7 @@
   <div class="figs">
     <div class="fig"><div class="v" id="s-nb">0</div><div class="l"><i style="background:var(--bright);color:var(--bright)"></i>through a neighbour</div></div>
     <div class="fig"><div class="v" id="s-ad">0</div><div class="l"><i style="background:var(--data);color:var(--data)"></i>through advertising</div></div>
-    <div class="fig"><div class="v" id="s-iso">0</div><div class="l"><i style="background:var(--accent);color:var(--accent)"></i>no links · reached</div></div>
+    <div class="fig"><div class="v" id="s-iso">0</div><div class="l"><i style="background:var(--accent);color:var(--accent)"></i>no links, reached</div></div>
     <div class="fig"><div class="v" id="s-wait">0</div><div class="l"><i style="background:var(--faint);color:var(--faint)"></i>still waiting</div></div>
   </div>
   <canvas id="plot"></canvas>
@@ -656,7 +656,7 @@ canvas.addEventListener("pointermove", (e) => {
   if (i < 0) { tip.style.display = "none"; canvas.style.cursor = ""; return; }
   const t = run.tick[i], on = t <= Math.floor(playhead);
   const what = !on ? "has not adopted yet" : run.cause[i] === "seed" ? "seeded at tick 0" : run.cause[i] === "ad" ? `adopted at tick ${t}, through advertising` : `adopted at tick ${t}, through a neighbour`;
-  tip.innerHTML = `<b>Person ${i}</b> <span class="d">· ${run.adj[i].length} link${run.adj[i].length === 1 ? "" : "s"}</span><br>${what}${on ? `<br><span class="d">click to trace</span>` : ""}`;
+  tip.innerHTML = `<b>Person ${i}</b> <span class="d">: ${run.adj[i].length} link${run.adj[i].length === 1 ? "" : "s"}</span><br>${what}${on ? `<br><span class="d">click to trace</span>` : ""}`;
   tip.style.display = "block"; tip.style.left = e.clientX + 16 + "px"; tip.style.top = e.clientY + 14 + "px"; canvas.style.cursor = "pointer";
 });
 canvas.addEventListener("pointerdown", (e) => { downAt = [e.clientX, e.clientY]; });
@@ -730,7 +730,7 @@ $("mcbtn").addEventListener("click", () => {
     if (r < R) { $("mcp").textContent = `${r} / ${R}`; setTimeout(chunk, 0); return; }
     const m = sums.map((x) => (x / R).toFixed(1)), nl = s.networkType === "random" && s.seeding === "betweenness" && NETLOGO_BEHAVIORSPACE[s.budget];
     box.innerHTML = `<button class="x" title="close">×</button><h2>One hundred runs</h2>
-      <div class="sub">${s.networkType} network · ${s.seeding} seeding · budget ${s.budget}</div>
+      <div class="sub">${s.networkType} network, ${s.seeding} seeding, budget ${s.budget}</div>
       <table><tr><th></th><th>T50</th><th>T90</th><th>T95</th><th>T99</th><th>T100</th></tr>
       <tr><td>this page</td>${m.map((x) => `<td>${x}</td>`).join("")}</tr>
       ${nl ? `<tr><td class="nl">NetLogo, 100 BehaviorSpace runs</td>${nl.map((x) => `<td class="nl">${x}</td>`).join("")}</tr>` : ""}</table>

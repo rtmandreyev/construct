@@ -12,7 +12,7 @@
   {"parts": ["rim-front", "rim-rear", "rim-slot-*"], "name": "wheel paint", "color": "#c4c7cc", "finish": "paint"},
   {"parts": ["grille", "grille-chin", "mirror-head", "mirror-arm", "wing-vent-recess", "plate-recess", "tailgate-strip", "rear-wiper", "wiper-*", "antenna", "running-board", "face-surround"], "name": "black trim", "color": "#151516", "finish": "plastic"},
   {"parts": ["seat-*", "dash", "steering-wheel"], "name": "interior", "color": "#4a3d33", "finish": "plastic", "roughness": 0.7},
-  {"parts": ["frame-*", "fuel-tank", "axle-*", "diff-*", "exhaust"], "name": "chassis", "color": "#2a2a2c", "finish": "paint", "roughness": 0.6},
+  {"parts": ["frame-*", "fuel-tank", "axle-*", "diff-*", "exhaust", "*-wheel-house-*"], "name": "chassis", "color": "#2a2a2c", "finish": "paint", "roughness": 0.6},
   {"parts": "front-plate", "name": "plate", "color": "#ecebe6", "finish": "plastic"},
   {"parts": ["body", "front-wing", "bonnet", "roof", "front-panel", "flare-panel-*", "liftgate-panel", "dropgate-panel", "lower-crease-step", "fuel-door"], "name": "Freeborn Red", "color": "#99191d", "finish": "paint"}
  ]

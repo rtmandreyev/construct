@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saturn, Construct database</title>
+<meta name="description" content="Saturn: Space, made with DeepSeek V4.1 Flash. Its record, its stills and the live construct.">
+<meta property="og:site_name" content="Construct">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Saturn, Construct">
+<meta property="og:description" content="Saturn at one metre to a thousand kilometres: the oblate banded globe with its north polar hexagon and vortex, the ring system from the D ring to the G ring…">
+<meta property="og:url" content="https://rtmandreyev.github.io/construct/db/saturn/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Saturn, Construct">
+<meta name="twitter:description" content="Saturn at one metre to a thousand kilometres: the oblate banded globe with its north polar hexagon and vortex, the ring system from the D ring to the G ring…">
+<meta property="og:image" content="https://rtmandreyev.github.io/construct/db/saturn/hero.jpg">
+<meta property="og:image:width" content="1440">
+<meta property="og:image:height" content="900">
+<meta property="og:image:alt" content="Saturn, Construct">
+<meta name="twitter:image" content="https://rtmandreyev.github.io/construct/db/saturn/hero.jpg">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/db.css">
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="mark" href="../../">Construct <b>database</b></a><nav><a href="../../tour.html">Tour</a><a href="../../tour.html#worlds">Worlds</a><a href="../../tour.html#films">Films</a><a href="../../tour.html#kits">Kits</a><a href="../../tour.html#models">Models come alive</a><a href="../../">All constructs</a></nav></div></header><main class="wrap"><div class="entry"><div class="stage" id="stage" data-src="construct.html"><img src="hero.jpg" alt="Saturn, a still of the construct" width="1440" height="900"><button type="button" class="play" id="play"><span>Load the live construct</span><small>drag to turn it · R replays the assembly · S shows it solid</small></button></div><aside class="record"><p class="crumbs"><a href="../../">Constructs</a></p><h1>Saturn</h1><div class="actions"><a class="btn primary" href="construct.html" id="open">Open full screen</a><a class="btn" href="https://github.com/rtmandreyev/construct/tree/main/examples/saturn">How it was made</a><a class="btn" href="scene.json" download>Scene (.json)</a><a class="btn" href="https://github.com/rtmandreyev/construct/tree/main/database/saturn">Files</a></div><dl class="rec"><div><dt>Author</dt><dd>the Construct project</dd></div><div><dt>Licence</dt><dd>CC BY 4.0 · may be used to train models</dd></div><div><dt>Model</dt><dd>DeepSeek V4.1 Flash</dd></div><div><dt>Made</dt><dd>masterpiece tier, 4 rounds</dd></div><div><dt>Critic</dt><dd>no independent verdict recorded</dd></div><div><dt>Group</dt><dd>Space</dd></div><div><dt>Category</dt><dd>object, documented</dd></div><div><dt>Added</dt><dd>2026-11-24</dd></div></dl></aside></div><section><h2>Sources <span>13</span></h2><ol class="src"><li>The user&#x27;s request: Saturn in masterpiece mode <span>(user_request)</span></li><li>NASA NSSDC Saturn Fact Sheet (radii, oblateness, obliquity, rotation) <span>(dataset)</span></li><li>NASA NSSDC Saturnian Rings Fact Sheet (every ring boundary, gap, optical depth) <span>(dataset)</span></li><li>NASA NSSDC Saturnian Satellite Fact Sheet (moon radii, semi-major axes, periods) <span>(dataset)</span></li><li>Cassini, &#x27;Saturn during Equinox&#x27; (NASA/JPL/SSI) - ring plane, banding, globe proportions <span>(reference_image)</span></li><li>Cassini global view, rings open (NASA/JPL/SSI) - ring order and brightness <span>(reference_image)</span></li><li>Cassini, top view of the rings, 10 Oct 2013 (NASA/JPL/SSI) - ring plan <span>(reference_image)</span></li><li>Cassini PIA18274, north polar hexagon (NASA/JPL/SSI) - hexagon, vortex, hood <span>(reference_image)</span></li><li>Cassini, the Cassini Division (NASA/JPL/SSI) - gap edges and ringlets <span>(reference_image)</span></li><li>Cassini, Herschel crater on Mimas (NASA/JPL/SSI) - crater proportion <span>(reference_image)</span></li><li>Cassini, Enceladus plumes over the tiger stripes (NASA/JPL/SSI) <span>(reference_image)</span></li><li>Cassini, Titan globe (NASA/JPL/SSI) - detached haze and polar hood <span>(reference_image)</span></li><li>Cassini, Iapetus&#x27; dichotomy and equatorial ridge (NASA/JPL/SSI) <span>(reference_image)</span></li></ol></section></main><footer class="wrap foot">Saturn by the Construct project, from the Construct database, CC BY 4.0. Product and place names belong to their owners, and no endorsement is implied.</footer>
+<script>
+(function () {
+  var stage = document.getElementById('stage'), play = document.getElementById('play');
+  if (!stage || !play) return;
+  function load() {
+    if (stage.classList.contains('on')) return;
+    var f = document.createElement('iframe');
+    f.src = stage.dataset.src; f.title = 'The live construct'; f.allow = 'fullscreen';
+    f.setAttribute('allowfullscreen', '');
+    stage.appendChild(f); stage.classList.add('on'); f.focus();
+  }
+  play.onclick = load;
+  document.addEventListener('keydown', function (ev) {
+    if (ev.target === document.body && (ev.key === 'l' || ev.key === 'L')) load();
+  });
+  if (location.hash === '#live') load();
+})();
+</script>
+</body>
+</html>

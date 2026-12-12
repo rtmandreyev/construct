@@ -1,0 +1,6077 @@
+{
+  "format": "construct-scene",
+  "version": 2,
+  "id": "friedensbrunnen",
+  "title": "Friedensbrunnen (Tuerkenbrunnen), Juedenhof, Dresden",
+  "subject": {
+    "category": "architecture",
+    "accuracy": "approximate",
+    "synthetic": false,
+    "summary": "Baroque octagonal sandstone fountain (1616/1683, moved 1866 to Juedenhof before Johanneum) crowned by a bronze Victoria/Peace (Bellona) statue with olive wreath and banner standard; c. 1930-1933 THEN and 2026 NOW."
+  },
+  "units": "m",
+  "seed": 1683,
+  "history": {
+    "periods": [
+      {
+        "id": "then",
+        "label": "Friedensbrunnen (c. 1930-1933)",
+        "date": "c. 1930-1933",
+        "kind": "then"
+      },
+      {
+        "id": "now",
+        "label": "Friedensbrunnen (2026)",
+        "date": "2026",
+        "kind": "now"
+      }
+    ],
+    "built": "1616/1683; relocated to Juedenhof 1866",
+    "default": "then",
+    "claim": {
+      "then": "Partly reconstructed",
+      "now": "Partly reconstructed"
+    }
+  },
+  "sources": [
+    {
+      "id": "photo-friedensbrunnen-2012",
+      "kind": "reference_image",
+      "title": "Joerg Blobelt, 20121006205DR Dresden Tuerken- oder Friedensbrunnen (dossier/photos/buildings/friedensbrunnen-2012.jpg)",
+      "rights": "permitted",
+      "licence": "CC BY-SA 4.0",
+      "date": "2012-10-06",
+      "ref": "https://commons.wikimedia.org/wiki/File%3A20121006205DR_Dresden_T%C3%BCrken-_oder_Friedensbrunnen.jpg",
+      "note": "Primary close-up NOW photograph showing octagonal two-step plinth, Tuscan corner columns, 3 rosettes per panel, Baroque volute pedestal, cartouches, spouts, tray, and Victoria statue."
+    },
+    {
+      "id": "commons-180879354",
+      "kind": "reference_image",
+      "title": "File:Dresden, Neumarkt, Frauenkirche und Friedensbrunnen.jpg (dossier/photos/06-juedenhof-2024.jpg)",
+      "rights": "permitted",
+      "licence": "CC BY 4.0",
+      "date": "2024-01-26",
+      "ref": "https://commons.wikimedia.org/wiki/File:Dresden,_Neumarkt,_Frauenkirche_und_Friedensbrunnen.jpg",
+      "note": "NOW context view from Juedenhof looking ENE toward Frauenkirche; shows rear cloak, spear/banner position, and two-step octagonal granite plinth."
+    },
+    {
+      "id": "commons-5474645",
+      "kind": "reference_image",
+      "title": "File:Bundesarchiv B 145 Bild-P019711, Dresden, Neumarkt mit Frauenkirche.jpg (dossier/photos/01-west-square-1930.jpg)",
+      "rights": "permitted",
+      "licence": "CC BY-SA 3.0 de",
+      "date": "1930",
+      "ref": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_B_145_Bild-P019711,_Dresden,_Neumarkt_mit_Frauenkirche.jpg",
+      "note": "THEN 1930 photograph showing upper Friedensbrunnen Victoria statue standing on Juedenhof behind a parked touring car (lower basin/plinth occluded by vehicle)."
+    },
+    {
+      "id": "commons-7938484",
+      "kind": "reference_image",
+      "title": "File:Fotothek df ps 0000695 Stadt ^ Stadtimpressionen.jpg (dossier/photos/03-juedenhof-1939.jpg)",
+      "rights": "permitted",
+      "licence": "CC BY-SA 3.0 de",
+      "date": "1939",
+      "ref": "https://commons.wikimedia.org/wiki/File:Fotothek_df_ps_0000695_Stadt_%5E_Stadtimpressionen.jpg",
+      "note": "THEN 1939 Juedenhof context photograph beside Johanneum stairs."
+    }
+  ],
+  "facts": [
+    {
+      "key": "basin-sides-count",
+      "value": 8,
+      "unit": "count",
+      "certainty": "verified",
+      "source": "photo-friedensbrunnen-2012",
+      "note": "Regular octagonal sandstone basin directly observed in 2012 and 2024 photographs."
+    },
+    {
+      "key": "basin-rosette-count",
+      "value": 24,
+      "unit": "count",
+      "certainty": "verified",
+      "source": "photo-friedensbrunnen-2012",
+      "note": "3 carved 8-petalled rosettes per recessed panel across 8 octagonal sides (3 x 8 = 24) directly counted in 2012 and 2024 photographs."
+    },
+    {
+      "key": "basin-flat-width-inferred",
+      "value": 4.8,
+      "unit": "m",
+      "certainty": "inferred",
+      "source": "photo-friedensbrunnen-2012",
+      "tolerance": 0.45,
+      "note": "Basin across flats scaled photogrammetrically from friedensbrunnen-2012.jpg and 06-juedenhof-2024.jpg."
+    },
+    {
+      "key": "basin-wall-height-inferred",
+      "value": 1.05,
+      "unit": "m",
+      "certainty": "inferred",
+      "source": "photo-friedensbrunnen-2012",
+      "tolerance": 0.35,
+      "note": "Basin wall height above upper granite step scaled from friedensbrunnen-2012.jpg."
+    },
+    {
+      "key": "plinth-step-outer-width-inferred",
+      "value": 6.24,
+      "unit": "m",
+      "certainty": "inferred",
+      "source": "commons-180879354",
+      "tolerance": 0.45,
+      "note": "Lower octagonal granite step across flats scaled from 06-juedenhof-2024.jpg and friedensbrunnen-2012.jpg."
+    },
+    {
+      "key": "total-height-inferred",
+      "value": 5.44,
+      "unit": "m",
+      "certainty": "inferred",
+      "source": "photo-friedensbrunnen-2012",
+      "tolerance": 0.5,
+      "note": "Total height from Juedenhof paving datum (y=0) to spear/banner finial tip scaled from friedensbrunnen-2012.jpg."
+    },
+    {
+      "key": "statue-height-inferred",
+      "value": 2.4,
+      "unit": "m",
+      "certainty": "inferred",
+      "source": "photo-friedensbrunnen-2012",
+      "tolerance": 0.4,
+      "note": "Victoria/Bellona figure + spear finial above rocky plinth (3.04..5.44 m) scaled from friedensbrunnen-2012.jpg."
+    }
+  ],
+  "assets": [],
+  "parts": [
+    {
+      "id": "sub-footing",
+      "label": "Sub-paving foundation skirt below Juedenhof datum (-0.35..0.00 m)",
+      "role": "structure",
+      "certainty": {
+        "size": "inferred",
+        "shape": "inferred"
+      },
+      "stage": 0,
+      "shape": {
+        "type": "extrude",
+        "profile": [
+          [
+            2.6519,
+            0.0
+          ],
+          [
+            1.8751,
+            1.8751
+          ],
+          [
+            0.0,
+            2.6519
+          ],
+          [
+            -1.8751,
+            1.8751
+          ],
+          [
+            -2.6519,
+            0.0
+          ],
+          [
+            -1.8751,
+            -1.8751
+          ],
+          [
+            -0.0,
+            -2.6519
+          ],
+          [
+            1.8751,
+            -1.8751
+          ]
+        ],
+        "height": 0.35,
+        "axis": "y"
+      },
+      "source": "photo-friedensbrunnen-2012",
+      "look": {
+        "color": "#141418",
+        "fill": "dark",
+        "alpha": 0.1,
+        "weight": 0.25
+      },
+      "history": {
+        "state": "surviving",
+        "band_m": 0.45
+      },
+      "at": [
+        0,
+        -0.35,
+        0
+      ],
+      "note": "Sub-paving foundation extending -0.35..0.00 m recessed under basin footprint for sloped DGM1 terrain seating."
+    },
+    {
+      "id": "now-plinth-step-lower",
+      "label": "Lower octagonal cut-granite curb step (NOW restored paving)",
+      "role": "mass",
+      "certainty": {
+        "size": "inferred",
+        "shape": "inferred"
+      },
+      "stage": 0,
+      "shape": {
+        "type": "extrude",
+        "profile": [
+          [
+            3.3771,
+            0.0
+          ],
+          [
+            2.3879,
+            2.3879
+          ],
+          [
+            0.0,
+            3.3771
+          ],
+          [
+            -2.3879,
+            2.3879
+          ],
+          [
+            -3.3771,
+            0.0
+          ],
+          [
+            -2.3879,
+            -2.3879
+          ],
+          [
+            -0.0,
+            -3.3771
+          ],
+          [
+            2.3879,
+            -2.3879
+          ]
+        ],
+        "height": 0.12,
+        "axis": "y"
+      },
+      "source": "photo-friedensbrunnen-2012",
+      "look": {
+        "color": "#9aa0a6",
+        "fill": "dark",
+        "alpha": 0.85,
+        "weight": 0.85
+      },
+      "history": {
+        "state": "restored",
+        "band_m": 0.45,
+        "periods": [
+          "now"
+        ],
+        "sources": [
+          "commons-180879354"
+        ]
+      },
+      "at": [
+        0,
+        0.0,
+        0
+      ],
+      "basis": [
+        "plinth-step-outer-width-inferred"
+      ]
+    },
+    {
+      "id": "now-plinth-step-upper",
+      "label": "Upper octagonal cut-granite curb step (NOW restored paving)",
+      "role": "mass",
+      "certainty": {
+        "size": "inferred",
+        "shape": "inferred"
+      },
+      "stage": 0,
+      "shape": {
+        "type": "extrude",
+        "profile": [
+          [
+            2.9874,
+            0.0
+          ],
+          [
+            2.1124,
+            2.1124
+          ],
+          [
+            0.0,
+            2.9874
+          ],
+          [
+            -2.1124,
+            2.1124
+          ],
+          [
+            -2.9874,
+            0.0
+          ],
+          [
+            -2.1124,
+            -2.1124
+          ],
+          [
+            -0.0,
+            -2.9874
+          ],
+          [
+            2.1124,
+            -2.1124
+          ]
+        ],
+        "height": 0.12,
+        "axis": "y"
+      },
+      "source": "photo-friedensbrunnen-2012",
+      "look": {
+        "color": "#9aa0a6",
+        "fill": "dark",
+        "alpha": 0.85,
+        "weight": 0.85
+      },
+      "history": {
+        "state": "restored",
+        "band_m": 0.45,
+        "periods": [
+          "now"
+        ],
+        "sources": [
+          "commons-180879354"
+        ]
+      },
+      "at": [
+        0,
+        0.12,
+        0
+      ],
+      "basis": [
+        "plinth-step-outer-width-inferred"
+      ]
+    },
+    {
+      "id": "then-plinth-step-lower",
+      "label": "Lower octagonal granite step (c. 1930 pre-war paving)",
+      "role": "mass",
+      "certainty": {
+        "size": "inferred",
+        "shape": "inferred"
+      },
+      "stage": 0,
+      "shape": {
+        "type": "extrude",
+        "profile": [
+          [
+            3.3554,
+            0.0
+          ],
+          [
+            2.3726,
+            2.3726
+          ],
+          [
+            0.0,
+            3.3554
+          ],
+          [
+            -2.3726,
+            2.3726
+          ],
+          [
+            -3.3554,
+            0.0
+          ],
+          [
+            -2.3726,
+            -2.3726
+          ],
+          [
+            -0.0,
+            -3.3554
+          ],
+          [
+            2.3726,
+            -2.3726
+          ]
+        ],
+        "height": 0.12,
+        "axis": "y"
+      },
+      "source": "photo-friedensbrunnen-2012",
+      "look": {
+        "color": "#706e68",
+        "fill": "dark",
+        "alpha": 0.85,
+        "weight": 0.85
+      },
+      "history": {
+        "state": "lost",
+        "band_m": 0.55,
+        "sources": [
+          "commons-180879354",
+          "commons-5474645",
+          "commons-7938484"
+        ]
+      },
+      "at": [
+        0,
+        0.0,
+        0
+      ],
+      "basis": [
+        "plinth-step-outer-width-inferred"
+      ],
+      "note": "Pre-1945 octagonal step geometry inferred by continuity with surviving 1866/2012/2024 platform; lower step is occluded behind parked car in 01-west-square-1930.jpg (commons-5474645)."
+    },
+    {
+      "id": "then-plinth-step-upper",
+      "label": "Upper octagonal granite step (c. 1930 pre-war paving)",
+      "role": "mass",
+      "certainty": {
+        "size": "inferred",
+        "shape": "inferred"
+      },
+      "stage": 0,
+      "shape": {
+        "type": "extrude",
+        "profile": [
+          [
+            2.9658,
+            0.0
+          ],
+          [
+            2.0971,
+            2.0971
+          ],
+          [
+            0.0,
+            2.9658
+          ],
+          [
+            -2.0971,
+            2.0971
+          ],
+          [
+            -2.9658,
+            0.0
+          ],
+          [
+            -2.0971,
+            -2.0971
+          ],
+          [
+            -0.0,
+            -2.9658
+          ],
+          [
+            2.0971,
+            -2.0971
+          ]
+        ],
+        "height": 0.12,
+        "axis": "y"
+      },
+      "source": "photo-friedensbrunnen-2012",
+      "look": {
+        "color": "#706e68",
+        "fill": "dark",
+        "alpha": 0.85,
+        "weight": 0.85
+      },
+      "history": {
+        "state": "lost",
+        "band_m": 0.5,
+        "sources": [
+          "commons-180879354",
+          "commons-5474645",
+          "commons-7938484"
+        ]
+      },
+      "at": [
+        0,
+        0.12,
+        0
+      ],
+      "basis": [
+        "plinth-step-outer-width-inferred"
+      ],
+      "note": "Pre-1945 upper granite step inferred by continuity with surviving platform and Juedenhof context."
+    },
+    {
+      "id": "plinth-step-lower-miter-joints",
+      "label": "Lower granite step corner radial stone joints (x8)",
+      "role": "detail",
+      "certainty": {
+        "size": "inferred",
+        "shape": "inferred"
+      },
+      "stage": 0,
+      "shape": {
+        "type": "box",
+        "size": [
+          0.36,
+          0.008,
+          0.016
+        ],
+        "anchor": "base"
+      },
+      "source": "photo-friedensbrunnen-2012",
+      "look": {
+        "color": "#54585e",
+        "fill": "dark",
+        "alpha": 0.55,
+        "weight": 0.45
+      },
+      "history": {
+        "state": "surviving",
+        "band_m": 0.45
+      },
+      "at": [
+        3.17,
+        0.12,
+        0.0
+      ],
+      "repeat": {
+        "count": 8,
+        "radial": {
+          "axis": "y",
+          "center": [
+            0,
+            0,
+            0
+          ],
+          "span": 360
+        }
+      }
+    },
+    {
+      "id": "plinth-step-lower-slab-joint-1",
+      "label": "Lower granite step radial curb slab joint 1 (x8)",
+      "role": "detail",
+      "certainty": {
+        "size": "inferred",
+        "shape": "inferred"
+      },
+      "stage": 0,
+      "shape": {
+        "type": "box",
+        "size": [
+          0.34,
+          0.008,
+          0.016
+        ],
+        "anchor": "base"
+      },
+      "source": "photo-friedensbrunnen-2012",
+      "look": {
+        "color": "#54585e",
+        "fill": "dark",
+        "alpha": 0.55,
+        "weight": 0.45
+      },
+      "history": {
+        "state": "surviving",
+        "band_m": 0.45
+      },
+      "at": [
+        2.8846,
+        0.12,
+        0.7186
+      ],
+      "rotate": [
+        0.0,
+        -22.5,
+        0.0
+      ],
+      "repeat": {
+        "count": 8,
+        "radial": {
+          "axis": "y",
+          "center": [
+            0,
+            0,
+            0
+          ],
+          "span": 360
+        }
+      }
+    },
+    {
+      "id": "plinth-step-upper-slab-joint-1",
+      "label": "Upper granite step radial curb slab joint 1 (x8)",
+      "role": "detail",
+      "certainty": {
+        "size": "inferred",
+        "shape": "inferred"
+      },
+      "stage": 0,
+      "shape": {
+        "type": "box",
+        "size": [
+          0.24,
+          0.008,
+          0.016
+        ],
+        "anchor": "base"
+      },
+      "source": "photo-friedensbrunnen-2012",
+      "look": {
+        "color": "#54585e",
+        "fill": "dark",
+        "alpha": 0.55,
+        "weight": 0.45
+      },
+      "history": {
+        "state": "surviving",
+        "band_m": 0.45
+      },
+      "at": [
+        2.5982,
+        0.24,
+        0.6
+      ],
+      "rotate": [
+        0.0,
+        -22.5,
+        0.0
+      ],
+      "repeat": {
+        "count": 8,
+        "radial": {
+          "axis": "y",
+          "center": [
+            0,
+            0,
+            0
+          ],
+          "span": 360
+        }
+      }
+    },
+    {
+      "id": "plinth-step-lower-slab-joint-2",
+      "label": "Lower granite step radial curb slab joint 2 (x8)",
+      "role": "detail",
+      "certainty": {
+        "size": "inferred",
+        "shape": "inferred"
+      },
+      "stage": 0,
+      "shape": {
+        "type": "box",
+        "size": [
+          0.34,
+          0.008,
+          0.016
+        ],
+        "anchor": "base"
+      },
+      "source": "photo-friedensbrunnen-2012",
+      "look": {
+        "color": "#54585e",
+        "fill": "dark",
+        "alpha": 0.55,
+        "weight": 0.45
+      },
+      "history": {
+        "state": "surviving",
+        "band_m": 0.45
+      },
+      "at": [
+        2.5478,
+        0.12,
+        1.5316
+      ],
+      "rotate": [
+        0.0,
+        -22.5,
+        0.0
+      ],
+      "repeat": {
+        "count": 8,
+        "radial": {
+          "axis": "y",
+          "center": [
+            0,
+            0,
+            0
+          ],
+          "span": 360
+        }
+      }
+    },
+    {
+      "id": "plinth-step-upper-slab-joint-2",
+      "label": "Upper granite step radial curb slab joint 2 (x8)",
+      "role": "detail",
+      "certainty": {
+        "size": "inferred",
+        "shape": "inferred"
+      },
+      "stage": 0,
+      "shape": {
+        "type": "box",
+        "size": [
+          0.24,
+          0.008,
+          0.016
+        ],
+        "anchor": "base"
+      },
+      "source": "photo-friedensbrunnen-2012",
+      "look": {
+        "color": "#54585e",
+        "fill": "dark",
+        "alpha": 0.55,
+        "weight": 0.45
+      },
+      "history": {
+        "state": "surviving",
+        "band_m": 0.45
+      },
+      "at": [
+        2.2614,
+        0.24,
+        1.413
+      ],
+      "rotate": [
+        0.0,
+        -22.5,
+        0.0
+      ],
+      "repeat": {
+        "count": 8,
+        "radial": {
+          "axis": "y",
+          "center": [
+            0,
+            0,
+            0
+          ],
+          "span": 360
+        }
+      }
+    },
+    {
+      "id": "basin-floor",
+      "label": "Octagonal sandstone basin floor slab",
+      "role": "structure",
+      "certainty": {
+        "size": "inferred",
+        "shape": "inferred"
+      },
+      "stage": 1,
+      "shape": {
+        "type": "extrude",
+        "profile": [
+          [
+            2.2514,
+            0.0
+          ],
+          [
+            1.592,
+            1.592
+          ],
+          [
+            0.0,
+            2.2514
+          ],
+          [
+            -1.592,
+            1.592
+          ],
+          [
+            -2.2514,
+            0.0
+          ],
+          [
+            -1.592,
+            -1.592
+          ],
+          [
+            -0.0,
+            -2.2514
+          ],
+          [
+            1.592,
+            -1.592
+          ]
+        ],
+        "height": 0.16,
+        "axis": "y"
+      },
+      "source": "photo-friedensbrunnen-2012",
+      "look": {
+        "color": "#b3a27f",
+        "fill": "dark",
+        "alpha": 0.85,
+        "weight": 0.85
+      },
+      "history": {
+        "state": "surviving",
+        "band_m": 0.45
+      },
+      "at": [
+        0,
+        0.24,
+        0
+      ],
+      "basis": [
+        "basin-flat-width-inferred"
+      ]
+    },
+    {
+      "id": "basin-wall",
+      "label": "Octagonal sandstone basin lower wall and moulded plinth base",
+      "role": "mass",
+      "certainty": {
+        "size": "inferred",
+        "shape": "inferred"
+      },
+      "stage": 1,
+      "shape": {
+        "type": "lathe",
+        "profile": [
+          [
+            2.2514,
+            0.24
+          ],
+          [
+            2.7276,
+            0.24
+          ],
+          [
+            2.7276,
+            0.32
+          ],
+          [
+            2.6627,
+            0.36
+          ],
+          [
+            2.6086,
+            0.42
+          ],
+          [
+            2.5111,
+            0.45
+          ],
+          [
+            2.5111,
+            1.08
+          ],
+          [
+            2.2514,
+            1.08
+          ],
+          [
+            2.2514,
+            0.24
+          ]
+        ],
+        "segments": 8,
+        "meridians": 8
+      },
+      "source": "photo-friedensbrunnen-2012",
+      "look": {
+        "color": "#b3a27f",
+        "fill": "dark",
+        "alpha": 0.85,
+        "weight": 0.85
+      },
+      "history": {
+        "state": "surviving",
+        "band_m": 0.45,
+        "sources": [
+          "commons-180879354",
+          "commons-5474645"
+        ]
+      },
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "basis": [
+        "basin-flat-width-inferred",
+        "basin-wall-height-inferred"
+      ]
+    },
+    {
+      "id": "basin-corner-col-base",
+      "label": "Engaged Tuscan corner column moulded base (x8)",
+      "role": "structure",
+      "certainty": {
+        "size": "inferred",
+        "shape": "inferred"
+      },
+      "stage": 2,
+      "shape": {
+        "type": "lathe",
+        "profile": [
+          [
+            0.001,
+            0.24
+          ],
+          [
+            0.215,
+            0.24
+          ],
+          [
+            0.215,
+            0.33
+          ],
+          [
+            0.19,
+            0.36
+          ],
+          [
+            0.2,
+            0.4
+          ],
+          [
+            0.182,
+            0.43
+          ],
+          [
+            0.17,
+            0.46
+          ],
+          [
+            0.001,
+            0.46
+          ]
+        ],
+        "segments": 14,
+        "meridians": 4
+      },
+      "source": "photo-friedensbrunnen-2012",
+      "look": {
+        "color": "#b3a27f",
+        "fill": "dark",
+        "alpha": 0.85,
+        "weight": 0.85
+      },
+      "history": {
+        "state": "surviving",
+        "band_m": 0.35
+      },
+      "at": [
+        2.6194,
+        0,
+        0
+      ],
+      "repeat": {
+        "count": 8,
+        "radial": {
+          "axis": "y",
+          "center": [
+            0,
+            0,
+            0
+          ],
+          "span": 360
+        }
+      }
+    },
+    {
+      "id": "basin-corner-col-shaft",
+      "label": "Engaged Tuscan corner column shaft (x8)",
+      "role": "structure",
+      "certainty": {
+        "size": "inferred",
+        "shape": "inferred"
+      },
+      "stage": 2,
+      "shape": {
+        "type": "cone",
+        "radius_bottom": 0.17,
+        "radius_top": 0.155,
+        "height": 0.62,
+        "segments": 14,
+        "ribs": 4,
+        "caps": true
+      },
+      "source": "photo-friedensbrunnen-2012",
+      "look": {
+        "color": "#b3a27f",
+        "fill": "dark",
+        "alpha": 0.85,
+        "weight": 0.85
+      },
+      "history": {
+        "state": "surviving",
+        "band_m": 0.35
+      },
+      "at": [
+        2.6194,
+        0.46,
+        0
+      ],
+      "repeat": {
+        "count": 8,
+        "radial": {
+          "axis": "y",
+          "center": [
+            0,
+            0,
+            0
+          ],
+          "span": 360
+        }
+      }
+    },
+    {
+      "id": "basin-corner-col-cap",
+      "label": "Engaged Tuscan corner column capital & abacus (x8)",
+      "role": "structure",
+      "certainty": {
+        "size": "inferred",
+        "shape": "inferred"
+      },
+      "stage": 2,
+      "shape": {
+        "type": "lathe",
+        "profile": [
+          [
+            0.001,
+            1.08
+          ],
+          [
+            0.155,
+            1.08
+          ],
+          [
+            0.175,
+            1.1
+          ],
+          [
+            0.155,
+            1.12
+          ],
+          [
+            0.202,
+            1.16
+          ],
+          [
+            0.215,
+            1.19
+          ],
+          [
+            0.215,
+            1.24
+          ],
+          [
+            0.001,
+            1.24
+          ]
+        ],
+        "segments": 14,
+        "meridians": 4
+      },
+      "source": "photo-friedensbrunnen-2012",
+      "look": {
+        "color": "#b3a27f",
+        "fill": "dark",
+        "alpha": 0.85,
+        "weight": 0.85
+      },
+      "history": {
+        "state": "surviving",
+        "band_m": 0.35
+      },
+      "at": [
+        2.6194,
+        0,
+        0
+      ],
+      "repeat": {
+        "count": 8,
+        "radial": {
+          "axis": "y",
+          "center": [
+            0,
+            0,
+            0
+          ],
+          "span": 360
+        }
+      }
+    },
+    {
+      "id": "basin-panel-rail-bot",
+      "label": "Basin deeply coffered lower frame rail (x8)",
+      "role": "structure",
+      "certainty": {
+        "size": "inferred",
+        "shape": "inferred"
+      },
+      "stage": 2,
+      "shape": {
+        "type": "box",
+        "size": [
+          0.068,
+          0.055,
+          1.6
+        ],
+        "anchor": "base"
+      },
+      "source": "photo-friedensbrunnen-2012",
+      "look": {
+        "color": "#b3a27f",
+        "fill": "dark",
+        "alpha": 0.72,
+        "weight": 0.65
+      },
+      "history": {
+        "state": "surviving",
+        "band_m": 0.35
+      },
+      "at": [
+        2.1748,
+        0.45,
+        0.9008
+      ],
+      "rotate": [
+        0.0,
+        -22.5,
+        0.0
+      ],
+      "repeat": {
+        "count": 8,
+        "radial": {
+          "axis": "y",
+          "center": [
+            0,
+            0,
+            0
+          ],
+          "span": 360
+        }
+      }
+    },
+    {
+      "id": "basin-panel-rail-top",
+      "label": "Basin deeply coffered upper frame rail (x8)",
+      "role": "structure",
+      "certainty": {
+        "size": "inferred",
+        "shape": "inferred"
+      },
+      "stage": 2,
+      "shape": {
+        "type": "box",
+        "size": [
+          0.068,
+          0.055,
+          1.6
+        ],
+        "anchor": "base"
+      },
+      "source": "photo-friedensbrunnen-2012",
+      "look": {
+        "color": "#b3a27f",
+        "fill": "dark",
+        "alpha": 0.72,
+        "weight": 0.65
+      },
+      "history": {
+        "state": "surviving",
+        "band_m": 0.35
+      },
+      "at": [
+        2.1748,
+        1.025,
+        0.9008
+      ],
+      "rotate": [
+        0.0,
+        -22.5,
+        0.0
+      ],
+      "repeat": {
+        "count": 8,
+        "radial": {
+          "axis": "y",
+          "center": [
+            0,
+            0,
+            0
+          ],
+          "span": 360
+        }
+      }
+    },
+    {
+      "id": "basin-panel-stile-1",
+      "label": "Basin deeply coffered vertical stile 1 (x8)",
+      "role": "structure",
+      "certainty": {
+        "size": "inferred",
+        "shape": "inferred"
+      },
+      "stage": 2,
+      "shape": {
+        "type": "box",
+        "size": [
+          0.068,
+          0.52,
+          0.064
+        ],
+        "anchor": "base"
+      },
+      "source": "photo-friedensbrunnen-2012",
+      "look": {
+        "color": "#b3a27f",
+        "fill": "dark",
+        "alpha": 0.72,
+        "weight": 0.65
+      },
+      "history": {
+        "state": "surviving",
+        "band_m": 0.35
+      },
+      "at": [
+        2.4695,
+        0.505,
+        0.1894
+      ],
+      "rotate": [
+        0.0,
+        -22.5,
+        0.0
+      ],
+      "repeat": {
+        "count": 8,
+        "radial": {
+          "axis": "y",
+          "center": [
+            0,
+            0,
+            0
+          ],
+          "span": 360
+        }
+      }
+    },
+    {
+      "id": "basin-panel-stile-2",
+      "label": "Basin deeply coffered vertical stile 2 (x8)",
+      "role": "structure",
+      "certainty": {
+        "size": "inferred",
+        "shape": "inferred"
+      },
+      "stage": 2,
+      "shape": {
+        "type": "box",
+        "size": [
+          0.068,
+          0.52,
+          0.064
+        ],
+        "anchor": "base"
+      },
+      "source": "photo-friedensbrunnen-2012",
+      "look": {
+        "color": "#b3a27f",
+        "fill": "dark",
+        "alpha": 0.72,
+        "weight": 0.65
+      },
+      "history": {
+        "state": "surviving",
+        "band_m": 0.35
+      },
+      "at": [
+        2.2743,
+        0.505,
+        0.6606
+      ],
+      "rotate": [
+        0.0,
+        -22.5,
+        0.0
+      ],
+      "repeat": {
+        "count": 8,
+        "radial": {
+          "axis": "y",
+          "center": [
+            0,
+            0,
+            0
+          ],
+          "span": 360
+        }
+      }
+    },
+    {
+      "id": "basin-panel-stile-3",
+      "label": "Basin deeply coffered vertical stile 3 (x8)",
+      "role": "structure",
+      "certainty": {
+        "size": "inferred",
+        "shape": "inferred"
+      },
+      "stage": 2,
+      "shape": {
+        "type": "box",
+        "size": [
+          0.068,
+          0.52,
+          0.064
+        ],
+        "anchor": "base"
+      },
+      "source": "photo-friedensbrunnen-2012",
+      "look": {
+        "color": "#b3a27f",
+        "fill": "dark",
+        "alpha": 0.72,
+        "weight": 0.65
+      },
+      "history": {
+        "state": "surviving",
+        "band_m": 0.35
+      },
+      "at": [
+        2.0753,
+        0.505,
+        1.141
+      ],
+      "rotate": [
+        0.0,
+        -22.5,
+        0.0
+      ],
+      "repeat": {
+        "count": 8,
+        "radial": {
+          "axis": "y",
+          "center": [
+            0,
+            0,
+            0
+          ],
+          "span": 360
+        }
+      }
+    },
+    {
+      "id": "basin-panel-stile-4",
+      "label": "Basin deeply coffered vertical stile 4 (x8)",
+      "role": "structure",
+      "certainty": {
+        "size": "inferred",
+        "shape": "inferred"
+      },
+      "stage": 2,
+      "shape": {
+        "type": "box",
+        "size": [
+          0.068,
+          0.52,
+          0.064
+        ],
+        "anchor": "base"
+      },
+      "source": "photo-friedensbrunnen-2012",
+      "look": {
+        "color": "#b3a27f",
+        "fill": "dark",
+        "alpha": 0.72,
+        "weight": 0.65
+      },
+      "history": {
+        "state": "surviving",
+        "band_m": 0.35
+      },
+      "at": [
+        1.8801,
+        0.505,
+        1.6122
+      ],
+      "rotate": [
+        0.0,
+        -22.5,
+        0.0
+      ],
+      "repeat": {
+        "count": 8,
+        "radial": {
+          "axis": "y",
+          "center": [
+            0,
+            0,
+            0
+          ],
+          "span": 360
+        }
+      }
+    },
+    {
+      "id": "basin-rosette-disc-1",
+      "label": "Carved rosette shadowed recess dish 1 (x8 = 24 total)",
+      "role": "identity",
+      "certainty": {
+        "size": "inferred",
+        "shape": "inferred"
+      },
+      "stage": 2,
+      "shape": {
+        "type": "extrude",
+        "profile": [
+          [
+            0.212,
+            0.0
+          ],
+          [
+            0.1959,
+            0.0811
+          ],
+          [
+            0.1499,
+            0.1499
+          ],
+          [
+            0.0811,
+            0.1959
+          ],
+          [
+            0.0,
+            0.212
+          ],
+          [
+            -0.0811,
+            0.1959
+          ],
+          [
+            -0.1499,
+            0.1499
+          ],
+          [
+            -0.1959,
+            0.0811
+          ],
+          [
+            -0.212,
+            0.0
+          ],
+          [
+            -0.1959,
+            -0.0811
+          ],
+          [
+            -0.1499,
+            -0.1499
+          ],
+          [
+            -0.0811,
+            -0.1959
+          ],
+          [
+            -0.0,
+            -0.212
+          ],
+          [
+            0.0811,
+            -0.1959
+          ],
+          [
+            0.1499,
+            -0.1499
+          ],
+          [
+            0.1959,
+            -0.0811
+          ]
+        ],
+        "height": 0.015,
+        "axis": "x"
+      },
+      "source": "photo-friedensbrunnen-2012",
+      "look": {
+        "color": "#7c7058",
+        "fill": "dark",
+        "alpha": 0.42,
+        "weight": 0.4
+      },
+      "history": {
+        "state": "surviving",
+        "band_m": 0.35
+      },
+      "at": [
+        2.3405,
+        0.765,
+        0.412
+      ],
+      "rotate": [
+        0.0,
+        -22.5,
+        0.0
+      ],
+      "repeat": {
+        "count": 8,
+        "radial": {
+          "axis": "y",
+          "center": [
+            0,
+            0,
+            0
+          ],
+          "span": 360
+        }
+      },
+      "basis": [
+        "basin-rosette-count"
+      ]
+    },
+    {
+      "id": "basin-rosette-flower-1",
+      "label": "Carved broad 8-petalled sandstone rosette relief 1 (x8 = 24 total)",
+      "role": "identity",
+      "certainty": {
+        "size": "inferred",
+        "shape": "inferred"
+      },
+      "stage": 2,
+      "shape": {
+        "type": "extrude",
+        "profile": [
+          [
+            0.112,
+            0.0
+          ],
+          [
+            0.1664,
+            0.0331
+          ],
+          [
+            0.1718,
+            0.0712
+          ],
+          [
+            0.1411,
+            0.0943
+          ],
+          [
+            0.0792,
+            0.0792
+          ],
+          [
+            0.0943,
+            0.1411
+          ],
+          [
+            0.0712,
+            0.1718
+          ],
+          [
+            0.0331,
+            0.1664
+          ],
+          [
+            0.0,
+            0.112
+          ],
+          [
+            -0.0331,
+            0.1664
+          ],
+          [
+            -0.0712,
+            0.1718
+          ],
+          [
+            -0.0943,
+            0.1411
+          ],
+          [
+            -0.0792,
+            0.0792
+          ],
+          [
+            -0.1411,
+            0.0943
+          ],
+          [
+            -0.1718,
+            0.0712
+          ],
+          [
+            -0.1664,
+            0.0331
+          ],
+          [
+            -0.112,
+            0.0
+          ],
+          [
+            -0.1664,
+            -0.0331
+          ],
+          [
+            -0.1718,
+            -0.0712
+          ],
+          [
+            -0.1411,
+            -0.0943
+          ],
+          [
+            -0.0792,
+            -0.0792
+          ],
+          [
+            -0.0943,
+            -0.1411
+          ],
+          [
+            -0.0712,
+            -0.1718
+          ],
+          [
+            -0.0331,
+            -0.1664
+          ],
+          [
+            -0.0,
+            -0.112
+          ],
+          [
+            0.0331,
+            -0.1664
+          ],
+          [
+            0.0712,
+            -0.1718
+          ],
+          [
+            0.0943,
+            -0.1411
+          ],
+          [
+            0.0792,
+            -0.0792
+          ],
+          [
+            0.1411,
+            -0.0943
+          ],
+          [
+            0.1718,
+            -0.0712
+          ],
+          [
+            0.1664,
+            -0.0331
+          ]
+        ],
+        "height": 0.042,
+        "axis": "x"
+      },
+      "source": "photo-friedensbrunnen-2012",
+      "look": {
+        "color": "#cbb992",
+        "fill": "dark",
+        "alpha": 0.48,
+        "weight": 0.42
+      },
+      "history": {
+        "state": "surviving",
+        "band_m": 0.35
+      },
+      "at": [
+        2.3543,
+        0.765,
+        0.4178
+      ],
+      "rotate": [
+        0.0,
+        -22.5,
+        0.0
+      ],
+      "repeat": {
+        "count": 8,
+        "radial": {
+          "axis": "y",
+          "center": [
+            0,
+            0,
+            0
+          ],
+          "span": 360
+        }
+      },
+      "basis": [
+        "basin-rosette-count"
+      ]
+    },
+    {
+      "id": "basin-rosette-boss-1",
+      "label": "Carved rosette proud central button boss 1 (x8)",
+      "role": "identity",
+      "certainty": {
+        "size": "inferred",
+        "shape": "inferred"
+      },
+      "stage": 2,
+      "shape": {
+        "type": "extrude",
+        "profile": [
+          [
+            0.066,
+            0.0
+          ],
+          [
+            0.0572,
+            0.033
+          ],
+          [
+            0.033,
+            0.0572
+          ],
+          [
+            0.0,
+            0.066
+          ],
+          [
+            -0.033,
+            0.0572
+          ],
+          [
+            -0.0572,
+            0.033
+          ],
+          [
+            -0.066,
+            0.0
+          ],
+          [
+            -0.0572,
+            -0.033
+          ],
+          [
+            -0.033,
+            -0.0572
+          ],
+          [
+            -0.0,
+            -0.066
+          ],
+          [
+            0.033,
+            -0.0572
+          ],
+          [
+            0.0572,
+            -0.033
+          ]
+        ],
+        "height": 0.024,
+        "axis": "x"
+      },
+      "source": "photo-friedensbrunnen-2012",
+      "look": {
+        "color": "#b3a27f",
+        "fill": "dark",
+        "alpha": 0.5,
+        "weight": 0.42
+      },
+      "history": {
+        "state": "surviving",
+        "band_m": 0.35
+      },
+      "at": [
+        2.3931,
+        0.765,
+        0.4338
+      ],
+      "rotate": [
+        0.0,
+        -22.5,
+        0.0
+      ],
+      "repeat": {
+        "count": 8,
+        "radial": {
+          "axis": "y",
+          "center": [
+            0,
+            0,
+            0
+          ],
+          "span": 360
+        }
+      }
+    },
+    {
+      "id": "basin-rosette-disc-2",
+      "label": "Carved rosette shadowed recess dish 2 (x8 = 24 total)",
+      "role": "identity",
+      "certainty": {
+        "size": "inferred",
+        "shape": "inferred"
+      },
+      "stage": 2,
+      "shape": {
+        "type": "extrude",
+        "profile": [
+          [
+            0.212,
+            0.0
+          ],
+          [
+            0.1959,
+            0.0811
+          ],
+          [
+            0.1499,
+            0.1499
+          ],
+          [
+            0.0811,
+            0.1959
+          ],
+          [
+            0.0,
+            0.212
+          ],
+          [
+            -0.0811,
+            0.1959
+          ],
+          [
+            -0.1499,
+            0.1499
+          ],
+          [
+            -0.1959,
+            0.0811
+          ],
+          [
+            -0.212,
+            0.0
+          ],
+          [
+            -0.1959,
+            -0.0811
+          ],
+          [
+            -0.1499,
+            -0.1499
+          ],
+          [
+            -0.0811,
+            -0.1959
+          ],
+          [
+            -0.0,
+            -0.212
+          ],
+          [
+            0.0811,
+            -0.1959
+          ],
+          [
+            0.1499,
+            -0.1499
+          ],
+          [
+            0.1959,
+            -0.0811
+          ]
+        ],
+        "height": 0.015,
+        "axis": "x"
+      },
+      "source": "photo-friedensbrunnen-2012",
+      "look": {
+        "color": "#7c7058",
+        "fill": "dark",
+        "alpha": 0.42,
+        "weight": 0.4
+      },
+      "history": {
+        "state": "surviving",
+        "band_m": 0.35
+      },
+      "at": [
+        2.1434,
+        0.765,
+        0.8878
+      ],
+      "rotate": [
+        0.0,
+        -22.5,
+        0.0
+      ],
+      "repeat": {
+        "count": 8,
+        "radial": {
+          "axis": "y",
+          "center": [
+            0,
+            0,
+            0
+          ],
+          "span": 360
+        }
+      },
+      "basis": [
+        "basin-rosette-count"
+      ]
+    },
+    {
+      "id": "basin-rosette-flower-2",
+      "label": "Carved broad 8-petalled sandstone rosette relief 2 (x8 = 24 total)",
+      "role": "identity",
+      "certainty": {
+        "size": "inferred",
+        "shape": "inferred"
+      },
+      "stage": 2,
+      "shape": {
+        "type": "extrude",
+        "profile": [
+          [
+            0.112,
+            0.0
+          ],
+          [
+            0.1664,
+            0.0331
+          ],
+          [
+            0.1718,
+            0.0712
+          ],
+          [
+            0.1411,
+            0.0943
+          ],
+          [
+            0.0792,
+            0.0792
+          ],
+          [
+            0.0943,
+            0.1411
+          ],
+          [
+            0.0712,
+            0.1718
+          ],
+          [
+            0.0331,
+            0.1664
+          ],
+          [
+            0.0,
+            0.112
+          ],
+          [
+            -0.0331,
+            0.1664
+          ],
+          [
+            -0.0712,
+            0.1718
+          ],
+          [
+            -0.0943,
+            0.1411
+          ],
+          [
+            -0.0792,
+            0.0792
+          ],
+          [
+            -0.1411,
+            0.0943
+          ],
+          [
+            -0.1718,
+            0.0712
+          ],
+          [
+            -0.1664,
+            0.0331
+          ],
+          [
+            -0.112,
+            0.0
+          ],
+          [
+            -0.1664,
+            -0.0331
+          ],
+          [
+            -0.1718,
+            -0.0712
+          ],
+          [
+            -0.1411,
+            -0.0943
+          ],
+          [
+            -0.0792,
+            -0.0792
+          ],
+          [
+            -0.0943,
+            -0.1411
+          ],
+          [
+            -0.0712,
+            -0.1718
+          ],
+          [
+            -0.0331,
+            -0.1664
+          ],
+          [
+            -0.0,
+            -0.112
+          ],
+          [
+            0.0331,
+            -0.1664
+          ],
+          [
+            0.0712,
+            -0.1718
+          ],
+          [
+            0.0943,
+            -0.1411
+          ],
+          [
+            0.0792,
+            -0.0792
+          ],
+          [
+            0.1411,
+            -0.0943
+          ],
+          [
+            0.1718,
+            -0.0712
+          ],
+          [
+            0.1664,
+            -0.0331
+          ]
+        ],
+        "height": 0.042,
+        "axis": "x"
+      },
+      "source": "photo-friedensbrunnen-2012",
+      "look": {
+        "color": "#cbb992",
+        "fill": "dark",
+        "alpha": 0.48,
+        "weight": 0.42
+      },
+      "history": {
+        "state": "surviving",
+        "band_m": 0.35
+      },
+      "at": [
+        2.1573,
+        0.765,
+        0.8936
+      ],
+      "rotate": [
+        0.0,
+        -22.5,
+        0.0
+      ],
+      "repeat": {
+        "count": 8,
+        "radial": {
+          "axis": "y",
+          "center": [
+            0,
+            0,
+            0
+          ],
+          "span": 360
+        }
+      },
+      "basis": [
+        "basin-rosette-count"
+      ]
+    },
+    {
+      "id": "basin-rosette-boss-2",
+      "label": "Carved rosette proud central button boss 2 (x8)",
+      "role": "identity",
+      "certainty": {
+        "size": "inferred",
+        "shape": "inferred"
+      },
+      "stage": 2,
+      "shape": {
+        "type": "extrude",
+        "profile": [
+          [
+            0.066,
+            0.0
+          ],
+          [
+            0.0572,
+            0.033
+          ],
+          [
+            0.033,
+            0.0572
+          ],
+          [
+            0.0,
+            0.066
+          ],
+          [
+            -0.033,
+            0.0572
+          ],
+          [
+            -0.0572,
+            0.033
+          ],
+          [
+            -0.066,
+            0.0
+          ],
+          [
+            -0.0572,
+            -0.033
+          ],
+          [
+            -0.033,
+            -0.0572
+          ],
+          [
+            -0.0,
+            -0.066
+          ],
+          [
+            0.033,
+            -0.0572
+          ],
+          [
+            0.0572,
+            -0.033
+          ]
+        ],
+        "height": 0.024,
+        "axis": "x"
+      },
+      "source": "photo-friedensbrunnen-2012",
+      "look": {
+        "color": "#b3a27f",
+        "fill": "dark",
+        "alpha": 0.5,
+        "weight": 0.42
+      },
+      "history": {
+        "state": "surviving",
+        "band_m": 0.35
+      },
+      "at": [
+        2.1961,
+        0.765,
+        0.9096
+      ],
+      "rotate": [
+        0.0,
+        -22.5,
+        0.0
+      ],
+      "repeat": {
+        "count": 8,
+        "radial": {
+          "axis": "y",
+          "center": [
+            0,
+            0,
+            0
+          ],
+          "span": 360
+        }
+      }
+    },
+    {
+      "id": "basin-rosette-disc-3",
+      "label": "Carved rosette shadowed recess dish 3 (x8 = 24 total)",
+      "role": "identity",
+      "certainty": {
+        "size": "inferred",
+        "shape": "inferred"
+      },
+      "stage": 2,
+      "shape": {
+        "type": "extrude",
+        "profile": [
+          [
+            0.212,
+            0.0
+          ],
+          [
+            0.1959,
+            0.0811
+          ],
+          [
+            0.1499,
+            0.1499
+          ],
+          [
+            0.0811,
+            0.1959
+          ],
+          [
+            0.0,
+            0.212
+          ],
+          [
+            -0.0811,
+            0.1959
+          ],
+          [
+            -0.1499,
+            0.1499
+          ],
+          [
+            -0.1959,
+            0.0811
+          ],
+          [
+            -0.212,
+            0.0
+          ],
+          [
+            -0.1959,
+            -0.0811
+          ],
+          [
+            -0.1499,
+            -0.1499
+          ],
+          [
+            -0.0811,
+            -0.1959
+          ],
+          [
+            -0.0,
+            -0.212
+          ],
+          [
+            0.0811,
+            -0.1959
+          ],
+          [
+            0.1499,
+            -0.1499
+          ],
+          [
+            0.1959,
+            -0.0811
+          ]
+        ],
+        "height": 0.015,
+        "axis": "x"
+      },
+      "source": "photo-friedensbrunnen-2012",
+      "look": {
+        "color": "#7c7058",
+        "fill": "dark",
+        "alpha": 0.42,
+        "weight": 0.4
+      },
+      "history": {
+        "state": "surviving",
+        "band_m": 0.35
+      },
+      "at": [
+        1.9463,
+        0.765,
+        1.3636
+      ],
+      "rotate": [
+        0.0,
+        -22.5,
+        0.0
+      ],
+      "repeat": {
+        "count": 8,
+        "radial": {
+          "axis": "y",
+          "center": [
+            0,
+            0,
+            0
+          ],
+          "span": 360
+        }
+      },
+      "basis": [
+        "basin-rosette-count"
+      ]
+    },
+    {
+      "id": "basin-rosette-flower-3",
+      "label": "Carved broad 8-petalled sandstone rosette relief 3 (x8 = 24 total)",
+      "role": "identity",
+      "certainty": {
+        "size": "inferred",
+        "shape": "inferred"
+      },
+      "stage": 2,
+      "shape": {
+        "type": "extrude",
+        "profile": [
+          [
+            0.112,
+            0.0
+          ],
+          [
+            0.1664,
+            0.0331
+          ],
+          [
+            0.1718,
+            0.0712
+          ],
+          [
+            0.1411,
+            0.0943
+          ],
+          [
+            0.0792,
+            0.0792
+          ],
+          [
+            0.0943,
+            0.1411
+          ],
+          [
+            0.0712,
+            0.1718
+          ],
+          [
+            0.0331,
+            0.1664
+          ],
+          [
+            0.0,
+            0.112
+          ],
+          [
+            -0.0331,
+            0.1664
+          ],
+          [
+            -0.0712,
+            0.1718
+          ],
+          [
+            -0.0943,
+            0.1411
+          ],
+          [
+            -0.0792,
+            0.0792
+          ],
+          [
+            -0.1411,
+            0.0943
+          ],
+          [
+            -0.1718,
+            0.0712
+          ],
+          [
+            -0.1664,
+            0.0331
+          ],
+          [
+            -0.112,
+            0.0
+          ],
+          [
+            -0.1664,
+            -0.0331
+          ],
+          [
+            -0.1718,
+            -0.0712
+          ],
+          [
+            -0.1411,
+            -0.0943
+          ],
+          [
+            -0.0792,
+            -0.0792
+          ],
+          [
+            -0.0943,
+            -0.1411
+          ],
+          [
+            -0.0712,
+            -0.1718
+          ],
+          [
+            -0.0331,
+            -0.1664
+          ],
+          [
+            -0.0,
+            -0.112
+          ],
+          [
+            0.0331,
+            -0.1664
+          ],
+          [
+            0.0712,
+            -0.1718
+          ],
+          [
+            0.0943,
+            -0.1411
+          ],
+          [
+            0.0792,
+            -0.0792
+          ],
+          [
+            0.1411,
+            -0.0943
+          ],
+          [
+            0.1718,
+            -0.0712
+          ],
+          [
+            0.1664,
+            -0.0331
+          ]
+        ],
+        "height": 0.042,
+        "axis": "x"
+      },
+      "source": "photo-friedensbrunnen-2012",
+      "look": {
+        "color": "#cbb992",
+        "fill": "dark",
+        "alpha": 0.48,
+        "weight": 0.42
+      },
+      "history": {
+        "state": "surviving",
+        "band_m": 0.35
+      },
+      "at": [
+        1.9602,
+        0.765,
+        1.3694
+      ],
+      "rotate": [
+        0.0,
+        -22.5,
+        0.0
+      ],
+      "repeat": {
+        "count": 8,
+        "radial": {
+          "axis": "y",
+          "center": [
+            0,
+            0,
+            0
+          ],
+          "span": 360
+        }
+      },
+      "basis": [
+        "basin-rosette-count"
+      ]
+    },
+    {
+      "id": "basin-rosette-boss-3",
+      "label": "Carved rosette proud central button boss 3 (x8)",
+      "role": "identity",
+      "certainty": {
+        "size": "inferred",
+        "shape": "inferred"
+      },
+      "stage": 2,
+      "shape": {
+        "type": "extrude",
+        "profile": [
+          [
+            0.066,
+            0.0
+          ],
+          [
+            0.0572,
+            0.033
+          ],
+          [
+            0.033,
+            0.0572
+          ],
+          [
+            0.0,
+            0.066
+          ],
+          [
+            -0.033,
+            0.0572
+          ],
+          [
+            -0.0572,
+            0.033
+          ],
+          [
+            -0.066,
+            0.0
+          ],
+          [
+            -0.0572,
+            -0.033
+          ],
+          [
+            -0.033,
+            -0.0572
+          ],
+          [
+            -0.0,
+            -0.066
+          ],
+          [
+            0.033,
+            -0.0572
+          ],
+          [
+            0.0572,
+            -0.033
+          ]
+        ],
+        "height": 0.024,
+        "axis": "x"
+      },
+      "source": "photo-friedensbrunnen-2012",
+      "look": {
+        "color": "#b3a27f",
+        "fill": "dark",
+        "alpha": 0.5,
+        "weight": 0.42
+      },
+      "history": {
+        "state": "surviving",
+        "band_m": 0.35
+      },
+      "at": [
+        1.999,
+        0.765,
+        1.3854
+      ],
+      "rotate": [
+        0.0,
+        -22.5,
+        0.0
+      ],
+      "repeat": {
+        "count": 8,
+        "radial": {
+          "axis": "y",
+          "center": [
+            0,
+            0,
+            0
+          ],
+          "span": 360
+        }
+      }
+    },
+    {
+      "id": "basin-coping",
+      "label": "Octagonal sandstone moulded coping cornice rim",
+      "role": "mass",
+      "certainty": {
+        "size": "inferred",
+        "shape": "inferred"
+      },
+      "stage": 3,
+      "shape": {
+        "type": "lathe",
+        "profile": [
+          [
+            2.2514,
+            1.084
+          ],
+          [
+            2.641,
+            1.084
+          ],
+          [
+            2.641,
+            1.12
+          ],
+          [
+            2.7601,
+            1.19
+          ],
+          [
+            2.7601,
+            1.26
+          ],
+          [
+            2.6952,
+            1.29
+          ],
+          [
+            2.2081,
+            1.29
+          ],
+          [
+            2.2081,
+            1.2
+          ],
+          [
+            2.2514,
+            1.16
+          ],
+          [
+            2.2514,
+            1.084
+          ]
+        ],
+        "segments": 8,
+        "meridians": 8
+      },
+      "source": "photo-friedensbrunnen-2012",
+      "look": {
+        "color": "#b3a27f",
+        "fill": "dark",
+        "alpha": 0.85,
+        "weight": 0.85
+      },
+      "history": {
+        "state": "surviving",
+        "band_m": 0.4
+      },
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "basis": [
+        "basin-flat-width-inferred",
+        "basin-wall-height-inferred"
+      ]
+    },
+    {
+      "id": "basin-coping-ressault",
+      "label": "Projecting rounded coping ressault cap over corner columns (x8)",
+      "role": "detail",
+      "certainty": {
+        "size": "inferred",
+        "shape": "inferred"
+      },
+      "stage": 3,
+      "shape": {
+        "type": "lathe",
+        "profile": [
+          [
+            0.001,
+            1.18
+          ],
+          [
+            0.245,
+            1.18
+          ],
+          [
+            0.255,
+            1.24
+          ],
+          [
+            0.245,
+            1.28
+          ],
+          [
+            0.21,
+            1.305
+          ],
+          [
+            0.001,
+            1.305
+          ]
+        ],
+        "segments": 14,
+        "meridians": 4
+      },
+      "source": "photo-friedensbrunnen-2012",
+      "look": {
+        "color": "#b3a27f",
+        "fill": "dark",
+        "alpha": 0.85,
+        "weight": 0.85
+      },
+      "history": {
+        "state": "surviving",
+        "band_m": 0.35
+      },
+      "at": [
+        2.6194,
+        0,
+        0
+      ],
+      "repeat": {
+        "count": 8,
+        "radial": {
+          "axis": "y",
+          "center": [
+            0,
+            0,
+            0
+          ],
+          "span": 360
+        }
+      }
+    },
+    {
+      "id": "water-plane",
+      "label": "Dark slate-olive water surface inside octagonal basin (x8 sectors)",
+      "role": "structure",
+      "certainty": {
+        "size": "inferred",
+        "shape": "inferred"
+      },
+      "stage": 3,
+      "shape": {
+        "type": "extrude",
+        "profile": [
+          [
+            0.525,
+            0.0
+          ],
+          [
+            2.246,
+            0.0
+          ],
+          [
+            1.5881,
+            1.5881
+          ],
+          [
+            0.3712,
+            0.3712
+          ]
+        ],
+        "height": 0.06,
+        "axis": "y"
+      },
+      "source": "photo-friedensbrunnen-2012",
+      "look": {
+        "color": "#263829",
+        "fill": "dark",
+        "alpha": 0.6,
+        "weight": 0.5
+      },
+      "history": {
+        "state": "surviving",
+        "band_m": 0.35
+      },
+      "at": [
+        0,
+        1.08,
+        0
+      ],
+      "repeat": {
+        "count": 8,
+        "radial": {
+          "axis": "y",
+          "center": [
+            0,
+            0,
+            0
+          ],
+          "span": 360
+        }
+      },
+      "note": "Dark standing water visible in friedensbrunnen-2012.jpg."
+    },
+    {
+      "id": "water-ripples",
+      "label": "Subtle concentric water surface ripples around central pier",
+      "role": "detail",
+      "certainty": {
+        "size": "inferred",
+        "shape": "inferred"
+      },
+      "stage": 3,
+      "shape": {
+        "type": "paths",
+        "paths": [
+          [
+            [
+              0.72,
+              1.146,
+              0.0
+            ],
+            [
+              0.7062,
+              1.146,
+              0.1405
+            ],
+            [
+              0.6652,
+              1.146,
+              0.2755
+            ],
+            [
+              0.5987,
+              1.146,
+              0.4
+            ],
+            [
+              0.5091,
+              1.146,
+              0.5091
+            ],
+            [
+              0.4,
+              1.146,
+              0.5987
+            ],
+            [
+              0.2755,
+              1.146,
+              0.6652
+            ],
+            [
+              0.1405,
+              1.146,
+              0.7062
+            ],
+            [
+              0.0,
+              1.146,
+              0.72
+            ],
+            [
+              -0.1405,
+              1.146,
+              0.7062
+            ],
+            [
+              -0.2755,
+              1.146,
+              0.6652
+            ],
+            [
+              -0.4,
+              1.146,
+              0.5987
+            ],
+            [
+              -0.5091,
+              1.146,
+              0.5091
+            ],
+            [
+              -0.5987,
+              1.146,
+              0.4
+            ],
+            [
+              -0.6652,
+              1.146,
+              0.2755
+            ],
+            [
+              -0.7062,
+              1.146,
+              0.1405
+            ],
+            [
+              -0.72,
+              1.146,
+              0.0
+            ],
+            [
+              -0.7062,
+              1.146,
+              -0.1405
+            ],
+            [
+              -0.6652,
+              1.146,
+              -0.2755
+            ],
+            [
+              -0.5987,
+              1.146,
+              -0.4
+            ],
+            [
+              -0.5091,
+              1.146,
+              -0.5091
+            ],
+            [
+              -0.4,
+              1.146,
+              -0.5987
+            ],
+            [
+              -0.2755,
+              1.146,
+              -0.6652
+            ],
+            [
+              -0.1405,
+              1.146,
+              -0.7062
+            ],
+            [
+              -0.0,
+              1.146,
+              -0.72
+            ],
+            [
+              0.1405,
+              1.146,
+              -0.7062
+            ],
+            [
+              0.2755,
+              1.146,
+              -0.6652
+            ],
+            [
+              0.4,
+              1.146,
+              -0.5987
+            ],
+            [
+              0.5091,
+              1.146,
+              -0.5091
+            ],
+            [
+              0.5987,
+              1.146,
+              -0.4
+            ],
+            [
+              0.6652,
+              1.146,
+              -0.2755
+            ],
+            [
+              0.7062,
+              1.146,
+              -0.1405
+            ],
+            [
+              0.72,
+              1.146,
+              -0.0
+            ]
+          ],
+          [
+            [
+              1.06,
+              1.146,
+              0.0
+            ],
+            [
+              1.0396,
+              1.146,
+              0.2068
+            ],
+            [
+              0.9793,
+              1.146,
+              0.4056
+            ],
+            [
+              0.8814,
+              1.146,
+              0.5889
+            ],
+            [
+              0.7495,
+              1.146,
+              0.7495
+            ],
+            [
+              0.5889,
+              1.146,
+              0.8814
+            ],
+            [
+              0.4056,
+              1.146,
+              0.9793
+            ],
+            [
+              0.2068,
+              1.146,
+              1.0396
+            ],
+            [
+              0.0,
+              1.146,
+              1.06
+            ],
+            [
+              -0.2068,
+              1.146,
+              1.0396
+            ],
+            [
+              -0.4056,
+              1.146,
+              0.9793
+            ],
+            [
+              -0.5889,
+              1.146,
+              0.8814
+            ],
+            [
+              -0.7495,
+              1.146,
+              0.7495
+            ],
+            [
+              -0.8814,
+              1.146,
+              0.5889
+            ],
+            [
+              -0.9793,
+              1.146,
+              0.4056
+            ],
+            [
+              -1.0396,
+              1.146,
+              0.2068
+            ],
+            [
+              -1.06,
+              1.146,
+              0.0
+            ],
+            [
+              -1.0396,
+              1.146,
+              -0.2068
+            ],
+            [
+              -0.9793,
+              1.146,
+              -0.4056
+            ],
+            [
+              -0.8814,
+              1.146,
+              -0.5889
+            ],
+            [
+              -0.7495,
+              1.146,
+              -0.7495
+            ],
+            [
+              -0.5889,
+              1.146,
+              -0.8814
+            ],
+            [
+              -0.4056,
+              1.146,
+              -0.9793
+            ],
+            [
+              -0.2068,
+              1.146,
+              -1.0396
+            ],
+            [
+              -0.0,
+              1.146,
+              -1.06
+            ],
+            [
+              0.2068,
+              1.146,
+              -1.0396
+            ],
+            [
+              0.4056,
+              1.146,
+              -0.9793
+            ],
+            [
+              0.5889,
+              1.146,
+              -0.8814
+            ],
+            [
+              0.7495,
+              1.146,
+              -0.7495
+            ],
+            [
+              0.8814,
+              1.146,
+              -0.5889
+            ],
+            [
+              0.9793,
+              1.146,
+              -0.4056
+            ],
+            [
+              1.0396,
+              1.146,
+              -0.2068
+            ],
+            [
+              1.06,
+              1.146,
+              -0.0
+            ]
+          ],
+          [
+            [
+              1.42,
+              1.146,
+              0.0
+            ],
+            [
+              1.3927,
+              1.146,
+              0.277
+            ],
+            [
+              1.3119,
+              1.146,
+              0.5434
+            ],
+            [
+              1.1807,
+              1.146,
+              0.7889
+            ],
+            [
+              1.0041,
+              1.146,
+              1.0041
+            ],
+            [
+              0.7889,
+              1.146,
+              1.1807
+            ],
+            [
+              0.5434,
+              1.146,
+              1.3119
+            ],
+            [
+              0.277,
+              1.146,
+              1.3927
+            ],
+            [
+              0.0,
+              1.146,
+              1.42
+            ],
+            [
+              -0.277,
+              1.146,
+              1.3927
+            ],
+            [
+              -0.5434,
+              1.146,
+              1.3119
+            ],
+            [
+              -0.7889,
+              1.146,
+              1.1807
+            ],
+            [
+              -1.0041,
+              1.146,
+              1.0041
+            ],
+            [
+              -1.1807,
+              1.146,
+              0.7889
+            ],
+            [
+              -1.3119,
+              1.146,
+              0.5434
+            ],
+            [
+              -1.3927,
+              1.146,
+              0.277
+            ],
+            [
+              -1.42,
+              1.146,
+              0.0
+            ],
+            [
+              -1.3927,
+              1.146,
+              -0.277
+            ],
+            [
+              -1.3119,
+              1.146,
+              -0.5434
+            ],
+            [
+              -1.1807,
+              1.146,
+              -0.7889
+            ],
+            [
+              -1.0041,
+              1.146,
+              -1.0041
+            ],
+            [
+              -0.7889,
+              1.146,
+              -1.1807
+            ],
+            [
+              -0.5434,
+              1.146,
+              -1.3119
+            ],
+            [
+              -0.277,
+              1.146,
+              -1.3927
+            ],
+            [
+              -0.0,
+              1.146,
+              -1.42
+            ],
+            [
+              0.277,
+              1.146,
+              -1.3927
+            ],
+            [
+              0.5434,
+              1.146,
+              -1.3119
+            ],
+            [
+              0.7889,
+              1.146,
+              -1.1807
+            ],
+            [
+              1.0041,
+              1.146,
+              -1.0041
+            ],
+            [
+              1.1807,
+              1.146,
+              -0.7889
+            ],
+            [
+              1.3119,
+              1.146,
+              -0.5434
+            ],
+            [
+              1.3927,
+              1.146,
+              -0.277
+            ],
+            [
+              1.42,
+              1.146,
+              -0.0
+            ]
+          ],
+          [
+            [
+              1.76,
+              1.146,
+              0.0
+            ],
+            [
+              1.7262,
+              1.146,
+              0.3434
+            ],
+            [
+              1.626,
+              1.146,
+              0.6735
+            ],
+            [
+              1.4634,
+              1.146,
+              0.9778
+            ],
+            [
+              1.2445,
+              1.146,
+              1.2445
+            ],
+            [
+              0.9778,
+              1.146,
+              1.4634
+            ],
+            [
+              0.6735,
+              1.146,
+              1.626
+            ],
+            [
+              0.3434,
+              1.146,
+              1.7262
+            ],
+            [
+              0.0,
+              1.146,
+              1.76
+            ],
+            [
+              -0.3434,
+              1.146,
+              1.7262
+            ],
+            [
+              -0.6735,
+              1.146,
+              1.626
+            ],
+            [
+              -0.9778,
+              1.146,
+              1.4634
+            ],
+            [
+              -1.2445,
+              1.146,
+              1.2445
+            ],
+            [
+              -1.4634,
+              1.146,
+              0.9778
+            ],
+            [
+              -1.626,
+              1.146,
+              0.6735
+            ],
+            [
+              -1.7262,
+              1.146,
+              0.3434
+            ],
+            [
+              -1.76,
+              1.146,
+              0.0
+            ],
+            [
+              -1.7262,
+              1.146,
+              -0.3434
+            ],
+            [
+              -1.626,
+              1.146,
+              -0.6735
+            ],
+            [
+              -1.4634,
+              1.146,
+              -0.9778
+            ],
+            [
+              -1.2445,
+              1.146,
+              -1.2445
+            ],
+            [
+              -0.9778,
+              1.146,
+              -1.4634
+            ],
+            [
+              -0.6735,
+              1.146,
+              -1.626
+            ],
+            [
+              -0.3434,
+              1.146,
+              -1.7262
+            ],
+            [
+              -0.0,
+              1.146,
+              -1.76
+            ],
+            [
+              0.3434,
+              1.146,
+              -1.7262
+            ],
+            [
+              0.6735,
+              1.146,
+              -1.626
+            ],
+            [
+              0.9778,
+              1.146,
+              -1.4634
+            ],
+            [
+              1.2445,
+              1.146,
+              -1.2445
+            ],
+            [
+              1.4634,
+              1.146,
+              -0.9778
+            ],
+            [
+              1.626,
+              1.146,
+              -0.6735
+            ],
+            [
+              1.7262,
+              1.146,
+              -0.3434
+            ],
+            [
+              1.76,
+              1.146,
+              -0.0
+            ]
+          ]
+        ],
+        "detail": true
+      },
+      "source": "photo-friedensbrunnen-2012",
+      "look": {
+        "color": "#3d5446",
+        "fill": "dark",
+        "alpha": 0.32,
+        "weight": 0.35
+      },
+      "history": {
+        "state": "surviving",
+        "band_m": 0.35
+      }
+    },
+    {
+      "id": "central-pier",
+      "label": "Central octagonal warm sandstone pier rising out of water",
+      "role": "structure",
+      "certainty": {
+        "size": "inferred",
+        "shape": "inferred"
+      },
+      "stage": 3,
+      "shape": {
+        "type": "lathe",
+        "profile": [
+          [
+            0.001,
+            0.4
+          ],
+          [
+            0.48,
+            0.4
+          ],
+          [
+            0.48,
+            1.46
+          ],
+          [
+            0.52,
+            1.5
+          ],
+          [
+            0.46,
+            1.536
+          ],
+          [
+            0.001,
+            1.536
+          ]
+        ],
+        "segments": 8,
+        "meridians": 8
+      },
+      "source": "photo-friedensbrunnen-2012",
+      "look": {
+        "color": "#9c8d6d",
+        "fill": "dark",
+        "alpha": 0.85,
+        "weight": 0.85
+      },
+      "history": {
+        "state": "surviving",
+        "band_m": 0.4
+      },
+      "at": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "pedestal-base",
+      "label": "Baroque pedestal pinched-waist moulded base collar",
+      "role": "mass",
+      "certainty": {
+        "size": "inferred",
+        "shape": "inferred"
+      },
+      "stage": 4,
+      "shape": {
+        "type": "lathe",
+        "profile": [
+          [
+            0.001,
+            1.54
+          ],
+          [
+            0.46,
+            1.54
+          ],
+          [
+            0.46,
+            1.6
+          ],
+          [
+            0.37,
+            1.65
+          ],
+          [
+            0.33,
+            1.72
+          ],
+          [
+            0.32,
+            1.752
+          ],
+          [
+            0.001,
+            1.752
+          ]
+        ],
+        "segments": 16,
+        "meridians": 8
+      },
+      "source": "photo-friedensbrunnen-2012",
+      "look": {
+        "color": "#4b4236",
+        "fill": "dark",
+        "alpha": 0.85,
+        "weight": 0.85
+      },
+      "history": {
+        "state": "surviving",
+        "band_m": 0.4
+      },
+      "at": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "pedestal-core",
+      "label": "Waisted Baroque chalice baluster pedestal body",
+      "role": "mass",
+      "certainty": {
+        "size": "inferred",
+        "shape": "inferred"
+      },
+      "stage": 4,
+      "shape": {
+        "type": "lathe",
+        "profile": [
+          [
+            0.001,
+            1.76
+          ],
+          [
+            0.34,
+            1.76
+          ],
+          [
+            0.33,
+            1.86
+          ],
+          [
+            0.44,
+            2.08
+          ],
+          [
+            0.56,
+            2.32
+          ],
+          [
+            0.54,
+            2.48
+          ],
+          [
+            0.45,
+            2.58
+          ],
+          [
+            0.5,
+            2.66
+          ],
+          [
+            0.001,
+            2.66
+          ]
+        ],
+        "segments": 16,
+        "meridians": 8
+      },
+      "source": "photo-friedensbrunnen-2012",
+      "look": {
+        "color": "#4b4236",
+        "fill": "dark",
+        "alpha": 0.85,
+        "weight": 0.85
+      },
+      "history": {
+        "state": "surviving",
+        "band_m": 0.45,
+        "sources": [
+          "commons-180879354"
+        ]
+      },
+      "at": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "pedestal-volute",
+      "label": "Broad flared S-scrolled Baroque volute console rib (x4 corners)",
+      "role": "identity",
+      "certainty": {
+        "size": "inferred",
+        "shape": "inferred"
+      },
+      "stage": 4,
+      "shape": {
+        "type": "extrude",
+        "profile": [
+          [
+            0.4,
+            1.76
+          ],
+          [
+            0.4874,
+            1.805
+          ],
+          [
+            0.5604,
+            1.85
+          ],
+          [
+            0.607,
+            1.895
+          ],
+          [
+            0.6196,
+            1.94
+          ],
+          [
+            0.58,
+            1.985
+          ],
+          [
+            0.5738,
+            2.03
+          ],
+          [
+            0.5699,
+            2.075
+          ],
+          [
+            0.5704,
+            2.12
+          ],
+          [
+            0.5768,
+            2.165
+          ],
+          [
+            0.5898,
+            2.21
+          ],
+          [
+            0.6091,
+            2.255
+          ],
+          [
+            0.6338,
+            2.3
+          ],
+          [
+            0.6622,
+            2.345
+          ],
+          [
+            0.7448,
+            2.39
+          ],
+          [
+            0.7599,
+            2.435
+          ],
+          [
+            0.7488,
+            2.48
+          ],
+          [
+            0.7126,
+            2.525
+          ],
+          [
+            0.6549,
+            2.57
+          ],
+          [
+            0.5816,
+            2.615
+          ],
+          [
+            0.5,
+            2.66
+          ],
+          [
+            0.36,
+            2.66
+          ],
+          [
+            0.3736,
+            2.615
+          ],
+          [
+            0.3869,
+            2.57
+          ],
+          [
+            0.3994,
+            2.525
+          ],
+          [
+            0.4108,
+            2.48
+          ],
+          [
+            0.4207,
+            2.435
+          ],
+          [
+            0.4289,
+            2.39
+          ],
+          [
+            0.4351,
+            2.345
+          ],
+          [
+            0.4391,
+            2.3
+          ],
+          [
+            0.4408,
+            2.255
+          ],
+          [
+            0.44,
+            2.21
+          ],
+          [
+            0.4368,
+            2.165
+          ],
+          [
+            0.4311,
+            2.12
+          ],
+          [
+            0.4231,
+            2.075
+          ],
+          [
+            0.4129,
+            2.03
+          ],
+          [
+            0.4007,
+            1.985
+          ],
+          [
+            0.3868,
+            1.94
+          ],
+          [
+            0.3714,
+            1.895
+          ],
+          [
+            0.3549,
+            1.85
+          ],
+          [
+            0.3376,
+            1.805
+          ],
+          [
+            0.32,
+            1.76
+          ]
+        ],
+        "height": 0.14,
+        "axis": "z"
+      },
+      "source": "photo-friedensbrunnen-2012",
+      "look": {
+        "color": "#4b4236",
+        "fill": "dark",
+        "alpha": 0.85,
+        "weight": 0.85
+      },
+      "history": {
+        "state": "surviving",
+        "band_m": 0.4
+      },
+      "at": [
+        0,
+        0,
+        -0.07
+      ],
+      "repeat": {
+        "count": 4,
+        "radial": {
+          "axis": "y",
+          "center": [
+            0,
+            0,
+            0
+          ],
+          "span": 360
+        }
+      }
+    },
+    {
+      "id": "pedestal-volute-scroll-top",
+      "label": "Upper volute spiral scroll cheek (x4)",
+      "role": "detail",
+      "certainty": {
+        "size": "inferred",
+        "shape": "inferred"
+      },
+      "stage": 4,
+      "shape": {
+        "type": "cylinder",
+        "radius": 0.092,
+        "height": 0.21,
+        "segments": 14,
+        "ribs": 4,
+        "caps": true
+      },
+      "source": "photo-friedensbrunnen-2012",
+      "look": {
+        "color": "#4b4236",
+        "fill": "dark",
+        "alpha": 0.85,
+        "weight": 0.85
+      },
+      "history": {
+        "state": "surviving",
+        "band_m": 0.35
+      },
+      "at": [
+        0.7,
+        2.55,
+        -0.105
+      ],
+      "rotate": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "repeat": {
+        "count": 4,
+        "radial": {
+          "axis": "y",
+          "center": [
+            0,
+            0,
+            0
+          ],
+          "span": 360
+        }
+      }
+    },
+    {
+      "id": "pedestal-cartouche-frame",
+      "label": "Scrolled Baroque cartouche medallion frame (x4 faces)",
+      "role": "identity",
+      "certainty": {
+        "size": "inferred",
+        "shape": "inferred"
+      },
+      "stage": 4,
+      "shape": {
+        "type": "sphere",
+        "radii": [
+          0.072,
+          0.26,
+          0.21
+        ],
+        "lat": 6,
+        "lon": 10,
+        "segments": 16
+      },
+      "source": "photo-friedensbrunnen-2012",
+      "look": {
+        "color": "#4b4236",
+        "fill": "dark",
+        "alpha": 0.85,
+        "weight": 0.85
+      },
+      "history": {
+        "state": "surviving",
+        "band_m": 0.4
+      },
+      "at": [
+        0.3606,
+        2.25,
+        0.3606
+      ],
+      "rotate": [
+        0.0,
+        -45.0,
+        0.0
+      ],
+      "repeat": {
+        "count": 4,
+        "radial": {
+          "axis": "y",
+          "center": [
+            0,
+            0,
+            0
+          ],
+          "span": 360
+        }
+      }
+    },
+    {
+      "id": "pedestal-cartouche-boss",
+      "label": "Cartouche central heraldic/inscription relief boss (x4)",
+      "role": "detail",
+      "certainty": {
+        "size": "inferred",
+        "shape": "inferred"
+      },
+      "stage": 4,
+      "shape": {
+        "type": "sphere",
+        "radii": [
+          0.052,
+          0.18,
+          0.145
+        ],
+        "lat": 5,
+        "lon": 8,
+        "segments": 14
+      },
+      "source": "photo-friedensbrunnen-2012",
+      "look": {
+        "color": "#5c523b",
+        "fill": "dark",
+        "alpha": 0.85,
+        "weight": 0.85
+      },
+      "history": {
+        "state": "surviving",
+        "band_m": 0.35
+      },
+      "at": [
+        0.3924,
+        2.25,
+        0.3924
+      ],
+      "rotate": [
+        0.0,
+        -45.0,
+        0.0
+      ],
+      "repeat": {
+        "count": 4,
+        "radial": {
+          "axis": "y",
+          "center": [
+            0,
+            0,
+            0
+          ],
+          "span": 360
+        }
+      }
+    },
+    {
+      "id": "pedestal-festoon",
+      "label": "Lush flared Baroque fruit-and-flower festoon garland (x4)",
+      "role": "detail",
+      "certainty": {
+        "size": "inferred",
+        "shape": "inferred"
+      },
+      "stage": 4,
+      "shape": {
+        "type": "tube",
+        "path": [
+          [
+            0.5382,
+            2.58,
+            0.1876
+          ],
+          [
+            0.5374,
+            2.4925,
+            0.2582
+          ],
+          [
+            0.5209,
+            2.43,
+            0.3269
+          ],
+          [
+            0.4897,
+            2.3925,
+            0.3903
+          ],
+          [
+            0.4455,
+            2.38,
+            0.4455
+          ],
+          [
+            0.3903,
+            2.3925,
+            0.4897
+          ],
+          [
+            0.3269,
+            2.43,
+            0.5209
+          ],
+          [
+            0.2582,
+            2.4925,
+            0.5374
+          ],
+          [
+            0.1876,
+            2.58,
+            0.5382
+          ]
+        ],
+        "radius": [
+          0.05,
+          0.072,
+          0.095,
+          0.112,
+          0.12,
+          0.112,
+          0.095,
+          0.072,
+          0.05
+        ],
+        "sides": 8,
+        "smooth": true,
+        "caps": true
+      },
+      "source": "photo-friedensbrunnen-2012",
+      "look": {
+        "color": "#4b4236",
+        "fill": "dark",
+        "alpha": 0.85,
+        "weight": 0.85
+      },
+      "history": {
+        "state": "surviving",
+        "band_m": 0.4
+      },
+      "repeat": {
+        "count": 4,
+        "radial": {
+          "axis": "y",
+          "center": [
+            0,
+            0,
+            0
+          ],
+          "span": 360
+        }
+      }
+    },
+    {
+      "id": "pedestal-spout-mask",
+      "label": "Bronze lion-mask spout rosette collar (x4)",
+      "role": "detail",
+      "certainty": {
+        "size": "inferred",
+        "shape": "inferred"
+      },
+      "stage": 4,
+      "shape": {
+        "type": "sphere",
+        "radii": [
+          0.074,
+          0.105,
+          0.105
+        ],
+        "lat": 5,
+        "lon": 8,
+        "segments": 12
+      },
+      "source": "photo-friedensbrunnen-2012",
+      "look": {
+        "color": "#5c523b",
+        "fill": "dark",
+        "alpha": 0.85,
+        "weight": 0.85
+      },
+      "history": {
+        "state": "surviving",
+        "band_m": 0.35
+      },
+      "at": [
+        0.3111,
+        1.86,
+        0.3111
+      ],
+      "rotate": [
+        0.0,
+        -45.0,
+        0.0
+      ],
+      "repeat": {
+        "count": 4,
+        "radial": {
+          "axis": "y",
+          "center": [
+            0,
+            0,
+            0
+          ],
+          "span": 360
+        }
+      }
+    },
+    {
+      "id": "pedestal-spout-pipe",
+      "label": "Bronze water spout nozzle (x4)",
+      "role": "detail",
+      "certainty": {
+        "size": "inferred",
+        "shape": "inferred"
+      },
+      "stage": 4,
+      "shape": {
+        "type": "tube",
+        "path": [
+          [
+            0.3394,
+            1.85,
+            0.3394
+          ],
+          [
+            0.4101,
+            1.83,
+            0.4101
+          ],
+          [
+            0.4667,
+            1.77,
+            0.4667
+          ]
+        ],
+        "radius": [
+          0.03,
+          0.024,
+          0.018
+        ],
+        "sides": 8,
+        "smooth": true,
+        "caps": true
+      },
+      "source": "photo-friedensbrunnen-2012",
+      "look": {
+        "color": "#5c523b",
+        "fill": "dark",
+        "alpha": 0.85,
+        "weight": 0.85
+      },
+      "history": {
+        "state": "surviving",
+        "band_m": 0.35
+      },
+      "repeat": {
+        "count": 4,
+        "radial": {
+          "axis": "y",
+          "center": [
+            0,
+            0,
+            0
+          ],
+          "span": 360
+        }
+      }
+    },
+    {
+      "id": "pedestal-spout-water",
+      "label": "Parabolic fountain water jets arcing from four bronze spouts",
+      "role": "detail",
+      "certainty": {
+        "size": "inferred",
+        "shape": "inferred"
+      },
+      "stage": 4,
+      "shape": {
+        "type": "tube",
+        "path": [
+          [
+            0.4667,
+            1.76,
+            0.4667
+          ],
+          [
+            0.5185,
+            1.7425,
+            0.5185
+          ],
+          [
+            0.5704,
+            1.69,
+            0.5704
+          ],
+          [
+            0.6223,
+            1.6025,
+            0.6223
+          ],
+          [
+            0.6741,
+            1.48,
+            0.6741
+          ],
+          [
+            0.726,
+            1.3225,
+            0.726
+          ],
+          [
+            0.7778,
+            1.13,
+            0.7778
+          ]
+        ],
+        "radius": [
+          0.014,
+          0.016,
+          0.017,
+          0.018,
+          0.018,
+          0.016,
+          0.014
+        ],
+        "sides": 6,
+        "smooth": true,
+        "caps": true
+      },
+      "source": "photo-friedensbrunnen-2012",
+      "look": {
+        "color": "#7fa3a5",
+        "fill": "dark",
+        "alpha": 0.68,
+        "weight": 0.55
+      },
+      "history": {
+        "state": "surviving",
+        "band_m": 0.35
+      },
+      "repeat": {
+        "count": 4,
+        "radial": {
+          "axis": "y",
+          "center": [
+            0,
+            0,
+            0
+          ],
+          "span": 360
+        }
+      }
+    },
+    {
+      "id": "pedestal-tray",
+      "label": "Flared thinner-rimmed Baroque ogee bowl tray cap",
+      "role": "mass",
+      "certainty": {
+        "size": "inferred",
+        "shape": "inferred"
+      },
+      "stage": 4,
+      "shape": {
+        "type": "lathe",
+        "profile": [
+          [
+            0.001,
+            2.66
+          ],
+          [
+            0.48,
+            2.66
+          ],
+          [
+            0.58,
+            2.71
+          ],
+          [
+            0.72,
+            2.77
+          ],
+          [
+            0.82,
+            2.83
+          ],
+          [
+            0.84,
+            2.87
+          ],
+          [
+            0.78,
+            2.91
+          ],
+          [
+            0.64,
+            2.91
+          ],
+          [
+            0.5,
+            2.89
+          ],
+          [
+            0.46,
+            2.92
+          ],
+          [
+            0.001,
+            2.92
+          ]
+        ],
+        "segments": 24,
+        "meridians": 12
+      },
+      "source": "photo-friedensbrunnen-2012",
+      "look": {
+        "color": "#4b4236",
+        "fill": "dark",
+        "alpha": 0.85,
+        "weight": 0.85
+      },
+      "history": {
+        "state": "surviving",
+        "band_m": 0.45,
+        "sources": [
+          "commons-180879354"
+        ]
+      },
+      "at": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "pedestal-tray-gadroons",
+      "label": "Radial gadrooned bowl ribs beneath tray overhang (x16)",
+      "role": "detail",
+      "certainty": {
+        "size": "inferred",
+        "shape": "inferred"
+      },
+      "stage": 4,
+      "shape": {
+        "type": "sphere",
+        "radii": [
+          0.16,
+          0.042,
+          0.042
+        ],
+        "lat": 4,
+        "lon": 6,
+        "segments": 8
+      },
+      "source": "photo-friedensbrunnen-2012",
+      "look": {
+        "color": "#5c523b",
+        "fill": "dark",
+        "alpha": 0.85,
+        "weight": 0.85
+      },
+      "history": {
+        "state": "surviving",
+        "band_m": 0.35
+      },
+      "at": [
+        0.63,
+        2.75,
+        0.0
+      ],
+      "rotate": [
+        0.0,
+        0.0,
+        24.0
+      ],
+      "repeat": {
+        "count": 16,
+        "radial": {
+          "axis": "y",
+          "center": [
+            0,
+            0,
+            0
+          ],
+          "span": 360
+        }
+      }
+    },
+    {
+      "id": "statue-plinth",
+      "label": "Sculpted irregular rocky outcrop under Victoria",
+      "role": "structure",
+      "certainty": {
+        "size": "inferred",
+        "shape": "inferred"
+      },
+      "stage": 5,
+      "shape": {
+        "type": "loft",
+        "sections": [
+          [
+            -0.36,
+            0.38,
+            2.92,
+            3.08,
+            0.3
+          ],
+          [
+            -0.12,
+            0.42,
+            2.92,
+            3.18,
+            0.34
+          ],
+          [
+            0.14,
+            0.38,
+            2.92,
+            3.2,
+            0.32
+          ],
+          [
+            0.32,
+            0.28,
+            2.92,
+            3.1,
+            0.22
+          ]
+        ],
+        "round": 0.65
+      },
+      "source": "photo-friedensbrunnen-2012",
+      "look": {
+        "color": "#5c523b",
+        "fill": "dark",
+        "alpha": 0.85,
+        "weight": 0.85
+      },
+      "history": {
+        "state": "surviving",
+        "band_m": 0.4
+      },
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "rotate": [
+        0,
+        90,
+        0
+      ]
+    },
+    {
+      "id": "statue-rock-step-left",
+      "label": "Raised rocky boulder outcrop supporting Victoria's left foot",
+      "role": "structure",
+      "certainty": {
+        "size": "inferred",
+        "shape": "inferred"
+      },
+      "stage": 5,
+      "shape": {
+        "type": "sphere",
+        "radii": [
+          0.17,
+          0.11,
+          0.14
+        ],
+        "lat": 4,
+        "lon": 6,
+        "segments": 10
+      },
+      "source": "photo-friedensbrunnen-2012",
+      "look": {
+        "color": "#5c523b",
+        "fill": "dark",
+        "alpha": 0.85,
+        "weight": 0.85
+      },
+      "history": {
+        "state": "surviving",
+        "band_m": 0.35
+      },
+      "at": [
+        0.17,
+        3.16,
+        -0.13
+      ]
+    },
+    {
+      "id": "statue-leg-right",
+      "label": "Victoria weight-bearing right leg and sandaled foot",
+      "role": "structure",
+      "certainty": {
+        "size": "inferred",
+        "shape": "inferred"
+      },
+      "stage": 5,
+      "shape": {
+        "type": "tube",
+        "path": [
+          [
+            -0.03,
+            3.9,
+            0.11
+          ],
+          [
+            -0.01,
+            3.55,
+            0.11
+          ],
+          [
+            0.0,
+            3.18,
+            0.11
+          ],
+          [
+            0.11,
+            3.13,
+            0.12
+          ]
+        ],
+        "radius": [
+          0.105,
+          0.08,
+          0.058,
+          0.05
+        ],
+        "sides": 10,
+        "smooth": true,
+        "caps": true,
+        "corners": [
+          2
+        ]
+      },
+      "source": "photo-friedensbrunnen-2012",
+      "look": {
+        "color": "#5c523b",
+        "fill": "dark",
+        "alpha": 0.92,
+        "weight": 0.95
+      },
+      "history": {
+        "state": "surviving",
+        "band_m": 0.4
+      },
+      "basis": [
+        "statue-height-inferred"
+      ]
+    },
+    {
+      "id": "statue-leg-left",
+      "label": "Victoria bent forward-stepping left knee (~32 deg), shin and raised foot",
+      "role": "structure",
+      "certainty": {
+        "size": "inferred",
+        "shape": "inferred"
+      },
+      "stage": 5,
+      "shape": {
+        "type": "tube",
+        "path": [
+          [
+            0.03,
+            3.9,
+            -0.11
+          ],
+          [
+            0.22,
+            3.6,
+            -0.13
+          ],
+          [
+            0.16,
+            3.31,
+            -0.13
+          ],
+          [
+            0.26,
+            3.25,
+            -0.13
+          ]
+        ],
+        "radius": [
+          0.1,
+          0.078,
+          0.056,
+          0.048
+        ],
+        "sides": 10,
+        "smooth": true,
+        "caps": true,
+        "corners": [
+          2
+        ]
+      },
+      "source": "photo-friedensbrunnen-2012",
+      "look": {
+        "color": "#5c523b",
+        "fill": "dark",
+        "alpha": 0.92,
+        "weight": 0.95
+      },
+      "history": {
+        "state": "surviving",
+        "band_m": 0.4
+      }
+    },
+    {
+      "id": "statue-robe-lower",
+      "label": "Victoria swept-back lower draped skirt folds",
+      "role": "mass",
+      "certainty": {
+        "size": "inferred",
+        "shape": "inferred"
+      },
+      "stage": 5,
+      "shape": {
+        "type": "loft",
+        "sections": [
+          [
+            -0.25,
+            0.26,
+            3.14,
+            3.88,
+            0.21
+          ],
+          [
+            -0.14,
+            0.27,
+            3.16,
+            3.88,
+            0.23
+          ],
+          [
+            -0.02,
+            0.19,
+            3.22,
+            3.86,
+            0.18
+          ]
+        ],
+        "round": 0.55
+      },
+      "source": "photo-friedensbrunnen-2012",
+      "look": {
+        "color": "#5c523b",
+        "fill": "dark",
+        "alpha": 0.92,
+        "weight": 0.95
+      },
+      "history": {
+        "state": "surviving",
+        "band_m": 0.4
+      },
+      "rotate": [
+        0,
+        90,
+        0
+      ],
+      "basis": [
+        "statue-height-inferred"
+      ]
+    },
+    {
+      "id": "statue-tunic-skirt",
+      "label": "Roman armour tunic skirt flared over hips",
+      "role": "mass",
+      "certainty": {
+        "size": "inferred",
+        "shape": "inferred"
+      },
+      "stage": 5,
+      "shape": {
+        "type": "cone",
+        "radius_bottom": 0.295,
+        "radius_top": 0.19,
+        "height": 0.36,
+        "segments": 18,
+        "ribs": 10,
+        "caps": true
+      },
+      "source": "photo-friedensbrunnen-2012",
+      "look": {
+        "color": "#5c523b",
+        "fill": "dark",
+        "alpha": 0.92,
+        "weight": 0.95
+      },
+      "history": {
+        "state": "surviving",
+        "band_m": 0.4
+      },
+      "at": [
+        0.0,
+        3.78,
+        0.0
+      ]
+    },
+    {
+      "id": "statue-pteruges-tabs",
+      "label": "Roman cuirass pteruges skirt lappet straps (x12)",
+      "role": "detail",
+      "certainty": {
+        "size": "inferred",
+        "shape": "inferred"
+      },
+      "stage": 5,
+      "shape": {
+        "type": "box",
+        "size": [
+          0.045,
+          0.2,
+          0.09
+        ],
+        "anchor": "base"
+      },
+      "source": "photo-friedensbrunnen-2012",
+      "look": {
+        "color": "#726546",
+        "fill": "dark",
+        "alpha": 0.92,
+        "weight": 0.9
+      },
+      "history": {
+        "state": "surviving",
+        "band_m": 0.35
+      },
+      "at": [
+        0.29,
+        3.79,
+        -0.045
+      ],
+      "rotate": [
+        0,
+        0,
+        14.0
+      ],
+      "repeat": {
+        "count": 12,
+        "radial": {
+          "axis": "y",
+          "center": [
+            0,
+            0,
+            0
+          ],
+          "span": 360
+        }
+      }
+    },
+    {
+      "id": "statue-torso",
+      "label": "Victoria contrapposto sculpted Roman cuirass torso",
+      "role": "mass",
+      "certainty": {
+        "size": "inferred",
+        "shape": "inferred"
+      },
+      "stage": 5,
+      "shape": {
+        "type": "loft",
+        "sections": [
+          [
+            -0.15,
+            0.21,
+            4.1,
+            4.62,
+            0.2
+          ],
+          [
+            -0.04,
+            0.26,
+            4.1,
+            4.64,
+            0.25
+          ],
+          [
+            0.07,
+            0.24,
+            4.1,
+            4.64,
+            0.24
+          ],
+          [
+            0.17,
+            0.16,
+            4.2,
+            4.56,
+            0.15
+          ]
+        ],
+        "round": 0.65
+      },
+      "source": "photo-friedensbrunnen-2012",
+      "look": {
+        "color": "#5c523b",
+        "fill": "dark",
+        "alpha": 0.92,
+        "weight": 0.95
+      },
+      "history": {
+        "state": "surviving",
+        "band_m": 0.4
+      },
+      "rotate": [
+        0,
+        90,
+        0
+      ],
+      "basis": [
+        "statue-height-inferred"
+      ]
+    },
+    {
+      "id": "statue-chest-sash",
+      "label": "Draped mantle fold crossing cuirass from left shoulder to right hip",
+      "role": "detail",
+      "certainty": {
+        "size": "inferred",
+        "shape": "inferred"
+      },
+      "stage": 5,
+      "shape": {
+        "type": "tube",
+        "path": [
+          [
+            -0.05,
+            4.6,
+            -0.21
+          ],
+          [
+            0.14,
+            4.46,
+            -0.08
+          ],
+          [
+            0.16,
+            4.29,
+            0.1
+          ],
+          [
+            0.08,
+            4.1,
+            0.24
+          ]
+        ],
+        "radius": [
+          0.058,
+          0.05,
+          0.054,
+          0.06
+        ],
+        "sides": 8,
+        "smooth": true,
+        "caps": true
+      },
+      "source": "photo-friedensbrunnen-2012",
+      "look": {
+        "color": "#726546",
+        "fill": "dark",
+        "alpha": 0.92,
+        "weight": 0.95
+      },
+      "history": {
+        "state": "surviving",
+        "band_m": 0.4
+      }
+    },
+    {
+      "id": "statue-cloak",
+      "label": "Flowing Baroque mantle draped closely down Victoria's back",
+      "role": "identity",
+      "certainty": {
+        "size": "inferred",
+        "shape": "inferred"
+      },
+      "stage": 5,
+      "shape": {
+        "type": "loft",
+        "sections": [
+          [
+            -0.28,
+            0.29,
+            3.26,
+            4.38,
+            0.19
+          ],
+          [
+            -0.2,
+            0.31,
+            3.28,
+            4.54,
+            0.24
+          ],
+          [
+            -0.12,
+            0.26,
+            3.46,
+            4.6,
+            0.24
+          ]
+        ],
+        "round": 0.55
+      },
+      "source": "commons-180879354",
+      "look": {
+        "color": "#5c523b",
+        "fill": "dark",
+        "alpha": 0.92,
+        "weight": 0.95
+      },
+      "history": {
+        "state": "surviving",
+        "band_m": 0.45,
+        "sources": [
+          "photo-friedensbrunnen-2012"
+        ]
+      },
+      "rotate": [
+        0,
+        90,
+        0
+      ]
+    },
+    {
+      "id": "statue-cloak-fold-5",
+      "label": "Sculpted vertical drapery fold along rear mantle",
+      "role": "detail",
+      "certainty": {
+        "size": "inferred",
+        "shape": "inferred"
+      },
+      "stage": 5,
+      "shape": {
+        "type": "tube",
+        "path": [
+          [
+            -0.14,
+            4.52,
+            0.2
+          ],
+          [
+            -0.23,
+            4.16,
+            0.22400000000000003
+          ],
+          [
+            -0.27,
+            3.72,
+            0.21600000000000003
+          ],
+          [
+            -0.25,
+            3.32,
+            0.19
+          ]
+        ],
+        "radius": [
+          0.052,
+          0.068,
+          0.072,
+          0.05
+        ],
+        "sides": 8,
+        "smooth": true,
+        "caps": true
+      },
+      "source": "photo-friedensbrunnen-2012",
+      "look": {
+        "color": "#5c523b",
+        "fill": "dark",
+        "alpha": 0.92,
+        "weight": 0.95
+      },
+      "history": {
+        "state": "surviving",
+        "band_m": 0.4
+      }
+    },
+    {
+      "id": "statue-cloak-fold-1",
+      "label": "Sculpted vertical drapery fold along rear mantle",
+      "role": "detail",
+      "certainty": {
+        "size": "inferred",
+        "shape": "inferred"
+      },
+      "stage": 5,
+      "shape": {
+        "type": "tube",
+        "path": [
+          [
+            -0.15,
+            4.52,
+            -0.18
+          ],
+          [
+            -0.24,
+            4.16,
+            -0.2016
+          ],
+          [
+            -0.28,
+            3.72,
+            -0.19440000000000002
+          ],
+          [
+            -0.26,
+            3.32,
+            -0.17099999999999999
+          ]
+        ],
+        "radius": [
+          0.052,
+          0.068,
+          0.072,
+          0.05
+        ],
+        "sides": 8,
+        "smooth": true,
+        "caps": true
+      },
+      "source": "photo-friedensbrunnen-2012",
+      "look": {
+        "color": "#5c523b",
+        "fill": "dark",
+        "alpha": 0.92,
+        "weight": 0.95
+      },
+      "history": {
+        "state": "surviving",
+        "band_m": 0.4
+      }
+    },
+    {
+      "id": "statue-cloak-fold-3",
+      "label": "Sculpted vertical drapery fold along rear mantle",
+      "role": "detail",
+      "certainty": {
+        "size": "inferred",
+        "shape": "inferred"
+      },
+      "stage": 5,
+      "shape": {
+        "type": "tube",
+        "path": [
+          [
+            -0.17,
+            4.52,
+            0.01
+          ],
+          [
+            -0.26,
+            4.16,
+            0.011200000000000002
+          ],
+          [
+            -0.3,
+            3.72,
+            0.0108
+          ],
+          [
+            -0.27999999999999997,
+            3.32,
+            0.0095
+          ]
+        ],
+        "radius": [
+          0.052,
+          0.068,
+          0.072,
+          0.05
+        ],
+        "sides": 8,
+        "smooth": true,
+        "caps": true
+      },
+      "source": "photo-friedensbrunnen-2012",
+      "look": {
+        "color": "#5c523b",
+        "fill": "dark",
+        "alpha": 0.92,
+        "weight": 0.95
+      },
+      "history": {
+        "state": "surviving",
+        "band_m": 0.4
+      }
+    },
+    {
+      "id": "statue-arm-right",
+      "label": "Victoria articulated right upper arm, forearm and hand grasping olive wreath",
+      "role": "structure",
+      "certainty": {
+        "size": "inferred",
+        "shape": "inferred"
+      },
+      "stage": 5,
+      "shape": {
+        "type": "tube",
+        "path": [
+          [
+            0.0,
+            4.56,
+            0.25
+          ],
+          [
+            0.04,
+            4.32,
+            0.29
+          ],
+          [
+            0.16,
+            4.14,
+            0.2
+          ],
+          [
+            0.22,
+            4.13,
+            0.09
+          ]
+        ],
+        "radius": [
+          0.064,
+          0.052,
+          0.045,
+          0.04
+        ],
+        "sides": 10,
+        "smooth": true,
+        "caps": true,
+        "corners": [
+          2
+        ]
+      },
+      "source": "photo-friedensbrunnen-2012",
+      "look": {
+        "color": "#5c523b",
+        "fill": "dark",
+        "alpha": 0.92,
+        "weight": 0.95
+      },
+      "history": {
+        "state": "surviving",
+        "band_m": 0.4
+      }
+    },
+    {
+      "id": "statue-wreath",
+      "label": "Sculpted olive/laurel peace wreath held at waist",
+      "role": "identity",
+      "certainty": {
+        "size": "inferred",
+        "shape": "inferred"
+      },
+      "stage": 5,
+      "shape": {
+        "type": "torus",
+        "major": 0.115,
+        "minor": 0.028,
+        "segments": 18,
+        "sides": 8,
+        "rings": 8
+      },
+      "source": "photo-friedensbrunnen-2012",
+      "look": {
+        "color": "#726546",
+        "fill": "dark",
+        "alpha": 0.95,
+        "weight": 1.0
+      },
+      "history": {
+        "state": "surviving",
+        "band_m": 0.35
+      },
+      "at": [
+        0.23,
+        4.13,
+        0.02
+      ],
+      "rotate": [
+        12.0,
+        0.0,
+        82.0
+      ]
+    },
+    {
+      "id": "statue-arm-left",
+      "label": "Victoria articulated left arm and raised hand gripping banner staff",
+      "role": "structure",
+      "certainty": {
+        "size": "inferred",
+        "shape": "inferred"
+      },
+      "stage": 5,
+      "shape": {
+        "type": "tube",
+        "path": [
+          [
+            0.0,
+            4.56,
+            -0.25
+          ],
+          [
+            0.03,
+            4.46,
+            -0.29
+          ],
+          [
+            0.06,
+            4.64,
+            -0.31
+          ],
+          [
+            0.07,
+            4.8,
+            -0.32
+          ]
+        ],
+        "radius": [
+          0.064,
+          0.052,
+          0.042,
+          0.032
+        ],
+        "sides": 10,
+        "smooth": true,
+        "caps": true,
+        "corners": [
+          1
+        ]
+      },
+      "source": "photo-friedensbrunnen-2012",
+      "look": {
+        "color": "#5c523b",
+        "fill": "dark",
+        "alpha": 0.92,
+        "weight": 0.95
+      },
+      "history": {
+        "state": "surviving",
+        "band_m": 0.4
+      }
+    },
+    {
+      "id": "statue-neck",
+      "label": "Victoria neck",
+      "role": "structure",
+      "certainty": {
+        "size": "inferred",
+        "shape": "inferred"
+      },
+      "stage": 5,
+      "shape": {
+        "type": "cylinder",
+        "radius": 0.068,
+        "height": 0.12,
+        "segments": 10,
+        "ribs": 4,
+        "caps": true
+      },
+      "source": "photo-friedensbrunnen-2012",
+      "look": {
+        "color": "#5c523b",
+        "fill": "dark",
+        "alpha": 0.92,
+        "weight": 0.95
+      },
+      "history": {
+        "state": "surviving",
+        "band_m": 0.35
+      },
+      "at": [
+        0.02,
+        4.6,
+        0.01
+      ]
+    },
+    {
+      "id": "statue-head",
+      "label": "Victoria sculpted head turned slightly toward East-Southeast",
+      "role": "identity",
+      "certainty": {
+        "size": "inferred",
+        "shape": "inferred"
+      },
+      "stage": 5,
+      "shape": {
+        "type": "sphere",
+        "radii": [
+          0.106,
+          0.126,
+          0.098
+        ],
+        "lat": 6,
+        "lon": 8,
+        "segments": 14
+      },
+      "source": "photo-friedensbrunnen-2012",
+      "look": {
+        "color": "#5c523b",
+        "fill": "dark",
+        "alpha": 0.95,
+        "weight": 1.0
+      },
+      "history": {
+        "state": "surviving",
+        "band_m": 0.35
+      },
+      "at": [
+        0.04,
+        4.8,
+        0.02
+      ],
+      "rotate": [
+        0.0,
+        -14.0,
+        -6.0
+      ]
+    },
+    {
+      "id": "statue-helmet",
+      "label": "Baroque Roman helmet bowl",
+      "role": "identity",
+      "certainty": {
+        "size": "inferred",
+        "shape": "inferred"
+      },
+      "stage": 5,
+      "shape": {
+        "type": "sphere",
+        "radii": [
+          0.126,
+          0.104,
+          0.13
+        ],
+        "lat": 5,
+        "lon": 8,
+        "segments": 14
+      },
+      "source": "photo-friedensbrunnen-2012",
+      "look": {
+        "color": "#5c523b",
+        "fill": "dark",
+        "alpha": 0.95,
+        "weight": 1.0
+      },
+      "history": {
+        "state": "surviving",
+        "band_m": 0.35
+      },
+      "at": [
+        0.03,
+        4.92,
+        0.02
+      ],
+      "rotate": [
+        0.0,
+        -14.0,
+        0.0
+      ]
+    },
+    {
+      "id": "statue-helmet-plume-center",
+      "label": "Compact curved central Baroque helmet feather crest",
+      "role": "identity",
+      "certainty": {
+        "size": "inferred",
+        "shape": "inferred"
+      },
+      "stage": 5,
+      "shape": {
+        "type": "tube",
+        "path": [
+          [
+            0.05,
+            5.0,
+            0.02
+          ],
+          [
+            -0.01,
+            5.06,
+            0.01
+          ],
+          [
+            -0.08,
+            5.03,
+            0.0
+          ],
+          [
+            -0.11,
+            4.94,
+            0.0
+          ]
+        ],
+        "radius": [
+          0.032,
+          0.044,
+          0.038,
+          0.024
+        ],
+        "sides": 8,
+        "smooth": true,
+        "caps": true,
+        "corners": [
+          1,
+          2
+        ]
+      },
+      "source": "photo-friedensbrunnen-2012",
+      "look": {
+        "color": "#726546",
+        "fill": "dark",
+        "alpha": 0.95,
+        "weight": 1.0
+      },
+      "history": {
+        "state": "surviving",
+        "band_m": 0.35
+      }
+    },
+    {
+      "id": "statue-helmet-plume-right",
+      "label": "Compact right-flanking curved helmet feather plume (+Z)",
+      "role": "identity",
+      "certainty": {
+        "size": "inferred",
+        "shape": "inferred"
+      },
+      "stage": 5,
+      "shape": {
+        "type": "tube",
+        "path": [
+          [
+            0.02,
+            4.97,
+            0.05
+          ],
+          [
+            0.0,
+            5.02,
+            0.1
+          ],
+          [
+            -0.03,
+            4.99,
+            0.12
+          ],
+          [
+            -0.04,
+            4.92,
+            0.11
+          ]
+        ],
+        "radius": [
+          0.028,
+          0.038,
+          0.034,
+          0.022
+        ],
+        "sides": 8,
+        "smooth": true,
+        "caps": true,
+        "corners": [
+          1,
+          2
+        ]
+      },
+      "source": "photo-friedensbrunnen-2012",
+      "look": {
+        "color": "#726546",
+        "fill": "dark",
+        "alpha": 0.95,
+        "weight": 1.0
+      },
+      "history": {
+        "state": "surviving",
+        "band_m": 0.35
+      }
+    },
+    {
+      "id": "statue-helmet-plume-left",
+      "label": "Compact left-flanking curved helmet feather plume (-Z)",
+      "role": "identity",
+      "certainty": {
+        "size": "inferred",
+        "shape": "inferred"
+      },
+      "stage": 5,
+      "shape": {
+        "type": "tube",
+        "path": [
+          [
+            0.02,
+            4.97,
+            -0.02
+          ],
+          [
+            0.0,
+            5.02,
+            -0.07
+          ],
+          [
+            -0.03,
+            4.99,
+            -0.09
+          ],
+          [
+            -0.04,
+            4.92,
+            -0.08
+          ]
+        ],
+        "radius": [
+          0.028,
+          0.038,
+          0.034,
+          0.022
+        ],
+        "sides": 8,
+        "smooth": true,
+        "caps": true,
+        "corners": [
+          1,
+          2
+        ]
+      },
+      "source": "photo-friedensbrunnen-2012",
+      "look": {
+        "color": "#726546",
+        "fill": "dark",
+        "alpha": 0.95,
+        "weight": 1.0
+      },
+      "history": {
+        "state": "surviving",
+        "band_m": 0.35
+      }
+    },
+    {
+      "id": "statue-spear-pole",
+      "label": "Tall upright bronze spear/banner standard staff seated on tray plinth",
+      "role": "identity",
+      "certainty": {
+        "size": "inferred",
+        "shape": "inferred"
+      },
+      "stage": 6,
+      "shape": {
+        "type": "cylinder",
+        "radius": 0.022,
+        "height": 2.36,
+        "segments": 10,
+        "ribs": 4,
+        "caps": true
+      },
+      "source": "photo-friedensbrunnen-2012",
+      "look": {
+        "color": "#726546",
+        "fill": "dark",
+        "alpha": 0.95,
+        "weight": 1.0
+      },
+      "history": {
+        "state": "surviving",
+        "band_m": 0.4
+      },
+      "at": [
+        0.07,
+        2.92,
+        -0.35
+      ],
+      "basis": [
+        "statue-height-inferred"
+      ]
+    },
+    {
+      "id": "statue-spear-tip",
+      "label": "Leaf-shaped bronze spear finial tip",
+      "role": "identity",
+      "certainty": {
+        "size": "inferred",
+        "shape": "inferred"
+      },
+      "stage": 6,
+      "shape": {
+        "type": "cone",
+        "radius_bottom": 0.046,
+        "radius_top": 0.004,
+        "height": 0.16,
+        "segments": 8,
+        "ribs": 4,
+        "caps": true
+      },
+      "source": "photo-friedensbrunnen-2012",
+      "look": {
+        "color": "#726546",
+        "fill": "dark",
+        "alpha": 0.95,
+        "weight": 1.0
+      },
+      "history": {
+        "state": "surviving",
+        "band_m": 0.4
+      },
+      "at": [
+        0.07,
+        5.28,
+        -0.35
+      ]
+    },
+    {
+      "id": "statue-banner",
+      "label": "Shortened gathered bronze banner hanging to hip height beside standard",
+      "role": "identity",
+      "certainty": {
+        "size": "inferred",
+        "shape": "inferred"
+      },
+      "stage": 6,
+      "shape": {
+        "type": "loft",
+        "sections": [
+          [
+            -0.35,
+            0.05,
+            3.96,
+            5.2,
+            0.024
+          ],
+          [
+            -0.3,
+            0.078,
+            3.92,
+            5.06,
+            0.042
+          ],
+          [
+            -0.25,
+            0.072,
+            4.0,
+            4.86,
+            0.038
+          ],
+          [
+            -0.2,
+            0.048,
+            4.14,
+            4.62,
+            0.025
+          ]
+        ],
+        "round": 0.45
+      },
+      "source": "photo-friedensbrunnen-2012",
+      "look": {
+        "color": "#5c523b",
+        "fill": "dark",
+        "alpha": 0.95,
+        "weight": 0.95
+      },
+      "history": {
+        "state": "surviving",
+        "band_m": 0.45,
+        "sources": [
+          "commons-180879354",
+          "commons-5474645"
+        ]
+      },
+      "at": [
+        0.05,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "id": "statue-banner-fold",
+      "label": "Undulating outer cloth fold rib on Victoria's banner",
+      "role": "detail",
+      "certainty": {
+        "size": "inferred",
+        "shape": "inferred"
+      },
+      "stage": 6,
+      "shape": {
+        "type": "tube",
+        "path": [
+          [
+            0.06,
+            5.14,
+            -0.33
+          ],
+          [
+            0.1,
+            4.84,
+            -0.27
+          ],
+          [
+            0.02,
+            4.5,
+            -0.23
+          ],
+          [
+            0.08,
+            4.18,
+            -0.26
+          ],
+          [
+            0.05,
+            3.94,
+            -0.31
+          ]
+        ],
+        "radius": [
+          0.024,
+          0.038,
+          0.044,
+          0.036,
+          0.02
+        ],
+        "sides": 8,
+        "smooth": true,
+        "caps": true
+      },
+      "source": "photo-friedensbrunnen-2012",
+      "look": {
+        "color": "#726546",
+        "fill": "dark",
+        "alpha": 0.95,
+        "weight": 0.95
+      },
+      "history": {
+        "state": "surviving",
+        "band_m": 0.4
+      }
+    }
+  ],
+  "presentation": {
+    "framing": {
+      "yaw": 68,
+      "pitch": 7,
+      "fit": 0.9
+    },
+    "views": [
+      {
+        "id": "front-photo",
+        "label": "East Front (2012 Photo Match)",
+        "yaw": 88,
+        "pitch": 4,
+        "distance": 0.9
+      },
+      {
+        "id": "pedestal-statue",
+        "label": "Pedestal & Victoria",
+        "yaw": 84,
+        "pitch": 5,
+        "distance": 3.4,
+        "target": "pedestal-tray"
+      },
+      {
+        "id": "basin-rosettes",
+        "label": "Basin Rosette Panel",
+        "yaw": 67.5,
+        "pitch": 8,
+        "distance": 1.75,
+        "target": "basin-rosette-disc-2"
+      },
+      {
+        "id": "west-juedenhof",
+        "label": "West Rear (2024 Juedenhof View)",
+        "yaw": -68,
+        "pitch": 7,
+        "distance": 0.92
+      },
+      {
+        "id": "north-1930",
+        "label": "North-West Oblique (1930 View)",
+        "yaw": -45,
+        "pitch": 7,
+        "distance": 0.92
+      }
+    ],
+    "atmosphere": {
+      "haze": 0.5,
+      "scanlines": true,
+      "vignette": true,
+      "grid": true,
+      "projector": false,
+      "motes": 0.25
+    },
+    "occlusion": "xray",
+    "certainty_style": "subtle",
+    "background": "deep"
+  },
+  "animation": {
+    "assembly": {
+      "style": "build",
+      "seconds": 6.0,
+      "order": "build",
+      "interference": false
+    },
+    "idle": {
+      "life": "calm",
+      "events": [
+        "shimmer",
+        "sweep"
+      ],
+      "cadence": [
+        8.0,
+        14.0
+      ],
+      "strength": 0.35
+    }
+  },
+  "authoring": {
+    "tier": "masterpiece",
+    "research": "done",
+    "sources": [
+      "photo-friedensbrunnen-2012",
+      "commons-180879354",
+      "commons-5474645",
+      "commons-7938484"
+    ],
+    "outcome": "good",
+    "approach": {
+      "mode": "measured",
+      "place": "Juedenhof, Dresden",
+      "date": "1930-1933 / 2026"
+    },
+    "identity": [
+      {
+        "feature": "Octagonal sandstone basin with 8 Tuscan corner columns and 24 eight-petalled rosettes",
+        "parts": [
+          "sub-footing",
+          "basin-wall",
+          "basin-coping",
+          "basin-coping-ressault",
+          "basin-corner-col-shaft",
+          "basin-rosette-flower-1",
+          "basin-rosette-flower-2",
+          "basin-rosette-flower-3"
+        ],
+        "source": "photo-friedensbrunnen-2012"
+      },
+      {
+        "feature": "Central Baroque volute pedestal with cartouches, festoons, bronze spouts and tray cap",
+        "parts": [
+          "central-pier",
+          "pedestal-core",
+          "pedestal-volute",
+          "pedestal-cartouche-frame",
+          "pedestal-festoon",
+          "pedestal-spout-pipe",
+          "pedestal-tray"
+        ],
+        "source": "photo-friedensbrunnen-2012"
+      },
+      {
+        "feature": "Crowning bronze Victoria/Peace statue with Roman cuirass, three-plumed helmet, olive wreath, cloak and upright banner standard",
+        "parts": [
+          "statue-torso",
+          "statue-tunic-skirt",
+          "statue-leg-right",
+          "statue-leg-left",
+          "statue-cloak",
+          "statue-wreath",
+          "statue-spear-pole",
+          "statue-banner",
+          "statue-helmet",
+          "statue-helmet-plume-center"
+        ],
+        "source": "photo-friedensbrunnen-2012"
+      }
+    ],
+    "critic": {
+      "scene_sha256": "22061d071c20d71c65b0cd41f3f5ae63d0f9feb177878845e7cad950876fdab5",
+      "verdict": "good",
+      "scores": {
+        "silhouette": 2,
+        "proportions": 2,
+        "identity": 2,
+        "depth": 2,
+        "composition": 2,
+        "assembly": 3,
+        "motion": 2,
+        "density": 2,
+        "honesty": 2
+      },
+      "round": 6,
+      "defects": 9
+    },
+    "rounds": [
+      {
+        "round": 1,
+        "result": "baseline",
+        "minutes": 0.5,
+        "changes": [],
+        "summary": "Crowning Victoria/Peace figure reads as a rigid geometric peg-mannequin rather than a Baroque bronze sculpture: no articulated arms or hands"
+      },
+      {
+        "round": 2,
+        "result": "kept",
+        "minutes": 3.0,
+        "changes": [
+          "D1",
+          "D2",
+          "D3",
+          "D5"
+        ],
+        "summary": "Victoria/Peace figure is narrow and stiffly columnar, missing the broad Baroque contrapposto torso/hip volume, sculpted cuirass and skirt pt"
+      },
+      {
+        "round": 3,
+        "result": "kept",
+        "minutes": 3.8,
+        "changes": [
+          "D11",
+          "D12",
+          "D13",
+          "D2"
+        ],
+        "summary": "In still-front-photo and solid, the Victoria statue reads as a stiff geometric figurine rather than the Baroque contrapposto sculpture in fr"
+      },
+      {
+        "round": 4,
+        "result": "kept",
+        "minutes": 4.2,
+        "changes": [
+          "D18",
+          "D23",
+          "D24",
+          "D25"
+        ],
+        "summary": "Compared to friedensbrunnen-2012.jpg, the central pedestal has a wide grey octagonal base collar rising above the water and a straight-sided"
+      },
+      {
+        "round": 5,
+        "result": "kept",
+        "minutes": 2.9,
+        "changes": [
+          "D19",
+          "D20",
+          "D7",
+          "D9"
+        ],
+        "summary": "In still-front-photo.png, view-pedestal-statue.png, and solid.png, Victoria stands stiffly upright with a cylindrical torso, smooth conical "
+      },
+      {
+        "round": 6,
+        "result": "kept",
+        "minutes": 2.8,
+        "changes": [
+          "D12",
+          "D18",
+          "D27",
+          "D7"
+        ],
+        "summary": "In friedensbrunnen-2012.jpg and 06-juedenhof-2024.jpg, each of the 8 basin faces is divided by two vertical sandstone stiles into three sepa"
+      }
+    ]
+  }
+}

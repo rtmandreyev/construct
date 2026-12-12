@@ -1,0 +1,5755 @@
+{
+  "format": "construct-scene",
+  "version": 2,
+  "id": "lutherdenkmal",
+  "title": "Martin-Luther-Denkmal (1885, A. von Donndorf after E. Rietschel), Neumarkt, Dresden",
+  "subject": {
+    "category": "architecture",
+    "accuracy": "approximate",
+    "synthetic": false,
+    "summary": "1885 bronze statue of Martin Luther by Adolf von Donndorf (after Ernst Rietschel) on Neumarkt before the Frauenkirche, Dresden: two-step square granite platform seated to -0.35 m DGM1 terrain, molded granite socle with bronze laurel wreath and ribbons, tapered dark granite die with front MARTIN LUTHER inscription, overhanging cornice, square bronze plinth, and standing robed Reformer holding a closed folio Bible with right foot stepping forward."
+  },
+  "units": "m",
+  "seed": 1885,
+  "history": {
+    "periods": [
+      {
+        "id": "then",
+        "label": "Lutherdenkmal (c. 1930-1933)",
+        "date": "c. 1930-1933",
+        "kind": "then"
+      },
+      {
+        "id": "now",
+        "label": "Lutherdenkmal (2026; 2015 photo basis)",
+        "date": "2026",
+        "kind": "now"
+      }
+    ],
+    "built": "1885 (Donndorf after Rietschel); survived 1945",
+    "default": "then",
+    "claim": {
+      "then": "Partly reconstructed",
+      "now": "Partly reconstructed"
+    },
+    "note": "Monument survived 1945 intact (04-sw-square-c1898.jpg, 01-west-square-1930.jpg, lutherdenkmal-1986.jpg, 09-luther-2015.jpg, 08-sw-square-2015.jpg). All architectural and sculptural tiers are surviving; THEN uses weathered stone lettering as seen in 1986 while NOW carries restored gilt MARTIN LUTHER lettering seen in 2015."
+  },
+  "authoring": {
+    "tier": "masterpiece",
+    "research": "done",
+    "sources": [
+      "photo-luther-2015",
+      "photo-luther-1986",
+      "commons-76920422",
+      "commons-68088281",
+      "commons-5474645",
+      "geosn-dgm1"
+    ],
+    "identity": [
+      {
+        "feature": "Two-step square granite platform seated to -0.35 m DGM1 terrain",
+        "parts": [
+          "platform-step-1",
+          "platform-step-1-bevel",
+          "platform-step-2",
+          "platform-step-2-bevel"
+        ]
+      },
+      {
+        "feature": "Molded granite pedestal base and socle with bronze laurel wreath",
+        "parts": [
+          "pedestal-socle-lower",
+          "pedestal-socle-chamfer",
+          "pedestal-plinth-tier",
+          "pedestal-base-torus-low",
+          "pedestal-base-torus-mid",
+          "pedestal-base-torus-top",
+          "pedestal-base-cavetto",
+          "pedestal-wreath-ring"
+        ]
+      },
+      {
+        "feature": "Tapered dark granite die with overhanging cornice and MARTIN LUTHER inscription",
+        "parts": [
+          "pedestal-die",
+          "pedestal-cornice-flare",
+          "pedestal-cornice-corona"
+        ]
+      },
+      {
+        "feature": "Standing Martin Luther bronze statue with closed Bible and forward right boot",
+        "parts": [
+          "statue-gown-torso-core",
+          "statue-boot-right",
+          "statue-bible-pages",
+          "statue-head-cranium",
+          "statue-head-jaw"
+        ]
+      }
+    ],
+    "critic": {
+      "scene_sha256": "85decd2e7a46d0a74871c18040bb45a53ad2c28c12d8f584091404f330cbcf3f",
+      "verdict": "good",
+      "scores": {
+        "silhouette": 2,
+        "proportions": 2,
+        "identity": 2,
+        "depth": 2,
+        "composition": 2,
+        "assembly": 3,
+        "motion": 3,
+        "density": 2,
+        "honesty": 3
+      },
+      "round": 6,
+      "defects": 7
+    },
+    "rounds": [
+      {
+        "round": 1,
+        "result": "baseline",
+        "minutes": 0.6,
+        "changes": [],
+        "summary": "In still-front.png, view-pedestal-detail.png, and view-now.png, two MARTIN LUTHER texts (a smaller dense label and a larger wireframe label "
+      },
+      {
+        "round": 2,
+        "result": "reverted",
+        "minutes": 12.1,
+        "changes": [
+          "D1",
+          "D2",
+          "D3",
+          "D4"
+        ],
+        "summary": "In 09-luther-2015.jpg and lutherdenkmal-1986.jpg, the closed Bible tilts downward toward the viewer's right and Luther's sculpted right fist"
+      },
+      {
+        "round": 3,
+        "result": "kept",
+        "minutes": 11.4,
+        "changes": [
+          "D1",
+          "D2",
+          "D3",
+          "D5"
+        ],
+        "summary": "In still-front.png, view-statue-detail.png, and solid.png, the head is a smooth narrow oval without sculpted brow, nose, mouth, or wavy hair"
+      },
+      {
+        "round": 4,
+        "result": "reverted",
+        "minutes": 13.5,
+        "changes": [
+          "D11",
+          "D14",
+          "D3",
+          "D6"
+        ],
+        "summary": "In still-side.png, solid.png, and still-front.png, the statue has a thin exposed cylindrical stalk neck, narrow sloped shoulders, and a righ"
+      },
+      {
+        "round": 5,
+        "result": "kept",
+        "minutes": 5.5,
+        "changes": [
+          "D13",
+          "D14",
+          "D5",
+          "D6"
+        ],
+        "summary": "In still-front.png, solid.png, and view-statue-detail.png, the lower robe forms a narrow, near-vertical cylinder (~85-90% of plinth width at"
+      },
+      {
+        "round": 6,
+        "result": "kept",
+        "minutes": 2.4,
+        "changes": [
+          "D11",
+          "D15",
+          "D16",
+          "D3"
+        ],
+        "summary": "In still-front.png, view-statue-detail.png, and solid.png, two narrow diagonal tube-like bands cross the chest and lower gown like straps/st"
+      }
+    ],
+    "outcome": "good"
+  },
+  "sources": [
+    {
+      "id": "photo-luther-2015",
+      "kind": "reference_image",
+      "title": "Dresden Frauenkirche & Martin Luther monument close-up (dossier/photos/09-luther-2015.jpg, 2015-08-19)",
+      "rights": "permitted",
+      "licence": "CC BY 2.0",
+      "date": "2015-08-19",
+      "ref": "https://commons.wikimedia.org/wiki/File:Dresden_-_Frauenkirche_(2).jpg"
+    },
+    {
+      "id": "photo-luther-1986",
+      "kind": "reference_image",
+      "title": "19860625250NR Dresden Neumarkt Frauenkirche Luther (dossier/photos/buildings/lutherdenkmal-1986.jpg, 1986-06-25)",
+      "rights": "permitted",
+      "licence": "CC BY-SA 4.0",
+      "date": "1986-06-25",
+      "ref": "https://commons.wikimedia.org/wiki/File%3A19860625250NR_Dresden_Neumarkt_Frauenkirche_Luther.jpg"
+    },
+    {
+      "id": "commons-76920422",
+      "kind": "reference_image",
+      "title": "Dresden - Frauenkirche (5) SW Neumarkt square view (dossier/photos/08-sw-square-2015.jpg, 2015-08-21)",
+      "rights": "permitted",
+      "licence": "CC BY 2.0",
+      "date": "2015-08-21",
+      "ref": "https://commons.wikimedia.org/wiki/File:Dresden_-_Frauenkirche_(5).jpg"
+    },
+    {
+      "id": "commons-68088281",
+      "kind": "reference_image",
+      "title": "Dresden Frauenkirche mit Neumarkt c. 1898 photochrom (dossier/photos/04-sw-square-c1898.jpg)",
+      "rights": "public_domain",
+      "licence": "Public domain",
+      "date": "circa 1898",
+      "ref": "https://commons.wikimedia.org/wiki/File:Dresden._Frauenkirche_mit_Neumarkt_LOC_ppmsca.52545.jpg"
+    },
+    {
+      "id": "commons-5474645",
+      "kind": "reference_image",
+      "title": "Bundesarchiv B 145 Bild-P019711, Dresden Neumarkt mit Frauenkirche 1930 (dossier/photos/01-west-square-1930.jpg)",
+      "rights": "permitted",
+      "licence": "CC BY-SA 3.0 de",
+      "date": "1930",
+      "ref": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_B_145_Bild-P019711,_Dresden,_Neumarkt_mit_Frauenkirche.jpg"
+    },
+    {
+      "id": "geosn-dgm1",
+      "kind": "report",
+      "title": "GeoSN Digital Terrain Model DGM1 around Neumarkt (-29.5, 20.5) bare-earth elevation -0.378 m local",
+      "rights": "permitted",
+      "licence": "dl-de/by-2-0",
+      "date": "2024",
+      "credit": "Quelle: GeoSN, dl-de/by-2-0"
+    }
+  ],
+  "facts": [
+    {
+      "key": "monument.total_height",
+      "value": 6.36,
+      "unit": "m",
+      "tolerance": 0.35,
+      "certainty": "inferred",
+      "source": "photo-luther-1986",
+      "note": "Photo-scaled height above nominal plaza threshold y=0.00 m (~3.46 m stepped platform & granite/bronze pedestal + ~2.90 m bronze statue)."
+    },
+    {
+      "key": "platform.width",
+      "value": 5.2,
+      "unit": "m",
+      "tolerance": 0.3,
+      "certainty": "inferred",
+      "source": "photo-luther-1986",
+      "note": "Lower square stepped granite platform width (two stepped granite tiers 5.20 m and 4.38 m; lower step reaches y=-0.35 m for DGM1 seating)."
+    },
+    {
+      "key": "platform.ground_seat",
+      "value": 0.35,
+      "unit": "m",
+      "tolerance": 0.12,
+      "certainty": "inferred",
+      "source": "geosn-dgm1",
+      "note": "Engineered lower platform footing depth (-0.35..0.00 m local Y) chosen from GeoSN DGM1 plaza slope (-0.498 to -0.280 m around world [-29.5, -0.378, 20.5])."
+    },
+    {
+      "key": "pedestal.height",
+      "value": 2.87,
+      "unit": "m",
+      "tolerance": 0.25,
+      "certainty": "inferred",
+      "source": "photo-luther-1986",
+      "note": "Granite pedestal base socle, molded plinth, tapered dark granite die, and overhanging cornice cap above Step 2 (y=0.45..3.32 m)."
+    },
+    {
+      "key": "wreath.diameter",
+      "value": 0.52,
+      "unit": "m",
+      "tolerance": 0.1,
+      "certainty": "inferred",
+      "source": "photo-luther-1986",
+      "note": "Bronze laurel wreath with bow and ribbon extensions resting on the front lower socle ledge (y=0.74..1.28 m)."
+    },
+    {
+      "key": "statue.height",
+      "value": 2.9,
+      "unit": "m",
+      "tolerance": 0.25,
+      "certainty": "inferred",
+      "source": "photo-luther-2015",
+      "note": "Standing heroic bronze statue of Martin Luther above bronze plinth plate (y=3.46..6.36 m)."
+    }
+  ],
+  "assets": [],
+  "parts": [
+    {
+      "id": "platform-step-1",
+      "label": "Lower granite platform core (reaches -0.35 m DGM1 seating)",
+      "role": "structure",
+      "certainty": "inferred",
+      "stage": 0,
+      "source": "photo-luther-1986",
+      "basis": [
+        "platform.width",
+        "platform.ground_seat"
+      ],
+      "history": {
+        "state": "surviving",
+        "band_m": 0.3
+      },
+      "shape": {
+        "type": "box",
+        "size": [
+          5.18,
+          0.58,
+          5.18
+        ],
+        "anchor": "base"
+      },
+      "at": [
+        0,
+        -0.35,
+        0
+      ],
+      "rotate": [
+        0,
+        0,
+        0
+      ],
+      "scale": 1,
+      "floating": false,
+      "look": {
+        "color": "#3c3d3f",
+        "fill": "dark",
+        "weight": 0.48,
+        "alpha": 0.55
+      }
+    },
+    {
+      "id": "platform-step-1-bevel",
+      "label": "Lower granite platform chamfered nosing",
+      "role": "structure",
+      "certainty": "inferred",
+      "stage": 0,
+      "source": "photo-luther-1986",
+      "basis": [
+        "platform.width"
+      ],
+      "history": {
+        "state": "surviving",
+        "band_m": 0.28
+      },
+      "shape": {
+        "type": "loft",
+        "sections": [
+          [
+            -2.59,
+            2.59,
+            0.23,
+            0.232,
+            2.59
+          ],
+          [
+            -2.53,
+            2.59,
+            0.23,
+            0.25,
+            2.53
+          ],
+          [
+            2.53,
+            2.59,
+            0.23,
+            0.25,
+            2.53
+          ],
+          [
+            2.59,
+            2.59,
+            0.23,
+            0.232,
+            2.59
+          ]
+        ],
+        "round": 0
+      },
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "rotate": [
+        0,
+        0,
+        0
+      ],
+      "scale": 1,
+      "floating": false,
+      "look": {
+        "color": "#787671",
+        "fill": "dark",
+        "weight": 0.48,
+        "alpha": 0.55
+      }
+    },
+    {
+      "id": "platform-step-1-top-row-0",
+      "label": "Lower platform dressed granite top ashlar slab course",
+      "role": "structure",
+      "certainty": "inferred",
+      "stage": 0,
+      "source": "photo-luther-1986",
+      "basis": [
+        "platform.width"
+      ],
+      "history": {
+        "state": "surviving",
+        "band_m": 0.28
+      },
+      "shape": {
+        "type": "box",
+        "size": [
+          1.246,
+          0.014,
+          1.246
+        ],
+        "anchor": "base"
+      },
+      "at": [
+        -1.89,
+        0.25,
+        -1.89
+      ],
+      "rotate": [
+        0,
+        0,
+        0
+      ],
+      "scale": 1,
+      "floating": false,
+      "look": {
+        "color": "#8a8883",
+        "fill": "dark",
+        "weight": 0.48,
+        "alpha": 0.55
+      },
+      "repeat": {
+        "count": 4,
+        "step": {
+          "at": [
+            1.26,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": "platform-step-1-top-row-1",
+      "label": "Lower platform dressed granite top ashlar slab course",
+      "role": "structure",
+      "certainty": "inferred",
+      "stage": 0,
+      "source": "photo-luther-1986",
+      "basis": [
+        "platform.width"
+      ],
+      "history": {
+        "state": "surviving",
+        "band_m": 0.28
+      },
+      "shape": {
+        "type": "box",
+        "size": [
+          1.246,
+          0.014,
+          1.246
+        ],
+        "anchor": "base"
+      },
+      "at": [
+        -1.89,
+        0.25,
+        -0.63
+      ],
+      "rotate": [
+        0,
+        0,
+        0
+      ],
+      "scale": 1,
+      "floating": false,
+      "look": {
+        "color": "#8a8883",
+        "fill": "dark",
+        "weight": 0.48,
+        "alpha": 0.55
+      },
+      "repeat": {
+        "count": 4,
+        "step": {
+          "at": [
+            1.26,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": "platform-step-1-top-row-2",
+      "label": "Lower platform dressed granite top ashlar slab course",
+      "role": "structure",
+      "certainty": "inferred",
+      "stage": 0,
+      "source": "photo-luther-1986",
+      "basis": [
+        "platform.width"
+      ],
+      "history": {
+        "state": "surviving",
+        "band_m": 0.28
+      },
+      "shape": {
+        "type": "box",
+        "size": [
+          1.246,
+          0.014,
+          1.246
+        ],
+        "anchor": "base"
+      },
+      "at": [
+        -1.89,
+        0.25,
+        0.63
+      ],
+      "rotate": [
+        0,
+        0,
+        0
+      ],
+      "scale": 1,
+      "floating": false,
+      "look": {
+        "color": "#8a8883",
+        "fill": "dark",
+        "weight": 0.48,
+        "alpha": 0.55
+      },
+      "repeat": {
+        "count": 4,
+        "step": {
+          "at": [
+            1.26,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": "platform-step-1-top-row-3",
+      "label": "Lower platform dressed granite top ashlar slab course",
+      "role": "structure",
+      "certainty": "inferred",
+      "stage": 0,
+      "source": "photo-luther-1986",
+      "basis": [
+        "platform.width"
+      ],
+      "history": {
+        "state": "surviving",
+        "band_m": 0.28
+      },
+      "shape": {
+        "type": "box",
+        "size": [
+          1.246,
+          0.014,
+          1.246
+        ],
+        "anchor": "base"
+      },
+      "at": [
+        -1.89,
+        0.25,
+        1.89
+      ],
+      "rotate": [
+        0,
+        0,
+        0
+      ],
+      "scale": 1,
+      "floating": false,
+      "look": {
+        "color": "#8a8883",
+        "fill": "dark",
+        "weight": 0.48,
+        "alpha": 0.55
+      },
+      "repeat": {
+        "count": 4,
+        "step": {
+          "at": [
+            1.26,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": "platform-step-1-riser-0",
+      "label": "Lower platform dressed granite riser stone block",
+      "role": "detail",
+      "certainty": "inferred",
+      "stage": 0,
+      "source": "photo-luther-1986",
+      "basis": [
+        "platform.width"
+      ],
+      "history": {
+        "state": "surviving",
+        "band_m": 0.28
+      },
+      "shape": {
+        "type": "box",
+        "size": [
+          1.28,
+          0.23,
+          0.012
+        ],
+        "anchor": "base"
+      },
+      "at": [
+        -1.9425,
+        0.0,
+        2.596
+      ],
+      "rotate": [
+        0,
+        0,
+        0
+      ],
+      "scale": 1,
+      "floating": false,
+      "look": {
+        "color": "#787671",
+        "fill": "dark",
+        "weight": 0.55,
+        "alpha": 0.65
+      },
+      "repeat": {
+        "count": 4,
+        "step": {
+          "at": [
+            1.295,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": "platform-step-1-riser-1",
+      "label": "Lower platform dressed granite riser stone block",
+      "role": "detail",
+      "certainty": "inferred",
+      "stage": 0,
+      "source": "photo-luther-1986",
+      "basis": [
+        "platform.width"
+      ],
+      "history": {
+        "state": "surviving",
+        "band_m": 0.28
+      },
+      "shape": {
+        "type": "box",
+        "size": [
+          1.28,
+          0.23,
+          0.012
+        ],
+        "anchor": "base"
+      },
+      "at": [
+        -1.9425,
+        0.0,
+        -2.596
+      ],
+      "rotate": [
+        0,
+        0,
+        0
+      ],
+      "scale": 1,
+      "floating": false,
+      "look": {
+        "color": "#787671",
+        "fill": "dark",
+        "weight": 0.55,
+        "alpha": 0.65
+      },
+      "repeat": {
+        "count": 4,
+        "step": {
+          "at": [
+            1.295,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": "platform-step-1-riser-2",
+      "label": "Lower platform dressed granite riser stone block",
+      "role": "detail",
+      "certainty": "inferred",
+      "stage": 0,
+      "source": "photo-luther-1986",
+      "basis": [
+        "platform.width"
+      ],
+      "history": {
+        "state": "surviving",
+        "band_m": 0.28
+      },
+      "shape": {
+        "type": "box",
+        "size": [
+          1.28,
+          0.23,
+          0.012
+        ],
+        "anchor": "base"
+      },
+      "at": [
+        2.596,
+        0.0,
+        -1.9425
+      ],
+      "rotate": [
+        0,
+        90,
+        0
+      ],
+      "scale": 1,
+      "floating": false,
+      "look": {
+        "color": "#787671",
+        "fill": "dark",
+        "weight": 0.55,
+        "alpha": 0.65
+      },
+      "repeat": {
+        "count": 4,
+        "step": {
+          "at": [
+            0,
+            0,
+            1.295
+          ]
+        }
+      }
+    },
+    {
+      "id": "platform-step-1-riser-3",
+      "label": "Lower platform dressed granite riser stone block",
+      "role": "detail",
+      "certainty": "inferred",
+      "stage": 0,
+      "source": "photo-luther-1986",
+      "basis": [
+        "platform.width"
+      ],
+      "history": {
+        "state": "surviving",
+        "band_m": 0.28
+      },
+      "shape": {
+        "type": "box",
+        "size": [
+          1.28,
+          0.23,
+          0.012
+        ],
+        "anchor": "base"
+      },
+      "at": [
+        -2.596,
+        0.0,
+        -1.9425
+      ],
+      "rotate": [
+        0,
+        90,
+        0
+      ],
+      "scale": 1,
+      "floating": false,
+      "look": {
+        "color": "#787671",
+        "fill": "dark",
+        "weight": 0.55,
+        "alpha": 0.65
+      },
+      "repeat": {
+        "count": 4,
+        "step": {
+          "at": [
+            0,
+            0,
+            1.295
+          ]
+        }
+      }
+    },
+    {
+      "id": "platform-step-2",
+      "label": "Upper granite platform core",
+      "role": "structure",
+      "certainty": "inferred",
+      "stage": 0,
+      "source": "photo-luther-1986",
+      "basis": [
+        "platform.width"
+      ],
+      "history": {
+        "state": "surviving",
+        "band_m": 0.28
+      },
+      "shape": {
+        "type": "box",
+        "size": [
+          4.34,
+          0.176,
+          4.34
+        ],
+        "anchor": "base"
+      },
+      "at": [
+        0,
+        0.264,
+        0
+      ],
+      "rotate": [
+        0,
+        0,
+        0
+      ],
+      "scale": 1,
+      "floating": false,
+      "look": {
+        "color": "#3c3d3f",
+        "fill": "dark",
+        "weight": 0.48,
+        "alpha": 0.55
+      }
+    },
+    {
+      "id": "platform-step-2-bevel",
+      "label": "Upper granite platform chamfered nosing",
+      "role": "structure",
+      "certainty": "inferred",
+      "stage": 0,
+      "source": "photo-luther-1986",
+      "basis": [
+        "platform.width"
+      ],
+      "history": {
+        "state": "surviving",
+        "band_m": 0.28
+      },
+      "shape": {
+        "type": "loft",
+        "sections": [
+          [
+            -2.17,
+            2.17,
+            0.44,
+            0.442,
+            2.17
+          ],
+          [
+            -2.11,
+            2.17,
+            0.44,
+            0.46,
+            2.11
+          ],
+          [
+            2.11,
+            2.17,
+            0.44,
+            0.46,
+            2.11
+          ],
+          [
+            2.17,
+            2.17,
+            0.44,
+            0.442,
+            2.17
+          ]
+        ],
+        "round": 0
+      },
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "rotate": [
+        0,
+        0,
+        0
+      ],
+      "scale": 1,
+      "floating": false,
+      "look": {
+        "color": "#787671",
+        "fill": "dark",
+        "weight": 0.48,
+        "alpha": 0.55
+      }
+    },
+    {
+      "id": "platform-step-2-top-row-0",
+      "label": "Upper platform dressed granite top ashlar slab course",
+      "role": "structure",
+      "certainty": "inferred",
+      "stage": 0,
+      "source": "photo-luther-1986",
+      "basis": [
+        "platform.width"
+      ],
+      "history": {
+        "state": "surviving",
+        "band_m": 0.28
+      },
+      "shape": {
+        "type": "box",
+        "size": [
+          1.036,
+          0.014,
+          1.036
+        ],
+        "anchor": "base"
+      },
+      "at": [
+        -1.575,
+        0.46,
+        -1.575
+      ],
+      "rotate": [
+        0,
+        0,
+        0
+      ],
+      "scale": 1,
+      "floating": false,
+      "look": {
+        "color": "#8a8883",
+        "fill": "dark",
+        "weight": 0.48,
+        "alpha": 0.55
+      },
+      "repeat": {
+        "count": 4,
+        "step": {
+          "at": [
+            1.05,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": "platform-step-2-top-row-1",
+      "label": "Upper platform dressed granite top ashlar slab course",
+      "role": "structure",
+      "certainty": "inferred",
+      "stage": 0,
+      "source": "photo-luther-1986",
+      "basis": [
+        "platform.width"
+      ],
+      "history": {
+        "state": "surviving",
+        "band_m": 0.28
+      },
+      "shape": {
+        "type": "box",
+        "size": [
+          1.036,
+          0.014,
+          1.036
+        ],
+        "anchor": "base"
+      },
+      "at": [
+        -1.575,
+        0.46,
+        -0.525
+      ],
+      "rotate": [
+        0,
+        0,
+        0
+      ],
+      "scale": 1,
+      "floating": false,
+      "look": {
+        "color": "#8a8883",
+        "fill": "dark",
+        "weight": 0.48,
+        "alpha": 0.55
+      },
+      "repeat": {
+        "count": 4,
+        "step": {
+          "at": [
+            1.05,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": "platform-step-2-top-row-2",
+      "label": "Upper platform dressed granite top ashlar slab course",
+      "role": "structure",
+      "certainty": "inferred",
+      "stage": 0,
+      "source": "photo-luther-1986",
+      "basis": [
+        "platform.width"
+      ],
+      "history": {
+        "state": "surviving",
+        "band_m": 0.28
+      },
+      "shape": {
+        "type": "box",
+        "size": [
+          1.036,
+          0.014,
+          1.036
+        ],
+        "anchor": "base"
+      },
+      "at": [
+        -1.575,
+        0.46,
+        0.525
+      ],
+      "rotate": [
+        0,
+        0,
+        0
+      ],
+      "scale": 1,
+      "floating": false,
+      "look": {
+        "color": "#8a8883",
+        "fill": "dark",
+        "weight": 0.48,
+        "alpha": 0.55
+      },
+      "repeat": {
+        "count": 4,
+        "step": {
+          "at": [
+            1.05,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": "platform-step-2-top-row-3",
+      "label": "Upper platform dressed granite top ashlar slab course",
+      "role": "structure",
+      "certainty": "inferred",
+      "stage": 0,
+      "source": "photo-luther-1986",
+      "basis": [
+        "platform.width"
+      ],
+      "history": {
+        "state": "surviving",
+        "band_m": 0.28
+      },
+      "shape": {
+        "type": "box",
+        "size": [
+          1.036,
+          0.014,
+          1.036
+        ],
+        "anchor": "base"
+      },
+      "at": [
+        -1.575,
+        0.46,
+        1.575
+      ],
+      "rotate": [
+        0,
+        0,
+        0
+      ],
+      "scale": 1,
+      "floating": false,
+      "look": {
+        "color": "#8a8883",
+        "fill": "dark",
+        "weight": 0.48,
+        "alpha": 0.55
+      },
+      "repeat": {
+        "count": 4,
+        "step": {
+          "at": [
+            1.05,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": "platform-step-2-riser-0",
+      "label": "Upper platform dressed granite riser stone block",
+      "role": "detail",
+      "certainty": "inferred",
+      "stage": 0,
+      "source": "photo-luther-1986",
+      "basis": [
+        "platform.width"
+      ],
+      "history": {
+        "state": "surviving",
+        "band_m": 0.28
+      },
+      "shape": {
+        "type": "box",
+        "size": [
+          1.072,
+          0.176,
+          0.016
+        ],
+        "anchor": "base"
+      },
+      "at": [
+        -1.6275,
+        0.264,
+        2.18
+      ],
+      "rotate": [
+        0,
+        0,
+        0
+      ],
+      "scale": 1,
+      "floating": false,
+      "look": {
+        "color": "#787671",
+        "fill": "dark",
+        "weight": 0.55,
+        "alpha": 0.65
+      },
+      "repeat": {
+        "count": 4,
+        "step": {
+          "at": [
+            1.085,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": "platform-step-2-riser-1",
+      "label": "Upper platform dressed granite riser stone block",
+      "role": "detail",
+      "certainty": "inferred",
+      "stage": 0,
+      "source": "photo-luther-1986",
+      "basis": [
+        "platform.width"
+      ],
+      "history": {
+        "state": "surviving",
+        "band_m": 0.28
+      },
+      "shape": {
+        "type": "box",
+        "size": [
+          1.072,
+          0.176,
+          0.016
+        ],
+        "anchor": "base"
+      },
+      "at": [
+        -1.6275,
+        0.264,
+        -2.18
+      ],
+      "rotate": [
+        0,
+        0,
+        0
+      ],
+      "scale": 1,
+      "floating": false,
+      "look": {
+        "color": "#787671",
+        "fill": "dark",
+        "weight": 0.55,
+        "alpha": 0.65
+      },
+      "repeat": {
+        "count": 4,
+        "step": {
+          "at": [
+            1.085,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "id": "platform-step-2-riser-2",
+      "label": "Upper platform dressed granite riser stone block",
+      "role": "detail",
+      "certainty": "inferred",
+      "stage": 0,
+      "source": "photo-luther-1986",
+      "basis": [
+        "platform.width"
+      ],
+      "history": {
+        "state": "surviving",
+        "band_m": 0.28
+      },
+      "shape": {
+        "type": "box",
+        "size": [
+          1.072,
+          0.176,
+          0.016
+        ],
+        "anchor": "base"
+      },
+      "at": [
+        2.18,
+        0.264,
+        -1.6275
+      ],
+      "rotate": [
+        0,
+        90,
+        0
+      ],
+      "scale": 1,
+      "floating": false,
+      "look": {
+        "color": "#787671",
+        "fill": "dark",
+        "weight": 0.55,
+        "alpha": 0.65
+      },
+      "repeat": {
+        "count": 4,
+        "step": {
+          "at": [
+            0,
+            0,
+            1.085
+          ]
+        }
+      }
+    },
+    {
+      "id": "platform-step-2-riser-3",
+      "label": "Upper platform dressed granite riser stone block",
+      "role": "detail",
+      "certainty": "inferred",
+      "stage": 0,
+      "source": "photo-luther-1986",
+      "basis": [
+        "platform.width"
+      ],
+      "history": {
+        "state": "surviving",
+        "band_m": 0.28
+      },
+      "shape": {
+        "type": "box",
+        "size": [
+          1.072,
+          0.176,
+          0.016
+        ],
+        "anchor": "base"
+      },
+      "at": [
+        -2.18,
+        0.264,
+        -1.6275
+      ],
+      "rotate": [
+        0,
+        90,
+        0
+      ],
+      "scale": 1,
+      "floating": false,
+      "look": {
+        "color": "#787671",
+        "fill": "dark",
+        "weight": 0.55,
+        "alpha": 0.65
+      },
+      "repeat": {
+        "count": 4,
+        "step": {
+          "at": [
+            0,
+            0,
+            1.085
+          ]
+        }
+      }
+    },
+    {
+      "id": "pedestal-socle-lower",
+      "label": "Lower granite pedestal socle block",
+      "role": "structure",
+      "certainty": "inferred",
+      "stage": 1,
+      "source": "photo-luther-1986",
+      "basis": [
+        "pedestal.height"
+      ],
+      "history": {
+        "state": "surviving",
+        "band_m": 0.25
+      },
+      "shape": {
+        "type": "box",
+        "size": [
+          2.44,
+          0.246,
+          2.44
+        ],
+        "anchor": "base"
+      },
+      "at": [
+        0,
+        0.474,
+        0
+      ],
+      "rotate": [
+        0,
+        0,
+        0
+      ],
+      "scale": 1,
+      "floating": false,
+      "look": {
+        "color": "#7d7b76",
+        "fill": "dark",
+        "weight": 0.48,
+        "alpha": 0.55
+      }
+    },
+    {
+      "id": "pedestal-socle-chamfer",
+      "label": "Lower granite socle curved bevel ledge",
+      "role": "structure",
+      "certainty": "inferred",
+      "stage": 1,
+      "source": "photo-luther-1986",
+      "basis": [
+        "pedestal.height"
+      ],
+      "history": {
+        "state": "surviving",
+        "band_m": 0.25
+      },
+      "shape": {
+        "type": "loft",
+        "sections": [
+          [
+            -1.22,
+            1.22,
+            0.72,
+            0.722,
+            1.22
+          ],
+          [
+            -1.11,
+            1.22,
+            0.72,
+            0.8,
+            1.11
+          ],
+          [
+            1.11,
+            1.22,
+            0.72,
+            0.8,
+            1.11
+          ],
+          [
+            1.22,
+            1.22,
+            0.72,
+            0.722,
+            1.22
+          ]
+        ],
+        "round": 0
+      },
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "rotate": [
+        0,
+        0,
+        0
+      ],
+      "scale": 1,
+      "floating": false,
+      "look": {
+        "color": "#7d7b76",
+        "fill": "dark",
+        "weight": 0.48,
+        "alpha": 0.55
+      }
+    },
+    {
+      "id": "pedestal-plinth-tier",
+      "label": "Second granite plinth tier",
+      "role": "structure",
+      "certainty": "inferred",
+      "stage": 1,
+      "source": "photo-luther-1986",
+      "basis": [
+        "pedestal.height"
+      ],
+      "history": {
+        "state": "surviving",
+        "band_m": 0.25
+      },
+      "shape": {
+        "type": "box",
+        "size": [
+          2.22,
+          0.19,
+          2.22
+        ],
+        "anchor": "base"
+      },
+      "at": [
+        0,
+        0.8,
+        0
+      ],
+      "rotate": [
+        0,
+        0,
+        0
+      ],
+      "scale": 1,
+      "floating": false,
+      "look": {
+        "color": "#7d7b76",
+        "fill": "dark",
+        "weight": 0.48,
+        "alpha": 0.55
+      }
+    },
+    {
+      "id": "pedestal-base-torus-low",
+      "label": "Pedestal lower convex bullnose torus swell",
+      "role": "structure",
+      "certainty": "inferred",
+      "stage": 1,
+      "source": "photo-luther-1986",
+      "basis": [
+        "pedestal.height"
+      ],
+      "history": {
+        "state": "surviving",
+        "band_m": 0.25
+      },
+      "shape": {
+        "type": "loft",
+        "sections": [
+          [
+            -1.14,
+            1.14,
+            1.038,
+            1.04,
+            1.14
+          ],
+          [
+            -1.11,
+            1.11,
+            0.99,
+            1.04,
+            1.14
+          ],
+          [
+            1.11,
+            1.11,
+            0.99,
+            1.04,
+            1.14
+          ],
+          [
+            1.14,
+            1.14,
+            1.038,
+            1.04,
+            1.14
+          ]
+        ],
+        "round": 0
+      },
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "rotate": [
+        0,
+        0,
+        0
+      ],
+      "scale": 1,
+      "floating": false,
+      "look": {
+        "color": "#7d7b76",
+        "fill": "dark",
+        "weight": 0.48,
+        "alpha": 0.55
+      }
+    },
+    {
+      "id": "pedestal-base-torus-mid",
+      "label": "Pedestal mid convex torus curve",
+      "role": "structure",
+      "certainty": "inferred",
+      "stage": 1,
+      "source": "photo-luther-1986",
+      "basis": [
+        "pedestal.height"
+      ],
+      "history": {
+        "state": "surviving",
+        "band_m": 0.25
+      },
+      "shape": {
+        "type": "loft",
+        "sections": [
+          [
+            -1.14,
+            1.14,
+            1.04,
+            1.042,
+            1.14
+          ],
+          [
+            -1.12,
+            1.14,
+            1.04,
+            1.08,
+            1.12
+          ],
+          [
+            1.12,
+            1.14,
+            1.04,
+            1.08,
+            1.12
+          ],
+          [
+            1.14,
+            1.14,
+            1.04,
+            1.042,
+            1.14
+          ]
+        ],
+        "round": 0
+      },
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "rotate": [
+        0,
+        0,
+        0
+      ],
+      "scale": 1,
+      "floating": false,
+      "look": {
+        "color": "#7d7b76",
+        "fill": "dark",
+        "weight": 0.48,
+        "alpha": 0.55
+      }
+    },
+    {
+      "id": "pedestal-base-torus-top",
+      "label": "Pedestal upper bullnose torus curve",
+      "role": "structure",
+      "certainty": "inferred",
+      "stage": 1,
+      "source": "photo-luther-1986",
+      "basis": [
+        "pedestal.height"
+      ],
+      "history": {
+        "state": "surviving",
+        "band_m": 0.25
+      },
+      "shape": {
+        "type": "loft",
+        "sections": [
+          [
+            -1.12,
+            1.12,
+            1.08,
+            1.082,
+            1.12
+          ],
+          [
+            -1.03,
+            1.12,
+            1.08,
+            1.13,
+            1.03
+          ],
+          [
+            1.03,
+            1.12,
+            1.08,
+            1.13,
+            1.03
+          ],
+          [
+            1.12,
+            1.12,
+            1.08,
+            1.082,
+            1.12
+          ]
+        ],
+        "round": 0
+      },
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "rotate": [
+        0,
+        0,
+        0
+      ],
+      "scale": 1,
+      "floating": false,
+      "look": {
+        "color": "#7d7b76",
+        "fill": "dark",
+        "weight": 0.48,
+        "alpha": 0.55
+      }
+    },
+    {
+      "id": "pedestal-base-cavetto",
+      "label": "Pedestal concave cavetto transition neck",
+      "role": "structure",
+      "certainty": "inferred",
+      "stage": 1,
+      "source": "photo-luther-1986",
+      "basis": [
+        "pedestal.height"
+      ],
+      "history": {
+        "state": "surviving",
+        "band_m": 0.25
+      },
+      "shape": {
+        "type": "loft",
+        "sections": [
+          [
+            -1.03,
+            1.03,
+            1.13,
+            1.132,
+            1.03
+          ],
+          [
+            -0.87,
+            1.03,
+            1.13,
+            1.22,
+            0.87
+          ],
+          [
+            0.87,
+            1.03,
+            1.13,
+            1.22,
+            0.87
+          ],
+          [
+            1.03,
+            1.03,
+            1.13,
+            1.132,
+            1.03
+          ]
+        ],
+        "round": 0
+      },
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "rotate": [
+        0,
+        0,
+        0
+      ],
+      "scale": 1,
+      "floating": false,
+      "look": {
+        "color": "#7d7b76",
+        "fill": "dark",
+        "weight": 0.48,
+        "alpha": 0.55
+      }
+    },
+    {
+      "id": "pedestal-base-molding-upper",
+      "label": "Pedestal curved transition under dark granite fillet",
+      "role": "structure",
+      "certainty": "inferred",
+      "stage": 1,
+      "source": "photo-luther-1986",
+      "basis": [
+        "pedestal.height"
+      ],
+      "history": {
+        "state": "surviving",
+        "band_m": 0.25
+      },
+      "shape": {
+        "type": "loft",
+        "sections": [
+          [
+            -0.87,
+            0.87,
+            1.22,
+            1.222,
+            0.87
+          ],
+          [
+            -0.78,
+            0.87,
+            1.22,
+            1.29,
+            0.78
+          ],
+          [
+            0.78,
+            0.87,
+            1.22,
+            1.29,
+            0.78
+          ],
+          [
+            0.87,
+            0.87,
+            1.22,
+            1.222,
+            0.87
+          ]
+        ],
+        "round": 0
+      },
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "rotate": [
+        0,
+        0,
+        0
+      ],
+      "scale": 1,
+      "floating": false,
+      "look": {
+        "color": "#494a4c",
+        "fill": "dark",
+        "weight": 0.48,
+        "alpha": 0.55
+      }
+    },
+    {
+      "id": "pedestal-base-fillet",
+      "label": "Pedestal dark granite base fillet under tapered die",
+      "role": "structure",
+      "certainty": "inferred",
+      "stage": 1,
+      "source": "photo-luther-1986",
+      "basis": [
+        "pedestal.height"
+      ],
+      "history": {
+        "state": "surviving",
+        "band_m": 0.25
+      },
+      "shape": {
+        "type": "loft",
+        "sections": [
+          [
+            -0.78,
+            0.78,
+            1.29,
+            1.292,
+            0.78
+          ],
+          [
+            -0.74,
+            0.78,
+            1.29,
+            1.34,
+            0.74
+          ],
+          [
+            0.74,
+            0.78,
+            1.29,
+            1.34,
+            0.74
+          ],
+          [
+            0.78,
+            0.78,
+            1.29,
+            1.292,
+            0.78
+          ]
+        ],
+        "round": 0
+      },
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "rotate": [
+        0,
+        0,
+        0
+      ],
+      "scale": 1,
+      "floating": false,
+      "look": {
+        "color": "#494a4c",
+        "fill": "dark",
+        "weight": 0.48,
+        "alpha": 0.55
+      }
+    },
+    {
+      "id": "pedestal-die",
+      "label": "Tapered dark granite pedestal die",
+      "role": "mass",
+      "certainty": "inferred",
+      "stage": 2,
+      "source": "photo-luther-2015",
+      "basis": [
+        "pedestal.height"
+      ],
+      "history": {
+        "state": "surviving",
+        "band_m": 0.25
+      },
+      "shape": {
+        "type": "loft",
+        "sections": [
+          [
+            -0.73,
+            0.73,
+            1.34,
+            1.342,
+            0.73
+          ],
+          [
+            -0.61,
+            0.73,
+            1.34,
+            2.86,
+            0.61
+          ],
+          [
+            0.61,
+            0.73,
+            1.34,
+            2.86,
+            0.61
+          ],
+          [
+            0.73,
+            0.73,
+            1.34,
+            1.342,
+            0.73
+          ]
+        ],
+        "round": 0
+      },
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "rotate": [
+        0,
+        0,
+        0
+      ],
+      "scale": 1,
+      "floating": false,
+      "look": {
+        "color": "#494a4c",
+        "fill": "dark",
+        "weight": 0.48,
+        "alpha": 0.55
+      }
+    },
+    {
+      "id": "pedestal-cornice-neck",
+      "label": "Pedestal cornice necking astragal",
+      "role": "structure",
+      "certainty": "inferred",
+      "stage": 2,
+      "source": "photo-luther-2015",
+      "basis": [
+        "pedestal.height"
+      ],
+      "history": {
+        "state": "surviving",
+        "band_m": 0.25
+      },
+      "shape": {
+        "type": "loft",
+        "sections": [
+          [
+            -0.65,
+            0.65,
+            2.918,
+            2.92,
+            0.65
+          ],
+          [
+            -0.61,
+            0.61,
+            2.86,
+            2.92,
+            0.65
+          ],
+          [
+            0.61,
+            0.61,
+            2.86,
+            2.92,
+            0.65
+          ],
+          [
+            0.65,
+            0.65,
+            2.918,
+            2.92,
+            0.65
+          ]
+        ],
+        "round": 0
+      },
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "rotate": [
+        0,
+        0,
+        0
+      ],
+      "scale": 1,
+      "floating": false,
+      "look": {
+        "color": "#494a4c",
+        "fill": "dark",
+        "weight": 0.48,
+        "alpha": 0.55
+      }
+    },
+    {
+      "id": "pedestal-cornice-flare",
+      "label": "Overhanging dark granite cornice cavetto flare",
+      "role": "structure",
+      "certainty": "inferred",
+      "stage": 2,
+      "source": "photo-luther-2015",
+      "basis": [
+        "pedestal.height"
+      ],
+      "history": {
+        "state": "surviving",
+        "band_m": 0.25
+      },
+      "shape": {
+        "type": "loft",
+        "sections": [
+          [
+            -0.79,
+            0.79,
+            3.058,
+            3.06,
+            0.79
+          ],
+          [
+            -0.63,
+            0.63,
+            2.92,
+            3.06,
+            0.79
+          ],
+          [
+            0.63,
+            0.63,
+            2.92,
+            3.06,
+            0.79
+          ],
+          [
+            0.79,
+            0.79,
+            3.058,
+            3.06,
+            0.79
+          ]
+        ],
+        "round": 0
+      },
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "rotate": [
+        0,
+        0,
+        0
+      ],
+      "scale": 1,
+      "floating": false,
+      "look": {
+        "color": "#494a4c",
+        "fill": "dark",
+        "weight": 0.48,
+        "alpha": 0.55
+      }
+    },
+    {
+      "id": "pedestal-cornice-corona",
+      "label": "Dark granite cornice corona band",
+      "role": "structure",
+      "certainty": "inferred",
+      "stage": 2,
+      "source": "photo-luther-2015",
+      "basis": [
+        "pedestal.height"
+      ],
+      "history": {
+        "state": "surviving",
+        "band_m": 0.25
+      },
+      "shape": {
+        "type": "box",
+        "size": [
+          1.58,
+          0.11,
+          1.58
+        ],
+        "anchor": "base"
+      },
+      "at": [
+        0,
+        3.06,
+        0
+      ],
+      "rotate": [
+        0,
+        0,
+        0
+      ],
+      "scale": 1,
+      "floating": false,
+      "look": {
+        "color": "#494a4c",
+        "fill": "dark",
+        "weight": 0.48,
+        "alpha": 0.55
+      }
+    },
+    {
+      "id": "pedestal-cornice-cap",
+      "label": "Stepped dark granite cornice cap",
+      "role": "structure",
+      "certainty": "inferred",
+      "stage": 2,
+      "source": "photo-luther-2015",
+      "basis": [
+        "pedestal.height"
+      ],
+      "history": {
+        "state": "surviving",
+        "band_m": 0.25
+      },
+      "shape": {
+        "type": "loft",
+        "sections": [
+          [
+            -0.79,
+            0.79,
+            3.17,
+            3.172,
+            0.79
+          ],
+          [
+            -0.64,
+            0.79,
+            3.17,
+            3.27,
+            0.64
+          ],
+          [
+            0.64,
+            0.79,
+            3.17,
+            3.27,
+            0.64
+          ],
+          [
+            0.79,
+            0.79,
+            3.17,
+            3.172,
+            0.79
+          ]
+        ],
+        "round": 0
+      },
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "rotate": [
+        0,
+        0,
+        0
+      ],
+      "scale": 1,
+      "floating": false,
+      "look": {
+        "color": "#494a4c",
+        "fill": "dark",
+        "weight": 0.48,
+        "alpha": 0.55
+      }
+    },
+    {
+      "id": "pedestal-attic-pad",
+      "label": "Dark granite top attic plinth under bronze base",
+      "role": "structure",
+      "certainty": "inferred",
+      "stage": 2,
+      "source": "photo-luther-2015",
+      "basis": [
+        "pedestal.height"
+      ],
+      "history": {
+        "state": "surviving",
+        "band_m": 0.25
+      },
+      "shape": {
+        "type": "box",
+        "size": [
+          1.24,
+          0.05,
+          1.24
+        ],
+        "anchor": "base"
+      },
+      "at": [
+        0,
+        3.27,
+        0
+      ],
+      "rotate": [
+        0,
+        0,
+        0
+      ],
+      "scale": 1,
+      "floating": false,
+      "look": {
+        "color": "#494a4c",
+        "fill": "dark",
+        "weight": 0.48,
+        "alpha": 0.55
+      }
+    },
+    {
+      "id": "statue-bronze-plinth",
+      "label": "Square dark bronze statue base plinth plate",
+      "role": "structure",
+      "certainty": "inferred",
+      "stage": 3,
+      "source": "photo-luther-2015",
+      "basis": [
+        "statue.height"
+      ],
+      "history": {
+        "state": "surviving",
+        "band_m": 0.2
+      },
+      "shape": {
+        "type": "box",
+        "size": [
+          1.12,
+          0.1,
+          1.12
+        ],
+        "anchor": "base"
+      },
+      "at": [
+        0,
+        3.32,
+        0
+      ],
+      "rotate": [
+        0,
+        0,
+        0
+      ],
+      "scale": 1,
+      "floating": false,
+      "look": {
+        "color": "#262420",
+        "fill": "dark",
+        "weight": 0.48,
+        "alpha": 0.55
+      }
+    },
+    {
+      "id": "statue-bronze-plinth-bevel",
+      "label": "Bronze plinth upper chamfered edge",
+      "role": "structure",
+      "certainty": "inferred",
+      "stage": 3,
+      "source": "photo-luther-2015",
+      "basis": [
+        "statue.height"
+      ],
+      "history": {
+        "state": "surviving",
+        "band_m": 0.2
+      },
+      "shape": {
+        "type": "loft",
+        "sections": [
+          [
+            -0.56,
+            0.56,
+            3.42,
+            3.422,
+            0.56
+          ],
+          [
+            -0.53,
+            0.56,
+            3.42,
+            3.46,
+            0.53
+          ],
+          [
+            0.53,
+            0.56,
+            3.42,
+            3.46,
+            0.53
+          ],
+          [
+            0.56,
+            0.56,
+            3.42,
+            3.422,
+            0.56
+          ]
+        ],
+        "round": 0
+      },
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "rotate": [
+        0,
+        0,
+        0
+      ],
+      "scale": 1,
+      "floating": false,
+      "look": {
+        "color": "#262420",
+        "fill": "dark",
+        "weight": 0.48,
+        "alpha": 0.55
+      }
+    },
+    {
+      "id": "pedestal-wreath-ring",
+      "label": "Bronze laurel wreath closed torus ring on front pedestal base",
+      "role": "identity",
+      "certainty": "inferred",
+      "stage": 3,
+      "source": "photo-luther-1986",
+      "basis": [
+        "wreath.diameter"
+      ],
+      "history": {
+        "state": "surviving",
+        "band_m": 0.12
+      },
+      "shape": {
+        "type": "tube",
+        "path": [
+          [
+            0.0,
+            1.23,
+            1.0883
+          ],
+          [
+            0.0569,
+            1.2218,
+            1.0892
+          ],
+          [
+            0.11,
+            1.1978,
+            1.0918
+          ],
+          [
+            0.1556,
+            1.1597,
+            1.096
+          ],
+          [
+            0.1905,
+            1.11,
+            1.1015
+          ],
+          [
+            0.2125,
+            1.0521,
+            1.1079
+          ],
+          [
+            0.22,
+            0.99,
+            1.1147
+          ],
+          [
+            0.2125,
+            0.9279,
+            1.1215
+          ],
+          [
+            0.1905,
+            0.87,
+            1.1279
+          ],
+          [
+            0.1556,
+            0.8203,
+            1.1334
+          ],
+          [
+            0.11,
+            0.7822,
+            1.1376
+          ],
+          [
+            0.0569,
+            0.7582,
+            1.1402
+          ],
+          [
+            0.0,
+            0.75,
+            1.1411
+          ],
+          [
+            -0.0569,
+            0.7582,
+            1.1402
+          ],
+          [
+            -0.11,
+            0.7822,
+            1.1376
+          ],
+          [
+            -0.1556,
+            0.8203,
+            1.1334
+          ],
+          [
+            -0.1905,
+            0.87,
+            1.1279
+          ],
+          [
+            -0.2125,
+            0.9279,
+            1.1215
+          ],
+          [
+            -0.22,
+            0.99,
+            1.1147
+          ],
+          [
+            -0.2125,
+            1.0521,
+            1.1079
+          ],
+          [
+            -0.1905,
+            1.11,
+            1.1015
+          ],
+          [
+            -0.1556,
+            1.1597,
+            1.096
+          ],
+          [
+            -0.11,
+            1.1978,
+            1.0918
+          ],
+          [
+            -0.0569,
+            1.2218,
+            1.0892
+          ],
+          [
+            -0.0,
+            1.23,
+            1.0883
+          ]
+        ],
+        "radius": 0.048,
+        "sides": 8,
+        "samples": 12,
+        "caps": true
+      },
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "rotate": [
+        0,
+        0,
+        0
+      ],
+      "scale": 1,
+      "floating": false,
+      "look": {
+        "weight": 0.45,
+        "alpha": 0.55,
+        "color": "#3a362e",
+        "fill": "dark"
+      }
+    },
+    {
+      "id": "pedestal-wreath-foliage-0",
+      "label": "Bronze laurel wreath overlapping foliage braid",
+      "role": "identity",
+      "certainty": "inferred",
+      "stage": 3,
+      "source": "photo-luther-1986",
+      "basis": [
+        "wreath.diameter"
+      ],
+      "history": {
+        "state": "surviving",
+        "band_m": 0.12
+      },
+      "shape": {
+        "type": "tube",
+        "path": [
+          [
+            -0.0984,
+            1.2293,
+            1.1064
+          ],
+          [
+            -0.1591,
+            1.1984,
+            1.1098
+          ],
+          [
+            -0.1904,
+            1.1348,
+            1.1168
+          ],
+          [
+            -0.2311,
+            1.0785,
+            1.123
+          ],
+          [
+            -0.2472,
+            1.0087,
+            1.1306
+          ],
+          [
+            -0.2273,
+            0.9398,
+            1.1382
+          ],
+          [
+            -0.2209,
+            0.8684,
+            1.1461
+          ],
+          [
+            -0.1807,
+            0.8109,
+            1.1524
+          ],
+          [
+            -0.1232,
+            0.7759,
+            1.1563
+          ]
+        ],
+        "radius": [
+          0.046,
+          0.0318,
+          0.0295,
+          0.0456,
+          0.0345,
+          0.0276,
+          0.0444,
+          0.0374,
+          0.0264
+        ],
+        "sides": 6,
+        "samples": 10,
+        "caps": true
+      },
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "rotate": [
+        0,
+        0,
+        0
+      ],
+      "scale": 1,
+      "floating": false,
+      "look": {
+        "weight": 0.45,
+        "alpha": 0.55,
+        "color": "#3a362e",
+        "fill": "dark"
+      }
+    },
+    {
+      "id": "pedestal-wreath-foliage-1",
+      "label": "Bronze laurel wreath overlapping foliage braid",
+      "role": "identity",
+      "certainty": "inferred",
+      "stage": 3,
+      "source": "photo-luther-1986",
+      "basis": [
+        "wreath.diameter"
+      ],
+      "history": {
+        "state": "surviving",
+        "band_m": 0.12
+      },
+      "shape": {
+        "type": "tube",
+        "path": [
+          [
+            0.0984,
+            1.2293,
+            1.1064
+          ],
+          [
+            0.1591,
+            1.1984,
+            1.1098
+          ],
+          [
+            0.1904,
+            1.1348,
+            1.1168
+          ],
+          [
+            0.2311,
+            1.0785,
+            1.123
+          ],
+          [
+            0.2472,
+            1.0087,
+            1.1306
+          ],
+          [
+            0.2273,
+            0.9398,
+            1.1382
+          ],
+          [
+            0.2209,
+            0.8684,
+            1.1461
+          ],
+          [
+            0.1807,
+            0.8109,
+            1.1524
+          ],
+          [
+            0.1232,
+            0.7759,
+            1.1563
+          ]
+        ],
+        "radius": [
+          0.046,
+          0.0318,
+          0.0295,
+          0.0456,
+          0.0345,
+          0.0276,
+          0.0444,
+          0.0374,
+          0.0264
+        ],
+        "sides": 6,
+        "samples": 10,
+        "caps": true
+      },
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "rotate": [
+        0,
+        0,
+        0
+      ],
+      "scale": 1,
+      "floating": false,
+      "look": {
+        "weight": 0.45,
+        "alpha": 0.55,
+        "color": "#3a362e",
+        "fill": "dark"
+      }
+    },
+    {
+      "id": "pedestal-wreath-bow-knot",
+      "label": "Bronze laurel wreath top knotted ribbon bow",
+      "role": "detail",
+      "certainty": "inferred",
+      "stage": 3,
+      "source": "photo-luther-1986",
+      "basis": [
+        "wreath.diameter"
+      ],
+      "history": {
+        "state": "surviving",
+        "band_m": 0.12
+      },
+      "shape": {
+        "type": "tube",
+        "path": [
+          [
+            -0.11,
+            1.21,
+            1.11
+          ],
+          [
+            -0.055,
+            1.26,
+            1.13
+          ],
+          [
+            0.0,
+            1.23,
+            1.14
+          ],
+          [
+            0.055,
+            1.26,
+            1.13
+          ],
+          [
+            0.11,
+            1.21,
+            1.11
+          ]
+        ],
+        "radius": [
+          0.02,
+          0.036,
+          0.042,
+          0.036,
+          0.02
+        ],
+        "sides": 6,
+        "samples": 8,
+        "caps": true,
+        "corners": [
+          1,
+          2,
+          3
+        ]
+      },
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "rotate": [
+        0,
+        0,
+        0
+      ],
+      "scale": 1,
+      "floating": false,
+      "look": {
+        "weight": 0.45,
+        "alpha": 0.55,
+        "color": "#3a362e",
+        "fill": "dark"
+      }
+    },
+    {
+      "id": "pedestal-wreath-ribbon-ledge-0",
+      "label": "Bronze wreath wavy horizontal ribbon along plinth shelf",
+      "role": "detail",
+      "certainty": "inferred",
+      "stage": 3,
+      "source": "photo-luther-1986",
+      "basis": [
+        "wreath.diameter"
+      ],
+      "history": {
+        "state": "surviving",
+        "band_m": 0.12
+      },
+      "shape": {
+        "type": "tube",
+        "path": [
+          [
+            -0.12,
+            0.77,
+            1.16
+          ],
+          [
+            -0.24,
+            0.785,
+            1.18
+          ],
+          [
+            -0.36,
+            0.755,
+            1.17
+          ],
+          [
+            -0.47,
+            0.775,
+            1.15
+          ]
+        ],
+        "radius": [
+          0.028,
+          0.034,
+          0.028,
+          0.016
+        ],
+        "sides": 6,
+        "samples": 8,
+        "caps": true
+      },
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "rotate": [
+        0,
+        0,
+        0
+      ],
+      "scale": 1,
+      "floating": false,
+      "look": {
+        "weight": 0.45,
+        "alpha": 0.55,
+        "color": "#3a362e",
+        "fill": "dark"
+      }
+    },
+    {
+      "id": "pedestal-wreath-ribbon-ledge-1",
+      "label": "Bronze wreath wavy horizontal ribbon along plinth shelf",
+      "role": "detail",
+      "certainty": "inferred",
+      "stage": 3,
+      "source": "photo-luther-1986",
+      "basis": [
+        "wreath.diameter"
+      ],
+      "history": {
+        "state": "surviving",
+        "band_m": 0.12
+      },
+      "shape": {
+        "type": "tube",
+        "path": [
+          [
+            0.12,
+            0.77,
+            1.16
+          ],
+          [
+            0.24,
+            0.785,
+            1.18
+          ],
+          [
+            0.36,
+            0.755,
+            1.17
+          ],
+          [
+            0.47,
+            0.775,
+            1.15
+          ]
+        ],
+        "radius": [
+          0.028,
+          0.034,
+          0.028,
+          0.016
+        ],
+        "sides": 6,
+        "samples": 8,
+        "caps": true
+      },
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "rotate": [
+        0,
+        0,
+        0
+      ],
+      "scale": 1,
+      "floating": false,
+      "look": {
+        "weight": 0.45,
+        "alpha": 0.55,
+        "color": "#3a362e",
+        "fill": "dark"
+      }
+    },
+    {
+      "id": "pedestal-inscription-face",
+      "label": "Front die inscription carrier flush on upper tapered granite shaft",
+      "role": "detail",
+      "certainty": "inferred",
+      "stage": 4,
+      "source": "photo-luther-2015",
+      "basis": [
+        "pedestal.height"
+      ],
+      "history": {
+        "state": "surviving",
+        "band_m": 0.15
+      },
+      "shape": {
+        "type": "box",
+        "size": [
+          1.06,
+          0.22,
+          0.008
+        ]
+      },
+      "at": [
+        0,
+        2.52,
+        0.6468
+      ],
+      "rotate": [
+        -4.514,
+        0,
+        0
+      ],
+      "scale": 1,
+      "floating": false,
+      "look": {
+        "fill": "dark",
+        "color": "#494a4c",
+        "line": "none",
+        "weight": 0.55,
+        "alpha": 0.65
+      }
+    },
+    {
+      "id": "statue-boot-right",
+      "label": "Luther forward-stepping right bronze boot overhanging front plinth edge",
+      "role": "identity",
+      "certainty": "inferred",
+      "stage": 5,
+      "source": "photo-luther-2015",
+      "basis": [
+        "statue.height"
+      ],
+      "history": {
+        "state": "surviving",
+        "band_m": 0.18
+      },
+      "shape": {
+        "type": "loft",
+        "sections": [
+          [
+            -0.18,
+            0.082,
+            -0.02,
+            0.18
+          ],
+          [
+            -0.04,
+            0.088,
+            -0.02,
+            0.14
+          ],
+          [
+            0.1,
+            0.084,
+            -0.025,
+            0.09
+          ],
+          [
+            0.2,
+            0.068,
+            -0.025,
+            0.055
+          ],
+          [
+            0.25,
+            0.04,
+            -0.02,
+            0.03
+          ]
+        ],
+        "round": 0.88
+      },
+      "at": [
+        -0.21,
+        3.48,
+        0.35
+      ],
+      "rotate": [
+        0,
+        -10,
+        0
+      ],
+      "scale": 1,
+      "floating": false,
+      "look": {
+        "color": "#262420",
+        "fill": "dark",
+        "weight": 0.55,
+        "alpha": 0.65
+      }
+    },
+    {
+      "id": "statue-boot-left",
+      "label": "Luther planted left bronze boot inside plinth",
+      "role": "structure",
+      "certainty": "inferred",
+      "stage": 5,
+      "source": "photo-luther-2015",
+      "basis": [
+        "statue.height"
+      ],
+      "history": {
+        "state": "surviving",
+        "band_m": 0.18
+      },
+      "shape": {
+        "type": "loft",
+        "sections": [
+          [
+            -0.16,
+            0.078,
+            -0.02,
+            0.17
+          ],
+          [
+            -0.02,
+            0.082,
+            -0.02,
+            0.12
+          ],
+          [
+            0.12,
+            0.074,
+            -0.02,
+            0.06
+          ],
+          [
+            0.2,
+            0.044,
+            -0.02,
+            0.035
+          ]
+        ],
+        "round": 0.85
+      },
+      "at": [
+        0.19,
+        3.48,
+        0.2
+      ],
+      "rotate": [
+        0,
+        10,
+        0
+      ],
+      "scale": 1,
+      "floating": false,
+      "look": {
+        "color": "#262420",
+        "fill": "dark",
+        "weight": 0.48,
+        "alpha": 0.55
+      }
+    },
+    {
+      "id": "statue-cassock-inner",
+      "label": "Inner recessed cassock lower skirt",
+      "role": "structure",
+      "certainty": "inferred",
+      "stage": 5,
+      "source": "photo-luther-2015",
+      "basis": [
+        "statue.height"
+      ],
+      "history": {
+        "state": "surviving",
+        "band_m": 0.2
+      },
+      "shape": {
+        "type": "loft",
+        "sections": [
+          [
+            -0.26,
+            0.34,
+            3.47,
+            4.18
+          ],
+          [
+            -0.1,
+            0.39,
+            3.47,
+            4.22
+          ],
+          [
+            0.1,
+            0.36,
+            3.47,
+            4.22
+          ],
+          [
+            0.2,
+            0.28,
+            3.47,
+            4.16
+          ],
+          [
+            0.25,
+            0.16,
+            3.51,
+            4.02
+          ]
+        ],
+        "round": 0.85
+      },
+      "at": [
+        0.0,
+        0,
+        0
+      ],
+      "rotate": [
+        0,
+        0,
+        0
+      ],
+      "scale": 1,
+      "floating": false,
+      "look": {
+        "color": "#262420",
+        "fill": "dark",
+        "weight": 0.48,
+        "alpha": 0.55
+      }
+    },
+    {
+      "id": "statue-gown-torso-core",
+      "label": "Luther A-line flared scholar's gown and smooth tapered cloak",
+      "role": "mass",
+      "certainty": "inferred",
+      "stage": 5,
+      "source": "photo-luther-2015",
+      "basis": [
+        "statue.height"
+      ],
+      "history": {
+        "state": "surviving",
+        "band_m": 0.22
+      },
+      "shape": {
+        "type": "loft",
+        "sections": [
+          [
+            -0.36,
+            0.32,
+            3.48,
+            4.18,
+            0.24
+          ],
+          [
+            -0.26,
+            0.46,
+            3.48,
+            4.86,
+            0.34
+          ],
+          [
+            -0.16,
+            0.52,
+            3.48,
+            5.34,
+            0.38
+          ],
+          [
+            -0.06,
+            0.54,
+            3.49,
+            5.56,
+            0.38
+          ],
+          [
+            0.05,
+            0.49,
+            3.51,
+            5.58,
+            0.36
+          ],
+          [
+            0.16,
+            0.42,
+            3.55,
+            5.44,
+            0.3
+          ],
+          [
+            0.25,
+            0.32,
+            3.6,
+            5.18,
+            0.23
+          ],
+          [
+            0.32,
+            0.2,
+            3.68,
+            4.92,
+            0.14
+          ]
+        ],
+        "round": 0.92
+      },
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "rotate": [
+        0,
+        0,
+        0
+      ],
+      "scale": 1,
+      "floating": false,
+      "look": {
+        "color": "#262420",
+        "fill": "dark",
+        "weight": 0.48,
+        "alpha": 0.55
+      }
+    },
+    {
+      "id": "statue-drape-r1",
+      "label": "Luther sculpted A-line flared right cloak fold",
+      "role": "identity",
+      "certainty": "inferred",
+      "stage": 5,
+      "source": "photo-luther-2015",
+      "basis": [
+        "statue.height"
+      ],
+      "history": {
+        "state": "surviving",
+        "band_m": 0.2
+      },
+      "shape": {
+        "type": "tube",
+        "path": [
+          [
+            -0.36,
+            5.38,
+            -0.02
+          ],
+          [
+            -0.43,
+            4.82,
+            0.04
+          ],
+          [
+            -0.49,
+            4.18,
+            0.08
+          ],
+          [
+            -0.54,
+            3.52,
+            0.11
+          ]
+        ],
+        "radius": [
+          0.052,
+          0.066,
+          0.074,
+          0.068
+        ],
+        "sides": 10,
+        "samples": 12,
+        "caps": true
+      },
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "rotate": [
+        0,
+        0,
+        0
+      ],
+      "scale": 1,
+      "floating": false,
+      "look": {
+        "color": "#34312b",
+        "fill": "dark",
+        "weight": 0.55,
+        "alpha": 0.65
+      }
+    },
+    {
+      "id": "statue-drape-r2",
+      "label": "Luther sculpted A-line flared right cloak fold",
+      "role": "identity",
+      "certainty": "inferred",
+      "stage": 5,
+      "source": "photo-luther-2015",
+      "basis": [
+        "statue.height"
+      ],
+      "history": {
+        "state": "surviving",
+        "band_m": 0.2
+      },
+      "shape": {
+        "type": "tube",
+        "path": [
+          [
+            -0.31,
+            4.58,
+            0.21
+          ],
+          [
+            -0.36,
+            4.22,
+            0.25
+          ],
+          [
+            -0.4,
+            3.86,
+            0.28
+          ],
+          [
+            -0.44,
+            3.53,
+            0.3
+          ]
+        ],
+        "radius": [
+          0.046,
+          0.058,
+          0.064,
+          0.056
+        ],
+        "sides": 10,
+        "samples": 12,
+        "caps": true
+      },
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "rotate": [
+        0,
+        0,
+        0
+      ],
+      "scale": 1,
+      "floating": false,
+      "look": {
+        "color": "#34312b",
+        "fill": "dark",
+        "weight": 0.55,
+        "alpha": 0.65
+      }
+    },
+    {
+      "id": "statue-drape-r3",
+      "label": "Luther sculpted A-line flared right cloak fold",
+      "role": "identity",
+      "certainty": "inferred",
+      "stage": 5,
+      "source": "photo-luther-2015",
+      "basis": [
+        "statue.height"
+      ],
+      "history": {
+        "state": "surviving",
+        "band_m": 0.2
+      },
+      "shape": {
+        "type": "tube",
+        "path": [
+          [
+            -0.24,
+            4.68,
+            0.25
+          ],
+          [
+            -0.24,
+            4.28,
+            0.27
+          ],
+          [
+            -0.24,
+            3.88,
+            0.28
+          ],
+          [
+            -0.24,
+            3.56,
+            0.28
+          ]
+        ],
+        "radius": [
+          0.038,
+          0.048,
+          0.052,
+          0.044
+        ],
+        "sides": 10,
+        "samples": 12,
+        "caps": true
+      },
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "rotate": [
+        0,
+        0,
+        0
+      ],
+      "scale": 1,
+      "floating": false,
+      "look": {
+        "color": "#34312b",
+        "fill": "dark",
+        "weight": 0.55,
+        "alpha": 0.65
+      }
+    },
+    {
+      "id": "statue-drape-r4",
+      "label": "Luther sculpted A-line flared right cloak fold",
+      "role": "identity",
+      "certainty": "inferred",
+      "stage": 5,
+      "source": "photo-luther-2015",
+      "basis": [
+        "statue.height"
+      ],
+      "history": {
+        "state": "surviving",
+        "band_m": 0.2
+      },
+      "shape": {
+        "type": "tube",
+        "path": [
+          [
+            -0.31,
+            5.2,
+            -0.13
+          ],
+          [
+            -0.4,
+            4.68,
+            -0.17
+          ],
+          [
+            -0.46,
+            4.1,
+            -0.15
+          ],
+          [
+            -0.5,
+            3.52,
+            -0.09
+          ]
+        ],
+        "radius": [
+          0.042,
+          0.058,
+          0.064,
+          0.056
+        ],
+        "sides": 10,
+        "samples": 12,
+        "caps": true
+      },
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "rotate": [
+        0,
+        0,
+        0
+      ],
+      "scale": 1,
+      "floating": false,
+      "look": {
+        "color": "#34312b",
+        "fill": "dark",
+        "weight": 0.55,
+        "alpha": 0.65
+      }
+    },
+    {
+      "id": "statue-swag-1",
+      "label": "Luther integrated catenary front gown fold",
+      "role": "identity",
+      "certainty": "inferred",
+      "stage": 5,
+      "source": "photo-luther-2015",
+      "basis": [
+        "statue.height"
+      ],
+      "history": {
+        "state": "surviving",
+        "band_m": 0.2
+      },
+      "shape": {
+        "type": "tube",
+        "path": [
+          [
+            -0.26,
+            4.86,
+            0.22
+          ],
+          [
+            -0.11,
+            4.46,
+            0.275
+          ],
+          [
+            0.08,
+            4.14,
+            0.285
+          ],
+          [
+            0.26,
+            3.9,
+            0.24
+          ]
+        ],
+        "radius": [
+          0.032,
+          0.042,
+          0.042,
+          0.032
+        ],
+        "sides": 10,
+        "samples": 12,
+        "caps": true
+      },
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "rotate": [
+        0,
+        0,
+        0
+      ],
+      "scale": 1,
+      "floating": false,
+      "look": {
+        "color": "#34312b",
+        "fill": "dark",
+        "weight": 0.55,
+        "alpha": 0.65
+      }
+    },
+    {
+      "id": "statue-swag-2",
+      "label": "Luther integrated catenary front gown fold",
+      "role": "identity",
+      "certainty": "inferred",
+      "stage": 5,
+      "source": "photo-luther-2015",
+      "basis": [
+        "statue.height"
+      ],
+      "history": {
+        "state": "surviving",
+        "band_m": 0.2
+      },
+      "shape": {
+        "type": "tube",
+        "path": [
+          [
+            -0.2,
+            4.64,
+            0.25
+          ],
+          [
+            -0.02,
+            4.22,
+            0.295
+          ],
+          [
+            0.16,
+            3.88,
+            0.285
+          ],
+          [
+            0.32,
+            3.64,
+            0.22
+          ]
+        ],
+        "radius": [
+          0.032,
+          0.042,
+          0.04,
+          0.032
+        ],
+        "sides": 10,
+        "samples": 12,
+        "caps": true
+      },
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "rotate": [
+        0,
+        0,
+        0
+      ],
+      "scale": 1,
+      "floating": false,
+      "look": {
+        "color": "#34312b",
+        "fill": "dark",
+        "weight": 0.55,
+        "alpha": 0.65
+      }
+    },
+    {
+      "id": "statue-swag-3",
+      "label": "Luther integrated catenary front gown fold",
+      "role": "identity",
+      "certainty": "inferred",
+      "stage": 5,
+      "source": "photo-luther-2015",
+      "basis": [
+        "statue.height"
+      ],
+      "history": {
+        "state": "surviving",
+        "band_m": 0.2
+      },
+      "shape": {
+        "type": "tube",
+        "path": [
+          [
+            -0.12,
+            4.92,
+            0.23
+          ],
+          [
+            0.02,
+            4.62,
+            0.275
+          ],
+          [
+            0.16,
+            4.4,
+            0.26
+          ]
+        ],
+        "radius": [
+          0.03,
+          0.038,
+          0.03
+        ],
+        "sides": 10,
+        "samples": 12,
+        "caps": true
+      },
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "rotate": [
+        0,
+        0,
+        0
+      ],
+      "scale": 1,
+      "floating": false,
+      "look": {
+        "color": "#34312b",
+        "fill": "dark",
+        "weight": 0.55,
+        "alpha": 0.65
+      }
+    },
+    {
+      "id": "statue-drape-l1",
+      "label": "Luther sculpted flared left and rear cloak fold",
+      "role": "identity",
+      "certainty": "inferred",
+      "stage": 5,
+      "source": "photo-luther-1986",
+      "basis": [
+        "statue.height"
+      ],
+      "history": {
+        "state": "surviving",
+        "band_m": 0.2
+      },
+      "shape": {
+        "type": "tube",
+        "path": [
+          [
+            0.32,
+            4.9,
+            0.12
+          ],
+          [
+            0.39,
+            4.48,
+            0.14
+          ],
+          [
+            0.44,
+            3.98,
+            0.11
+          ],
+          [
+            0.48,
+            3.54,
+            0.06
+          ]
+        ],
+        "radius": [
+          0.044,
+          0.056,
+          0.062,
+          0.054
+        ],
+        "sides": 10,
+        "samples": 10,
+        "caps": true
+      },
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "rotate": [
+        0,
+        0,
+        0
+      ],
+      "scale": 1,
+      "floating": false,
+      "look": {
+        "color": "#34312b",
+        "fill": "dark",
+        "weight": 0.55,
+        "alpha": 0.65
+      }
+    },
+    {
+      "id": "statue-drape-l2",
+      "label": "Luther sculpted flared left and rear cloak fold",
+      "role": "identity",
+      "certainty": "inferred",
+      "stage": 5,
+      "source": "photo-luther-1986",
+      "basis": [
+        "statue.height"
+      ],
+      "history": {
+        "state": "surviving",
+        "band_m": 0.2
+      },
+      "shape": {
+        "type": "tube",
+        "path": [
+          [
+            0.32,
+            5.16,
+            -0.06
+          ],
+          [
+            0.39,
+            4.62,
+            -0.07
+          ],
+          [
+            0.44,
+            4.04,
+            -0.05
+          ],
+          [
+            0.47,
+            3.52,
+            -0.04
+          ]
+        ],
+        "radius": [
+          0.042,
+          0.056,
+          0.06,
+          0.052
+        ],
+        "sides": 10,
+        "samples": 10,
+        "caps": true
+      },
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "rotate": [
+        0,
+        0,
+        0
+      ],
+      "scale": 1,
+      "floating": false,
+      "look": {
+        "color": "#34312b",
+        "fill": "dark",
+        "weight": 0.55,
+        "alpha": 0.65
+      }
+    },
+    {
+      "id": "statue-drape-b1",
+      "label": "Luther sculpted flared left and rear cloak fold",
+      "role": "identity",
+      "certainty": "inferred",
+      "stage": 5,
+      "source": "photo-luther-1986",
+      "basis": [
+        "statue.height"
+      ],
+      "history": {
+        "state": "surviving",
+        "band_m": 0.2
+      },
+      "shape": {
+        "type": "tube",
+        "path": [
+          [
+            -0.17,
+            5.42,
+            -0.12
+          ],
+          [
+            -0.25,
+            4.84,
+            -0.25
+          ],
+          [
+            -0.31,
+            4.16,
+            -0.34
+          ],
+          [
+            -0.35,
+            3.51,
+            -0.37
+          ]
+        ],
+        "radius": [
+          0.026,
+          0.05,
+          0.062,
+          0.056
+        ],
+        "sides": 10,
+        "samples": 10,
+        "caps": true
+      },
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "rotate": [
+        0,
+        0,
+        0
+      ],
+      "scale": 1,
+      "floating": false,
+      "look": {
+        "color": "#34312b",
+        "fill": "dark",
+        "weight": 0.55,
+        "alpha": 0.65
+      }
+    },
+    {
+      "id": "statue-drape-b2",
+      "label": "Luther sculpted flared left and rear cloak fold",
+      "role": "identity",
+      "certainty": "inferred",
+      "stage": 5,
+      "source": "photo-luther-1986",
+      "basis": [
+        "statue.height"
+      ],
+      "history": {
+        "state": "surviving",
+        "band_m": 0.2
+      },
+      "shape": {
+        "type": "tube",
+        "path": [
+          [
+            -0.06,
+            5.5,
+            -0.11
+          ],
+          [
+            -0.09,
+            4.86,
+            -0.26
+          ],
+          [
+            -0.11,
+            4.16,
+            -0.36
+          ],
+          [
+            -0.12,
+            3.51,
+            -0.39
+          ]
+        ],
+        "radius": [
+          0.026,
+          0.054,
+          0.066,
+          0.06
+        ],
+        "sides": 10,
+        "samples": 10,
+        "caps": true
+      },
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "rotate": [
+        0,
+        0,
+        0
+      ],
+      "scale": 1,
+      "floating": false,
+      "look": {
+        "color": "#34312b",
+        "fill": "dark",
+        "weight": 0.55,
+        "alpha": 0.65
+      }
+    },
+    {
+      "id": "statue-drape-b3",
+      "label": "Luther sculpted flared left and rear cloak fold",
+      "role": "identity",
+      "certainty": "inferred",
+      "stage": 5,
+      "source": "photo-luther-1986",
+      "basis": [
+        "statue.height"
+      ],
+      "history": {
+        "state": "surviving",
+        "band_m": 0.2
+      },
+      "shape": {
+        "type": "tube",
+        "path": [
+          [
+            0.06,
+            5.5,
+            -0.11
+          ],
+          [
+            0.09,
+            4.86,
+            -0.26
+          ],
+          [
+            0.11,
+            4.16,
+            -0.36
+          ],
+          [
+            0.12,
+            3.51,
+            -0.39
+          ]
+        ],
+        "radius": [
+          0.026,
+          0.054,
+          0.066,
+          0.06
+        ],
+        "sides": 10,
+        "samples": 10,
+        "caps": true
+      },
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "rotate": [
+        0,
+        0,
+        0
+      ],
+      "scale": 1,
+      "floating": false,
+      "look": {
+        "color": "#34312b",
+        "fill": "dark",
+        "weight": 0.55,
+        "alpha": 0.65
+      }
+    },
+    {
+      "id": "statue-drape-b4",
+      "label": "Luther sculpted flared left and rear cloak fold",
+      "role": "identity",
+      "certainty": "inferred",
+      "stage": 5,
+      "source": "photo-luther-1986",
+      "basis": [
+        "statue.height"
+      ],
+      "history": {
+        "state": "surviving",
+        "band_m": 0.2
+      },
+      "shape": {
+        "type": "tube",
+        "path": [
+          [
+            0.17,
+            5.42,
+            -0.12
+          ],
+          [
+            0.25,
+            4.84,
+            -0.25
+          ],
+          [
+            0.31,
+            4.16,
+            -0.34
+          ],
+          [
+            0.35,
+            3.51,
+            -0.37
+          ]
+        ],
+        "radius": [
+          0.026,
+          0.05,
+          0.062,
+          0.056
+        ],
+        "sides": 10,
+        "samples": 10,
+        "caps": true
+      },
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "rotate": [
+        0,
+        0,
+        0
+      ],
+      "scale": 1,
+      "floating": false,
+      "look": {
+        "color": "#34312b",
+        "fill": "dark",
+        "weight": 0.55,
+        "alpha": 0.65
+      }
+    },
+    {
+      "id": "statue-shoulder-mantle-0",
+      "label": "Luther sloped scholar's shoulder mantle",
+      "role": "identity",
+      "certainty": "inferred",
+      "stage": 5,
+      "source": "photo-luther-2015",
+      "basis": [
+        "statue.height"
+      ],
+      "history": {
+        "state": "surviving",
+        "band_m": 0.18
+      },
+      "shape": {
+        "type": "tube",
+        "path": [
+          [
+            -0.13,
+            5.62,
+            -0.1
+          ],
+          [
+            -0.27,
+            5.56,
+            -0.04
+          ],
+          [
+            -0.36,
+            5.46,
+            0.03
+          ],
+          [
+            -0.32,
+            5.38,
+            0.09
+          ]
+        ],
+        "radius": [
+          0.058,
+          0.072,
+          0.074,
+          0.054
+        ],
+        "sides": 10,
+        "samples": 10,
+        "caps": true,
+        "corners": [
+          2
+        ]
+      },
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "rotate": [
+        0,
+        0,
+        0
+      ],
+      "scale": 1,
+      "floating": false,
+      "look": {
+        "color": "#34312b",
+        "fill": "dark",
+        "weight": 0.55,
+        "alpha": 0.65
+      }
+    },
+    {
+      "id": "statue-chest-lapel-0",
+      "label": "Luther V-shaped folded gown chest lapel",
+      "role": "identity",
+      "certainty": "inferred",
+      "stage": 5,
+      "source": "photo-luther-2015",
+      "basis": [
+        "statue.height"
+      ],
+      "history": {
+        "state": "surviving",
+        "band_m": 0.18
+      },
+      "shape": {
+        "type": "tube",
+        "path": [
+          [
+            -0.14,
+            5.6,
+            0.05
+          ],
+          [
+            -0.12,
+            5.42,
+            0.17
+          ],
+          [
+            -0.05,
+            5.22,
+            0.22
+          ],
+          [
+            0.0,
+            5.1,
+            0.23
+          ]
+        ],
+        "radius": [
+          0.044,
+          0.05,
+          0.044,
+          0.034
+        ],
+        "sides": 10,
+        "samples": 10,
+        "caps": true
+      },
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "rotate": [
+        0,
+        0,
+        0
+      ],
+      "scale": 1,
+      "floating": false,
+      "look": {
+        "color": "#454038",
+        "fill": "dark",
+        "weight": 0.55,
+        "alpha": 0.65
+      }
+    },
+    {
+      "id": "statue-shoulder-mantle-1",
+      "label": "Luther sloped scholar's shoulder mantle",
+      "role": "identity",
+      "certainty": "inferred",
+      "stage": 5,
+      "source": "photo-luther-2015",
+      "basis": [
+        "statue.height"
+      ],
+      "history": {
+        "state": "surviving",
+        "band_m": 0.18
+      },
+      "shape": {
+        "type": "tube",
+        "path": [
+          [
+            0.13,
+            5.62,
+            -0.1
+          ],
+          [
+            0.27,
+            5.56,
+            -0.04
+          ],
+          [
+            0.36,
+            5.46,
+            0.03
+          ],
+          [
+            0.32,
+            5.38,
+            0.09
+          ]
+        ],
+        "radius": [
+          0.058,
+          0.072,
+          0.074,
+          0.054
+        ],
+        "sides": 10,
+        "samples": 10,
+        "caps": true,
+        "corners": [
+          2
+        ]
+      },
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "rotate": [
+        0,
+        0,
+        0
+      ],
+      "scale": 1,
+      "floating": false,
+      "look": {
+        "color": "#34312b",
+        "fill": "dark",
+        "weight": 0.55,
+        "alpha": 0.65
+      }
+    },
+    {
+      "id": "statue-chest-lapel-1",
+      "label": "Luther V-shaped folded gown chest lapel",
+      "role": "identity",
+      "certainty": "inferred",
+      "stage": 5,
+      "source": "photo-luther-2015",
+      "basis": [
+        "statue.height"
+      ],
+      "history": {
+        "state": "surviving",
+        "band_m": 0.18
+      },
+      "shape": {
+        "type": "tube",
+        "path": [
+          [
+            0.14,
+            5.6,
+            0.05
+          ],
+          [
+            0.12,
+            5.42,
+            0.17
+          ],
+          [
+            0.05,
+            5.22,
+            0.22
+          ],
+          [
+            0.0,
+            5.1,
+            0.23
+          ]
+        ],
+        "radius": [
+          0.044,
+          0.05,
+          0.044,
+          0.034
+        ],
+        "sides": 10,
+        "samples": 10,
+        "caps": true
+      },
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "rotate": [
+        0,
+        0,
+        0
+      ],
+      "scale": 1,
+      "floating": false,
+      "look": {
+        "color": "#454038",
+        "fill": "dark",
+        "weight": 0.55,
+        "alpha": 0.65
+      }
+    },
+    {
+      "id": "statue-collar-band",
+      "label": "Luther high closed clerical collar ring",
+      "role": "detail",
+      "certainty": "inferred",
+      "stage": 5,
+      "source": "photo-luther-2015",
+      "basis": [
+        "statue.height"
+      ],
+      "history": {
+        "state": "surviving",
+        "band_m": 0.15
+      },
+      "shape": {
+        "type": "torus",
+        "major": 0.128,
+        "minor": 0.032,
+        "segments": 18,
+        "sides": 8,
+        "rings": 6
+      },
+      "at": [
+        0,
+        5.65,
+        0.015
+      ],
+      "rotate": [
+        10,
+        0,
+        0
+      ],
+      "scale": 1,
+      "floating": false,
+      "look": {
+        "color": "#4a463d",
+        "fill": "dark",
+        "weight": 0.55,
+        "alpha": 0.65
+      }
+    },
+    {
+      "id": "statue-collar-bib",
+      "label": "Luther recessed inner throat collar",
+      "role": "detail",
+      "certainty": "inferred",
+      "stage": 5,
+      "source": "photo-luther-2015",
+      "basis": [
+        "statue.height"
+      ],
+      "history": {
+        "state": "surviving",
+        "band_m": 0.15
+      },
+      "shape": {
+        "type": "box",
+        "size": [
+          0.12,
+          0.17,
+          0.05
+        ],
+        "ribs": 2
+      },
+      "at": [
+        0,
+        5.58,
+        0.11
+      ],
+      "rotate": [
+        -10,
+        0,
+        0
+      ],
+      "scale": 1,
+      "floating": false,
+      "look": {
+        "color": "#4a463d",
+        "fill": "dark",
+        "weight": 0.55,
+        "alpha": 0.65
+      }
+    },
+    {
+      "id": "statue-arm-right-sleeve",
+      "label": "Luther right sleeve sweeping diagonally across chest to Bible",
+      "role": "identity",
+      "certainty": "inferred",
+      "stage": 5,
+      "source": "photo-luther-2015",
+      "basis": [
+        "statue.height"
+      ],
+      "history": {
+        "state": "surviving",
+        "band_m": 0.18
+      },
+      "shape": {
+        "type": "tube",
+        "path": [
+          [
+            -0.37,
+            5.44,
+            0.03
+          ],
+          [
+            -0.38,
+            5.14,
+            0.14
+          ],
+          [
+            -0.27,
+            5.02,
+            0.26
+          ],
+          [
+            -0.08,
+            5.06,
+            0.35
+          ],
+          [
+            0.09,
+            5.13,
+            0.39
+          ]
+        ],
+        "radius": [
+          0.096,
+          0.116,
+          0.12,
+          0.098,
+          0.072
+        ],
+        "sides": 12,
+        "samples": 16,
+        "caps": true,
+        "corners": [
+          2
+        ]
+      },
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "rotate": [
+        0,
+        0,
+        0
+      ],
+      "scale": 1,
+      "floating": false,
+      "look": {
+        "color": "#34312b",
+        "fill": "dark",
+        "weight": 0.55,
+        "alpha": 0.65
+      }
+    },
+    {
+      "id": "statue-sleeve-right-pouch",
+      "label": "Hanging folded academic sleeve pouch beneath right forearm",
+      "role": "identity",
+      "certainty": "inferred",
+      "stage": 5,
+      "source": "photo-luther-2015",
+      "basis": [
+        "statue.height"
+      ],
+      "history": {
+        "state": "surviving",
+        "band_m": 0.18
+      },
+      "shape": {
+        "type": "loft",
+        "sections": [
+          [
+            0.06,
+            0.095,
+            4.82,
+            5.14
+          ],
+          [
+            0.18,
+            0.116,
+            4.64,
+            5.08
+          ],
+          [
+            0.28,
+            0.106,
+            4.66,
+            5.06
+          ],
+          [
+            0.37,
+            0.058,
+            4.82,
+            5.08
+          ]
+        ],
+        "round": 0.9
+      },
+      "at": [
+        -0.25,
+        0,
+        0
+      ],
+      "rotate": [
+        0,
+        0,
+        0
+      ],
+      "scale": 1,
+      "floating": false,
+      "look": {
+        "color": "#262420",
+        "fill": "dark",
+        "weight": 0.55,
+        "alpha": 0.65
+      }
+    },
+    {
+      "id": "statue-hand-right",
+      "label": "Luther sculpted right hand and fingers resting atop raised Bible",
+      "role": "identity",
+      "certainty": "inferred",
+      "stage": 5,
+      "source": "photo-luther-2015",
+      "basis": [
+        "statue.height"
+      ],
+      "history": {
+        "state": "surviving",
+        "band_m": 0.14
+      },
+      "shape": {
+        "type": "loft",
+        "sections": [
+          [
+            -0.07,
+            0.044,
+            -0.032,
+            0.034
+          ],
+          [
+            -0.01,
+            0.056,
+            -0.036,
+            0.044
+          ],
+          [
+            0.05,
+            0.054,
+            -0.04,
+            0.038
+          ],
+          [
+            0.1,
+            0.042,
+            -0.044,
+            0.022
+          ]
+        ],
+        "round": 0.8
+      },
+      "at": [
+        0.14,
+        5.14,
+        0.41
+      ],
+      "rotate": [
+        -14,
+        22,
+        18
+      ],
+      "scale": 1,
+      "floating": false,
+      "look": {
+        "color": "#454038",
+        "fill": "dark",
+        "weight": 0.55,
+        "alpha": 0.65
+      }
+    },
+    {
+      "id": "statue-hand-right-thumb",
+      "label": "Luther right thumb and knuckle ridge clasping Bible cover",
+      "role": "detail",
+      "certainty": "inferred",
+      "stage": 5,
+      "source": "photo-luther-2015",
+      "basis": [
+        "statue.height"
+      ],
+      "history": {
+        "state": "surviving",
+        "band_m": 0.12
+      },
+      "shape": {
+        "type": "tube",
+        "path": [
+          [
+            0.09,
+            5.15,
+            0.38
+          ],
+          [
+            0.14,
+            5.18,
+            0.45
+          ],
+          [
+            0.19,
+            5.16,
+            0.49
+          ],
+          [
+            0.24,
+            5.12,
+            0.51
+          ]
+        ],
+        "radius": [
+          0.022,
+          0.028,
+          0.026,
+          0.018
+        ],
+        "sides": 8,
+        "samples": 6,
+        "caps": true
+      },
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "rotate": [
+        0,
+        0,
+        0
+      ],
+      "scale": 1,
+      "floating": false,
+      "look": {
+        "color": "#454038",
+        "fill": "dark",
+        "weight": 0.55,
+        "alpha": 0.65
+      }
+    },
+    {
+      "id": "statue-arm-left-sleeve",
+      "label": "Luther left upper arm and sleeve supporting raised Bible",
+      "role": "identity",
+      "certainty": "inferred",
+      "stage": 5,
+      "source": "photo-luther-2015",
+      "basis": [
+        "statue.height"
+      ],
+      "history": {
+        "state": "surviving",
+        "band_m": 0.18
+      },
+      "shape": {
+        "type": "tube",
+        "path": [
+          [
+            0.36,
+            5.42,
+            0.02
+          ],
+          [
+            0.39,
+            5.12,
+            0.08
+          ],
+          [
+            0.38,
+            4.92,
+            0.18
+          ],
+          [
+            0.3,
+            4.92,
+            0.3
+          ],
+          [
+            0.24,
+            4.94,
+            0.37
+          ]
+        ],
+        "radius": [
+          0.098,
+          0.108,
+          0.104,
+          0.084,
+          0.064
+        ],
+        "sides": 12,
+        "samples": 14,
+        "caps": true,
+        "corners": [
+          2
+        ]
+      },
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "rotate": [
+        0,
+        0,
+        0
+      ],
+      "scale": 1,
+      "floating": false,
+      "look": {
+        "color": "#34312b",
+        "fill": "dark",
+        "weight": 0.55,
+        "alpha": 0.65
+      }
+    },
+    {
+      "id": "statue-hand-left",
+      "label": "Luther sculpted left hand cradling underside of raised Bible",
+      "role": "identity",
+      "certainty": "inferred",
+      "stage": 5,
+      "source": "photo-luther-2015",
+      "basis": [
+        "statue.height"
+      ],
+      "history": {
+        "state": "surviving",
+        "band_m": 0.14
+      },
+      "shape": {
+        "type": "loft",
+        "sections": [
+          [
+            -0.06,
+            0.044,
+            -0.028,
+            0.028
+          ],
+          [
+            0.0,
+            0.054,
+            -0.032,
+            0.034
+          ],
+          [
+            0.06,
+            0.048,
+            -0.024,
+            0.028
+          ],
+          [
+            0.09,
+            0.034,
+            -0.014,
+            0.022
+          ]
+        ],
+        "round": 0.82
+      },
+      "at": [
+        0.28,
+        4.95,
+        0.41
+      ],
+      "rotate": [
+        -16,
+        22,
+        20
+      ],
+      "scale": 1,
+      "floating": false,
+      "look": {
+        "color": "#454038",
+        "fill": "dark",
+        "weight": 0.55,
+        "alpha": 0.65
+      }
+    },
+    {
+      "id": "statue-bible-pages",
+      "label": "Closed thick folio Bible page block",
+      "role": "identity",
+      "certainty": "inferred",
+      "stage": 5,
+      "source": "photo-luther-2015",
+      "basis": [
+        "statue.height"
+      ],
+      "history": {
+        "state": "surviving",
+        "band_m": 0.15
+      },
+      "shape": {
+        "type": "box",
+        "size": [
+          0.4,
+          0.105,
+          0.28
+        ],
+        "ribs": 2
+      },
+      "at": [
+        0.24,
+        5.06,
+        0.4
+      ],
+      "rotate": [
+        -16,
+        22,
+        22
+      ],
+      "scale": 1,
+      "floating": false,
+      "look": {
+        "color": "#34312b",
+        "fill": "dark",
+        "weight": 0.55,
+        "alpha": 0.65
+      }
+    },
+    {
+      "id": "statue-bible-cover-top",
+      "label": "Bible upper heavy bound cover board",
+      "role": "identity",
+      "certainty": "inferred",
+      "stage": 5,
+      "source": "photo-luther-2015",
+      "basis": [
+        "statue.height"
+      ],
+      "history": {
+        "state": "surviving",
+        "band_m": 0.15
+      },
+      "shape": {
+        "type": "box",
+        "size": [
+          0.43,
+          0.022,
+          0.31
+        ],
+        "ribs": 1
+      },
+      "at": [
+        0.2111,
+        5.1141,
+        0.3838
+      ],
+      "rotate": [
+        -16,
+        22,
+        22
+      ],
+      "scale": 1,
+      "floating": false,
+      "look": {
+        "color": "#454038",
+        "fill": "dark",
+        "weight": 0.55,
+        "alpha": 0.65
+      }
+    },
+    {
+      "id": "statue-bible-cover-bottom",
+      "label": "Bible lower heavy bound cover board",
+      "role": "identity",
+      "certainty": "inferred",
+      "stage": 5,
+      "source": "photo-luther-2015",
+      "basis": [
+        "statue.height"
+      ],
+      "history": {
+        "state": "surviving",
+        "band_m": 0.15
+      },
+      "shape": {
+        "type": "box",
+        "size": [
+          0.43,
+          0.022,
+          0.31
+        ],
+        "ribs": 1
+      },
+      "at": [
+        0.2689,
+        5.0059,
+        0.4162
+      ],
+      "rotate": [
+        -16,
+        22,
+        22
+      ],
+      "scale": 1,
+      "floating": false,
+      "look": {
+        "color": "#262420",
+        "fill": "dark",
+        "weight": 0.55,
+        "alpha": 0.65
+      }
+    },
+    {
+      "id": "statue-bible-spine",
+      "label": "Bible ribbed spine edge",
+      "role": "detail",
+      "certainty": "inferred",
+      "stage": 5,
+      "source": "photo-luther-2015",
+      "basis": [
+        "statue.height"
+      ],
+      "history": {
+        "state": "surviving",
+        "band_m": 0.15
+      },
+      "shape": {
+        "type": "box",
+        "size": [
+          0.43,
+          0.149,
+          0.034
+        ],
+        "ribs": 4
+      },
+      "at": [
+        0.2043,
+        4.9995,
+        0.2619
+      ],
+      "rotate": [
+        -16,
+        22,
+        22
+      ],
+      "scale": 1,
+      "floating": false,
+      "look": {
+        "color": "#454038",
+        "fill": "dark",
+        "weight": 0.55,
+        "alpha": 0.65
+      }
+    },
+    {
+      "id": "statue-bible-clasp-0",
+      "label": "Bible binding clasp",
+      "role": "detail",
+      "certainty": "inferred",
+      "stage": 5,
+      "source": "photo-luther-2015",
+      "basis": [
+        "statue.height"
+      ],
+      "history": {
+        "state": "surviving",
+        "band_m": 0.12
+      },
+      "shape": {
+        "type": "box",
+        "size": [
+          0.028,
+          0.135,
+          0.036
+        ]
+      },
+      "at": [
+        0.4444,
+        5.1679,
+        0.3952
+      ],
+      "rotate": [
+        -16,
+        22,
+        22
+      ],
+      "scale": 1,
+      "floating": false,
+      "look": {
+        "color": "#4a463d",
+        "fill": "dark",
+        "weight": 0.55,
+        "alpha": 0.65
+      }
+    },
+    {
+      "id": "statue-neck",
+      "label": "Luther stocky bronze neck column",
+      "role": "structure",
+      "certainty": "inferred",
+      "stage": 5,
+      "source": "photo-luther-2015",
+      "basis": [
+        "statue.height"
+      ],
+      "history": {
+        "state": "surviving",
+        "band_m": 0.15
+      },
+      "shape": {
+        "type": "cylinder",
+        "radius": 0.118,
+        "height": 0.18,
+        "segments": 14,
+        "ribs": 4,
+        "rings": 2
+      },
+      "at": [
+        0,
+        5.64,
+        0.015
+      ],
+      "rotate": [
+        0,
+        0,
+        0
+      ],
+      "scale": 1,
+      "floating": false,
+      "look": {
+        "color": "#262420",
+        "fill": "dark",
+        "weight": 0.48,
+        "alpha": 0.55
+      }
+    },
+    {
+      "id": "statue-head-cranium",
+      "label": "Luther broad sculpted cranium and forehead",
+      "role": "identity",
+      "certainty": "inferred",
+      "stage": 5,
+      "source": "photo-luther-2015",
+      "basis": [
+        "statue.height"
+      ],
+      "history": {
+        "state": "surviving",
+        "band_m": 0.14
+      },
+      "shape": {
+        "type": "sphere",
+        "radii": [
+          0.158,
+          0.19,
+          0.168
+        ],
+        "lat": 14,
+        "lon": 20
+      },
+      "at": [
+        0,
+        6.01,
+        0.015
+      ],
+      "rotate": [
+        -8,
+        -3,
+        0
+      ],
+      "scale": 1,
+      "floating": false,
+      "look": {
+        "color": "#34312b",
+        "fill": "dark",
+        "weight": 0.55,
+        "alpha": 0.65
+      }
+    },
+    {
+      "id": "statue-head-jaw",
+      "label": "Luther broad cheekbones, square jaw and chin",
+      "role": "identity",
+      "certainty": "inferred",
+      "stage": 5,
+      "source": "photo-luther-2015",
+      "basis": [
+        "statue.height"
+      ],
+      "history": {
+        "state": "surviving",
+        "band_m": 0.14
+      },
+      "shape": {
+        "type": "loft",
+        "sections": [
+          [
+            -0.04,
+            0.138,
+            -0.2,
+            0.02
+          ],
+          [
+            0.04,
+            0.134,
+            -0.22,
+            0.04
+          ],
+          [
+            0.11,
+            0.106,
+            -0.2,
+            0.01
+          ],
+          [
+            0.17,
+            0.064,
+            -0.17,
+            -0.02
+          ]
+        ],
+        "round": 1.0
+      },
+      "at": [
+        0,
+        5.99,
+        0.025
+      ],
+      "rotate": [
+        -8,
+        -3,
+        0
+      ],
+      "scale": 1,
+      "floating": false,
+      "look": {
+        "color": "#34312b",
+        "fill": "dark",
+        "weight": 0.55,
+        "alpha": 0.65
+      }
+    },
+    {
+      "id": "statue-head-brow",
+      "label": "Luther sculpted brow ridge",
+      "role": "detail",
+      "certainty": "inferred",
+      "stage": 5,
+      "source": "photo-luther-2015",
+      "basis": [
+        "statue.height"
+      ],
+      "history": {
+        "state": "surviving",
+        "band_m": 0.12
+      },
+      "shape": {
+        "type": "tube",
+        "path": [
+          [
+            -0.088,
+            6.038,
+            0.156
+          ],
+          [
+            -0.044,
+            6.054,
+            0.178
+          ],
+          [
+            0.0,
+            6.046,
+            0.184
+          ],
+          [
+            0.044,
+            6.054,
+            0.178
+          ],
+          [
+            0.088,
+            6.038,
+            0.156
+          ]
+        ],
+        "radius": [
+          0.014,
+          0.018,
+          0.016,
+          0.018,
+          0.014
+        ],
+        "sides": 8,
+        "samples": 8,
+        "caps": true
+      },
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "rotate": [
+        0,
+        0,
+        0
+      ],
+      "scale": 1,
+      "floating": false,
+      "look": {
+        "color": "#454038",
+        "fill": "dark",
+        "weight": 0.55,
+        "alpha": 0.65
+      }
+    },
+    {
+      "id": "statue-head-nose",
+      "label": "Luther sculpted nose bridge and tip",
+      "role": "detail",
+      "certainty": "inferred",
+      "stage": 5,
+      "source": "photo-luther-2015",
+      "basis": [
+        "statue.height"
+      ],
+      "history": {
+        "state": "surviving",
+        "band_m": 0.12
+      },
+      "shape": {
+        "type": "tube",
+        "path": [
+          [
+            0.0,
+            6.04,
+            0.182
+          ],
+          [
+            0.0,
+            5.985,
+            0.21
+          ],
+          [
+            0.0,
+            5.935,
+            0.224
+          ],
+          [
+            0.0,
+            5.915,
+            0.198
+          ]
+        ],
+        "radius": [
+          0.018,
+          0.021,
+          0.024,
+          0.016
+        ],
+        "sides": 8,
+        "samples": 6,
+        "caps": true,
+        "corners": [
+          2
+        ]
+      },
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "rotate": [
+        0,
+        -3,
+        0
+      ],
+      "scale": 1,
+      "floating": false,
+      "look": {
+        "color": "#454038",
+        "fill": "dark",
+        "weight": 0.55,
+        "alpha": 0.65
+      }
+    },
+    {
+      "id": "statue-hair-temple-0",
+      "label": "Luther wavy multi-lobed temple and ear curls",
+      "role": "identity",
+      "certainty": "inferred",
+      "stage": 5,
+      "source": "photo-luther-2015",
+      "basis": [
+        "statue.height"
+      ],
+      "history": {
+        "state": "surviving",
+        "band_m": 0.14
+      },
+      "shape": {
+        "type": "tube",
+        "path": [
+          [
+            -0.128,
+            6.08,
+            0.03
+          ],
+          [
+            -0.168,
+            5.99,
+            0.0
+          ],
+          [
+            -0.152,
+            5.92,
+            -0.02
+          ],
+          [
+            -0.172,
+            5.85,
+            -0.04
+          ],
+          [
+            -0.125,
+            5.77,
+            -0.08
+          ]
+        ],
+        "radius": [
+          0.034,
+          0.046,
+          0.036,
+          0.046,
+          0.032
+        ],
+        "sides": 8,
+        "samples": 10,
+        "caps": true
+      },
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "rotate": [
+        0,
+        0,
+        0
+      ],
+      "scale": 1,
+      "floating": false,
+      "look": {
+        "color": "#262420",
+        "fill": "dark",
+        "weight": 0.55,
+        "alpha": 0.65
+      }
+    },
+    {
+      "id": "statue-hair-temple-1",
+      "label": "Luther wavy multi-lobed temple and ear curls",
+      "role": "identity",
+      "certainty": "inferred",
+      "stage": 5,
+      "source": "photo-luther-2015",
+      "basis": [
+        "statue.height"
+      ],
+      "history": {
+        "state": "surviving",
+        "band_m": 0.14
+      },
+      "shape": {
+        "type": "tube",
+        "path": [
+          [
+            0.128,
+            6.08,
+            0.03
+          ],
+          [
+            0.168,
+            5.99,
+            0.0
+          ],
+          [
+            0.152,
+            5.92,
+            -0.02
+          ],
+          [
+            0.172,
+            5.85,
+            -0.04
+          ],
+          [
+            0.125,
+            5.77,
+            -0.08
+          ]
+        ],
+        "radius": [
+          0.034,
+          0.046,
+          0.036,
+          0.046,
+          0.032
+        ],
+        "sides": 8,
+        "samples": 10,
+        "caps": true
+      },
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "rotate": [
+        0,
+        0,
+        0
+      ],
+      "scale": 1,
+      "floating": false,
+      "look": {
+        "color": "#262420",
+        "fill": "dark",
+        "weight": 0.55,
+        "alpha": 0.65
+      }
+    },
+    {
+      "id": "statue-hair-nape",
+      "label": "Luther rear curly hair mass and nape locks",
+      "role": "identity",
+      "certainty": "inferred",
+      "stage": 5,
+      "source": "photo-luther-1986",
+      "basis": [
+        "statue.height"
+      ],
+      "history": {
+        "state": "surviving",
+        "band_m": 0.14
+      },
+      "shape": {
+        "type": "loft",
+        "sections": [
+          [
+            -0.17,
+            0.092,
+            5.76,
+            6.04
+          ],
+          [
+            -0.12,
+            0.14,
+            5.75,
+            6.1
+          ],
+          [
+            -0.04,
+            0.152,
+            5.78,
+            6.14
+          ]
+        ],
+        "round": 0.9
+      },
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "rotate": [
+        0,
+        0,
+        0
+      ],
+      "scale": 1,
+      "floating": false,
+      "look": {
+        "color": "#262420",
+        "fill": "dark",
+        "weight": 0.55,
+        "alpha": 0.65
+      }
+    }
+  ],
+  "labels": [
+    {
+      "id": "front-inscription",
+      "part": "pedestal-inscription-face",
+      "face": "front",
+      "text": "MARTIN LUTHER",
+      "role": "title",
+      "orientation": "horizontal",
+      "region": [
+        0.02,
+        0.06,
+        0.98,
+        0.94
+      ]
+    }
+  ],
+  "anchors": {
+    "front": {
+      "part": "pedestal-inscription-face",
+      "face": "front"
+    },
+    "base": {
+      "point": [
+        0,
+        0,
+        0
+      ],
+      "up": [
+        0,
+        1,
+        0
+      ]
+    }
+  },
+  "presentation": {
+    "framing": {
+      "yaw": 26,
+      "pitch": 10,
+      "fit": 0.92
+    },
+    "views": [
+      {
+        "id": "front",
+        "label": "Front (+Z Statue & Inscription)",
+        "yaw": 0,
+        "pitch": 8,
+        "distance": 0.96
+      },
+      {
+        "id": "side",
+        "label": "Right Flank (+X Bible Side)",
+        "yaw": 90,
+        "pitch": 8,
+        "distance": 0.96
+      },
+      {
+        "id": "back",
+        "label": "Rear (-Z Cloak Folds)",
+        "yaw": 180,
+        "pitch": 8,
+        "distance": 0.96
+      },
+      {
+        "id": "top",
+        "label": "Plan View",
+        "yaw": 0,
+        "pitch": 85,
+        "distance": 1.0
+      },
+      {
+        "id": "statue-detail",
+        "label": "Luther Statue & Upper Die Close-Up",
+        "target": "statue-gown-torso-core",
+        "yaw": 18,
+        "pitch": 8,
+        "distance": 1.85
+      },
+      {
+        "id": "pedestal-detail",
+        "label": "Pedestal Base & Laurel Wreath",
+        "target": "pedestal-socle-lower",
+        "yaw": 22,
+        "pitch": 12,
+        "distance": 1.75
+      },
+      {
+        "id": "now",
+        "label": "NOW 2026 View",
+        "yaw": 26,
+        "pitch": 10,
+        "distance": 0.92,
+        "fit": "current-period"
+      }
+    ],
+    "atmosphere": {
+      "haze": 0.3,
+      "scanlines": false,
+      "vignette": true,
+      "grid": true,
+      "projector": false,
+      "motes": 0.1
+    },
+    "occlusion": "xray",
+    "certainty_style": "subtle",
+    "background": "deep"
+  },
+  "animation": {
+    "assembly": {
+      "style": "ceremony",
+      "order": "build",
+      "seconds": 6,
+      "interference": false
+    },
+    "idle": {
+      "life": "alive",
+      "events": [
+        "scan",
+        "sweep",
+        "shimmer"
+      ],
+      "cadence": [
+        6,
+        12
+      ],
+      "strength": 0.3
+    },
+    "camera": {
+      "drift": 4,
+      "breathe": 0.02,
+      "tour": [
+        {
+          "view": "statue-detail",
+          "at": 9,
+          "fly": 2.5
+        },
+        {
+          "view": "pedestal-detail",
+          "at": 15,
+          "fly": 2.5
+        },
+        {
+          "view": "back",
+          "at": 21,
+          "fly": 2.8
+        },
+        {
+          "view": "front",
+          "at": 27,
+          "fly": 2.8
+        }
+      ]
+    },
+    "reduced_motion": "still"
+  }
+}

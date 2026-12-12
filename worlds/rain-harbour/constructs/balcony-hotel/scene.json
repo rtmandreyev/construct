@@ -472,13 +472,13 @@
    "shape": {
     "type": "box",
     "size": [
-     2.85,
+     3.095,
      2.3,
      0.09
     ]
    },
    "at": [
-    -6.65,
+    -6.7725,
     1.42,
     -0.745
    ],
@@ -515,11 +515,11 @@
       0.18
      ],
      [
-      2.52,
+      1.75,
       0.18
      ],
      [
-      2.52,
+      1.75,
       2.48
      ],
      [
@@ -650,19 +650,19 @@
     "height": 1.6,
     "profile": [
      [
-      -2.72,
+      -2.84,
       0.18
      ],
      [
-      -2.72,
+      -2.84,
       2.68
      ],
      [
-      2.72,
+      2.83,
       2.68
      ],
      [
-      2.72,
+      2.83,
       0.18
      ],
      [
@@ -774,13 +774,13 @@
    "shape": {
     "type": "box",
     "size": [
-     5.15,
+     5.69,
      2.5,
      0.09
     ]
    },
    "at": [
-    5.78,
+    5.905,
     1.52,
     -0.585
    ],
@@ -6158,7 +6158,7 @@
   "tier": "masterpiece",
   "research": "off",
   "review_rounds": 0,
-  "outcome": "good",
+  "outcome": "self-reviewed",
   "next": [
    "Bounded whole-world W2 repair, not a restarted masterpiece run. Original completed rounds retained unchanged.",
    "Native renderer integration and parent whole-world rereview pending."
@@ -6317,21 +6317,22 @@
    }
   ],
   "critic": {
-   "scene_sha256": "49a263bc35cedcd8c7dc8da09908a30836b1b39a51b7a6566c21f767853c52d1",
-   "verdict": "good",
+   "scene_sha256": "4fcda56e3853bb952b73271204f4466615247143e61f7678c56779c78dd7a78b",
+   "verdict": "improve",
    "scores": {
-    "silhouette": 3,
-    "proportions": 3,
+    "silhouette": 2,
+    "proportions": 2,
     "identity": 2,
     "depth": 2,
     "composition": 2,
-    "assembly": 3,
-    "motion": 2,
-    "density": 2,
+    "assembly": 2,
+    "motion": 1,
+    "density": 1,
     "honesty": 3
    },
-   "round": 1,
-   "defects": 5
+   "round": 2,
+   "defects": 10,
+   "model": "claude-opus-5-5"
   }
  }
 }

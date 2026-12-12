@@ -113,6 +113,46 @@
    }
   },
   {
+   "role": "mass",
+   "certainty": "inferred",
+   "stage": 2,
+   "look": {
+    "color": "#9e3028",
+    "fill": "dark",
+    "glow": 0.05
+   },
+   "id": "rear-eave-board",
+   "label": "Rear Eave Board",
+   "shape": {
+    "type": "extrude",
+    "axis": "x",
+    "height": 4.09,
+    "profile": [
+     [
+      -1.195,
+      0.0
+     ],
+     [
+      -1.105,
+      0.0
+     ],
+     [
+      -1.105,
+      0.1135
+     ],
+     [
+      -1.195,
+      0.0865
+     ]
+    ]
+   },
+   "at": [
+    -2.045,
+    2.59,
+    0.0
+   ]
+  },
+  {
    "id": "left-planked-wall",
    "label": "Left Planked Wall",
    "role": "mass",
@@ -161,7 +201,8 @@
     "color": "#9e3028",
     "fill": "dark",
     "glow": 0.05
-   }
+   },
+   "opening": "hatch"
   },
   {
    "id": "left-corner-cover",
@@ -237,7 +278,8 @@
     "color": "#9e3028",
     "fill": "dark",
     "glow": 0.05
-   }
+   },
+   "opening": "hatch"
   },
   {
    "id": "right-corner-cover",
@@ -262,6 +304,60 @@
     "color": "#63251e",
     "fill": "dark",
     "glow": 0.05
+   }
+  },
+  {
+   "role": "mass",
+   "certainty": "inferred",
+   "stage": 2,
+   "look": {
+    "color": "#9e3028",
+    "fill": "dark",
+    "glow": 0.05
+   },
+   "id": "side-gable-plank-infills",
+   "label": "Side Gable Plank Infills",
+   "shape": {
+    "type": "extrude",
+    "axis": "x",
+    "height": 0.09,
+    "profile": [
+     [
+      -1.2,
+      0.0
+     ],
+     [
+      1.2,
+      0.0
+     ],
+     [
+      1.2,
+      0.085
+     ],
+     [
+      0.0,
+      0.445
+     ],
+     [
+      -1.2,
+      0.085
+     ]
+    ]
+   },
+   "at": [
+    -2.045,
+    2.59,
+    0.0
+   ],
+   "repeat": {
+    "count": 2,
+    "step": {
+     "at": [
+      4.0,
+      0,
+      0
+     ]
+    }
    }
   },
   {
@@ -363,7 +459,48 @@
     "color": "#9e3028",
     "fill": "dark",
     "glow": 0.05
-   }
+   },
+   "opening": "hatch"
+  },
+  {
+   "role": "structure",
+   "certainty": "inferred",
+   "stage": 2,
+   "look": {
+    "color": "#9e3028",
+    "fill": "dark",
+    "glow": 0.05
+   },
+   "id": "hatch-head-board",
+   "label": "Hatch Head Board",
+   "shape": {
+    "type": "extrude",
+    "axis": "x",
+    "height": 4.09,
+    "profile": [
+     [
+      1.095,
+      0.0
+     ],
+     [
+      1.225,
+      0.0
+     ],
+     [
+      1.225,
+      0.1025
+     ],
+     [
+      1.095,
+      0.1415
+     ]
+    ]
+   },
+   "at": [
+    -2.045,
+    2.565,
+    0.0
+   ]
   },
   {
    "id": "shallow-pitched-dark-roof",

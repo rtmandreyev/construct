@@ -978,7 +978,7 @@
     {
       "id": "arcade-outer-moulding",
       "label": "Outer archivolt moulding",
-      "role": "structure",
+      "role": "detail",
       "certainty": "inferred",
       "stage": 2,
       "basis": [
@@ -1131,7 +1131,11 @@
           ]
         }
       },
-      "mirror": "x"
+      "mirror": "x",
+      "look": {
+        "alpha": 0.78,
+        "weight": 1.25
+      }
     },
     {
       "id": "triforium-stringcourse",
@@ -2314,7 +2318,7 @@
     {
       "id": "terminal-lancet-0",
       "label": "Far-end lower lancet",
-      "role": "structure",
+      "role": "detail",
       "certainty": "inferred",
       "stage": 3,
       "basis": [
@@ -2466,7 +2470,11 @@
         -4.1,
         0,
         -24
-      ]
+      ],
+      "look": {
+        "alpha": 0.78,
+        "weight": 1.25
+      }
     },
     {
       "id": "terminal-lancet-cap-1",
@@ -2601,7 +2609,7 @@
     {
       "id": "terminal-lancet-1",
       "label": "Far-end lower lancet",
-      "role": "structure",
+      "role": "detail",
       "certainty": "inferred",
       "stage": 3,
       "basis": [
@@ -2753,7 +2761,11 @@
         0,
         0,
         -24
-      ]
+      ],
+      "look": {
+        "alpha": 0.78,
+        "weight": 1.25
+      }
     },
     {
       "id": "terminal-lancet-cap-2",
@@ -2888,7 +2900,7 @@
     {
       "id": "terminal-lancet-2",
       "label": "Far-end lower lancet",
-      "role": "structure",
+      "role": "detail",
       "certainty": "inferred",
       "stage": 3,
       "basis": [
@@ -3040,7 +3052,11 @@
         4.1,
         0,
         -24
-      ]
+      ],
+      "look": {
+        "alpha": 0.78,
+        "weight": 1.25
+      }
     },
     {
       "id": "terminal-gallery-band",
@@ -4629,7 +4645,7 @@
     {
       "id": "clerestory-lancet-0",
       "label": "Paired high clerestory lancets",
-      "role": "structure",
+      "role": "detail",
       "certainty": "inferred",
       "stage": 5,
       "basis": [
@@ -4773,7 +4789,11 @@
           ]
         }
       },
-      "mirror": "x"
+      "mirror": "x",
+      "look": {
+        "alpha": 0.78,
+        "weight": 1.25
+      }
     },
     {
       "id": "clerestory-glazing-0",
@@ -4908,7 +4928,7 @@
     {
       "id": "clerestory-lancet-1",
       "label": "Paired high clerestory lancets",
-      "role": "structure",
+      "role": "detail",
       "certainty": "inferred",
       "stage": 5,
       "basis": [
@@ -5052,7 +5072,11 @@
           ]
         }
       },
-      "mirror": "x"
+      "mirror": "x",
+      "look": {
+        "alpha": 0.78,
+        "weight": 1.25
+      }
     },
     {
       "id": "clerestory-glazing-1",
@@ -5417,7 +5441,7 @@
     {
       "id": "rose-inner-ring",
       "label": "Rose window inner tracery ring",
-      "role": "structure",
+      "role": "detail",
       "certainty": "inferred",
       "stage": 5,
       "basis": [
@@ -5754,12 +5778,16 @@
         0,
         20,
         -23.94
-      ]
+      ],
+      "look": {
+        "alpha": 0.78,
+        "weight": 1.25
+      }
     },
     {
       "id": "rose-central-roundel",
       "label": "Rose central roundel",
-      "role": "structure",
+      "role": "detail",
       "certainty": "inferred",
       "stage": 5,
       "basis": [
@@ -5938,7 +5966,8 @@
         -23.9
       ],
       "look": {
-        "weight": 1.3
+        "weight": 1.625,
+        "alpha": 0.78
       }
     },
     {
@@ -5995,7 +6024,7 @@
     {
       "id": "rose-petalled-tracery",
       "label": "Twelve pointed rose tracery petals",
-      "role": "structure",
+      "role": "detail",
       "certainty": "inferred",
       "stage": 5,
       "basis": [
@@ -6081,7 +6110,8 @@
         }
       },
       "look": {
-        "weight": 1.2
+        "weight": 1.5,
+        "alpha": 0.78
       }
     },
     {
@@ -6364,7 +6394,7 @@
   "annotations": [
     {
       "id": "arcade-note",
-      "text": "Two pointed arcades · inferred proportions",
+      "text": "Two pointed arcades, inferred proportions",
       "part": "pointed-arcades-near",
       "offset": [
         -1.5,
@@ -6374,7 +6404,7 @@
     },
     {
       "id": "vault-note",
-      "text": "Ribbed vault · designed reconstruction",
+      "text": "Ribbed vault, designed reconstruction",
       "part": "vault-diagonal-forward",
       "offset": [
         0,
@@ -6384,7 +6414,7 @@
     },
     {
       "id": "clerestory-note",
-      "text": "High clerestory · invented tracery",
+      "text": "High clerestory, invented tracery",
       "part": "clerestory-pointed-surrounds",
       "offset": [
         -1,
@@ -6394,7 +6424,7 @@
     },
     {
       "id": "rose-note",
-      "text": "Twelve-light rose · invented geometric glazing",
+      "text": "Twelve-light rose, invented geometric glazing",
       "part": "rose-stone-surround",
       "offset": [
         0,

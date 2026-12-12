@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sagrada Família, completed design, Construct database</title>
+<meta name="description" content="Sagrada Família, completed design: Buildings and places, made with GPT-6.1 Sol; the hole fix (the east Evangelist tower bases carried down to the apse roof) built and judged by Claude Opus 5.5. Its record, its stills and the live construct.">
+<meta property="og:site_name" content="Construct">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sagrada Família, completed design, Construct">
+<meta property="og:description" content="Approximate completed-design reconstruction.">
+<meta property="og:url" content="https://rtmandreyev.github.io/construct/db/sagrada-familia/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sagrada Família, completed design, Construct">
+<meta name="twitter:description" content="Approximate completed-design reconstruction.">
+<meta property="og:image" content="https://rtmandreyev.github.io/construct/db/sagrada-familia/hero.jpg">
+<meta property="og:image:width" content="1440">
+<meta property="og:image:height" content="900">
+<meta property="og:image:alt" content="Sagrada Família, completed design, Construct">
+<meta name="twitter:image" content="https://rtmandreyev.github.io/construct/db/sagrada-familia/hero.jpg">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/db.css">
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="mark" href="../../">Construct <b>database</b></a><nav><a href="../../tour.html">Tour</a><a href="../../tour.html#worlds">Worlds</a><a href="../../tour.html#films">Films</a><a href="../../tour.html#kits">Kits</a><a href="../../tour.html#models">Models come alive</a><a href="../../">All constructs</a></nav></div></header><main class="wrap"><div class="entry"><div class="stage" id="stage" data-src="construct.html"><img src="hero.jpg" alt="Sagrada Família, completed design, a still of the construct" width="1440" height="900"><button type="button" class="play" id="play"><span>Load the live construct</span><small>drag to turn it · R replays the assembly · S shows it solid</small></button></div><aside class="record"><p class="crumbs"><a href="../../">Constructs</a></p><h1>Sagrada Família, completed design</h1><div class="actions"><a class="btn primary" href="construct.html" id="open">Open full screen</a><a class="btn" href="https://github.com/rtmandreyev/construct/tree/main/examples/sagrada-familia">How it was made</a><a class="btn" href="scene.json" download>Scene (.json)</a><a class="btn" href="https://github.com/rtmandreyev/construct/tree/main/database/sagrada-familia">Files</a></div><dl class="rec"><div><dt>Author</dt><dd>the Construct project</dd></div><div><dt>Licence</dt><dd>CC BY 4.0 · may be used to train models</dd></div><div><dt>Model</dt><dd>GPT-6.1 Sol; the hole fix (the east Evangelist tower bases carried down to the apse roof) built and judged by Claude Opus 5.5</dd></div><div><dt>Made</dt><dd>masterpiece tier, 2 rounds</dd></div><div><dt>Critic</dt><dd>improve</dd></div><div><dt>Group</dt><dd>Buildings and places</dd></div><div><dt>Category</dt><dd>architecture, approximate</dd></div><div><dt>Added</dt><dd>2026-11-24</dd></div><div><dt>Curation</dt><dd>SHIP: placed in the shipped street world, so it works offline</dd></div></dl><dl class="scores"><div><dt>silhouette</dt><dd><span class="bar"><i style="width:67%"></i></span>2</dd></div><div><dt>proportions</dt><dd><span class="bar"><i style="width:67%"></i></span>2</dd></div><div><dt>identity</dt><dd><span class="bar"><i style="width:67%"></i></span>2</dd></div><div><dt>depth</dt><dd><span class="bar"><i style="width:33%"></i></span>1</dd></div><div><dt>composition</dt><dd><span class="bar"><i style="width:67%"></i></span>2</dd></div><div><dt>assembly</dt><dd><span class="bar"><i style="width:67%"></i></span>2</dd></div><div><dt>motion</dt><dd><span class="bar"><i style="width:67%"></i></span>2</dd></div><div><dt>density</dt><dd><span class="bar"><i style="width:33%"></i></span>1</dd></div><div><dt>honesty</dt><dd><span class="bar"><i style="width:67%"></i></span>2</dd></div></dl></aside></div><section><h2>Sources <span>6</span></h2><ol class="src"><li>Private Sagrada Família construct request <span>(user_request)</span></li><li><a href="https://sagradafamilia.org/documents/20142/1000561/Booklet_10.pdf/d5c2d0df-43ce-b6d2-0b51-103d5718820e" rel="nofollow noopener">Basilica information booklet 10: towers, lanterns and sacristies</a> <span>(document)</span></li><li><a href="https://en.wikipedia.org/wiki/Sagrada_Fam%C3%ADlia" rel="nofollow noopener">Sagrada Família dimensions and Latin-cross plan</a> <span>(document)</span></li><li><a href="https://commons.wikimedia.org/wiki/File:Sagrada_Fam%C3%ADlia._Fa%C3%A7ana_del_Naixement.jpg" rel="nofollow noopener">Sagrada Família official Nativity facade photograph, 2012; private comparison only</a> <span>(reference_image)</span></li><li><a href="https://commons.wikimedia.org/wiki/File:SagradaFamiliaPlanView.jpg" rel="nofollow noopener">SagradaFamiliaPlanView: tower-location plan; private trace only</a> <span>(reference_image)</span></li><li><a href="https://commons.wikimedia.org/wiki/File:SF_maig_2_cropped.jpg" rel="nofollow noopener">SF maig 2 cropped: modern Nativity three-quarter photograph; private comparison only</a> <span>(reference_image)</span></li></ol></section></main><footer class="wrap foot">Sagrada Família, completed design by the Construct project, from the Construct database, CC BY 4.0. Product and place names belong to their owners, and no endorsement is implied.</footer>
+<script>
+(function () {
+  var stage = document.getElementById('stage'), play = document.getElementById('play');
+  if (!stage || !play) return;
+  function load() {
+    if (stage.classList.contains('on')) return;
+    var f = document.createElement('iframe');
+    f.src = stage.dataset.src; f.title = 'The live construct'; f.allow = 'fullscreen';
+    f.setAttribute('allowfullscreen', '');
+    stage.appendChild(f); stage.classList.add('on'); f.focus();
+  }
+  play.onclick = load;
+  document.addEventListener('keydown', function (ev) {
+    if (ev.target === document.body && (ev.key === 'l' || ev.key === 'L')) load();
+  });
+  if (location.hash === '#live') load();
+})();
+</script>
+</body>
+</html>

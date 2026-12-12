@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Porsche 911 · Type 964, Construct database</title>
+<meta name="description" content="Porsche 911 · Type 964: Cars and motorcycles, made with GPT-6.1 Sol; the 7 Dec gap fix (wheel-house liners and dust shields) made by Claude Opus 5.5. Its record, its stills and the live construct.">
+<meta property="og:site_name" content="Construct">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Porsche 911 · Type 964, Construct">
+<meta property="og:description" content="Narrow-body 964 Carrera 2 coupé, interpreted as a measured holographic coachwork study.">
+<meta property="og:url" content="https://rtmandreyev.github.io/construct/db/porsche-911-964/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Porsche 911 · Type 964, Construct">
+<meta name="twitter:description" content="Narrow-body 964 Carrera 2 coupé, interpreted as a measured holographic coachwork study.">
+<meta property="og:image" content="https://rtmandreyev.github.io/construct/db/porsche-911-964/hero.jpg">
+<meta property="og:image:width" content="1440">
+<meta property="og:image:height" content="900">
+<meta property="og:image:alt" content="Porsche 911 · Type 964, Construct">
+<meta name="twitter:image" content="https://rtmandreyev.github.io/construct/db/porsche-911-964/hero.jpg">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/db.css">
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="mark" href="../../">Construct <b>database</b></a><nav><a href="../../tour.html">Tour</a><a href="../../tour.html#worlds">Worlds</a><a href="../../tour.html#films">Films</a><a href="../../tour.html#kits">Kits</a><a href="../../tour.html#models">Models come alive</a><a href="../../">All constructs</a></nav></div></header><main class="wrap"><div class="entry"><div class="stage" id="stage" data-src="construct.html"><img src="hero.jpg" alt="Porsche 911 · Type 964, a still of the construct" width="1440" height="900"><button type="button" class="play" id="play"><span>Load the live construct</span><small>drag to turn it · R replays the assembly · S shows it solid</small></button></div><aside class="record"><p class="crumbs"><a href="../../">Constructs</a></p><h1>Porsche 911 · Type 964</h1><div class="actions"><a class="btn primary" href="construct.html" id="open">Open full screen</a><a class="btn" href="scene.json" download>Scene (.json)</a><a class="btn" href="https://github.com/rtmandreyev/construct/tree/main/database/porsche-911-964">Files</a></div><dl class="rec"><div><dt>Author</dt><dd>the Construct project</dd></div><div><dt>Licence</dt><dd>CC BY 4.0 · may be used to train models</dd></div><div><dt>Model</dt><dd>GPT-6.1 Sol; the 7 Dec gap fix (wheel-house liners and dust shields) made by Claude Opus 5.5</dd></div><div><dt>Made</dt><dd>showcase tier, 2 rounds</dd></div><div><dt>Critic</dt><dd>no independent verdict recorded</dd></div><div><dt>Group</dt><dd>Cars and motorcycles</dd></div><div><dt>Category</dt><dd>vehicle, approximate</dd></div><div><dt>Added</dt><dd>2026-11-24</dd></div></dl></aside></div><section><h2>Notes</h2><p>Once in the gallery, back from the repository&#x27;s history.</p></section><section><h2>Sources <span>8</span></h2><ol class="src"><li>Porsche 911, 964 generation, Showcase construct <span>(user_request)</span></li><li><a href="https://auto-data.net/en/porsche-911-964-carrera-2-3.6-250hp-6626" rel="nofollow noopener">Auto-Data.net — 964 Carrera 2 3.6 technical specifications</a> <span>(document)</span></li><li><a href="https://www.porsche.com/usa/accessoriesandservice/classic/models/964/964" rel="nofollow noopener">Porsche Classic — Type 964 identity: integrated bumpers, retractable spoiler, Cup mirrors from MY1992 (search excerpt; direct page blocked)</a> <span>(document)</span></li><li><a href="https://www.ultimatecarpage.com/car/7012/Porsche-911-Carrera-2-Coupe.html" rel="nofollow noopener">Ultimatecarpage — Porsche 911 Carrera 2 Coupe, Wouter Melissen</a> <span>(document)</span></li><li><a href="https://www.auto-data.net/images/f17/Porsche-911-964.jpg" rel="nofollow noopener">Porsche press photo — side profile, manually traced in side-trace.json; dimensions constrained to specs</a> <span>(reference_image)</span></li><li><a href="https://www.auto-data.net/images/f12/Porsche-911-964.jpg" rel="nofollow noopener">Porsche press photo — front three-quarter; wings, hood, round lamps, integrated bumper</a> <span>(reference_image)</span></li><li><a href="https://www.auto-data.net/images/f24/Porsche-911-964.jpg" rel="nofollow noopener">Porsche press photo — low front three-quarter; lamp inclination and front fascia</a> <span>(reference_image)</span></li><li><a href="https://www.auto-data.net/images/f0/Porsche-911-964.jpg" rel="nofollow noopener">Porsche press photo — rear three-quarter; glazing, louvered spoiler, reflector strip and single exhaust</a> <span>(reference_image)</span></li></ol></section></main><footer class="wrap foot">Porsche 911 · Type 964 by the Construct project, from the Construct database, CC BY 4.0. Product and place names belong to their owners, and no endorsement is implied.</footer>
+<script>
+(function () {
+  var stage = document.getElementById('stage'), play = document.getElementById('play');
+  if (!stage || !play) return;
+  function load() {
+    if (stage.classList.contains('on')) return;
+    var f = document.createElement('iframe');
+    f.src = stage.dataset.src; f.title = 'The live construct'; f.allow = 'fullscreen';
+    f.setAttribute('allowfullscreen', '');
+    stage.appendChild(f); stage.classList.add('on'); f.focus();
+  }
+  play.onclick = load;
+  document.addEventListener('keydown', function (ev) {
+    if (ev.target === document.body && (ev.key === 'l' || ev.key === 'L')) load();
+  });
+  if (location.hash === '#live') load();
+})();
+</script>
+</body>
+</html>

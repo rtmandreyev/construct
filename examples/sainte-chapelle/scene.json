@@ -2,7 +2,7 @@
   "format": "construct-scene",
   "version": 2,
   "id": "sainte-chapelle",
-  "title": "Sainte-Chapelle · Paris",
+  "title": "Sainte-Chapelle, Paris",
   "subject": {
     "category": "architecture",
     "accuracy": "approximate",
@@ -29955,7 +29955,7 @@
         "radius": 2.9,
         "height": 7.200000000000003,
         "sides": 8,
-        "roof": "none"
+        "roof": "flat"
       },
       "at": [
         0.0,
@@ -33836,7 +33836,7 @@
   "annotations": [
     {
       "id": "a-rose",
-      "text": "West rose · 1485-98",
+      "text": "West rose, 1485-98",
       "part": "west-rose-moulding",
       "offset": [
         0,
@@ -33846,7 +33846,7 @@
     },
     {
       "id": "a-fleche",
-      "text": "Fleche · 75.75 m",
+      "text": "Fleche, 75.75 m",
       "part": "fleche-cross",
       "offset": [
         0,
@@ -33866,7 +33866,7 @@
     },
     {
       "id": "a-upper",
-      "text": "Upper chapel · 15 windows",
+      "text": "Upper chapel, 15 windows",
       "part": "nave-window-rose",
       "offset": [
         2,
@@ -33894,14 +33894,14 @@
     "views": [
       {
         "id": "west-front",
-        "label": "West front · porch, rose, turrets",
+        "label": "West front, porch, rose, turrets",
         "yaw": 0,
         "pitch": 4,
         "distance": 1.0
       },
       {
         "id": "south-flank",
-        "label": "South flank · glass between buttresses",
+        "label": "South flank, glass between buttresses",
         "yaw": 90,
         "pitch": 6,
         "distance": 1.0
@@ -34008,7 +34008,7 @@
       "ref-three-quarter"
     ],
     "review_rounds": 15,
-    "outcome": "good",
+    "outcome": "self-reviewed",
     "next": [],
     "identity": [
       {
@@ -34102,8 +34102,8 @@
       }
     ],
     "critic": {
-      "scene_sha256": "73c84e43e162b5ca9fc19d1e1d6ccb101772d0ac9c732a96891a94eabaa61580",
-      "verdict": "good",
+      "scene_sha256": "d2e662472fbe9acf954db68deac6d0b2c603931a4c1aa1d35ed193be4f9da75c",
+      "verdict": "improve",
       "scores": {
         "silhouette": 2,
         "proportions": 2,
@@ -34112,11 +34112,12 @@
         "composition": 3,
         "assembly": 2,
         "motion": 2,
-        "density": 2,
+        "density": 1,
         "honesty": 3
       },
-      "round": 5,
-      "defects": 8
+      "round": 6,
+      "defects": 9,
+      "model": "claude-opus-5-5"
     },
     "rounds": [
       {

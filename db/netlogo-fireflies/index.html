@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fireflies (NetLogo), Construct database</title>
+<meta name="description" content="Fireflies (NetLogo): Simulations, made with none: computed from the recorded run by construct netlogo. Its record, its stills and the live construct.">
+<meta property="og:site_name" content="Construct">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Fireflies (NetLogo), Construct">
+<meta property="og:description" content="One run of NetLogo&#x27;s Fireflies. The run&#x27;s pulse rising with time: one ring per tick, its area the share of turtles in that state then (it was shown (hidden?…">
+<meta property="og:url" content="https://rtmandreyev.github.io/construct/db/netlogo-fireflies/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Fireflies (NetLogo), Construct">
+<meta name="twitter:description" content="One run of NetLogo&#x27;s Fireflies. The run&#x27;s pulse rising with time: one ring per tick, its area the share of turtles in that state then (it was shown (hidden?…">
+<meta property="og:image" content="https://rtmandreyev.github.io/construct/db/netlogo-fireflies/hero.jpg">
+<meta property="og:image:width" content="1440">
+<meta property="og:image:height" content="900">
+<meta property="og:image:alt" content="Fireflies (NetLogo), Construct">
+<meta name="twitter:image" content="https://rtmandreyev.github.io/construct/db/netlogo-fireflies/hero.jpg">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/db.css">
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="mark" href="../../">Construct <b>database</b></a><nav><a href="../../tour.html">Tour</a><a href="../../tour.html#worlds">Worlds</a><a href="../../tour.html#films">Films</a><a href="../../tour.html#kits">Kits</a><a href="../../tour.html#models">Models come alive</a><a href="../../">All constructs</a></nav></div></header><main class="wrap"><div class="entry"><div class="stage" id="stage" data-src="construct.html"><img src="hero.jpg" alt="Fireflies (NetLogo), a still of the construct" width="1440" height="900"><button type="button" class="play" id="play"><span>Load the live construct</span><small>drag to turn it · R replays the assembly · S shows it solid</small></button></div><aside class="record"><p class="crumbs"><a href="../../">Constructs</a></p><h1>Fireflies (NetLogo)</h1><div class="actions"><a class="btn primary" href="construct.html" id="open">Open full screen</a><a class="btn" href="../../examples/netlogo-fireflies/">Its own page</a><a class="btn" href="scene.json" download>Scene (.json)</a><a class="btn" href="https://github.com/rtmandreyev/construct/tree/main/database/netlogo-fireflies">Files</a></div><dl class="rec"><div><dt>Author</dt><dd>the Construct project, from Uri Wilensky&#x27;s NetLogo model (NetLogo Models Library)</dd></div><div><dt>Licence</dt><dd>CC BY-NC-SA 3.0 · not for training</dd></div><div><dt>Model</dt><dd>none: computed from the recorded run by construct netlogo</dd></div><div><dt>Critic</dt><dd>no independent verdict recorded</dd></div><div><dt>Group</dt><dd>Simulations</dd></div><div><dt>Category</dt><dd>other, recorded</dd></div><div><dt>Added</dt><dd>2026-11-24</dd></div></dl></aside></div><section><h2>Notes</h2><p>A recorded run of a NetLogo Models Library model, drawn as a construct. The model, with Construct&#x27;s recording added, and how the run was made are in the gallery folder.</p></section><section><h2>Sources <span>2</span></h2><ol class="src"><li>A construct of a NetLogo run <span>(user_request)</span></li><li>A run of Fireflies (NetLogo 7.0.4), recorded with construct.nls <span>(dataset)</span></li></ol></section></main><footer class="wrap foot">Fireflies (NetLogo) by the Construct project, from Uri Wilensky&#x27;s NetLogo model (NetLogo Models Library), from the Construct database, CC BY-NC-SA 3.0. Product and place names belong to their owners, and no endorsement is implied.</footer>
+<script>
+(function () {
+  var stage = document.getElementById('stage'), play = document.getElementById('play');
+  if (!stage || !play) return;
+  function load() {
+    if (stage.classList.contains('on')) return;
+    var f = document.createElement('iframe');
+    f.src = stage.dataset.src; f.title = 'The live construct'; f.allow = 'fullscreen';
+    f.setAttribute('allowfullscreen', '');
+    stage.appendChild(f); stage.classList.add('on'); f.focus();
+  }
+  play.onclick = load;
+  document.addEventListener('keydown', function (ev) {
+    if (ev.target === document.body && (ev.key === 'l' || ev.key === 'L')) load();
+  });
+  if (location.hash === '#live') load();
+})();
+</script>
+</body>
+</html>

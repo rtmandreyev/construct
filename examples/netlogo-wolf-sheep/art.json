@@ -28,7 +28,7 @@
  "parts": [
   {
    "id": "sheep-peak",
-   "label": "Sheep peak · tick 80",
+   "label": "Sheep peak, tick 80",
    "role": "data",
    "certainty": "inferred",
    "source": "art",
@@ -53,7 +53,7 @@
   },
   {
    "id": "wolf-peak",
-   "label": "Wolves peak · tick 141",
+   "label": "Wolves peak, tick 141",
    "role": "data",
    "certainty": "inferred",
    "source": "art",
@@ -127,7 +127,7 @@
   {
    "id": "sheep-peak-note",
    "part": "sheep-peak",
-   "text": "sheep peak · tick 80",
+   "text": "sheep peak, tick 80",
    "offset": [
     0,
     0.3,

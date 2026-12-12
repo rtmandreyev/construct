@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arturia MiniFreak — polyphonic hybrid synthesizer, Construct database</title>
+<meta name="description" content="Arturia MiniFreak — polyphonic hybrid synthesizer: Music and sound, made with DeepSeek V4.1 Flash. Its record, its stills and the live construct.">
+<meta property="og:site_name" content="Construct">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Arturia MiniFreak — polyphonic hybrid synthesizer, Construct">
+<meta property="og:description" content="Arturia&#x27;s 6-voice hybrid synth: 37 slim keys with aftertouch, two digital engines into a polyphonic analog filter, a 7 x 13 modulation matrix, OLED display, 16…">
+<meta property="og:url" content="https://rtmandreyev.github.io/construct/db/arturia-minifreak/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Arturia MiniFreak — polyphonic hybrid synthesizer, Construct">
+<meta name="twitter:description" content="Arturia&#x27;s 6-voice hybrid synth: 37 slim keys with aftertouch, two digital engines into a polyphonic analog filter, a 7 x 13 modulation matrix, OLED display, 16…">
+<meta property="og:image" content="https://rtmandreyev.github.io/construct/db/arturia-minifreak/hero.jpg">
+<meta property="og:image:width" content="1440">
+<meta property="og:image:height" content="900">
+<meta property="og:image:alt" content="Arturia MiniFreak — polyphonic hybrid synthesizer, Construct">
+<meta name="twitter:image" content="https://rtmandreyev.github.io/construct/db/arturia-minifreak/hero.jpg">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/db.css">
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="mark" href="../../">Construct <b>database</b></a><nav><a href="../../tour.html">Tour</a><a href="../../tour.html#worlds">Worlds</a><a href="../../tour.html#films">Films</a><a href="../../tour.html#kits">Kits</a><a href="../../tour.html#models">Models come alive</a><a href="../../">All constructs</a></nav></div></header><main class="wrap"><div class="entry"><div class="stage" id="stage" data-src="construct.html"><img src="hero.jpg" alt="Arturia MiniFreak — polyphonic hybrid synthesizer, a still of the construct" width="1440" height="900"><button type="button" class="play" id="play"><span>Load the live construct</span><small>drag to turn it · R replays the assembly · S shows it solid</small></button></div><aside class="record"><p class="crumbs"><a href="../../">Constructs</a></p><h1>Arturia MiniFreak — polyphonic hybrid synthesizer</h1><div class="actions"><a class="btn primary" href="construct.html" id="open">Open full screen</a><a class="btn" href="https://github.com/rtmandreyev/construct/tree/main/examples/arturia-minifreak">How it was made</a><a class="btn" href="scene.json" download>Scene (.json)</a><a class="btn" href="https://github.com/rtmandreyev/construct/tree/main/database/arturia-minifreak">Files</a></div><dl class="rec"><div><dt>Author</dt><dd>the Construct project</dd></div><div><dt>Licence</dt><dd>CC BY 4.0 · may be used to train models</dd></div><div><dt>Model</dt><dd>DeepSeek V4.1 Flash</dd></div><div><dt>Critic</dt><dd>no independent verdict recorded</dd></div><div><dt>Group</dt><dd>Music and sound</dd></div><div><dt>Category</dt><dd>machine, approximate</dd></div><div><dt>Added</dt><dd>2026-11-24</dd></div><div><dt>Curation</dt><dd>MAYBE: a real synth beside the designed SERUM; low depth</dd></div></dl></aside></div><section><h2>Sources <span>3</span></h2><ol class="src"><li>Public showcase request: a hologram of an Arturia MiniFreak <span>(user_request)</span></li><li><a href="https://www.arturia.com/products/hardware-synths/minifreak/overview and .../details (size 578 x 55 x 231 mm, 2.94 kg, 37 slim keys, 2 engines, analog filters, 3 FX slots, OLED, 64-step sequencer)" rel="nofollow noopener">Arturia MiniFreak product page: overview, details and specifications</a> <span>(document)</span></li><li><a href="https://downloads.arturia.net/products/minifreak/manual/minifreak_Manual_1_0_0_EN.pdf (sections 3.1-3.3, 12.7: panel order, 7x13 matrix, 30 capacitive buttons, two LED-ladder touch strips, connector list)" rel="nofollow noopener">Arturia MiniFreak User Manual 3.0.0 EN: front panel, touch strips, rear panel</a> <span>(document)</span></li></ol></section></main><footer class="wrap foot">Arturia MiniFreak — polyphonic hybrid synthesizer by the Construct project, from the Construct database, CC BY 4.0. Product and place names belong to their owners, and no endorsement is implied.</footer>
+<script>
+(function () {
+  var stage = document.getElementById('stage'), play = document.getElementById('play');
+  if (!stage || !play) return;
+  function load() {
+    if (stage.classList.contains('on')) return;
+    var f = document.createElement('iframe');
+    f.src = stage.dataset.src; f.title = 'The live construct'; f.allow = 'fullscreen';
+    f.setAttribute('allowfullscreen', '');
+    stage.appendChild(f); stage.classList.add('on'); f.focus();
+  }
+  play.onclick = load;
+  document.addEventListener('keydown', function (ev) {
+    if (ev.target === document.body && (ev.key === 'l' || ev.key === 'L')) load();
+  });
+  if (location.hash === '#live') load();
+})();
+</script>
+</body>
+</html>

@@ -54,7 +54,7 @@
     },
     {
       "id":"overhanging-gear-deck","label":"Exposed gear deck","role":"structure","certainty":"inferred","stage":1,"basis":["base","design.gears"],
-      "shape":{"type":"lathe","segments":64,"meridians":8,"profile":[[0.66,0],[0.76,0.018],[0.80,0.025],[0.80,0.055],[0.75,0.065]]},"at":[0,0.40,0]
+      "shape":{"type":"lathe","segments":64,"meridians":8,"profile":[[0.66,0],[0.76,0.018],[0.80,0.025],[0.80,0.055],[0.75,0.065],[0.70,0.068],[0,0.068]]},"at":[0,0.40,0]
     },
     {
       "id":"pinion-bearings","role":"structure","certainty":"inferred","stage":1,"basis":["design.gears"],
@@ -80,7 +80,7 @@
     },
     {
       "id":"turned-spindle-pedestal","label":"Turned spindle pedestal","role":"mass","certainty":"inferred","stage":2,"basis":["design.silhouette"],
-      "shape":{"type":"lathe","segments":40,"meridians":8,"profile":[[0.155,0],[0.18,0.025],[0.18,0.055],[0.13,0.08],[0.095,0.145],[0.095,0.235],[0.125,0.265],[0.155,0.28],[0.155,0.315],[0.11,0.34]]},"at":[0,0.545,0]
+      "shape":{"type":"lathe","segments":40,"meridians":8,"profile":[[0.155,0],[0.18,0.025],[0.18,0.055],[0.13,0.08],[0.095,0.145],[0.095,0.235],[0.125,0.265],[0.155,0.28],[0.155,0.315],[0.11,0.34],[0,0.34]]},"at":[0,0.545,0]
     },
     {
       "id":"solar-spindle","label":"Fixed solar spindle","role":"structure","certainty":"inferred","stage":3,"basis":["sun.position","design.sun"],
@@ -88,7 +88,7 @@
     },
     {
       "id":"orbital-bearing-stack","label":"Eight concentric orbital bearings","role":"structure","certainty":"inferred","stage":3,"basis":["arms","design.clearance"],
-      "shape":{"type":"lathe","segments":24,"meridians":4,"profile":[[0.105,-0.024],[0.13,-0.016],[0.13,0.016],[0.105,0.024]]},"at":[0,0.96,0],"repeat":{"count":8,"step":{"at":[0,0.06,0]}}
+      "shape":{"type":"lathe","segments":24,"meridians":4,"profile":[[0.05,-0.024],[0.105,-0.024],[0.13,-0.016],[0.13,0.016],[0.105,0.024],[0.05,0.024]]},"at":[0,0.96,0],"repeat":{"count":8,"step":{"at":[0,0.06,0]}}
     },
     {
       "id":"neptune-arm","label":"Neptune orbital arm","role":"structure","certainty":"inferred","stage":4,"basis":["arms","design.clearance","design.rates"],

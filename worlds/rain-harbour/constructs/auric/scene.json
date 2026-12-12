@@ -394,35 +394,35 @@
       -0.94,
       0.76,
       0.72,
-      0.89,
+      0.9164,
       0.76
      ],
      [
       -0.915,
       0.7475,
       0.72,
-      0.89,
+      0.9271,
       0.7475
      ],
      [
       -0.89,
       0.735,
       0.72,
-      0.89,
+      0.9379,
       0.735
      ],
      [
       -0.865,
       0.7225,
       0.72,
-      0.89,
+      0.9486,
       0.7225
      ],
      [
       -0.84,
       0.71,
       0.72,
-      0.89,
+      0.9593,
       0.71
      ]
     ],
@@ -2657,6 +2657,175 @@
    }
   },
   {
+   "role": "structure",
+   "certainty": "inferred",
+   "stage": 1,
+   "basis": [
+    "vehicle-envelope",
+    "wheel-radius"
+   ],
+   "look": {
+    "fill": "dark",
+    "line": "solid",
+    "weight": 0.65,
+    "alpha": 1
+   },
+   "id": "wheel-house-rear-inner-wall",
+   "label": "Wheel house rear (inner wall)",
+   "shape": {
+    "type": "extrude",
+    "axis": "x",
+    "height": 0.008,
+    "profile": [
+     [
+      -0.995,
+      0.2
+     ],
+     [
+      -0.995,
+      0.34
+     ],
+     [
+      -0.9985,
+      0.3929
+     ],
+     [
+      -1.0088,
+      0.4448
+     ],
+     [
+      -1.0258,
+      0.495
+     ],
+     [
+      -1.0493,
+      0.5425
+     ],
+     [
+      -1.0787,
+      0.5865
+     ],
+     [
+      -1.1136,
+      0.6264
+     ],
+     [
+      -1.1535,
+      0.6613
+     ],
+     [
+      -1.1975,
+      0.6907
+     ],
+     [
+      -1.245,
+      0.7142
+     ],
+     [
+      -1.2952,
+      0.7312
+     ],
+     [
+      -1.3471,
+      0.7415
+     ],
+     [
+      -1.4,
+      0.745
+     ],
+     [
+      -1.4529,
+      0.7415
+     ],
+     [
+      -1.5048,
+      0.7312
+     ],
+     [
+      -1.555,
+      0.7142
+     ],
+     [
+      -1.6025,
+      0.6907
+     ],
+     [
+      -1.6465,
+      0.6613
+     ],
+     [
+      -1.6864,
+      0.6264
+     ],
+     [
+      -1.7213,
+      0.5865
+     ],
+     [
+      -1.7507,
+      0.5425
+     ],
+     [
+      -1.7742,
+      0.495
+     ],
+     [
+      -1.7912,
+      0.4448
+     ],
+     [
+      -1.8015,
+      0.3929
+     ],
+     [
+      -1.805,
+      0.34
+     ],
+     [
+      -1.805,
+      0.2
+     ]
+    ]
+   },
+   "at": [
+    0.755,
+    0,
+    0
+   ],
+   "mirror": "x"
+  },
+  {
+   "role": "structure",
+   "certainty": "inferred",
+   "stage": 1,
+   "basis": [
+    "vehicle-envelope",
+    "wheel-radius"
+   ],
+   "look": {
+    "fill": "dark",
+    "line": "solid",
+    "weight": 0.65,
+    "alpha": 1
+   },
+   "id": "wheel-house-rear-floor",
+   "label": "Wheel house rear (floor)",
+   "shape": {
+    "type": "box",
+    "size": [
+     0.12,
+     0.01,
+     0.81
+    ]
+   },
+   "at": [
+    0.7,
+    0.2,
+    -1.4
+   ],
+   "mirror": "x"
+  },
+  {
    "id": "right-rear-rubber-tyre",
    "label": "Right Rear Rubber Tyre",
    "role": "mass",
@@ -3375,6 +3544,175 @@
     "alpha": 1,
     "color": "#f5c719"
    }
+  },
+  {
+   "role": "structure",
+   "certainty": "inferred",
+   "stage": 1,
+   "basis": [
+    "vehicle-envelope",
+    "wheel-radius"
+   ],
+   "look": {
+    "fill": "dark",
+    "line": "solid",
+    "weight": 0.65,
+    "alpha": 1
+   },
+   "id": "wheel-house-front-inner-wall",
+   "label": "Wheel house front (inner wall)",
+   "shape": {
+    "type": "extrude",
+    "axis": "x",
+    "height": 0.008,
+    "profile": [
+     [
+      1.805,
+      0.2
+     ],
+     [
+      1.805,
+      0.34
+     ],
+     [
+      1.8015,
+      0.3929
+     ],
+     [
+      1.7912,
+      0.4448
+     ],
+     [
+      1.7742,
+      0.495
+     ],
+     [
+      1.7507,
+      0.5425
+     ],
+     [
+      1.7213,
+      0.5865
+     ],
+     [
+      1.6864,
+      0.6264
+     ],
+     [
+      1.6465,
+      0.6613
+     ],
+     [
+      1.6025,
+      0.6907
+     ],
+     [
+      1.555,
+      0.7142
+     ],
+     [
+      1.5048,
+      0.7312
+     ],
+     [
+      1.4529,
+      0.7415
+     ],
+     [
+      1.4,
+      0.745
+     ],
+     [
+      1.3471,
+      0.7415
+     ],
+     [
+      1.2952,
+      0.7312
+     ],
+     [
+      1.245,
+      0.7142
+     ],
+     [
+      1.1975,
+      0.6907
+     ],
+     [
+      1.1535,
+      0.6613
+     ],
+     [
+      1.1136,
+      0.6264
+     ],
+     [
+      1.0787,
+      0.5865
+     ],
+     [
+      1.0493,
+      0.5425
+     ],
+     [
+      1.0258,
+      0.495
+     ],
+     [
+      1.0088,
+      0.4448
+     ],
+     [
+      0.9985,
+      0.3929
+     ],
+     [
+      0.995,
+      0.34
+     ],
+     [
+      0.995,
+      0.2
+     ]
+    ]
+   },
+   "at": [
+    0.755,
+    0,
+    0
+   ],
+   "mirror": "x"
+  },
+  {
+   "role": "structure",
+   "certainty": "inferred",
+   "stage": 1,
+   "basis": [
+    "vehicle-envelope",
+    "wheel-radius"
+   ],
+   "look": {
+    "fill": "dark",
+    "line": "solid",
+    "weight": 0.65,
+    "alpha": 1
+   },
+   "id": "wheel-house-front-floor",
+   "label": "Wheel house front (floor)",
+   "shape": {
+    "type": "box",
+    "size": [
+     0.12,
+     0.01,
+     0.81
+    ]
+   },
+   "at": [
+    0.7,
+    0.2,
+    1.4
+   ],
+   "mirror": "x"
   },
   {
    "id": "right-front-rubber-tyre",
@@ -6420,6 +6758,38 @@
    ]
   },
   {
+   "role": "detail",
+   "certainty": "inferred",
+   "basis": [
+    "vehicle-envelope"
+   ],
+   "stage": 2,
+   "look": {
+    "fill": "dark",
+    "weight": 0.55,
+    "alpha": 1
+   },
+   "id": "front-wheel-dust-shield",
+   "label": "Front wheel dust shield",
+   "shape": {
+    "type": "cylinder",
+    "radius": 0.208,
+    "height": 0.004,
+    "segments": 32
+   },
+   "at": [
+    0.914,
+    0.34,
+    1.4
+   ],
+   "rotate": [
+    0,
+    0,
+    -90
+   ],
+   "mirror": "x"
+  },
+  {
    "id": "right-front-wheel-brake-caliper",
    "label": "Right Front Wheel Brake Caliper",
    "role": "detail",
@@ -6632,6 +7002,38 @@
     0,
     -90
    ]
+  },
+  {
+   "role": "detail",
+   "certainty": "inferred",
+   "basis": [
+    "vehicle-envelope"
+   ],
+   "stage": 2,
+   "look": {
+    "fill": "dark",
+    "weight": 0.55,
+    "alpha": 1
+   },
+   "id": "rear-wheel-dust-shield",
+   "label": "Rear wheel dust shield",
+   "shape": {
+    "type": "cylinder",
+    "radius": 0.208,
+    "height": 0.004,
+    "segments": 32
+   },
+   "at": [
+    0.914,
+    0.34,
+    -1.4
+   ],
+   "rotate": [
+    0,
+    0,
+    -90
+   ],
+   "mirror": "x"
   },
   {
    "id": "right-rear-wheel-brake-caliper",

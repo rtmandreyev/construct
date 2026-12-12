@@ -1,8 +1,8 @@
 # Wolf Sheep Predation, recorded
 
-[![Wolf Sheep Predation](hero.jpg)](https://rtmandreyev.github.io/construct/examples/netlogo-wolf-sheep/)
+[![Wolf Sheep Predation](hero.jpg)](https://rtmandreyev.github.io/construct/db/netlogo-wolf-sheep/)
 
-**[Open the construct →](https://rtmandreyev.github.io/construct/examples/netlogo-wolf-sheep/)**
+**[Open the construct →](https://rtmandreyev.github.io/construct/db/netlogo-wolf-sheep/)**
 
 One run of NetLogo's **Wolf Sheep Predation** model, recorded with Construct's NetLogo bridge and drawn as a construct
 (the phase view). The predator-prey cycle rising in time: across the floor the number of sheep, front to back the number of wolves, height is ticks. Its shadow on the floor is the classic phase plot; the walls carry each population against time.

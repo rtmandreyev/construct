@@ -2,7 +2,7 @@
   "format": "construct-scene",
   "version": 2,
   "id": "sagrada-familia",
-  "title": "Sagrada Família · completed design",
+  "title": "Sagrada Família, completed design",
   "subject": {
     "category": "architecture",
     "accuracy": "approximate",
@@ -5437,6 +5437,31 @@
       }
     },
     {
+      "role": "structure",
+      "stage": 2,
+      "certainty": "inferred",
+      "source": "official",
+      "look": {
+        "fill": "dark",
+        "alpha": 0.75,
+        "glow": 0.18,
+        "weight": 0.8
+      },
+      "id": "evangelist-base-3-footing",
+      "shape": {
+        "type": "tower",
+        "radius": 4.3,
+        "height": 6,
+        "sides": 8,
+        "roof": "none"
+      },
+      "at": [
+        12,
+        32,
+        12
+      ]
+    },
+    {
       "id": "evangelist-emblem-3",
       "label": "Evangelist Emblem 3",
       "shape": {
@@ -5619,6 +5644,31 @@
         "glow": 0.18,
         "weight": 0.8
       }
+    },
+    {
+      "role": "structure",
+      "stage": 2,
+      "certainty": "inferred",
+      "source": "official",
+      "look": {
+        "fill": "dark",
+        "alpha": 0.75,
+        "glow": 0.18,
+        "weight": 0.8
+      },
+      "id": "evangelist-base-4-footing",
+      "shape": {
+        "type": "tower",
+        "radius": 4.3,
+        "height": 6,
+        "sides": 8,
+        "roof": "none"
+      },
+      "at": [
+        12,
+        32,
+        -12
+      ]
     },
     {
       "id": "evangelist-emblem-4",
@@ -8684,7 +8734,10 @@
         "sides": 5,
         "samples": 7,
         "longitudinal": 3,
-        "ring_every": 0
+        "ring_every": 0,
+        "corners": [
+          3
+        ]
       },
       "at": [
         0,
@@ -8746,7 +8799,10 @@
         "sides": 5,
         "samples": 7,
         "longitudinal": 3,
-        "ring_every": 0
+        "ring_every": 0,
+        "corners": [
+          3
+        ]
       },
       "at": [
         0,
@@ -8958,7 +9014,7 @@
       "at": [
         -11.27659574468085,
         32,
-        35.3
+        34.65
       ],
       "role": "detail",
       "stage": 6,
@@ -9045,7 +9101,10 @@
         "sides": 5,
         "samples": 7,
         "longitudinal": 3,
-        "ring_every": 0
+        "ring_every": 0,
+        "corners": [
+          3
+        ]
       },
       "at": [
         0,
@@ -9107,7 +9166,10 @@
         "sides": 5,
         "samples": 7,
         "longitudinal": 3,
-        "ring_every": 0
+        "ring_every": 0,
+        "corners": [
+          3
+        ]
       },
       "at": [
         0,
@@ -9406,7 +9468,10 @@
         "sides": 5,
         "samples": 7,
         "longitudinal": 3,
-        "ring_every": 0
+        "ring_every": 0,
+        "corners": [
+          3
+        ]
       },
       "at": [
         0,
@@ -9468,7 +9533,10 @@
         "sides": 5,
         "samples": 7,
         "longitudinal": 3,
-        "ring_every": 0
+        "ring_every": 0,
+        "corners": [
+          3
+        ]
       },
       "at": [
         0,
@@ -9680,7 +9748,7 @@
       "at": [
         14.72340425531915,
         32,
-        35.3
+        34.65
       ],
       "role": "detail",
       "stage": 6,
@@ -11036,21 +11104,21 @@
     "views": [
       {
         "id": "nativity",
-        "label": "Nativity · four towers / three portals",
+        "label": "Nativity, four towers / three portals",
         "yaw": 0,
         "pitch": 0,
         "distance": 0.97
       },
       {
         "id": "passion",
-        "label": "Passion · raking stone supports",
+        "label": "Passion, raking stone supports",
         "yaw": 180,
         "pitch": 9,
         "distance": 1.03
       },
       {
         "id": "glory",
-        "label": "Glory · intended completed design",
+        "label": "Glory, intended completed design",
         "yaw": -90,
         "pitch": 10,
         "distance": 1.02
@@ -11269,6 +11337,24 @@
         "source": "ref-three-quarter"
       }
     ],
-    "provenance_note": "Made before Construct 1.1, when traced parts were not yet compared with their drawing: the 10 parts traced on the tower-location plan show as not yet checked."
+    "provenance_note": "Made before Construct 1.1, when traced parts were not yet compared with their drawing: the 10 parts traced on the tower-location plan show as not yet checked.",
+    "critic": {
+      "scene_sha256": "00ad36e03949ad8be92b7a797d4e686c889bb6d51f6362b7b6799b02211c8ded",
+      "verdict": "improve",
+      "scores": {
+        "silhouette": 2,
+        "proportions": 2,
+        "identity": 2,
+        "depth": 1,
+        "composition": 2,
+        "assembly": 2,
+        "motion": 2,
+        "density": 1,
+        "honesty": 2
+      },
+      "round": 1,
+      "defects": 11,
+      "model": "claude-opus-5-5"
+    }
   }
 }

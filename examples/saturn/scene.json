@@ -563,7 +563,7 @@
   {
    "id": "belt-00",
    "label": "Belt -74",
-   "role": "structure",
+   "role": "detail",
    "certainty": "inferred",
    "stage": 3,
    "shape": {
@@ -758,7 +758,7 @@
     0
    ],
    "rotate": [
-    0,
+    26.73,
     0,
     0
    ],
@@ -770,7 +770,7 @@
    "floating": true,
    "look": {
     "tone": "hairline",
-    "weight": 0.5974999999999999,
+    "weight": 0.746875,
     "alpha": 0.10000000000000003
    },
    "note": "zonal band edge; its latitude is read off the Cassini banding, not a published profile"
@@ -778,7 +778,7 @@
   {
    "id": "belt-01",
    "label": "Belt -68",
-   "role": "structure",
+   "role": "detail",
    "certainty": "inferred",
    "stage": 3,
    "shape": {
@@ -973,7 +973,7 @@
     0
    ],
    "rotate": [
-    0,
+    26.73,
     0,
     0
    ],
@@ -985,7 +985,7 @@
    "floating": true,
    "look": {
     "tone": "structure",
-    "weight": 0.7675000000000001,
+    "weight": 0.959375,
     "alpha": 0.3
    },
    "note": "zonal band edge; its latitude is read off the Cassini banding, not a published profile"
@@ -993,7 +993,7 @@
   {
    "id": "belt-02",
    "label": "Belt -62",
-   "role": "structure",
+   "role": "detail",
    "certainty": "inferred",
    "stage": 3,
    "shape": {
@@ -1188,7 +1188,7 @@
     0
    ],
    "rotate": [
-    0,
+    26.73,
     0,
     0
    ],
@@ -1200,7 +1200,7 @@
    "floating": true,
    "look": {
     "tone": "hairline",
-    "weight": 0.5974999999999999,
+    "weight": 0.746875,
     "alpha": 0.10000000000000003
    },
    "note": "zonal band edge; its latitude is read off the Cassini banding, not a published profile"
@@ -1208,7 +1208,7 @@
   {
    "id": "belt-03",
    "label": "Belt -56",
-   "role": "structure",
+   "role": "detail",
    "certainty": "inferred",
    "stage": 3,
    "shape": {
@@ -1403,7 +1403,7 @@
     0
    ],
    "rotate": [
-    0,
+    26.73,
     0,
     0
    ],
@@ -1415,7 +1415,7 @@
    "floating": true,
    "look": {
     "tone": "structure",
-    "weight": 0.81,
+    "weight": 1.0125,
     "alpha": 0.38000000000000006
    },
    "note": "zonal band edge; its latitude is read off the Cassini banding, not a published profile"
@@ -1423,7 +1423,7 @@
   {
    "id": "belt-04",
    "label": "Belt -49",
-   "role": "structure",
+   "role": "detail",
    "certainty": "inferred",
    "stage": 3,
    "shape": {
@@ -1618,7 +1618,7 @@
     0
    ],
    "rotate": [
-    0,
+    26.73,
     0,
     0
    ],
@@ -1630,7 +1630,7 @@
    "floating": true,
    "look": {
     "tone": "structure",
-    "weight": 0.6825,
+    "weight": 0.853125,
     "alpha": 0.22000000000000003
    },
    "note": "zonal band edge; its latitude is read off the Cassini banding, not a published profile"
@@ -1833,7 +1833,7 @@
     0
    ],
    "rotate": [
-    0,
+    26.73,
     0,
     0
    ],
@@ -1853,7 +1853,7 @@
   {
    "id": "belt-edge-05",
    "label": "Belt edge -43",
-   "role": "structure",
+   "role": "detail",
    "certainty": "inferred",
    "stage": 3,
    "shape": {
@@ -2048,7 +2048,7 @@
     0
    ],
    "rotate": [
-    0,
+    26.73,
     0,
     0
    ],
@@ -2060,7 +2060,7 @@
    "floating": true,
    "look": {
     "tone": "structure",
-    "weight": 0.441,
+    "weight": 0.55125,
     "alpha": 0.385
    },
    "note": "the belt's second edge, a degree inside it"
@@ -2068,7 +2068,7 @@
   {
    "id": "belt-06",
    "label": "Belt -37",
-   "role": "structure",
+   "role": "detail",
    "certainty": "inferred",
    "stage": 3,
    "shape": {
@@ -2263,7 +2263,7 @@
     0
    ],
    "rotate": [
-    0,
+    26.73,
     0,
     0
    ],
@@ -2275,7 +2275,7 @@
    "floating": true,
    "look": {
     "tone": "structure",
-    "weight": 0.725,
+    "weight": 0.90625,
     "alpha": 0.3
    },
    "note": "zonal band edge; its latitude is read off the Cassini banding, not a published profile"
@@ -2478,7 +2478,7 @@
     0
    ],
    "rotate": [
-    0,
+    26.73,
     0,
     0
    ],
@@ -2498,7 +2498,7 @@
   {
    "id": "belt-edge-07",
    "label": "Belt edge -31",
-   "role": "structure",
+   "role": "detail",
    "certainty": "inferred",
    "stage": 3,
    "shape": {
@@ -2693,7 +2693,7 @@
     0
    ],
    "rotate": [
-    0,
+    26.73,
     0,
     0
    ],
@@ -2705,7 +2705,7 @@
    "floating": true,
    "look": {
     "tone": "structure",
-    "weight": 0.460125,
+    "weight": 0.575156,
     "alpha": 0.44000000000000006
    },
    "note": "the belt's second edge, a degree inside it"
@@ -2713,7 +2713,7 @@
   {
    "id": "belt-08",
    "label": "Belt -25",
-   "role": "structure",
+   "role": "detail",
    "certainty": "inferred",
    "stage": 3,
    "shape": {
@@ -2908,7 +2908,7 @@
     0
    ],
    "rotate": [
-    0,
+    26.73,
     0,
     0
    ],
@@ -2920,7 +2920,7 @@
    "floating": true,
    "look": {
     "tone": "structure",
-    "weight": 0.725,
+    "weight": 0.90625,
     "alpha": 0.3
    },
    "note": "zonal band edge; its latitude is read off the Cassini banding, not a published profile"
@@ -3123,7 +3123,7 @@
     0
    ],
    "rotate": [
-    0,
+    26.73,
     0,
     0
    ],
@@ -3143,7 +3143,7 @@
   {
    "id": "belt-edge-09",
    "label": "Belt edge -19",
-   "role": "structure",
+   "role": "detail",
    "certainty": "inferred",
    "stage": 3,
    "shape": {
@@ -3338,7 +3338,7 @@
     0
    ],
    "rotate": [
-    0,
+    26.73,
     0,
     0
    ],
@@ -3350,7 +3350,7 @@
    "floating": true,
    "look": {
     "tone": "structure",
-    "weight": 0.441,
+    "weight": 0.55125,
     "alpha": 0.385
    },
    "note": "the belt's second edge, a degree inside it"
@@ -3553,7 +3553,7 @@
     0
    ],
    "rotate": [
-    0,
+    26.73,
     0,
     0
    ],
@@ -3573,7 +3573,7 @@
   {
    "id": "belt-edge-10",
    "label": "Belt edge -14",
-   "role": "structure",
+   "role": "detail",
    "certainty": "inferred",
    "stage": 3,
    "shape": {
@@ -3768,7 +3768,7 @@
     0
    ],
    "rotate": [
-    0,
+    26.73,
     0,
     0
    ],
@@ -3780,7 +3780,7 @@
    "floating": true,
    "look": {
     "tone": "identity",
-    "weight": 0.47925,
+    "weight": 0.599062,
     "alpha": 0.517
    },
    "note": "the belt's second edge, a degree inside it"
@@ -3983,7 +3983,7 @@
     0
    ],
    "rotate": [
-    0,
+    26.73,
     0,
     0
    ],
@@ -4003,7 +4003,7 @@
   {
    "id": "belt-edge-11",
    "label": "Belt edge -8",
-   "role": "structure",
+   "role": "detail",
    "certainty": "inferred",
    "stage": 3,
    "shape": {
@@ -4198,7 +4198,7 @@
     0
    ],
    "rotate": [
-    0,
+    26.73,
     0,
     0
    ],
@@ -4210,7 +4210,7 @@
    "floating": true,
    "look": {
     "tone": "identity",
-    "weight": 0.5557500000000001,
+    "weight": 0.694688,
     "alpha": 0.5225
    },
    "note": "the belt's second edge, a degree inside it"
@@ -4413,7 +4413,7 @@
     0
    ],
    "rotate": [
-    0,
+    26.73,
     0,
     0
    ],
@@ -4433,7 +4433,7 @@
   {
    "id": "belt-edge-12",
    "label": "Belt edge +8",
-   "role": "structure",
+   "role": "detail",
    "certainty": "inferred",
    "stage": 3,
    "shape": {
@@ -4628,7 +4628,7 @@
     0
    ],
    "rotate": [
-    0,
+    26.73,
     0,
     0
    ],
@@ -4640,7 +4640,7 @@
    "floating": true,
    "look": {
     "tone": "identity",
-    "weight": 0.5557500000000001,
+    "weight": 0.694688,
     "alpha": 0.5225
    },
    "note": "the belt's second edge, a degree inside it"
@@ -4843,7 +4843,7 @@
     0
    ],
    "rotate": [
-    0,
+    26.73,
     0,
     0
    ],
@@ -4863,7 +4863,7 @@
   {
    "id": "belt-edge-13",
    "label": "Belt edge +14",
-   "role": "structure",
+   "role": "detail",
    "certainty": "inferred",
    "stage": 3,
    "shape": {
@@ -5058,7 +5058,7 @@
     0
    ],
    "rotate": [
-    0,
+    26.73,
     0,
     0
    ],
@@ -5070,7 +5070,7 @@
    "floating": true,
    "look": {
     "tone": "identity",
-    "weight": 0.47925,
+    "weight": 0.599062,
     "alpha": 0.517
    },
    "note": "the belt's second edge, a degree inside it"
@@ -5078,7 +5078,7 @@
   {
    "id": "belt-14",
    "label": "Belt +19",
-   "role": "structure",
+   "role": "detail",
    "certainty": "inferred",
    "stage": 3,
    "shape": {
@@ -5273,7 +5273,7 @@
     0
    ],
    "rotate": [
-    0,
+    26.73,
     0,
     0
    ],
@@ -5285,7 +5285,7 @@
    "floating": true,
    "look": {
     "tone": "structure",
-    "weight": 0.895,
+    "weight": 1.11875,
     "alpha": 0.6000000000000001
    },
    "note": "zonal band edge; its latitude is read off the Cassini banding, not a published profile"
@@ -5488,7 +5488,7 @@
     0
    ],
    "rotate": [
-    0,
+    26.73,
     0,
     0
    ],
@@ -5508,7 +5508,7 @@
   {
    "id": "belt-edge-15",
    "label": "Belt edge +25",
-   "role": "structure",
+   "role": "detail",
    "certainty": "inferred",
    "stage": 3,
    "shape": {
@@ -5703,7 +5703,7 @@
     0
    ],
    "rotate": [
-    0,
+    26.73,
     0,
     0
    ],
@@ -5715,7 +5715,7 @@
    "floating": true,
    "look": {
     "tone": "structure",
-    "weight": 0.460125,
+    "weight": 0.575156,
     "alpha": 0.44000000000000006
    },
    "note": "the belt's second edge, a degree inside it"
@@ -5723,7 +5723,7 @@
   {
    "id": "belt-16",
    "label": "Belt +31",
-   "role": "structure",
+   "role": "detail",
    "certainty": "inferred",
    "stage": 3,
    "shape": {
@@ -5918,7 +5918,7 @@
     0
    ],
    "rotate": [
-    0,
+    26.73,
     0,
     0
    ],
@@ -5930,7 +5930,7 @@
    "floating": true,
    "look": {
     "tone": "structure",
-    "weight": 0.725,
+    "weight": 0.90625,
     "alpha": 0.3
    },
    "note": "zonal band edge; its latitude is read off the Cassini banding, not a published profile"
@@ -6133,7 +6133,7 @@
     0
    ],
    "rotate": [
-    0,
+    26.73,
     0,
     0
    ],
@@ -6153,7 +6153,7 @@
   {
    "id": "belt-edge-17",
    "label": "Belt edge +37",
-   "role": "structure",
+   "role": "detail",
    "certainty": "inferred",
    "stage": 3,
    "shape": {
@@ -6348,7 +6348,7 @@
     0
    ],
    "rotate": [
-    0,
+    26.73,
     0,
     0
    ],
@@ -6360,7 +6360,7 @@
    "floating": true,
    "look": {
     "tone": "structure",
-    "weight": 0.441,
+    "weight": 0.55125,
     "alpha": 0.385
    },
    "note": "the belt's second edge, a degree inside it"
@@ -6368,7 +6368,7 @@
   {
    "id": "belt-18",
    "label": "Belt +43",
-   "role": "structure",
+   "role": "detail",
    "certainty": "inferred",
    "stage": 3,
    "shape": {
@@ -6563,7 +6563,7 @@
     0
    ],
    "rotate": [
-    0,
+    26.73,
     0,
     0
    ],
@@ -6575,7 +6575,7 @@
    "floating": true,
    "look": {
     "tone": "structure",
-    "weight": 0.6825,
+    "weight": 0.853125,
     "alpha": 0.22000000000000003
    },
    "note": "zonal band edge; its latitude is read off the Cassini banding, not a published profile"
@@ -6583,7 +6583,7 @@
   {
    "id": "belt-19",
    "label": "Belt +49",
-   "role": "structure",
+   "role": "detail",
    "certainty": "inferred",
    "stage": 3,
    "shape": {
@@ -6778,7 +6778,7 @@
     0
    ],
    "rotate": [
-    0,
+    26.73,
     0,
     0
    ],
@@ -6790,7 +6790,7 @@
    "floating": true,
    "look": {
     "tone": "structure",
-    "weight": 0.81,
+    "weight": 1.0125,
     "alpha": 0.38000000000000006
    },
    "note": "zonal band edge; its latitude is read off the Cassini banding, not a published profile"
@@ -6798,7 +6798,7 @@
   {
    "id": "belt-20",
    "label": "Belt +55",
-   "role": "structure",
+   "role": "detail",
    "certainty": "inferred",
    "stage": 3,
    "shape": {
@@ -6993,7 +6993,7 @@
     0
    ],
    "rotate": [
-    0,
+    26.73,
     0,
     0
    ],
@@ -7005,7 +7005,7 @@
    "floating": true,
    "look": {
     "tone": "hairline",
-    "weight": 0.64,
+    "weight": 0.8,
     "alpha": 0.18
    },
    "note": "zonal band edge; its latitude is read off the Cassini banding, not a published profile"
@@ -7013,7 +7013,7 @@
   {
    "id": "belt-21",
    "label": "Belt +62",
-   "role": "structure",
+   "role": "detail",
    "certainty": "inferred",
    "stage": 3,
    "shape": {
@@ -7208,7 +7208,7 @@
     0
    ],
    "rotate": [
-    0,
+    26.73,
     0,
     0
    ],
@@ -7220,7 +7220,7 @@
    "floating": true,
    "look": {
     "tone": "structure",
-    "weight": 0.7675000000000001,
+    "weight": 0.959375,
     "alpha": 0.3
    },
    "note": "zonal band edge; its latitude is read off the Cassini banding, not a published profile"
@@ -7228,7 +7228,7 @@
   {
    "id": "belt-22",
    "label": "Belt +69",
-   "role": "structure",
+   "role": "detail",
    "certainty": "inferred",
    "stage": 3,
    "shape": {
@@ -7423,7 +7423,7 @@
     0
    ],
    "rotate": [
-    0,
+    26.73,
     0,
     0
    ],
@@ -7435,7 +7435,7 @@
    "floating": true,
    "look": {
     "tone": "hairline",
-    "weight": 0.5974999999999999,
+    "weight": 0.746875,
     "alpha": 0.10000000000000003
    },
    "note": "zonal band edge; its latitude is read off the Cassini banding, not a published profile"
@@ -7658,7 +7658,7 @@
     0
    ],
    "rotate": [
-    0,
+    26.73,
     0,
     0
    ],
@@ -7723,7 +7723,7 @@
     0
    ],
    "rotate": [
-    0,
+    26.73,
     0,
     0
    ],
@@ -7789,7 +7789,7 @@
     0
    ],
    "rotate": [
-    0,
+    26.73,
     0,
     0
    ],
@@ -7843,7 +7843,7 @@
     0
    ],
    "rotate": [
-    0,
+    26.73,
     0,
     0
    ],
@@ -7875,11 +7875,11 @@
    },
    "at": [
     0,
-    54.1,
-    0
+    48.318657762280665,
+    24.333460749585022
    ],
    "rotate": [
-    0,
+    26.73,
     0,
     0
    ],
@@ -7911,11 +7911,11 @@
    },
    "at": [
     0,
-    53.9,
-    0
+    48.14003056168073,
+    24.243503408551437
    ],
    "rotate": [
-    0,
+    26.73,
     0,
     0
    ],
@@ -7947,11 +7947,11 @@
    },
    "at": [
     0,
-    53.5,
-    0
+    47.78277616048088,
+    24.063588726484266
    ],
    "rotate": [
-    0,
+    26.73,
     0,
     0
    ],

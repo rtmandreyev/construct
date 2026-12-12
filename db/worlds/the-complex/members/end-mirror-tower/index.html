@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>End-Mirror Tower, Construct database</title>
+<meta name="description" content="End-Mirror Tower: a construct, made with unknown (recorded as Opus, medium effort). Its record, its stills and the live construct.">
+<meta name="robots" content="noai, noimageai">
+<meta property="og:site_name" content="Construct">
+<meta property="og:type" content="website">
+<meta property="og:title" content="End-Mirror Tower, Construct">
+<meta property="og:description" content="The end-mirror tower of The Instrument, an invented interferometric instrument, standing on the isolated plinth of an end-station hall where an arm ends: a 16…">
+<meta property="og:url" content="https://rtmandreyev.github.io/construct/db/worlds/the-complex/members/end-mirror-tower/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="End-Mirror Tower, Construct">
+<meta name="twitter:description" content="The end-mirror tower of The Instrument, an invented interferometric instrument, standing on the isolated plinth of an end-station hall where an arm ends: a 16…">
+<meta property="og:image" content="https://rtmandreyev.github.io/construct/db/worlds/the-complex/members/end-mirror-tower/hero.jpg">
+<meta property="og:image:width" content="1440">
+<meta property="og:image:height" content="900">
+<meta property="og:image:alt" content="End-Mirror Tower, Construct">
+<meta name="twitter:image" content="https://rtmandreyev.github.io/construct/db/worlds/the-complex/members/end-mirror-tower/hero.jpg">
+<link rel="icon" href="../../../../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../../../assets/db.css">
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="mark" href="../../../../../">Construct <b>database</b></a><nav><a href="../../../../../tour.html">Tour</a><a href="../../../../../tour.html#worlds">Worlds</a><a href="../../../../../tour.html#films">Films</a><a href="../../../../../tour.html#kits">Kits</a><a href="../../../../../tour.html#models">Models come alive</a><a href="../../../../../">All constructs</a></nav></div></header><main class="wrap"><div class="entry"><div class="stage" id="stage" data-src="construct.html"><img src="hero.jpg" alt="End-Mirror Tower, a still of the construct" width="1440" height="900"><button type="button" class="play" id="play"><span>Load the live construct</span><small>drag to turn it · R replays the assembly · S shows it solid</small></button></div><aside class="record"><p class="crumbs"><a href="../../../../../">Constructs</a> / <a href="../../../../../db/worlds/the-complex/">The Complex</a></p><h1>End-Mirror Tower</h1><p class="notice">All rights reserved. You may view this construct here for personal, non-commercial use. It is not under CC BY or any open licence: no redistribution, adaptation, use in other websites, films, games, products or datasets, and no model training, without the author&#x27;s written permission.</p><div class="actions"><a class="btn primary" href="construct.html" id="open">Open full screen</a></div><dl class="rec"><div><dt>Author</dt><dd>the Construct project</dd></div><div><dt>Licence</dt><dd><b class="prop">All rights reserved</b> (proprietary: <a href="https://github.com/rtmandreyev/construct/blob/main/database/LICENSE-PROPRIETARY">licence</a>)</dd></div><div><dt>Model</dt><dd>unknown (recorded as Opus, medium effort)</dd></div><div><dt>Made</dt><dd>masterpiece tier, 7 rounds</dd></div><div><dt>Critic</dt><dd>good</dd></div><div><dt>Category</dt><dd>machine, original</dd></div><div><dt>World</dt><dd><a href="../../../../../db/worlds/the-complex/">The Complex</a></dd></div><div><dt>Placed</dt><dd>2 times in its world</dd></div><div><dt>Added</dt><dd>2026-12-04</dd></div></dl><dl class="scores"><div><dt>silhouette</dt><dd><span class="bar"><i style="width:67%"></i></span>2</dd></div><div><dt>proportions</dt><dd><span class="bar"><i style="width:67%"></i></span>2</dd></div><div><dt>identity</dt><dd><span class="bar"><i style="width:67%"></i></span>2</dd></div><div><dt>depth</dt><dd><span class="bar"><i style="width:67%"></i></span>2</dd></div><div><dt>composition</dt><dd><span class="bar"><i style="width:67%"></i></span>2</dd></div><div><dt>assembly</dt><dd><span class="bar"><i style="width:67%"></i></span>2</dd></div><div><dt>motion</dt><dd><span class="bar"><i style="width:100%"></i></span>3</dd></div><div><dt>density</dt><dd><span class="bar"><i style="width:67%"></i></span>2</dd></div><div><dt>honesty</dt><dd><span class="bar"><i style="width:100%"></i></span>3</dd></div></dl></aside></div><section><h2>Sources <span>4</span></h2><ol class="src"><li>The commission brief for the end-mirror tower <span>(user_request)</span></li><li>The end-station hall&#x27;s interfaces (its README) <span>(document)</span></li><li>The finished suspension tower construct <span>(document)</span></li><li>The Instrument: World bible <span>(document)</span></li></ol></section></main><footer class="wrap foot">All rights reserved. You may view this construct here for personal, non-commercial use. It is not under CC BY or any open licence: no redistribution, adaptation, use in other websites, films, games, products or datasets, and no model training, without the author&#x27;s written permission. Product and place names belong to their owners, and no endorsement is implied.</footer>
+<script>
+(function () {
+  var stage = document.getElementById('stage'), play = document.getElementById('play');
+  if (!stage || !play) return;
+  function load() {
+    if (stage.classList.contains('on')) return;
+    var f = document.createElement('iframe');
+    f.src = stage.dataset.src; f.title = 'The live construct'; f.allow = 'fullscreen';
+    f.setAttribute('allowfullscreen', '');
+    stage.appendChild(f); stage.classList.add('on'); f.focus();
+  }
+  play.onclick = load;
+  document.addEventListener('keydown', function (ev) {
+    if (ev.target === document.body && (ev.key === 'l' || ev.key === 'L')) load();
+  });
+  if (location.hash === '#live') load();
+})();
+</script>
+</body>
+</html>

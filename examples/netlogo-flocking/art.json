@@ -35,7 +35,7 @@
  "parts": [
   {
    "id": "aligned-half",
-   "label": "Half aligned · tick 49",
+   "label": "Half aligned, tick 49",
    "role": "data",
    "certainty": "inferred",
    "source": "art",
@@ -80,7 +80,7 @@
   },
   {
    "id": "aligned-most",
-   "label": "90% aligned · tick 81",
+   "label": "90% aligned, tick 81",
    "role": "data",
    "certainty": "inferred",
    "source": "art",
@@ -125,7 +125,7 @@
   },
   {
    "id": "aligned-end",
-   "label": "Alignment 0.98 · tick 300",
+   "label": "Alignment 0.98, tick 300",
    "role": "data",
    "certainty": "inferred",
    "source": "art",
@@ -173,7 +173,7 @@
   {
    "id": "half-note",
    "part": "aligned-half",
-   "text": "half aligned · tick 49",
+   "text": "half aligned, tick 49",
    "offset": [
     5.0,
     0,
@@ -183,7 +183,7 @@
   {
    "id": "most-note",
    "part": "aligned-most",
-   "text": "90% aligned · tick 81",
+   "text": "90% aligned, tick 81",
    "offset": [
     5.0,
     0,
