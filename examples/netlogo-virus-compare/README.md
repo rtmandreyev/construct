@@ -1,8 +1,8 @@
 # Virus on a Network: two runs side by side
 
-[![Virus on a Network at 2.5% and 6%](hero.jpg)](https://rtmandreyev.github.io/construct/examples/netlogo-virus-compare/)
+[![Virus on a Network at 2.5% and 6%](hero.jpg)](https://rtmandreyev.github.io/construct/db/netlogo-virus-compare/)
 
-**[Open the construct →](https://rtmandreyev.github.io/construct/examples/netlogo-virus-compare/)**
+**[Open the construct →](https://rtmandreyev.github.io/construct/db/netlogo-virus-compare/)**
 
 The classroom question "what does one slider do?", answered with two runs of NetLogo's **Virus on a
 Network**, the same seed, drawn the same way on one time scale. On the left the virus spreads with a

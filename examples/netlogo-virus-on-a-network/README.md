@@ -1,8 +1,8 @@
 # Virus on a Network, in one command
 
-[![Virus on a Network](hero.jpg)](https://rtmandreyev.github.io/construct/examples/netlogo-virus-on-a-network/)
+[![Virus on a Network](hero.jpg)](https://rtmandreyev.github.io/construct/db/netlogo-virus-on-a-network/)
 
-**[Open the construct →](https://rtmandreyev.github.io/construct/examples/netlogo-virus-on-a-network/)**
+**[Open the construct →](https://rtmandreyev.github.io/construct/db/netlogo-virus-on-a-network/)**
 
 One run of NetLogo's **Virus on a Network**, recorded and drawn by Construct's NetLogo extension with one
 command, `construct:run`. The floor is the network as NetLogo laid it out; each person rises to the tick

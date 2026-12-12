@@ -6,9 +6,9 @@ panel, a replay bar and the moments that matter marked on it. Everything drawn c
 run goes into Blender as a film or a 3D model, and onto a 3D printer as plates you can hold.
 
 <p align="center">
-  <a href="https://rtmandreyev.github.io/construct/examples/netlogo-flocking/"><img src="../media/netlogo-flocking.gif" width="32%" alt="Flocking: each bird's track rising with time in NetLogo yellow, random near the floor and in parallel streams higher up, with the ticks where half and ninety per cent of the flock are aligned marked"></a>
-  <a href="https://rtmandreyev.github.io/construct/examples/netlogo-wolf-sheep/"><img src="../media/netlogo-wolf-sheep.gif" width="32%" alt="Wolf Sheep Predation: the predator-prey cycle rising in time, the sheep peak and the wolves following 61 ticks later marked"></a>
-  <a href="https://rtmandreyev.github.io/construct/examples/netlogo-fire/"><img src="../media/netlogo-fire.gif" width="32%" alt="Fire: the fire's front rising as it crosses the forest, from the left edge at tick 0 to the last pocket of trees"></a>
+  <a href="https://rtmandreyev.github.io/construct/db/netlogo-flocking/"><img src="../media/netlogo-flocking.gif" width="32%" alt="Flocking: each bird's track rising with time in NetLogo yellow, random near the floor and in parallel streams higher up, with the ticks where half and ninety per cent of the flock are aligned marked"></a>
+  <a href="https://rtmandreyev.github.io/construct/db/netlogo-wolf-sheep/"><img src="../media/netlogo-wolf-sheep.gif" width="32%" alt="Wolf Sheep Predation: the predator-prey cycle rising in time, the sheep peak and the wolves following 61 ticks later marked"></a>
+  <a href="https://rtmandreyev.github.io/construct/db/netlogo-fire/"><img src="../media/netlogo-fire.gif" width="32%" alt="Fire: the fire's front rising as it crosses the forest, from the left edge at tick 0 to the last pocket of trees"></a>
 </p>
 <p align="center"><sub>Flocking, Wolf Sheep Predation and Fire: one NetLogo run each, with time as height. Open one to turn it, replay it and read it.</sub></p>
 
@@ -38,7 +38,7 @@ seed and the ticks.
 
 Move a slider or change the seed, and compare two or more runs on one time scale, with a printable worksheet for the class.
 
-<p align="center"><a href="https://rtmandreyev.github.io/construct/examples/netlogo-virus-compare/"><img src="../media/netlogo-compare-virus.jpg" width="70%" alt="Virus on a Network at four spread chances side by side, on one time scale, with the How to read it panel"></a></p>
+<p align="center"><a href="https://rtmandreyev.github.io/construct/db/netlogo-virus-compare/"><img src="../media/netlogo-compare-virus.jpg" width="70%" alt="Virus on a Network at four spread chances side by side, on one time scale, with the How to read it panel"></a></p>
 
 ```sh
 construct netlogo-compare low.jsonl high.jsonl --labels "2.5%,6%" --out compare.json

@@ -1,8 +1,8 @@
 # Fireflies: falling into step
 
-[![Fireflies](hero.jpg)](https://rtmandreyev.github.io/construct/examples/netlogo-fireflies/)
+[![Fireflies](hero.jpg)](https://rtmandreyev.github.io/construct/db/netlogo-fireflies/)
 
-**[Open the construct →](https://rtmandreyev.github.io/construct/examples/netlogo-fireflies/)**
+**[Open the construct →](https://rtmandreyev.github.io/construct/db/netlogo-fireflies/)**
 
 One run of NetLogo's **Fireflies**, in which each firefly flashes on its own clock and resets it when
 it sees a neighbour flash. Construct's **pulse** view draws one ring for each tick, as wide as the number

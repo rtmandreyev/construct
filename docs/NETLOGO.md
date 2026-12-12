@@ -1,11 +1,11 @@
 # The NetLogo bridge
 
 <p align="center">
-  <a href="https://rtmandreyev.github.io/construct/examples/netlogo-flocking/"><img src="../examples/netlogo-flocking/thumb.jpg" width="32%" alt="Flocking: each bird's track rising with time, random near the floor and in parallel streams higher up"></a>
-  <a href="https://rtmandreyev.github.io/construct/examples/netlogo-wolf-sheep/"><img src="../examples/netlogo-wolf-sheep/thumb.jpg" width="32%" alt="Wolf Sheep Predation: the predator-prey cycle rising in time"></a>
-  <a href="https://rtmandreyev.github.io/construct/examples/netlogo-fire/"><img src="../examples/netlogo-fire/thumb.jpg" width="32%" alt="Fire: the fire's front, every few ticks, raised to its tick"></a>
+  <a href="https://rtmandreyev.github.io/construct/db/netlogo-flocking/"><img src="../examples/netlogo-flocking/thumb.jpg" width="32%" alt="Flocking: each bird's track rising with time, random near the floor and in parallel streams higher up"></a>
+  <a href="https://rtmandreyev.github.io/construct/db/netlogo-wolf-sheep/"><img src="../examples/netlogo-wolf-sheep/thumb.jpg" width="32%" alt="Wolf Sheep Predation: the predator-prey cycle rising in time"></a>
+  <a href="https://rtmandreyev.github.io/construct/db/netlogo-fire/"><img src="../examples/netlogo-fire/thumb.jpg" width="32%" alt="Fire: the fire's front, every few ticks, raised to its tick"></a>
 </p>
-<p align="center"><sub>Three runs of NetLogo Models Library models (© Uri Wilensky, CC BY-NC-SA 3.0), recorded with the bridge and drawn as constructs from the data alone, then art-directed by Claude Opus 5.5 (labels and milestones; the data is locked): <a href="https://rtmandreyev.github.io/construct/examples/netlogo-flocking/">Flocking</a> · <a href="https://rtmandreyev.github.io/construct/examples/netlogo-wolf-sheep/">Wolf Sheep Predation</a> · <a href="https://rtmandreyev.github.io/construct/examples/netlogo-fire/">Fire</a>.</sub></p>
+<p align="center"><sub>Three runs of NetLogo Models Library models (© Uri Wilensky, CC BY-NC-SA 3.0), recorded with the bridge and drawn as constructs from the data alone, then art-directed by Claude Opus 5.5 (labels and milestones; the data is locked): <a href="https://rtmandreyev.github.io/construct/db/netlogo-flocking/">Flocking</a> · <a href="https://rtmandreyev.github.io/construct/db/netlogo-wolf-sheep/">Wolf Sheep Predation</a> · <a href="https://rtmandreyev.github.io/construct/db/netlogo-fire/">Fire</a>.</sub></p>
 
 An agent-based model unfolds in time. The bridge records a NetLogo run and draws it as a construct
 in which time is height: the floor is the world (or two of the model's quantities), and the run

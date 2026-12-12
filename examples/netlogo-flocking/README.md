@@ -1,8 +1,8 @@
 # Flocking, recorded
 
-[![Flocking](hero.jpg)](https://rtmandreyev.github.io/construct/examples/netlogo-flocking/)
+[![Flocking](hero.jpg)](https://rtmandreyev.github.io/construct/db/netlogo-flocking/)
 
-**[Open the construct →](https://rtmandreyev.github.io/construct/examples/netlogo-flocking/)**
+**[Open the construct →](https://rtmandreyev.github.io/construct/db/netlogo-flocking/)**
 
 One run of NetLogo's **Flocking** model, recorded with Construct's NetLogo bridge and drawn as a construct
 (the space-time view). Each bird's track rises with time: the floor is the world, height is ticks. Near the floor the birds fly at random; higher up they have found each other, and the tracks run in parallel streams: flocks.

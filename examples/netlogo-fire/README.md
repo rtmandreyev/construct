@@ -1,8 +1,8 @@
 # Fire, recorded
 
-[![Fire](hero.jpg)](https://rtmandreyev.github.io/construct/examples/netlogo-fire/)
+[![Fire](hero.jpg)](https://rtmandreyev.github.io/construct/db/netlogo-fire/)
 
-**[Open the construct →](https://rtmandreyev.github.io/construct/examples/netlogo-fire/)**
+**[Open the construct →](https://rtmandreyev.github.io/construct/db/netlogo-fire/)**
 
 One run of NetLogo's **Fire** model, recorded with Construct's NetLogo bridge and drawn as a construct
 (the field view). The fire's front, every 26 ticks, raised to its tick: it starts at the left edge and climbs as it crosses the forest. Where a pocket burned long after its surroundings, the fronts stack into a ladder; where nothing burned, nothing is drawn.
