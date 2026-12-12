@@ -28,7 +28,7 @@ Open `out/parthenon-board.html` in any WebGL2 browser. It is one self-contained 
 construct, its sources, its figures and the pictures already on disk are all inside it. In Hermes it is **Evidence
 board** on a construct's project view (made in the background the first time, then shown in the large frame).
 
-<p align="center"><img src="media/board/overview.png" width="95%" alt="The Parthenon's evidence board as it opens: the temple as built drawn as a drawing sheet in lines of light, lettered balloons on its parts, dimensions outside the drawing, the title block in the corner, the notes beside it and the timeline of stops below"></p>
+<p align="center"><img src="media/board/overview.png" width="95%" alt="The Parthenon's evidence board as it opens: the temple as built drawn as a drawing sheet in lines of light, lettered balloons outside it with leaders to its parts, a dimension outside the drawing, the title block in the corner, the notes beside it and the timeline of stops below"></p>
 <p align="center"><sub>The Parthenon's board as it opens, at THEN.</sub></p>
 
 ## What each part of the board is
@@ -40,8 +40,8 @@ board** on a construct's project view (made in the background the first time, th
   inferred, dotted for decoration. On the Parthenon the standing columns are continuous, the lost roof phantom.
   Drag to turn it.
 - **Lettered balloons** say what the figures are about: on the Parthenon, A Platform, B Columns, C Walls and rooms,
-  D Entablature, E Roof, each on the largest part of its group. **Numbered balloons**, on the Sources tab, are the
-  sources.
+  D Entablature, E Roof, each outside the drawing with its leader on the largest part of its group. **Numbered
+  balloons**, on the Sources tab, are the sources. A balloon or a dimension with no room for its text is left out.
 - **Dimensions** are the figures drawn where the model has their span: at first the overall spans, outside the
   drawing; a part's own when you choose its figure.
 - **The title block**, under the drawing: what it is; **Showing**, the period (As built and Today as buttons); **How
@@ -183,15 +183,16 @@ Questions tab.
 construct board examples/worlds/dresden-neumarkt/world.json --out out/dresden-board.html
 ```
 
-A world gets a numbered tag per construct (a construct placed many times has one tag) and a schedule of them on the
-Constructs tab: what each rests on, how well it is documented, how many sources. **Lines show** switches the drawing's
-lines between **Sources**, **Evidence** (each construct's evidence grade, the default) and **Certainty**. The Sources
-tab holds the world's own sources with their licences (click one to light the placements resting on it). Click a tag,
-or a row of the schedule, and that construct's panel opens beside the drawing: its grade, where it stands and how
-that is known, its own notes, a still and its sources. A world with periods has a drawing for each.
+A world gets a numbered tag per construct (a construct placed many times has one tag; one with no room outside the
+drawing is left off) and a schedule of them on the Constructs tab: what each rests on, how well it is documented,
+how many sources. **Lines show** switches the drawing's lines between **Sources**, **Evidence** (each construct's
+evidence grade, the default) and **Certainty**. The Sources tab holds the world's own sources with their licences
+(click one to light the placements resting on it). Click a tag, or a row of the schedule, and that construct's panel
+opens beside the drawing: its grade, where it stands and how that is known, its own notes, a still and its sources.
+A world with periods has a drawing for each.
 
 <p align="center">
-  <img src="media/board/world.png" width="49%" alt="Dresden's Neumarkt as a world board at THEN: a numbered tag on each of its 33 constructs, Lines show set to Evidence, and the Constructs tab's schedule with what each rests on, how well it is documented and its sources">
+  <img src="media/board/world.png" width="49%" alt="Dresden's Neumarkt as a world board at THEN: numbered tags outside the drawing with leaders to its constructs, 32 of the 33 (one has no room), Lines show set to Evidence, and the Constructs tab's schedule with what each rests on, how well it is documented and its sources">
   <img src="media/board/world-construct.png" width="49%" alt="The Frauenkirche's panel on the world board, opened from its tag: Mostly documented (0.64 of 1), where it stands (verified, GeoSN ALKIS, plus or minus 0.3 m), the construct's own notes, a still and its 15 sources"></p>
 <p align="center"><sub>Dresden's world board, and the Frauenkirche's panel on it, opened from its tag.</sub></p>
 
@@ -221,10 +222,11 @@ Hermes it is `construct_inspect` with `board=true` (shown in the chat like a bui
   time and band, and its sources; click it for what sizes it (its basis facts), what a design's part was designed from (a
   measured fact, a sourced principle, a decision) and what it rests on.
 - **Lettered balloons** are what the figures are about (A Platform, B Columns, C Walls and rooms, D Entablature,
-  E Roof: a fact's `about`, else the first of these its key names), each on the largest part of that group;
-  **numbered balloons** (on the Sources tab, or where there are no groups) are the sources, each on the largest part
-  resting on it. A leader always ends on its part (a point of the part itself), and a balloon whose part is out of
-  view or under the title block is left off; balloons never sit on one another or on a dimension's text. Click a
+  E Roof: a fact's `about`, else the first of these its key names), each led to the largest part of that group;
+  **numbered balloons** (on the Sources tab, or where there are no groups) are the sources, each led to the largest part
+  resting on it. A leader always ends on its part (a point of the part itself); the balloon sits outside the model's
+  outline and inside the drawing frame, and one whose part is out of view or under the title block, or that has no
+  room there, is left off; balloons never sit on one another or on a dimension's text. Click a
   source: **the source lens** lights every part that rests on it.
 - **Facts drawn as dimensions**: a length fact is drawn where the model has its span: the whole construct's length,
   width or height outside the drawing, a part's span beside the part, or exactly the parts and axis the calibration
@@ -233,7 +235,8 @@ Hermes it is `construct_inspect` with `board=true` (shown in the chat like a bui
   the overall spans are drawn (the whole construct's, a part spanning most of it, the map's), at most four and one
   per quantity (the reading the model matches best), outside the drawing with extension lines to the part; a
   part's own span appears when its figure is chosen. The text runs along its line; a steep line's stands level
-  beside it.
+  beside it. Dimension texts never sit on one another or on the model, and stay inside the drawing frame; a
+  dimension too short for its text, or with no free place for it, is left out.
 - **The title block**: what it is, the period shown (then and now as buttons), the evidence measure for that period, the counts of parts by line
   type, the hypothesis switch, the line legend, the **revision table** (the authoring rounds, and the build time
   from `metrics.json`), the evidence counts and the pictures on disk.
