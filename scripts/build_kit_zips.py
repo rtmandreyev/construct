@@ -53,7 +53,7 @@ def zip_kit(spec, out_dir):
             title=kit["title"], scale=kit["scale"], pieces=len(kit["pieces"]), plates=len(plates),
             s="" if len(plates) == 1 else "s", steps=len(kit["steps"]),
             size=" x ".join("%.0f" % v for v in kit["size_mm"]),
-            page="%sexamples/%s/ (%s)" % (site.SITE_URL, spec["slug"], title),
+            page="%sdb/%s/ (%s)" % (site.SITE_URL, spec["slug"], title),
             issues=site.REPO_URL + "/issues", repo=site.REPO_URL)
         path = Path(out_dir) / ("construct-kit-%s.zip" % spec["slug"])
         folder = "construct-kit-%s/" % spec["slug"]

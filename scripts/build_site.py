@@ -580,13 +580,13 @@ def _legend(items):
     return "<aside class=\"legend\" aria-label=\"Legend\">%s</aside>" % rows
 
 
-def data_page(item, og=None):
+def data_page(item, og=None, entry=None):
     """A "beyond" construct with no page of its own (a recorded NetLogo run): the live construct, its credit.
     An art-directed one (`"art"`: who directed it) opens with its labels on and credits the direction."""
     art = item.get("art")
     q = "rounds=0&amp;labels=1" if art else "rounds=0"
     body = ("<div class=\"viewer\"><div class=\"bar\"><h1>%s</h1><p class=\"prov\">%s, %s%s</p><nav>"
-            "<a class=\"button\" href=\"../../\">All examples</a>"
+            "<a class=\"button\" href=\"../../\">All examples</a>%s"
             "<a class=\"button\" href=\"construct.html?%s\">Full screen</a>"
             "<a class=\"button\" href=\"scene.json\">Scene</a>"
             "<a class=\"button\" href=\"%s/tree/main/examples/%s\">Source and licence</a></nav></div>"
@@ -595,7 +595,8 @@ def data_page(item, og=None):
             "<p class=\"hint\">%s Drag to orbit; click it, then scroll to zoom; <kbd>R</kbd> replays the assembly, which rises with the "
             "run's ticks%s.</p></div>"
             % (html.escape(item["title"]), html.escape(item["label"]), html.escape(item["credit"]),
-               html.escape(", art direction: %s" % art) if art else "", q, REPO_URL, item["slug"], q,
+               html.escape(", art direction: %s" % art) if art else "",
+               "<a class=\"button\" href=\"%s\">Its database entry</a>" % html.escape(entry) if entry else "", q, REPO_URL, item["slug"], q,
                html.escape(item["title"]), _legend(item["legend"]) if item.get("legend") else "", html.escape(item["line"]),
                "; click it, then <kbd>L</kbd> hides the art direction's labels" if art else ""))
     return _page("%s, Construct" % item["title"], body, 2, "%s: %s" % (item["title"], item["line"]), og)
@@ -754,6 +755,7 @@ def build(out, films_dir=None, kits=False, jobs=3, cache=None):
         with ThreadPoolExecutor(max_workers=kit_workers()) as pool:
             made = {k["slug"]: k for k in pool.map(lambda spec: _kit(spec, out), _load_kits())}
     extras = {}
+    old_files = []   # (an old address's folder, the entry's path): its scene and pictures are copied there at the end
     for ex in examples:   # each example's old address sends the reader on to its entry's page
         src, dst = EXAMPLES / ex["slug"], out / "examples" / ex["slug"]
         rec = by_gallery.get("examples/" + ex["slug"])
@@ -763,6 +765,7 @@ def build(out, films_dir=None, kits=False, jobs=3, cache=None):
         target = "../../" + rec["path"]
         (dst / "index.html").write_text(database_site.redirect_page(target), encoding="utf-8")
         (dst / "construct.html").write_text(database_site.redirect_page(target + "construct.html"), encoding="utf-8")
+        old_files.append((dst, rec["path"]))
         links = extras.setdefault(rec["path"], {"links": []})["links"]
         if ex["slug"] in made:
             links += [("The model kit in 3D", "examples/%s/kit/assembly.html" % ex["slug"]),
@@ -796,6 +799,9 @@ def build(out, films_dir=None, kits=False, jobs=3, cache=None):
                     (dst / "constructs" / c["name"]).mkdir(parents=True)
                     (dst / "constructs" / c["name"] / "index.html").write_text(
                         database_site.redirect_page("../../../../" + m["path"]), encoding="utf-8")
+                    (dst / "constructs" / c["name"] / "construct.html").write_text(
+                        database_site.redirect_page("../../../../%sconstruct.html" % m["path"]), encoding="utf-8")
+                    old_files.append((dst / "constructs" / c["name"], m["path"]))
             continue
         tmp = out / ".build" / ("world-" + w["slug"])
         world_mod.build(src / "world.json", tmp)
@@ -841,11 +847,11 @@ def build(out, films_dir=None, kits=False, jobs=3, cache=None):
             tmp = out / ".build" / ("beyond-" + item["slug"])
             studio.build(str(_public_scene(src / "scene.json", tmp.parent)), str(tmp), asset_root=str(src))
             shutil.copyfile(studio.page_in(tmp), dst / "construct.html")
+        rec = by_gallery.get("examples/" + item["slug"])
         if "index.html" not in item["files"]:
             pic = next((dst / n for n in ("hero.jpg", "thumb.jpg") if (dst / n).is_file()), None)
-            (dst / "index.html").write_text(data_page(item, og=_og("examples/%s/" % item["slug"], pic, out)),
-                                            encoding="utf-8")
-        rec = by_gallery.get("examples/" + item["slug"])
+            (dst / "index.html").write_text(data_page(item, og=_og("examples/%s/" % item["slug"], pic, out),
+                                                      entry="../../" + rec["path"] if rec else None), encoding="utf-8")
         if rec:   # a database entry with a page of its own here (a live simulation, a recorded run)
             extras.setdefault(rec["path"], {"links": []})["links"].insert(0, ("Its own page", "examples/%s/" % item["slug"]))
     shutil.rmtree(out / ".build", ignore_errors=True)
@@ -872,10 +878,48 @@ def build(out, films_dir=None, kits=False, jobs=3, cache=None):
     (out / "index.html").write_text(database_site.index_page(recs, nav=NAV, head_extra=social(
         "Construct", INDEX_DESCRIPTION, "", "assets/preview.jpg", jpeg_size(out / "assets" / "preview.jpg")) + OLD_ANCHORS),
         encoding="utf-8")
+    for folder, path in old_files:   # an old address's scene and pictures keep working where the entry publishes them
+        for name in ("scene.json", "thumb.jpg"):
+            if (out / path / name).is_file() and not (folder / name).exists():
+                shutil.copyfile(out / path / name, folder / name)
+    follow_moved(out)
     (out / "404.html").write_text(_page("Not found, Construct", "<header class=\"site\"><h1>Not here</h1><p>That page "
                                         "does not exist.</p><a class=\"button\" href=\"%s\">All examples</a></header>"
                                         % SITE_URL, 0, "Page not found."), encoding="utf-8")
     return out
+
+
+MOVED = re.compile(r'<meta http-equiv="refresh" content="0; url=([^"]+)">')
+LINK = re.compile(r'href="([^"#?:]+)([?#][^"]*)?"')
+
+
+def follow_moved(out):
+    """Every link on the site to a page that has moved (an old address, now a redirect) goes straight to where it
+    moved, keeping its query and anchor; the old addresses themselves keep working for links from elsewhere."""
+    out = Path(out)
+    moved = {}
+    for page in out.rglob("*.html"):
+        if page.stat().st_size < 4000:
+            m = MOVED.search(page.read_text(encoding="utf-8"))
+            if m:
+                moved[page.resolve()] = m.group(1)
+    for page in out.rglob("*.html"):
+        if page.resolve() in moved or page.stat().st_size > 2_000_000:   # a live construct links to no page
+            continue
+        text = page.read_text(encoding="utf-8")
+
+        def straight(m):
+            link, rest = m.group(1), m.group(2) or ""
+            target = page.parent / link
+            stub = (target / "index.html" if link.endswith("/") or target.is_dir() else target).resolve()
+            if stub not in moved:
+                return m.group(0)
+            to = moved[stub]
+            dest = os.path.relpath(os.path.normpath(stub.parent / to), page.parent.resolve())
+            return 'href="%s%s%s"' % (dest, "/" if to.endswith("/") else "", rest)
+        new = LINK.sub(straight, text)
+        if new != text:
+            page.write_text(new, encoding="utf-8")
 
 
 def _world_construct_html(src, page, tmp):

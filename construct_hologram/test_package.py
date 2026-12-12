@@ -269,6 +269,30 @@ class ExamplesGallery(unittest.TestCase):
         self.assertIn("Run the simulation", index)
         self.assertIn("No simulation runs on", index)
         self.assertLess(index.index('id="pipeline"'), index.index('id="constructs"'))   # the pipeline first
+        page = site.data_page(items["netlogo-fire"], entry="../../db/netlogo-fire/")
+        self.assertIn('href="../../db/netlogo-fire/">Its database entry</a>', page)
+
+    def test_links_to_a_moved_page_go_straight_to_where_it_moved(self):
+        spec = importlib.util.spec_from_file_location("build_site", HERE.parent / "scripts" / "build_site.py")
+        site = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(site)
+        database_site = site.database_site
+        with tempfile.TemporaryDirectory() as d:
+            out = Path(d)
+            for path, text in {"db/fire/index.html": "<p>entry</p>", "db/fire/construct.html": "<p>live</p>",
+                               "examples/fire/index.html": database_site.redirect_page("../../db/fire/"),
+                               "examples/fire/construct.html": database_site.redirect_page("../../db/fire/construct.html"),
+                               "tour.html": '<a href="examples/fire/">a</a><a href="examples/fire/construct.html?rounds=0#x">'
+                                            'b</a><a href="examples/fire/kit.html">c</a><a href="https://e.org/">d</a>',
+                               "worlds/w/index.html": '<a href="../../examples/fire/">e</a>'}.items():
+                (out / path).parent.mkdir(parents=True, exist_ok=True)
+                (out / path).write_text(text, encoding="utf-8")
+            site.follow_moved(out)
+            self.assertEqual((out / "tour.html").read_text(encoding="utf-8"),
+                             '<a href="db/fire/">a</a><a href="db/fire/construct.html?rounds=0#x">b</a>'
+                             '<a href="examples/fire/kit.html">c</a><a href="https://e.org/">d</a>')
+            self.assertEqual((out / "worlds/w/index.html").read_text(encoding="utf-8"), '<a href="../../db/fire/">e</a>')
+            self.assertIn("refresh", (out / "examples/fire/index.html").read_text(encoding="utf-8"))   # still sends on
 
     def test_every_kit_is_made_from_its_example(self):
         from . import diagnose
