@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.4.0 — unreleased
+## 1.4.0 — 2026-12-12
 
 **Historical mode:** a thing as it was and as it stands, then and now, every part saying how it stands in time and
 how it is known, and the result checked against a source held back. [docs/HISTORICAL.md](docs/HISTORICAL.md)
