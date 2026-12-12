@@ -41,7 +41,8 @@ board** on a construct's project view (made in the background the first time, th
   Drag to turn it.
 - **Lettered balloons** say what the figures are about: on the Parthenon, A Platform, B Columns, C Walls and rooms,
   D Entablature, E Roof, each outside the drawing with its leader on the largest part of its group. **Numbered
-  balloons**, on the Sources tab, are the sources. A balloon or a dimension with no room for its text is left out.
+  balloons**, on the Sources tab, are the sources. Balloons and unchosen dimensions with no room for their text
+  are left out.
 - **Dimensions** are the figures drawn where the model has their span: at first the overall spans, outside the
   drawing; a part's own when you choose its figure.
 - **The title block**, under the drawing: what it is; **Showing**, the period (As built and Today as buttons); **How
@@ -234,9 +235,10 @@ Hermes it is `construct_inspect` with `board=true` (shown in the chat like a bui
   by more than its tolerance (at least 3 cm), the dimension says both ("4.28 m documented, model 4.24"). At first
   the overall spans are drawn (the whole construct's, a part spanning most of it, the map's), at most four and one
   per quantity (the reading the model matches best), outside the drawing with extension lines to the part; a
-  part's own span appears when its figure is chosen. The text runs along its line; a steep line's stands level
-  beside it. Dimension texts never sit on one another or on the model, and stay inside the drawing frame; a
-  dimension too short for its text, or with no free place for it, is left out.
+  part's own span appears when its figure is chosen, provided the span is at least 28 pixels on screen. The text
+  runs along its line, and a steep line's text stands level beside it. Labels stay inside the drawing frame and
+  give way to the chosen dimension. It tries the space outside the model first and can sit over the model beside
+  the part when no outside lane fits.
 - **The title block**: what it is, the period shown (then and now as buttons), the evidence measure for that period, the counts of parts by line
   type, the hypothesis switch, the line legend, the **revision table** (the authoring rounds, and the build time
   from `metrics.json`), the evidence counts and the pictures on disk.

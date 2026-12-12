@@ -553,6 +553,51 @@ const full = annotationLayout(1000, 700, hull); full.placed.push([0, 0, 1000, 70
 assert.equal(dimensionLabel(a, b, 180, full, centre), null);
 assert.equal(full.free([720, 200, 999, 225]), false); // whole name must fit inside frame
 
+// Every parallel lane intersects the silhouette. The chosen dimension stays on its own line.
+ann.box.min = new Vector3(-.98, -55 / 350, 0);
+ann.box.max = new Vector3(.98, .5, 0);
+const length = ann.dims[0];
+length.a.y = length.b.y = -80 / 350;
+const height = { ...length, id: 'height', priority: 9, text: '1.349 m documented, model 1.40',
+  a: new Vector3(.1, -20 / 350, 0), b: new Vector3(.1, -84 / 350, 0) };
+ann.dims = [length, height];
+const balloon = { ...ann.balloons[0], at: new Vector3(.07, -30 / 350, 0) };
+ann.balloons = [];
+drawAnn();
+assert.doesNotMatch(svg.innerHTML, /data-dim="height"/);
+assert.match(svg.innerHTML, /data-dim="d0" transform="translate\([^,]+,430\)/);
+height.on = height.selected = true;
+drawAnn();
+assert.match(svg.innerHTML, /data-dim="height"><text x="558" y="406" text-anchor="start"/);
+assert.match(svg.innerHTML, /x1="550" y1="370" x2="550" y2="434" stroke="" stroke-width="1"/);
+assert.ok(svg.innerHTML.indexOf('data-dim="height"') < svg.innerHTML.indexOf('data-dim="d0"'));
+const chosen = [555, 391, 561 + 7.5 * height.text.length, 413];
+assert.ok(layout.inside(chosen));
+const other = svg.innerHTML.match(/data-dim="d0" transform="translate\(([^,]+),([^)]+)\)/);
+assert.ok(other);
+const hw = 7.5 * length.text.length / 2 + 3;
+const separates = q => q[2] < chosen[0] - 4 || q[0] > chosen[2] + 4 || q[3] < chosen[1] - 4 || q[1] > chosen[3] + 4;
+assert.ok(separates([+other[1] - hw, +other[2] - 20, +other[1] + hw, +other[2]]));
+ann.dims = [height]; ann.balloons = [balloon];
+const balloonBox = () => {
+  const m = svg.innerHTML.match(/data-b="[^"]+"><circle cx="([^"]+)" cy="([^"]+)" r="11"[^]*?text-anchor="(start|end)" font-size="12.5"/);
+  if (!m) return null;
+  const x = +m[1], y = +m[2], extra = 7.5 * balloon.name.length + 10;
+  return [x - 14 - (m[3] === 'end' ? extra : 0), y - 14, x + 14 + (m[3] === 'start' ? extra : 0), y + 14];
+};
+height.on = height.selected = false; drawAnn(); assert.ok(balloonBox() && !separates(balloonBox()));
+height.on = height.selected = true; drawAnn(); assert.ok(!balloonBox() || separates(balloonBox()));
+height.b.y = height.a.y - 20 / 350;
+drawAnn(); assert.doesNotMatch(svg.innerHTML, /data-dim="height"/); // the original 28 px minimum
+height.b = new Vector3(.28, height.a.y, 0);
+drawAnn(); assert.match(svg.innerHTML, /data-dim="height"/); // 40 px is enough even with longer text
+const narrow = annotationLayout(120, 200, []);
+const fitted = dimensionLabel({ x: 80, y: 50 }, { x: 80, y: 100 }, 210, narrow, { x: 60, y: 100 }, true);
+assert.equal(fitted.dx, 0);
+assert.ok(fitted.scale < 1 && narrow.inside(fitted.box));
+ann.box.min.z = -2; ann.box.max.z = 2;
+drawAnn(); assert.match(svg.innerHTML, /data-dim="height"/); // the selected part still projects
+
 '''
         r = subprocess.run(["node", "-e", harness + code + checks], capture_output=True, text=True, timeout=30)
         self.assertEqual(r.returncode, 0, r.stderr)

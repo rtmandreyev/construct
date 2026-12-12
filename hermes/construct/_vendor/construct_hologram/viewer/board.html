@@ -344,7 +344,16 @@ function annotationHull(points) {
   return half(ps).concat(half(ps.slice().reverse()));
 }
 function annotationLayout(W, H, hull) {
-  const placed = [], inside = q => q[0] >= 16 && q[1] >= 16 && q[2] <= W - 16 && q[3] <= H - 16;
+  const placed = [], inset = 16;
+  const inside = q => q[0] >= inset && q[1] >= inset && q[2] <= W - inset && q[3] <= H - inset;
+  const fit = (box, x, y) => {
+    const scale = Math.min(1, (W - 2 * inset) / (box[2] - box[0]), (H - 2 * inset) / (box[3] - box[1]));
+    if (scale <= 0) return null;   // no drawing area
+    const origin = [x, y], q = box.map((v, i) => origin[i % 2] + (v - origin[i % 2]) * scale);
+    const dx = Math.max(inset - q[0], Math.min(0, W - inset - q[2]));
+    const dy = Math.max(inset - q[1], Math.min(0, H - inset - q[3]));
+    return { mx: x + dx, my: y + dy, scale, box: q.map((v, i) => v + (i % 2 ? dy : dx)) };
+  };
   const hits = (q, p) => !(q[2] < p[0] - 4 || q[0] > p[2] + 4 || q[3] < p[1] - 4 || q[1] > p[3] + 4);
   const outside = q => {
     if (!hull.length) return true;
@@ -352,30 +361,43 @@ function annotationLayout(W, H, hull) {
     const axes = [{ x: 1, y: 0 }, { x: 0, y: 1 }].concat(hull.map((p, i) => { const n = hull[(i + 1) % hull.length]; return { x: p.y - n.y, y: n.x - p.x }; }));
     return axes.some(n => { const a = hull.map(p => p.x * n.x + p.y * n.y), b = rect.map(p => p.x * n.x + p.y * n.y); return Math.max(...a) < Math.min(...b) || Math.max(...b) < Math.min(...a); });
   };
-  return { placed, inside, outside, free: q => inside(q) && outside(q) && !placed.some(p => hits(q, p)) };
+  return { placed, inside, fit, hits, outside, free: q => inside(q) && outside(q) && !placed.some(p => hits(q, p)) };
 }
-function dimensionLabel(ao, bo, tw, layout, centre) {
+function dimensionLabel(ao, bo, tw, layout, centre, selected, silhouette = true) {
   const len = Math.hypot(bo.x - ao.x, bo.y - ao.y); if (len < 28) return null;
   const ux = (bo.x - ao.x) / len, uy = (bo.y - ao.y) / len;
   let ang = Math.atan2(uy, ux) * 180 / Math.PI; if (ang > 90) ang -= 180; if (ang < -90) ang += 180;
   const steep = Math.abs(ang) > 55, rad = ang * Math.PI / 180;
-  if (!steep && len < tw + 16) return null;   // too short for readable text: leave this dimension off
+  if (!selected && !steep && len < tw + 16) return null;   // leave crowded unchosen dimensions off
   const mx = (ao.x + bo.x) / 2, my = (ao.y + bo.y) / 2;
   const sign = (mx - centre.x) * -uy + (my - centre.y) * ux >= 0 ? 1 : -1;
-  for (let k = 0; k < 24; k++) {
-    const step = Math.ceil(k / 2) * 16 * (k % 2 ? 1 : -1) * sign, dx = -uy * step, dy = ux * step;
-    const x = mx + dx, y = my + dy, left = x < centre.x;
+  const position = (dx, dy, left = mx + dx < centre.x) => {
+    const x = mx + dx, y = my + dy;
     // The rotated text's baseline is six pixels above its line; include its full ascent and halo.
     const cx = steep ? x + (left ? -8 - tw / 2 : 8 + tw / 2) : x + 10 * Math.sin(rad);
     const cy = steep ? y : y - 10 * Math.cos(rad);
     const hw = steep ? tw / 2 + 3 : (tw / 2 + 3) * Math.abs(Math.cos(rad)) + 10 * Math.abs(Math.sin(rad));
     const hh = steep ? 11 : (tw / 2 + 3) * Math.abs(Math.sin(rad)) + 10 * Math.abs(Math.cos(rad));
-    const q = [cx - hw, cy - hh, cx + hw, cy + hh];
-    if (layout.free(q) && layout.inside([Math.min(ao.x, bo.x) + dx - 5, Math.min(ao.y, bo.y) + dy - 5, Math.max(ao.x, bo.x) + dx + 5, Math.max(ao.y, bo.y) + dy + 5])) {
-      layout.placed.push(q); return { dx, dy, mx: x, my: y, ang, steep, left };
+    return { dx, dy, mx: x, my: y, ang, steep, left, box: [cx - hw, cy - hh, cx + hw, cy + hh] };
+  };
+  if (silhouette) for (let k = 0; k < 24; k++) {
+    const step = Math.ceil(k / 2) * 16 * (k % 2 ? 1 : -1) * sign, dx = -uy * step, dy = ux * step;
+    const pos = position(dx, dy);
+    if (layout.free(pos.box) && layout.inside([Math.min(ao.x, bo.x) + dx - 5, Math.min(ao.y, bo.y) + dy - 5, Math.max(ao.x, bo.x) + dx + 5, Math.max(ao.y, bo.y) + dy + 5])) {
+      layout.placed.push(pos.box); return pos;
     }
   }
-  return null;   // lower-priority dimensions yield when no lane fits
+  if (!selected) return null;
+  // The chosen dimension gets its own line at the part. Move only its text if it meets the frame.
+  let pos = position(0, 0);
+  if (steep && !layout.inside(pos.box)) {
+    const otherSide = position(0, 0, !pos.left);
+    if (layout.inside(otherSide.box)) pos = otherSide;
+  }
+  const fitted = layout.fit(pos.box, pos.mx, pos.my); if (!fitted) return null;
+  Object.assign(pos, fitted);
+  layout.placed.push(pos.box);
+  return pos;
 }
 const textMeasure = document.createElement('canvas').getContext('2d');
 function textWidth(text, font) { textMeasure.font = font; return textMeasure.measureText(text).width; }
@@ -385,14 +407,16 @@ function drawAnn() {
   if (ann.box && !ann.box.isEmpty()) for (const x of [ann.box.min.x, ann.box.max.x]) for (const y of [ann.box.min.y, ann.box.max.y]) for (const z of [ann.box.min.z, ann.box.max.z]) {
     const p = P(new T.Vector3(x, y, z)); if (p.ok) corners.push(p);
   }
-  if (ann.box && !ann.box.isEmpty() && corners.length !== 8) { $('#ann').innerHTML = ''; return; }   // crossing the camera plane: no reliable silhouette
+  const silhouette = !ann.box || ann.box.isEmpty() || corners.length === 8;
+  if (!silhouette && !ann.dims.some(d => d.selected)) { $('#ann').innerHTML = ''; return; }
   const layout = annotationLayout(W, H, annotationHull(corners)), C = P(ann.centre || new T.Vector3());
-  let s = '';
-  for (const d of ann.dims.slice().sort((a, b) => Number(!!b.on) - Number(!!a.on) || a.priority - b.priority)) {
-    if (!d.visible()) continue;
+  let s = '', selectedBox;
+  for (const d of ann.dims.slice().sort((a, b) => Number(!!b.selected) - Number(!!a.selected) || Number(!!b.on) - Number(!!a.on) || a.priority - b.priority)) {
+    if (!d.visible() || (!silhouette && !d.selected)) continue;
     const a = P(d.a), b = P(d.b), ao = P(d.a.clone().add(d.off)), bo = P(d.b.clone().add(d.off));
     if (!a.ok || !b.ok || !ao.ok || !bo.ok) continue;
-    const pos = dimensionLabel(ao, bo, textWidth(d.text, '12px SF Mono, Menlo, monospace'), layout, C); if (!pos) continue;
+    const pos = dimensionLabel(ao, bo, textWidth(d.text, '12px SF Mono, Menlo, monospace'), layout, C, d.selected, silhouette); if (!pos) continue;
+    if (d.selected) selectedBox = pos.box;
     ao.x += pos.dx; ao.y += pos.dy; bo.x += pos.dx; bo.y += pos.dy;
     const extend = (a, b) => { const n = Math.hypot(b.x - a.x, b.y - a.y) || 1; return { x: b.x + (b.x - a.x) / n * 6, y: b.y + (b.y - a.y) / n * 6 }; };
     const ae = extend(a, ao), be = extend(b, bo), len = Math.hypot(bo.x - ao.x, bo.y - ao.y);
@@ -403,14 +427,14 @@ function drawAnn() {
       <line x1="${ao.x}" y1="${ao.y}" x2="${bo.x}" y2="${bo.y}" stroke="${c}" stroke-width="1"/>
       <line x1="${ao.x - t * (ux + uy) * .7}" y1="${ao.y - t * (uy - ux) * .7}" x2="${ao.x + t * (ux + uy) * .7}" y2="${ao.y + t * (uy - ux) * .7}" stroke="${c}" stroke-width="1.4"/>
       <line x1="${bo.x - t * (ux + uy) * .7}" y1="${bo.y - t * (uy - ux) * .7}" x2="${bo.x + t * (ux + uy) * .7}" y2="${bo.y + t * (uy - ux) * .7}" stroke="${c}" stroke-width="1.4"/>`;
-    const { mx, my, ang, steep, left } = pos;
+    const { mx, my, ang, steep, left, scale = 1 } = pos;
     s += steep
-      ? `<g class="hit" data-dim="${esc(d.id)}"><text x="${mx + (left ? -8 : 8)}" y="${my + 4}" text-anchor="${left ? 'end' : 'start'}" font-family="SF Mono, Menlo, monospace" font-size="12"
-      fill="${d.on ? PAL.bright : PAL.ink}" stroke="${PAL.bg}" stroke-width="4" paint-order="stroke">${esc(d.text)}</text></g>`
-      : `<g class="hit" data-dim="${esc(d.id)}" transform="translate(${mx},${my}) rotate(${ang})"><text y="-6" text-anchor="middle" font-family="SF Mono, Menlo, monospace" font-size="12"
+      ? `<g class="hit" data-dim="${esc(d.id)}"><text x="${mx + (left ? -8 : 8) * scale}" y="${my + 4 * scale}" text-anchor="${left ? 'end' : 'start'}" font-family="SF Mono, Menlo, monospace" font-size="${12 * scale}"
+      fill="${d.on ? PAL.bright : PAL.ink}" stroke="${PAL.bg}" stroke-width="${4 * scale}" paint-order="stroke">${esc(d.text)}</text></g>`
+      : `<g class="hit" data-dim="${esc(d.id)}" transform="translate(${mx},${my}) rotate(${ang})${scale < 1 ? ` scale(${scale})` : ''}"><text y="-6" text-anchor="middle" font-family="SF Mono, Menlo, monospace" font-size="12"
       fill="${d.on ? PAL.bright : PAL.ink}" stroke="${PAL.bg}" stroke-width="4" paint-order="stroke">${esc(d.text)}</text></g>`;
   }
-  for (const c of ann.cams) {
+  for (const c of silhouette ? ann.cams : []) {
     if (!c.visible()) continue;
     const a = P(c.at), b = P(c.aim); if (!a.ok) continue;
     // the legend's glyph: the tip where the photographer stood, opening the way they looked
@@ -419,12 +443,16 @@ function drawAnn() {
     const pts = [[a.x, a.y], [a.x + ux * L - uy * Wd, a.y + uy * L + ux * Wd], [a.x + ux * L + uy * Wd, a.y + uy * L - ux * Wd]];
     // its name beside it: which photograph and when; a click stands where it was taken and shows the picture
     const tx = a.x - ux * 12, ty = a.y - uy * 12 + 4, left = ux > 0;
+    if (selectedBox) {
+      const tw = textWidth(c.label || 'Photograph', '11.5px -apple-system, Inter, Helvetica Neue, Arial, sans-serif');
+      if (layout.hits(selectedBox, [tx - (left ? tw : 0) - 3, ty - 14, tx + (left ? 0 : tw) + 3, ty + 5])) continue;
+    }
     s += `<g class="hit" data-cam="${c.i}"><title>${esc(c.label || 'Photograph')}: click to stand where it was taken and see it</title><circle cx="${a.x}" cy="${a.y}" r="14" fill="transparent"/><path d="M${pts.map(p => p.join(' ')).join(' L')} Z" fill="${PAL.bg}" stroke="${col}" stroke-width="1.2"/>
       <text x="${tx}" y="${ty}" text-anchor="${left ? 'end' : 'start'}" font-size="11.5" fill="${col}" stroke="${PAL.bg}" stroke-width="4" paint-order="stroke">${esc(c.label || 'Photograph')}</text></g>`;
   }
   const cr = canvas.getBoundingClientRect(), tr = $('#tb').getBoundingClientRect();
   const under = (x, y) => $('#tb').offsetParent && x > tr.left - cr.left && x < tr.right - cr.left && y > tr.top - cr.top && y < tr.bottom - cr.top;
-  for (const b of ann.balloons) {
+  for (const b of silhouette ? ann.balloons : []) {
     if (b.visible && !b.visible()) continue;
     const a = P(b.at); if (!a.ok) continue;
     if (a.x < 14 || a.y < 14 || a.x > W - 14 || a.y > H - 14 || under(a.x, a.y)) continue;   // its part is out of view
@@ -885,13 +913,17 @@ async function constructSubject() {
   if (hist) bar = stopsBar(s => { if (s.kind === 'photo') return openPhoto(s.photo, true);
     unstand(); const moved = s.period !== period.cur; if (moved) { period.cur = s.period; applyPeriod(); balloons(); paint(); titleBlock(tb()); } if (s.kind === 'period' || moved) home(); STATE.stop = bar.sel(); });
 
-  function clear() { unstand(); focus = null; single = null; if (GHOST.size) { GHOST.clear(); applyPeriod(); } $('#hypnote').style.display = 'none'; ann.balloons.forEach(b => b.on = false); ann.dims.forEach(d => d.on = false); ann.cams.forEach(c => c.on = false); paint(); }
+  function clear() { unstand(); focus = null; single = null; if (GHOST.size) { GHOST.clear(); applyPeriod(); } $('#hypnote').style.display = 'none'; ann.balloons.forEach(b => b.on = false); ann.dims.forEach(d => { d.on = false; d.selected = false; }); ann.cams.forEach(c => c.on = false); paint(); }
   function lightSource(id) { clear(); focus = new Set((bySrc[id] || []).map(p => p.id)); ann.balloons.forEach(b => b.on = b.id === id); paint(); }
   function lightFacts(keys) {
     clear(); const ks = new Set(keys);
     focus = new Set(all.filter(p => (p.c.basis || []).some(k => ks.has(k))).map(p => p.id)); if (!focus.size) focus = null;
     ann.dims.forEach(d => d.on = ks.has(d.key));
-    const d = ann.dims.find(d => d.on); if (d && hist && d.period && d.period !== period.cur) setPeriod(d.period, false);
+    const d = ann.dims.find(d => d.on);
+    if (d) {
+      d.selected = true;
+      if (hist && d.period && d.period !== period.cur) setPeriod(d.period, false);
+    }
     paint();
   }
   function openFact(key) { showTab('facts'); const tr = [...document.querySelectorAll('#body tr[data-keys]')].find(t => t.dataset.keys.split(' ').includes(key)); if (tr) { tr.click(); tr.scrollIntoView({ block: 'center' }); } else lightFacts([key]); }
@@ -951,12 +983,13 @@ async function constructSubject() {
   function openGroup(id) {
     const g = PG.find(g => g.id === id); if (!g) return;
     if (tabOn !== 'facts') showTab('facts');
-    clear(); lightGroup(id); ann.dims.forEach(d => d.on = B.facts.some(f => f.group === id && f.key === d.key));
+    const highlight = () => { clear(); lightGroup(id); ann.dims.forEach(d => d.on = B.facts.some(f => f.group === id && f.key === d.key)); };
+    highlight();
     const qs = (D ? D.questions : []).filter(q => q.group === id);
     push({ html: `<h2>${g.letter ? `<span class="no">${g.letter}</span>` : ''}${esc(g.title)}</h2><p class="lead">${groupLine(g)}.</p>
       <h3>Figures by publication</h3>${factTable(B.facts.filter(f => f.group === id), { prefix: id })}${tableNotes}
       ${qs.length ? `<h3>Not settled</h3>${questionsHtml(qs).replace(/<h3>.*?<\/h3>/g, '')}` : ''}`,
-      bind: el => { bindTable(el, (keys, on) => on ? lightFacts(keys) : lightGroup(id)); el.querySelectorAll('[data-src]').forEach(a => a.onclick = e => { e.preventDefault(); showTab('sources', a.dataset.src); }); } });
+      bind: el => { bindTable(el, (keys, on) => on ? lightFacts(keys) : highlight()); el.querySelectorAll('[data-src]').forEach(a => a.onclick = e => { e.preventDefault(); showTab('sources', a.dataset.src); }); } });
   }
   const factTab = { id: 'facts', name: hasD || hist ? 'Figures' : 'Facts', count: B.facts.length, render: () => grouped ? ({
     html: `<p class="lead">Every figure, by part, with each publication in its own column. The letters match the drawing.</p>
