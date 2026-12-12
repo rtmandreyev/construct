@@ -6,6 +6,7 @@ import json
 import os
 import re
 import shutil
+import subprocess
 import tempfile
 import time
 import unittest
@@ -493,7 +494,77 @@ class Command(unittest.TestCase):
             self.assertNotIn("THREE", (HERE / "viewer" / page).read_text(encoding="utf-8"), page)
 
 
-@unittest.skipUnless(CAPTURE, "needs a Chromium-family browser")
+class AnnotationLayout(unittest.TestCase):
+    @unittest.skipUnless(shutil.which("node"), "needs Node.js for the page's annotation layout")
+    def test_labels_yield_to_the_silhouette_each_other_and_the_frame(self):
+        """Run the actual annotation pass without WebGL: coincident dimension labels, named balloons,
+        an exhausted sheet and a cropped model. No collision may fall through to drawing anyway."""
+        src = (HERE / "viewer" / "board.html").read_text(encoding="utf-8")
+        code = src[src.index("const ann ="):src.index("$('#ann').addEventListener")]
+        harness = r'''const assert = require('node:assert/strict');
+class Vector3 {
+  constructor(x = 0, y = 0, z = 0) { Object.assign(this, { x, y, z }); }
+  copy(p) { Object.assign(this, p); return this; }
+  clone() { return new Vector3(this.x, this.y, this.z); }
+  add(p) { this.x += p.x; this.y += p.y; this.z += p.z; return this; }
+  project() { return this; }
+  normalize() { const n = Math.hypot(this.x, this.y, this.z) || 1; this.x /= n; this.y /= n; this.z /= n; return this; }
+  multiplyScalar(n) { this.x *= n; this.y *= n; this.z *= n; return this; }
+}
+const T = { Vector3 }, camera = {}, canvas = { clientWidth: 1000, clientHeight: 700,
+  getBoundingClientRect: () => ({ width: 1000, height: 700, left: 0, top: 0 }) };
+const svg = {}, $ = id => id === '#ann' ? svg : { offsetParent: null, getBoundingClientRect: () => ({}) };
+const document = { createElement: () => ({ getContext: () => ({ measureText: t => ({ width: t.length * 7.5 }) }) }) };
+const PAL = { bright: '', mid: '', ink: '', bg: '', line: '' }, esc = s => s;
+'''
+        checks = r'''
+ann.box = { isEmpty: () => false, min: new Vector3(-.4, -.3, 0), max: new Vector3(.4, .3, 0) };
+ann.centre = new Vector3();
+ann.dims = [0, 1].map(i => ({ id: 'd' + i, priority: i, visible: () => true,
+  a: new Vector3(-.64, -.2, 0), b: new Vector3(.64, -.2, 0), off: new Vector3(), m: 1, text: '59.05 m, Penrose 1888' }));
+ann.balloons = Array.from({ length: 40 }, (_, i) => ({ id: 'b' + i, label: 'A', name: 'Platform', showName: true, at: new Vector3(.3, .1, 0) }));
+drawAnn();
+assert.equal((svg.innerHTML.match(/data-dim=/g) || []).length, 2);
+assert.equal(new Set([...svg.innerHTML.matchAll(/data-dim="[^"]+" transform="([^"]+)"/g)].map(m => m[1])).size, 2); // coincident labels get different lanes
+const balloons = [...svg.innerHTML.matchAll(/data-b="[^"]+"><circle cx="([^"]+)" cy="([^"]+)"/g)];
+assert.ok(balloons.length > 0 && balloons.length < 40); // crowded balloons are omitted
+for (const m of balloons) assert.ok(+m[1] < 286 || +m[1] > 714 || +m[2] < 231 || +m[2] > 469); // outside model
+assert.ok(svg.innerHTML.includes('clip-path="url(#drawing-clip)"'));
+assert.ok(svg.innerHTML.includes('rect x="13" y="13" width="974" height="674"'));
+ann.box.min = new Vector3(-10, -10, 0); ann.box.max = new Vector3(10, 10, 0); // zoomed/cropped
+ann.balloons[0].at = new Vector3(0, -.95, 0);
+drawAnn(); assert.equal((svg.innerHTML.match(/data-b=|data-dim=/g) || []).length, 0);
+ann.box.min.z = -2; ann.box.max.z = 2; // the bounds cross the camera plane
+drawAnn(); assert.equal(svg.innerHTML, '');
+const hull = annotationHull([{x: 300, y: 250}, {x: 700, y: 250}, {x: 700, y: 450}, {x: 300, y: 450}]);
+const layout = annotationLayout(1000, 700, hull), centre = { x: 500, y: 350 };
+const a = { x: 180, y: 420 }, b = { x: 820, y: 420 };
+for (const tw of [180, 190, 210, 200]) assert.ok(dimensionLabel(a, b, tw, layout, centre));
+assert.equal(layout.placed.length, 4);
+for (let i = 0; i < layout.placed.length; i++) {
+  const q = layout.placed[i]; assert.ok(layout.inside(q) && layout.outside(q));
+  for (const p of layout.placed.slice(i + 1)) assert.ok(q[2] < p[0] - 4 || q[0] > p[2] + 4 || q[3] < p[1] - 4 || q[1] > p[3] + 4);
+}
+assert.equal(dimensionLabel(a, { x: 200, y: 420 }, 180, layout, centre), null); // foreshortened
+assert.equal(dimensionLabel(a, { x: 300, y: 420 }, 180, layout, centre), null); // text cannot fit
+assert.ok(dimensionLabel({ x: 750, y: 200 }, { x: 750, y: 500 }, 180, layout, centre)); // steep
+assert.ok(dimensionLabel({ x: 800, y: 180 }, { x: 200, y: 100 }, 180, annotationLayout(1000, 700, hull), centre)); // reversed, rotated
+const full = annotationLayout(1000, 700, hull); full.placed.push([0, 0, 1000, 700]);
+assert.equal(dimensionLabel(a, b, 180, full, centre), null);
+assert.equal(full.free([720, 200, 999, 225]), false); // whole name must fit inside frame
+
+'''
+        r = subprocess.run(["node", "-e", harness + code + checks], capture_output=True, text=True, timeout=30)
+        self.assertEqual(r.returncode, 0, r.stderr)
+
+    def test_dimensions_carry_the_preferred_reading_order(self):
+        with tempfile.TemporaryDirectory() as d:
+            data, _ = board.collect(project(d), images=False)
+        dims = data["dims"]
+        self.assertTrue(dims)
+        self.assertEqual(sorted(d["priority"] for d in dims), list(range(len(dims))))
+
+
 class PageSource(unittest.TestCase):
     """What the page's own source promises, checked without a browser: the drawing's own area, the stops' cue, a
     date figure's year, the hypothesis switch and a photograph marker's name (the owner's review in Hermes)."""
@@ -528,6 +599,7 @@ class PageSource(unittest.TestCase):
         self.assertIn("const SEEN_THROUGH = .14, BEHIND = 1.006;", src)
 
 
+@unittest.skipUnless(CAPTURE, "needs a Chromium-family browser")
 class TurningTheParthenon(unittest.TestCase):
     """Owner: turning the Parthenon on its board, the roof shimmered at some angles, then stopped. Its tiles, ribs and
     slope overlap, and three.js draws translucent things in the order of their distance, an order that changes as the
@@ -571,6 +643,7 @@ class TurningTheParthenon(unittest.TestCase):
         self.assertGreater(far, d)            # all of it in view; the precision is the near plane's (it was 0.05 m)
 
 
+@unittest.skipUnless(CAPTURE, "needs a Chromium-family browser")
 class Page(unittest.TestCase):
     """The board in a headless browser, as the mockup's shoot.py drove it: it loads, switches period, lights a
     source and stands where a photograph was taken; its stills are not blank."""

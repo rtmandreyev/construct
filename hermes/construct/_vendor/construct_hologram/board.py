@@ -583,6 +583,8 @@ def dimensions(scene, g, facts, mapping=None):
             used.add(sig)
             qty.add(q)
             per_axis[d["axis"]] = per_axis.get(d["axis"], 0) + 1
+    for priority, i in enumerate(order):
+        out[i]["priority"] = priority   # screen-space collisions keep the preferred reading first
     stack = {}
     for i in order:   # dimensions along one axis stand off one behind another, as on a drawing
         d = out[i]

@@ -30,7 +30,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 #band { flex: none; border-top: 1px solid var(--rule); background: var(--bg); }
 #gl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 #frame { position: absolute; inset: 12px; border: 1px solid var(--rule2); pointer-events: none; z-index: 2; }
-#ann { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 3; overflow: visible; }
+#ann { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 3; overflow: hidden; }
 #ann .hit { pointer-events: auto; cursor: pointer; }
 #overlay { position: absolute; inset: 13px; z-index: 1; pointer-events: none; display: none; background-size: contain;
   background-position: center; background-repeat: no-repeat; opacity: .5; mix-blend-mode: screen; }
@@ -335,17 +335,67 @@ const ann = { balloons: [], dims: [], cams: [], hide: false };
 const v3 = new T.Vector3();
 const V = a => new T.Vector3(a[0], a[1], a[2]);
 function P(p) { v3.copy(p).project(camera); const r = canvas.getBoundingClientRect(); return { x: (v3.x * .5 + .5) * r.width, y: (-v3.y * .5 + .5) * r.height, ok: v3.z < 1 && v3.z > -1 && isFinite(v3.x) }; }
+// Screen-space layout: reserve readable text boxes before drawing any ink. A conservative hull of the
+// model's projected bounds keeps labels outside its silhouette as the camera turns.
+function annotationHull(points) {
+  const ps = points.slice().sort((a, b) => a.x - b.x || a.y - b.y);
+  const cross = (a, b, c) => (b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x);
+  const half = list => { const h = []; for (const p of list) { while (h.length > 1 && cross(h[h.length - 2], h[h.length - 1], p) <= 0) h.pop(); h.push(p); } return h.slice(0, -1); };
+  return half(ps).concat(half(ps.slice().reverse()));
+}
+function annotationLayout(W, H, hull) {
+  const placed = [], inside = q => q[0] >= 16 && q[1] >= 16 && q[2] <= W - 16 && q[3] <= H - 16;
+  const hits = (q, p) => !(q[2] < p[0] - 4 || q[0] > p[2] + 4 || q[3] < p[1] - 4 || q[1] > p[3] + 4);
+  const outside = q => {
+    if (!hull.length) return true;
+    const rect = [{ x: q[0] - 4, y: q[1] - 4 }, { x: q[2] + 4, y: q[1] - 4 }, { x: q[2] + 4, y: q[3] + 4 }, { x: q[0] - 4, y: q[3] + 4 }];
+    const axes = [{ x: 1, y: 0 }, { x: 0, y: 1 }].concat(hull.map((p, i) => { const n = hull[(i + 1) % hull.length]; return { x: p.y - n.y, y: n.x - p.x }; }));
+    return axes.some(n => { const a = hull.map(p => p.x * n.x + p.y * n.y), b = rect.map(p => p.x * n.x + p.y * n.y); return Math.max(...a) < Math.min(...b) || Math.max(...b) < Math.min(...a); });
+  };
+  return { placed, inside, outside, free: q => inside(q) && outside(q) && !placed.some(p => hits(q, p)) };
+}
+function dimensionLabel(ao, bo, tw, layout, centre) {
+  const len = Math.hypot(bo.x - ao.x, bo.y - ao.y); if (len < 28) return null;
+  const ux = (bo.x - ao.x) / len, uy = (bo.y - ao.y) / len;
+  let ang = Math.atan2(uy, ux) * 180 / Math.PI; if (ang > 90) ang -= 180; if (ang < -90) ang += 180;
+  const steep = Math.abs(ang) > 55, rad = ang * Math.PI / 180;
+  if (!steep && len < tw + 16) return null;   // too short for readable text: leave this dimension off
+  const mx = (ao.x + bo.x) / 2, my = (ao.y + bo.y) / 2;
+  const sign = (mx - centre.x) * -uy + (my - centre.y) * ux >= 0 ? 1 : -1;
+  for (let k = 0; k < 24; k++) {
+    const step = Math.ceil(k / 2) * 16 * (k % 2 ? 1 : -1) * sign, dx = -uy * step, dy = ux * step;
+    const x = mx + dx, y = my + dy, left = x < centre.x;
+    // The rotated text's baseline is six pixels above its line; include its full ascent and halo.
+    const cx = steep ? x + (left ? -8 - tw / 2 : 8 + tw / 2) : x + 10 * Math.sin(rad);
+    const cy = steep ? y : y - 10 * Math.cos(rad);
+    const hw = steep ? tw / 2 + 3 : (tw / 2 + 3) * Math.abs(Math.cos(rad)) + 10 * Math.abs(Math.sin(rad));
+    const hh = steep ? 11 : (tw / 2 + 3) * Math.abs(Math.sin(rad)) + 10 * Math.abs(Math.cos(rad));
+    const q = [cx - hw, cy - hh, cx + hw, cy + hh];
+    if (layout.free(q) && layout.inside([Math.min(ao.x, bo.x) + dx - 5, Math.min(ao.y, bo.y) + dy - 5, Math.max(ao.x, bo.x) + dx + 5, Math.max(ao.y, bo.y) + dy + 5])) {
+      layout.placed.push(q); return { dx, dy, mx: x, my: y, ang, steep, left };
+    }
+  }
+  return null;   // lower-priority dimensions yield when no lane fits
+}
+const textMeasure = document.createElement('canvas').getContext('2d');
+function textWidth(text, font) { textMeasure.font = font; return textMeasure.measureText(text).width; }
 function drawAnn() {
   if (ann.hide) { $('#ann').innerHTML = ''; return; }
-  const W = canvas.clientWidth, H = canvas.clientHeight; let s = '';
-  const placed = [];   // what is drawn already (dimension text, balloons), so a balloon is put where none is
-  for (const d of ann.dims) {
+  const W = canvas.clientWidth, H = canvas.clientHeight, corners = [];
+  if (ann.box && !ann.box.isEmpty()) for (const x of [ann.box.min.x, ann.box.max.x]) for (const y of [ann.box.min.y, ann.box.max.y]) for (const z of [ann.box.min.z, ann.box.max.z]) {
+    const p = P(new T.Vector3(x, y, z)); if (p.ok) corners.push(p);
+  }
+  if (ann.box && !ann.box.isEmpty() && corners.length !== 8) { $('#ann').innerHTML = ''; return; }   // crossing the camera plane: no reliable silhouette
+  const layout = annotationLayout(W, H, annotationHull(corners)), C = P(ann.centre || new T.Vector3());
+  let s = '';
+  for (const d of ann.dims.slice().sort((a, b) => Number(!!b.on) - Number(!!a.on) || a.priority - b.priority)) {
     if (!d.visible()) continue;
     const a = P(d.a), b = P(d.b), ao = P(d.a.clone().add(d.off)), bo = P(d.b.clone().add(d.off));
-    const over = d.off.clone().normalize().multiplyScalar(d.m * .18);
-    const ae = P(d.a.clone().add(d.off).add(over)), be = P(d.b.clone().add(d.off).add(over));
     if (!a.ok || !b.ok || !ao.ok || !bo.ok) continue;
-    const len = Math.hypot(bo.x - ao.x, bo.y - ao.y); if (len < 28) continue;
+    const pos = dimensionLabel(ao, bo, textWidth(d.text, '12px SF Mono, Menlo, monospace'), layout, C); if (!pos) continue;
+    ao.x += pos.dx; ao.y += pos.dy; bo.x += pos.dx; bo.y += pos.dy;
+    const extend = (a, b) => { const n = Math.hypot(b.x - a.x, b.y - a.y) || 1; return { x: b.x + (b.x - a.x) / n * 6, y: b.y + (b.y - a.y) / n * 6 }; };
+    const ae = extend(a, ao), be = extend(b, bo), len = Math.hypot(bo.x - ao.x, bo.y - ao.y);
     const ux = (bo.x - ao.x) / len, uy = (bo.y - ao.y) / len, t = 5;
     const c = d.on ? PAL.bright : PAL.mid;
     s += `<line x1="${a.x}" y1="${a.y}" x2="${ae.x}" y2="${ae.y}" stroke="${c}" stroke-opacity=".55" stroke-width="1"/>
@@ -353,11 +403,7 @@ function drawAnn() {
       <line x1="${ao.x}" y1="${ao.y}" x2="${bo.x}" y2="${bo.y}" stroke="${c}" stroke-width="1"/>
       <line x1="${ao.x - t * (ux + uy) * .7}" y1="${ao.y - t * (uy - ux) * .7}" x2="${ao.x + t * (ux + uy) * .7}" y2="${ao.y + t * (uy - ux) * .7}" stroke="${c}" stroke-width="1.4"/>
       <line x1="${bo.x - t * (ux + uy) * .7}" y1="${bo.y - t * (uy - ux) * .7}" x2="${bo.x + t * (ux + uy) * .7}" y2="${bo.y + t * (uy - ux) * .7}" stroke="${c}" stroke-width="1.4"/>`;
-    let ang = Math.atan2(uy, ux) * 180 / Math.PI; if (ang > 90) ang -= 180; if (ang < -90) ang += 180;
-    const mx = (ao.x + bo.x) / 2, my = (ao.y + bo.y) / 2, steep = Math.abs(ang) > 55;
-    { const tw = 7.2 * d.text.length, rad = ang * Math.PI / 180, hw = steep ? tw / 2 + 8 : tw / 2 * Math.abs(Math.cos(rad)) + 9 * Math.abs(Math.sin(rad)), hh = steep ? 9 : tw / 2 * Math.abs(Math.sin(rad)) + 9 * Math.abs(Math.cos(rad));
-      const cx = steep ? mx + (mx > W / 2 ? 8 + tw / 2 : -8 - tw / 2) : mx; placed.push([cx - hw, my - hh, cx + hw, my + hh]); }
-    const left = steep && mx > W / 2 ? false : steep;   // a steep line's text stands level beside it, on its outer side
+    const { mx, my, ang, steep, left } = pos;
     s += steep
       ? `<g class="hit" data-dim="${esc(d.id)}"><text x="${mx + (left ? -8 : 8)}" y="${my + 4}" text-anchor="${left ? 'end' : 'start'}" font-family="SF Mono, Menlo, monospace" font-size="12"
       fill="${d.on ? PAL.bright : PAL.ink}" stroke="${PAL.bg}" stroke-width="4" paint-order="stroke">${esc(d.text)}</text></g>`
@@ -376,7 +422,6 @@ function drawAnn() {
     s += `<g class="hit" data-cam="${c.i}"><title>${esc(c.label || 'Photograph')}: click to stand where it was taken and see it</title><circle cx="${a.x}" cy="${a.y}" r="14" fill="transparent"/><path d="M${pts.map(p => p.join(' ')).join(' L')} Z" fill="${PAL.bg}" stroke="${col}" stroke-width="1.2"/>
       <text x="${tx}" y="${ty}" text-anchor="${left ? 'end' : 'start'}" font-size="11.5" fill="${col}" stroke="${PAL.bg}" stroke-width="4" paint-order="stroke">${esc(c.label || 'Photograph')}</text></g>`;
   }
-  const C = P(ann.centre || new T.Vector3());
   const cr = canvas.getBoundingClientRect(), tr = $('#tb').getBoundingClientRect();
   const under = (x, y) => $('#tb').offsetParent && x > tr.left - cr.left && x < tr.right - cr.left && y > tr.top - cr.top && y < tr.bottom - cr.top;
   for (const b of ann.balloons) {
@@ -384,26 +429,31 @@ function drawAnn() {
     const a = P(b.at); if (!a.ok) continue;
     if (a.x < 14 || a.y < 14 || a.x > W - 14 || a.y > H - 14 || under(a.x, a.y)) continue;   // its part is out of view
     let dx = a.x - C.x, dy = a.y - C.y; const dl = Math.hypot(dx, dy) || 1; dx /= dl; dy /= dl;
-    const r = b.label.length > 2 ? 14 : b.label.length > 1 ? 12 : 11, named = b.name && (b.showName || b.on), nw = named ? 7 * b.name.length + 8 : 0;
+    const r = b.label.length > 2 ? 14 : b.label.length > 1 ? 12 : 11, named = b.name && (b.showName || b.on), nw = named ? textWidth(b.name, '12.5px -apple-system, Inter, Helvetica Neue, Arial, sans-serif') + 10 : 0;
     // the balloon and its name as one box: moved out along its leader until it meets no other, its name on the side
     // with room
     const boxAt = (x, y, right) => right ? [x - r, y - r, x + r + nw, y + r] : [x - r - nw, y - r, x + r, y + r];
-    const hits = q => placed.some(p => !(q[2] < p[0] - 4 || q[0] > p[2] + 4 || q[3] < p[1] - 4 || q[1] > p[3] + 4));
-    let x, y, right = dx >= 0, q;
-    for (let k = 0; k < 14; k++) {
+    let x, y, right, q, found = false;
+    for (let k = 0; k < 36 && !found; k++) {
       const reach = (b.reach || 46) + k * 16, side = (k % 2 ? -1 : 1) * Math.floor((k + 1) / 2) * 6;
-      x = Math.max(28, Math.min(W - 28, a.x + dx * reach - dy * side)); y = Math.max(28, Math.min(H - 28, a.y + dy * reach + dx * side - 6));
-      right = named ? (dx >= 0 ? x + r + nw < W - 4 : x - r - nw < 4) : true;
-      q = boxAt(x, y, right); if (!hits(q)) break;
+      for (const flip of [1, -1]) {
+        x = Math.max(30, Math.min(W - 30, a.x + dx * reach * flip - dy * side)); y = Math.max(30, Math.min(H - 30, a.y + dy * reach * flip + dx * side - 6));
+        for (right of [dx * flip >= 0, dx * flip < 0]) {
+          q = boxAt(x, y, right).map((v, i) => v + (i < 2 ? -3 : 3));
+          if (layout.free(q)) { found = true; break; }
+        }
+        if (found) break;
+      }
     }
-    placed.push(q);
+    if (!found) continue;
+    layout.placed.push(q);
     const c = b.on ? PAL.bright : PAL.line, lx = x - a.x, ly = y - a.y, ll = Math.hypot(lx, ly) || 1;
     s += `<line x1="${a.x}" y1="${a.y}" x2="${x - lx / ll * r}" y2="${y - ly / ll * r}" stroke="${c}" stroke-opacity="${b.on ? 1 : .6}" stroke-width="1"/><circle cx="${a.x}" cy="${a.y}" r="1.8" fill="${c}"/>
       <g class="hit" data-b="${esc(b.id)}"><circle cx="${x}" cy="${y}" r="${r}" fill="${PAL.bg}" stroke="${c}" stroke-width="${b.on ? 1.6 : 1}"/>
       <text x="${x}" y="${y + 4}" text-anchor="middle" font-family="SF Mono, Menlo, monospace" font-size="11.5" font-weight="600" fill="${c}">${esc(b.label)}</text>
       ${named ? `<text x="${x + (right ? r + 6 : -r - 6)}" y="${y + 4}" text-anchor="${right ? 'start' : 'end'}" font-size="12.5" fill="${PAL.ink}" stroke="${PAL.bg}" stroke-width="4" paint-order="stroke">${esc(b.name)}</text>` : ''}</g>`;
   }
-  $('#ann').innerHTML = s;
+  $('#ann').innerHTML = `<defs><clipPath id="drawing-clip"><rect x="13" y="13" width="${Math.max(0, W - 26)}" height="${Math.max(0, H - 26)}"/></clipPath></defs><g clip-path="url(#drawing-clip)">${s}</g>`;
 }
 $('#ann').addEventListener('click', e => {
   const g = e.target.closest('.hit'); if (!g) return;
@@ -725,10 +775,10 @@ async function constructSubject() {
   const vis = () => all.filter(shows);
   const count = g => vis().filter(p => p.grade === g).length;
   // facts drawn as dimensions, with what the model measures when it differs
-  ann.dims = (B.dims || []).map((d, i) => ({ id: 'd' + i, key: d.key, a: V(d.a), b: V(d.b), off: V(d.off), m: d.m || 1, model: d.model, diff: d.diff, period: d.period, shown: d.shown,
+  ann.dims = (B.dims || []).map((d, i) => ({ id: 'd' + i, key: d.key, a: V(d.a), b: V(d.b), off: V(d.off), m: d.m || 1, model: d.model, diff: d.diff, period: d.period, shown: d.shown, priority: d.priority,
     text: d.diff ? `${num(d.value)} ${d.unit} documented, model ${(d.model / ({ m: 1, cm: .01, mm: .001 }[d.unit] || 1)).toFixed(d.unit === 'm' ? 2 : 0)}` : `${num(d.value)} ${d.unit}${SRC[factBy[d.key]?.source] ? ', ' + srcName(factBy[d.key].source) : ''}`,
     visible() { return (this.shown || this.on) && (!hist || !this.period || this.period === period.cur); }, open: () => openFact(d.key) }));
-  ann.centre = full.getCenter(new T.Vector3());
+  ann.centre = full.getCenter(new T.Vector3()); ann.box = full;
   const groups = (B.part_groups || []).filter(g => g.letter);
   const groupParts = Object.fromEntries(groups.map(g => [g.id, all.filter(p => g.parts.includes(p.id))]));
   const biggest = ps => { const sol = ps.filter(solidPart); return (sol.length ? sol : ps).map(p => [p, boxOf(p).getSize(new T.Vector3()).length()]).sort((a, b) => b[1] - a[1])[0][0]; };
@@ -986,7 +1036,7 @@ async function worldSubject() {
   rows.forEach(r => r.name = r.g.placements.length > 1 ? `${String(r.g.title).split(/[,(:]/)[0].trim()} (${r.g.placements.length})` : (plById[r.g.placements[0]]?.label || r.g.title || '').replace(' · ', ', '));
   all.forEach(p => { const r = rows.find(r => r.g === p.group); if (!r) return; p.tip = () => `<b>${r.g.no}. ${esc(r.name)}</b><div class="s">${esc(measureText(r.g.measure))}</div><div class="s">${r.g.sources.length} sources, ${r.g.facts.length} facts, ${r.g.rounds.length} rounds</div>`; });
   const boxR = r => { const b = new T.Box3(); r.ps().forEach(p => b.union(boxOf(p))); return b; };
-  ann.centre = box0.getCenter(new T.Vector3());
+  ann.centre = box0.getCenter(new T.Vector3()); ann.box = box0;
   function balloons() {
     ann.balloons = [];
     rows.forEach(r => { const b = boxR(r); if (b.isEmpty()) return; const s = b.getSize(new T.Vector3());
