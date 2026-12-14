@@ -915,7 +915,7 @@ def follow_moved(out):
             if stub not in moved:
                 return m.group(0)
             to = moved[stub]
-            dest = os.path.relpath(os.path.normpath(stub.parent / to), page.parent.resolve())
+            dest = os.path.relpath(os.path.normpath(stub.parent / to), page.parent.resolve()).replace(os.sep, "/")
             return 'href="%s%s%s"' % (dest, "/" if to.endswith("/") else "", rest)
         new = LINK.sub(straight, text)
         if new != text:
