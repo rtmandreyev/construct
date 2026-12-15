@@ -226,8 +226,9 @@ show what each step makes, and wait for the user between steps.
    "--html"], project=...)` and give the user its one-line summary and the link to `metrics.html` (the card's
    Metrics button shows the same): tokens in, cached and out, tool calls, per round, builder and critic. It is
    opt-in: the first time, it lists the files it would read for each host; ask the user in plain words (only usage
-   numbers, nothing leaves the machine) and store only their yes (`["metrics", ".", "--usage", "on", "--host",
-   "hermes"]`; `--usage off` takes it back). Never read before a yes. No dollars unless asked (`--estimate`, an
+   numbers, nothing leaves the machine). The yes is theirs to give: they type `/construct usage on <host>` (or use
+   Turn on in the card's info panel); a tool call cannot turn it on (`["metrics", ".", "--usage", "off"]` takes it
+   back). Never read before a yes. No dollars unless asked (`--estimate`, an
    estimate at API list prices, not a bill). A builder or critic in a session of its own is recorded so it counts:
    `rounds record answer.json --critic-session hermes:<session id>`, or `["metrics", ".", "--session", "host:id",
    "--role", "critic"]`.

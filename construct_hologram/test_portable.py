@@ -134,6 +134,90 @@ class Pack(unittest.TestCase):
         self.assertNotEqual(code, 0)
         self.assertIn("not as it was made", said)
 
+    def _zip_with(self, src, out, manifest=None, extra=(), links=()):
+        """src (a folder pack) as a zip, its manifest changed by `manifest` (a function), with `extra` entries (name,
+        bytes) listed in the manifest and `links` (name, target) stored as symlinks."""
+        man = json.loads((src / "manifest.json").read_text())
+        files = {n: (src / n).read_bytes() for n in man["files"]}
+        for n, b in extra:
+            files[n] = b
+            man["files"][n] = {"sha256": hashlib.sha256(b).hexdigest(), "bytes": len(b)}
+        if manifest:
+            manifest(man)
+        with zipfile.ZipFile(out, "w") as z:
+            z.writestr("manifest.json", json.dumps(man))
+            for n, b in files.items():
+                z.writestr(n, b)
+            for n, target in links:
+                info = zipfile.ZipInfo(n)
+                info.external_attr = (0o120777 << 16)
+                z.writestr(info, target)
+        return out
+
+    def _nothing_outside(self, dst):
+        """Nothing was written beside `dst` (the folder resumed into) or above it."""
+        self.assertEqual(sorted(p.name for p in self.d.iterdir()), sorted(self._before))
+        if dst.exists():
+            self.assertEqual([p.name for p in dst.iterdir()], [])
+
+    def test_a_pack_naming_a_destination_outside_the_folder_is_refused(self):
+        f, _ = _project(self.d / "src", "house")
+        portable.pack(f, self.d / "p")
+        dst = self.d / "dst"
+        for name in ("../escaped", "/tmp/escaped-construct", "..", ".", "a/b", "a\\b", "", ".hidden", "C:x", " pad",
+                     None, 7):
+            zp = self._zip_with(self.d / "p", self.d / "bad-name.zip", manifest=lambda m: m.update(name=name))
+            self._before = [p.name for p in self.d.iterdir()]
+            with self.assertRaises(portable.PackError, msg=repr(name)) as e:
+                portable.resume(zp, dst)
+            self.assertIn("not a single safe folder name", str(e.exception))
+            self._nothing_outside(dst)
+            zp.unlink()
+        self.assertFalse(Path("/tmp/escaped-construct").exists())
+        # the destination is a link (even a dangling one): refused, never written through
+        dst.mkdir(exist_ok=True)
+        (dst / "house").symlink_to(self.d / "elsewhere")
+        with self.assertRaises(portable.PackError) as e:
+            portable.resume(self.d / "p", dst)
+        self.assertIn("directly under", str(e.exception))
+        self.assertFalse((self.d / "elsewhere").exists())
+
+    def test_a_pack_whose_member_paths_escape_is_refused(self):
+        f, _ = _project(self.d / "src", "house")
+        portable.pack(f, self.d / "p")
+        dst = self.d / "dst"
+        for bad in ("project/../../escaped.txt", "../escaped.txt", "/tmp/escaped-construct.txt", "project//x",
+                    "project/./x", "members/../x/y", "members/.x/y", "elsewhere/x", "C:/x", "project\\..\\x"):
+            zp = self._zip_with(self.d / "p", self.d / "bad-member.zip", extra=[(bad, b"escaped")])
+            self._before = [p.name for p in self.d.iterdir()]
+            with self.assertRaises(portable.PackError, msg=bad) as e:
+                portable.resume(zp, dst)
+            self.assertIn("outside itself", str(e.exception))
+            self._nothing_outside(dst)
+            zp.unlink()
+        self.assertFalse(Path("/tmp/escaped-construct.txt").exists())
+        # a member's folder named by the manifest, not by a file: checked the same way
+        zp = self._zip_with(self.d / "p", self.d / "bad-packed.zip", manifest=lambda m: m.update(
+            members=[{"key": "x", "kind": "project", "packed": "members/../../x", "construct": "c/scene.json"}]))
+        with self.assertRaises(portable.PackError) as e:
+            portable.resume(zp, dst)
+        self.assertIn("outside itself", str(e.exception))
+        # a link stored in a zip, and a link inside a folder pack: refused, never followed
+        zp = self._zip_with(self.d / "p", self.d / "link.zip", links=[("project/link", "/etc")])
+        with self.assertRaises(portable.PackError) as e:
+            portable.resume(zp, dst)
+        self.assertIn("outside itself", str(e.exception))
+        (self.d / "secret").mkdir()
+        (self.d / "secret" / "key.txt").write_text("secret")
+        (self.d / "p" / "project" / "notes").symlink_to(self.d / "secret")
+        with self.assertRaises(portable.PackError):
+            portable.resume(self.d / "p", dst)
+        self.assertFalse((dst / "house").exists())
+        # the same pack without the link resumes
+        (self.d / "p" / "project" / "notes").unlink()
+        report = portable.resume(self.d / "p", dst)
+        self.assertEqual(Path(report["restored"]["project"]), (dst / "house").resolve())
+
     def test_a_newer_engines_pack_is_refused(self):
         f, _ = _project(self.d / "src", "house")
         portable.pack(f, self.d / "p")

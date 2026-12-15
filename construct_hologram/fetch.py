@@ -17,6 +17,8 @@ import datetime
 import errno
 import hashlib
 import html.parser
+import http.client
+import ipaddress
 import json
 import re
 import os
@@ -42,6 +44,10 @@ class FetchError(Exception):
 
 class NoNetwork(FetchError):
     pass
+
+
+class NotPublic(FetchError):
+    """A web address that leads to this machine or a private network (or a redirect that does): never fetched."""
 
 
 def no_network_message(urls, into, reason):
@@ -456,11 +462,133 @@ def _offline(exc):
     return False
 
 
+# Only public destinations are fetched: a web address (or any redirect it takes) that leads to this machine, a private
+# or link-local network, a multicast or reserved address is refused. Every address a name resolves to is checked, and
+# the connection is made to an address that was checked (so a name cannot resolve one way for the check and another
+# for the connection). Through a proxy the user configured (HTTPS_PROXY and the like) the proxy makes the connection:
+# a literal address or a name that resolves here is checked the same way first.
+
+def public_address(ip):
+    """True when an IP address (a string or an ipaddress object) is a public internet address."""
+    try:
+        a = ipaddress.ip_address(ip.split("%", 1)[0] if isinstance(ip, str) else ip)
+    except ValueError:
+        return False
+    if isinstance(a, ipaddress.IPv6Address):
+        inner = a.ipv4_mapped or a.sixtofour or (a.teredo[1] if a.teredo else None)
+        if inner is not None and not public_address(inner):
+            return False
+        if a in ipaddress.ip_network("64:ff9b::/96") and not public_address(ipaddress.IPv4Address(int(a) & 0xFFFFFFFF)):
+            return False
+    return a.is_global and not (a.is_private or a.is_loopback or a.is_link_local or a.is_multicast or a.is_reserved
+                                or a.is_unspecified)
+
+
+def _resolve(host, port):
+    """Every (family, address) a host name gives, refused unless all are public."""
+    if not host:
+        raise NotPublic("no host in the address")
+    infos = socket.getaddrinfo(host, port, 0, socket.SOCK_STREAM)
+    found = [(fam, sa) for fam, _, _, _, sa in infos]
+    bad = sorted({sa[0] for _, sa in found if not public_address(sa[0])})
+    if not found or bad:
+        raise NotPublic("%s leads to %s, not a public address: only public web addresses are fetched"
+                        % (host, ", ".join(bad) or "nothing"))
+    return infos
+
+
+def check_public(url):
+    """Refuse (NotPublic) an http(s) address whose host is not public; a name that does not resolve here is left to
+    the connection (or the user's proxy) to refuse."""
+    parts = urllib.parse.urlsplit(url)
+    if parts.scheme.lower() not in ("http", "https"):
+        raise NotPublic("%s: only http and https addresses are fetched" % url)
+    host = parts.hostname
+    if not host:
+        raise NotPublic("%s: no host in the address" % url)
+    try:
+        ipaddress.ip_address(host.split("%", 1)[0])
+        literal = True
+    except ValueError:
+        literal = False
+    if literal:
+        if not public_address(host):
+            raise NotPublic("%s leads to %s, not a public address: only public web addresses are fetched" % (url, host))
+        return
+    if host.rstrip(".").lower() == "localhost" or host.rstrip(".").lower().endswith(".localhost"):
+        raise NotPublic("%s leads to this machine: only public web addresses are fetched" % url)
+    try:
+        _resolve(host, parts.port or (443 if parts.scheme.lower() == "https" else 80))
+    except socket.gaierror:
+        pass
+
+
+def _public_connection(address, timeout=socket._GLOBAL_DEFAULT_TIMEOUT, source_address=None, *rest, **kw):
+    """socket.create_connection, made only to an address that was checked to be public."""
+    host, port = address
+    err = None
+    for fam, kind, proto, _, sa in _resolve(host, port):
+        sock = None
+        try:
+            sock = socket.socket(fam, kind, proto)
+            if timeout is not socket._GLOBAL_DEFAULT_TIMEOUT:
+                sock.settimeout(timeout)
+            if source_address:
+                sock.bind(source_address)
+            sock.connect(sa)
+            return sock
+        except OSError as exc:
+            err = exc
+            if sock is not None:
+                sock.close()
+    raise err or OSError("no address to connect to for %s" % host)
+
+
+def _pinned(cls, proxied):
+    class Connection(cls):
+        def __init__(self, *a, **k):
+            super().__init__(*a, **k)
+            if not proxied:   # through the user's proxy, the proxy connects (its own address is the user's choice)
+                self._create_connection = _public_connection
+    return Connection
+
+
+class _PublicHTTP(urllib.request.HTTPHandler):
+    def http_open(self, req):
+        proxied = req.has_proxy() or bool(getattr(req, "_tunnel_host", None))
+        if proxied:
+            check_public(req.full_url)
+        return self.do_open(_pinned(http.client.HTTPConnection, proxied), req)
+
+
+class _PublicHTTPS(urllib.request.HTTPSHandler):
+    def https_open(self, req):
+        proxied = req.has_proxy() or bool(getattr(req, "_tunnel_host", None))
+        if proxied:
+            check_public(req.full_url)
+        return self.do_open(_pinned(http.client.HTTPSConnection, proxied), req, context=self._context)
+
+
+class _PublicRedirects(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        check_public(urllib.parse.urljoin(req.full_url, newurl))   # every hop, before it is followed
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
+def public_opener():
+    """The opener `download` uses: the user's proxy settings, verified TLS, and public destinations only."""
+    built = urllib.request.build_opener(_PublicHTTP(), _PublicHTTPS(context=tls_context()), _PublicRedirects())
+    return lambda r, timeout: built.open(r, timeout=timeout)
+
+
 def download(url, timeout=30, opener=None):
-    """(bytes, content type) of a URL, at most MAX_BYTES. Raises NoNetwork without a network, FetchError otherwise."""
+    """(bytes, content type) of a URL, at most MAX_BYTES. Raises NoNetwork without a network, NotPublic for an
+    address (or a redirect) that is not public, FetchError otherwise. `opener` stands in for the web in tests."""
     req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "*/*"})
     try:
-        call = opener or (lambda r, timeout: urllib.request.urlopen(r, timeout=timeout, context=tls_context()))
+        if opener is None:
+            check_public(url)
+        call = opener or public_opener()
         with call(req, timeout=timeout) as resp:
             data = resp.read(MAX_BYTES + 1)
             ctype = resp.headers.get("Content-Type", "") if getattr(resp, "headers", None) else ""
@@ -477,7 +605,7 @@ def download(url, timeout=30, opener=None):
 
 def _local(arg):
     """The path of a local file given as a path or a file:// URL, else None."""
-    if arg.startswith("file://"):
+    if arg[:7].lower() == "file://":
         return Path(urllib.request.url2pathname(urllib.parse.urlparse(arg).path))
     if "://" not in arg:
         return Path(arg)

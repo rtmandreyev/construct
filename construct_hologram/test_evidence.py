@@ -6,10 +6,14 @@ import io
 import json
 import math
 import os
+import http.server
 import socket
 import tempfile
+import threading
 import unittest
 import urllib.error
+import urllib.request
+from unittest import mock
 from pathlib import Path
 
 from . import audit as audit_mod, diagnose, fetch, png, render, scene as scene_mod, studio
@@ -159,6 +163,127 @@ def lamp():
 def codes(scene, base, code):
     rep = audit_mod.audit(scene, scene_mod.compile_scene(scene), base=base)
     return [w["message"].split(":")[0] for w in rep["warnings"] if w["code"] == code]
+
+
+class _Local:
+    """A web server on this machine (127.0.0.1) that counts its requests; `redirect` answers every one with a 302."""
+
+    def __init__(self, redirect=None):
+        self.hits = []
+        outer = self
+
+        class H(http.server.BaseHTTPRequestHandler):
+            def do_GET(self):
+                outer.hits.append(self.path)
+                if redirect:
+                    self.send_response(302)
+                    self.send_header("Location", redirect)
+                    self.end_headers()
+                else:
+                    self.send_response(200)
+                    self.send_header("Content-Type", "image/png")
+                    self.end_headers()
+                    self.wfile.write(PNG)
+
+            def log_message(self, *a):
+                pass
+        self.server = http.server.HTTPServer(("127.0.0.1", 0), H)
+        self.port = self.server.server_address[1]
+        threading.Thread(target=self.server.serve_forever, daemon=True).start()
+
+    def close(self):
+        self.server.shutdown()
+        self.server.server_close()
+
+
+class PublicOnly(unittest.TestCase):
+    """Remote retrieval reaches public destinations only: this machine, private and link-local networks, multicast
+    and reserved addresses are refused, for every address a name resolves to and for every redirect hop."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.proj = Path(self.tmp.name)
+        p = mock.patch.object(urllib.request, "getproxies", return_value={})   # the tests' own servers, never a proxy
+        p.start()
+        self.addCleanup(p.stop)
+        self.addCleanup(self.tmp.cleanup)
+
+    def test_which_addresses_are_public(self):
+        for ip in ("8.8.8.8", "1.1.1.1", "2606:4700:4700::1111"):
+            self.assertTrue(fetch.public_address(ip), ip)
+        for ip in ("127.0.0.1", "127.1.2.3", "10.0.0.1", "172.16.0.1", "192.168.1.1", "169.254.169.254", "100.64.0.1",
+                   "0.0.0.0", "224.0.0.1", "239.255.255.250", "240.0.0.1", "255.255.255.255", "192.0.2.1", "::1", "::",
+                   "fe80::1", "fc00::1", "fd12::1", "ff02::1", "ff0e::1", "::ffff:127.0.0.1", "::ffff:10.0.0.1",
+                   "64:ff9b::a9fe:a9fe", "2002:7f00:1::1", "not an address"):
+            self.assertFalse(fetch.public_address(ip), ip)
+
+    def test_this_machine_and_private_networks_are_never_fetched(self):
+        local = _Local()
+        self.addCleanup(local.close)
+        urls = ["http://127.0.0.1:%d/a.png" % local.port, "http://localhost:%d/a.png" % local.port,
+                "http://[::1]:%d/a.png" % local.port, "http://0x7f000001:%d/a.png" % local.port,
+                "http://169.254.169.254/latest/meta-data/", "http://10.0.0.1/a.png", "http://192.168.0.1/a.png",
+                "http://224.0.0.1/a.png", "http://app.localhost:%d/a.png" % local.port]
+        results = fetch.fetch(urls, self.proj)
+        for r in results:
+            self.assertIn("error", r, r["url"])
+            self.assertTrue("not a public address" in r["error"] or "this machine" in r["error"], r)
+        self.assertEqual(local.hits, [])
+        self.assertFalse((self.proj / "dossier").exists())
+
+    def test_every_address_a_name_resolves_to_is_checked(self):
+        local = _Local()
+        self.addCleanup(local.close)
+        real = socket.getaddrinfo
+
+        def resolve(host, port, *a, **k):
+            if host == "mixed.example":   # one public address and one of this machine's: refused
+                return [(socket.AF_INET, socket.SOCK_STREAM, 6, "", ("93.184.215.14", port)),
+                        (socket.AF_INET, socket.SOCK_STREAM, 6, "", ("127.0.0.1", port))]
+            if host == "inside.example":
+                return [(socket.AF_INET, socket.SOCK_STREAM, 6, "", ("127.0.0.1", port))]
+            return real(host, port, *a, **k)
+        with mock.patch.object(socket, "getaddrinfo", resolve):
+            for host in ("mixed.example", "inside.example"):
+                r = fetch.fetch(["http://%s:%d/a.png" % (host, local.port)], self.proj)[0]
+                self.assertIn("not a public address", r.get("error", ""), r)
+                self.assertIn("127.0.0.1", r["error"])
+                # the connection itself is made only to a checked address, even if the first check were passed by
+                with self.assertRaises(fetch.NotPublic):
+                    fetch._public_connection((host, local.port), 5)
+        self.assertEqual(local.hits, [])
+
+    def test_a_redirect_to_a_private_address_is_refused_before_it_is_followed(self):
+        inner = _Local()   # what the redirect points at: it must never be asked
+        self.addCleanup(inner.close)
+        for target in ("http://127.0.0.1:%d/secret" % inner.port, "http://localhost:%d/secret" % inner.port,
+                       "http://169.254.169.254/latest/meta-data/", "http://[fe80::1]/", "file:///etc/passwd",
+                       "ftp://10.0.0.1/x"):
+            outer = _Local(redirect=target)
+            self.addCleanup(outer.close)
+            # the first hop's server stands for a public site: its one address is let through
+            allowed = fetch.public_address
+            with mock.patch.object(fetch, "public_address", lambda ip: ip == "127.0.0.1" and
+                                   not getattr(threading.current_thread(), "redirected", False) or allowed(ip)):
+                real_redirect = fetch._PublicRedirects.redirect_request
+
+                def hop(self_, *a, **k):
+                    threading.current_thread().redirected = True
+                    try:
+                        return real_redirect(self_, *a, **k)
+                    finally:
+                        threading.current_thread().redirected = False
+                with mock.patch.object(fetch._PublicRedirects, "redirect_request", hop):
+                    r = fetch.fetch(["http://127.0.0.1:%d/start.png" % outer.port], self.proj)[0]
+            self.assertTrue("not a public address" in r.get("error", "") or "this machine" in r.get("error", "")
+                            or "only http and https" in r.get("error", "") or "not allowed" in r.get("error", ""), r)
+            self.assertEqual(outer.hits, ["/start.png"], target)
+        self.assertEqual(inner.hits, [])
+        self.assertFalse((self.proj / "dossier").exists())
+
+    def test_a_stand_in_web_and_attached_files_are_unchanged(self):
+        o = web({"https://example.org/a.png": (PNG, "image/png")})
+        self.assertNotIn("error", fetch.fetch(["https://example.org/a.png"], self.proj, opener=o)[0])
 
 
 class Credits(unittest.TestCase):

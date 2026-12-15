@@ -13,10 +13,11 @@ import sys
 import tempfile
 import time
 import unittest
+from unittest import mock
 import zipfile
 from pathlib import Path
 
-from . import params, render, scene as scene_mod, studio
+from . import params, png, render, scene as scene_mod, studio
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
@@ -284,6 +285,10 @@ class Plugin(unittest.TestCase):
         self.assertNotRegex(js, r"\beval\s*\(|new\s+Function\s*\(|\bimport\s*\(")
         self.assertNotRegex(js, r"createElement\s*\(\s*['\"]script|webview|data-slot|data-testid|\.observe\(\s*document\.body")
         self.assertNotIn("window.hermesDesktop", js)
+        # Hermes's own window is never read or written: full screen is a workspace tab the SDK opens (feature-detected)
+        own = (generator.SOURCE / "desktop" / "plugin.js").read_text(encoding="utf-8")   # without three.js, bundled in
+        self.assertNotRegex(own, r"\bdocument\.|data-shell|querySelector|getElementsBy|getComputedStyle")
+        self.assertIn("typeof host.openWorkspace !== 'function'", js)
         specs = re.findall(r"^\s*import\s[^'\"]*['\"]([^'\"]+)['\"]", js, re.M)
         self.assertEqual(set(specs), {"@hermes/plugin-sdk", "react", "react/jsx-runtime"})
         self.assertIn("id: ID", js)
@@ -1273,6 +1278,72 @@ console.log(JSON.stringify(out))
         rec = {"project": None, "finish": {"folder": str(folder), "since": time.time(), "argv": ["check"], "before": before}}
         out = tools._finish_command(rec, {"code": 0}, "")
         self.assertEqual(sorted(Path(f).name for f in out["files"]), ["changed.png", "new.png"])
+
+    def test_a_file_url_is_held_to_the_project_like_a_path(self):
+        """fetch copies a file the user attached from inside the projects only, given as a path or as a file: URL in
+        any spelling; web addresses are left to fetch itself, which reaches public destinations only."""
+        r = self.call("construct_start", {"example": "braun-sk4-knob"})
+        with tempfile.TemporaryDirectory() as t:
+            secret = Path(t) / "secret.png"
+            secret.write_bytes(b"not for the agent")
+            for arg in (str(secret), secret.as_uri(), secret.as_uri().replace("file://", "FILE://"),
+                        "file://localhost" + secret.as_posix(), "file:" + secret.as_posix(), "file:///etc/hosts"):
+                out = self.call("construct_command", {"argv": ["fetch", arg, "--into", "."], "project": r["project"]})
+                self.assertIn("outside the project", out.get("error", ""), (arg, out))
+        tools = self.mod.tools
+        self.assertEqual(tools.local_source("file:///a/b.png"), "/a/b.png")
+        self.assertEqual(tools.local_source("photos/a.png"), "photos/a.png")
+        self.assertIsNone(tools.local_source("https://example.org/a.png"))
+        self.assertIsNone(tools.local_source("HTTP://example.org/a.png"))
+        # inside the project, a file: URL is fetched as an attached file
+        inside = Path(r["scene"]).parent / "mine.png"
+        inside.write_bytes(png.encode(4, 4, lambda x, y: (1, 2, 3)))
+        out = self.until_done(self.call("construct_command", {"argv": ["fetch", inside.as_uri(), "--into", "."],
+                                                              "project": r["project"]}))
+        self.assertEqual(out.get("exit"), 0, out)
+
+    def test_usage_reading_is_turned_on_by_the_user_never_by_a_tool_call(self):
+        """The agent may ask; only the user's own answer (/construct usage on <host>, the info panel's Turn on, or
+        CONSTRUCT_USAGE in Hermes's environment) turns a host's usage reading on. `--usage off` stays allowed."""
+        r = self.call("construct_start", {"example": "braun-sk4-knob"})
+        with tempfile.TemporaryDirectory() as cfg, mock.patch.dict(os.environ, {"XDG_CONFIG_HOME": cfg}):
+            os.environ.pop("CONSTRUCT_USAGE", None)
+            for argv in (["metrics", ".", "--usage", "on"], ["metrics", ".", "--usage", "on", "--host", "hermes"],
+                         ["metrics", ".", "--usage=on", "--host", "claude-code"]):
+                out = self.call("construct_command", {"argv": argv, "project": r["project"]})
+                self.assertIn("turned on by the user", out.get("error", ""), (argv, out))
+                self.assertIn("/construct usage on <host>", out["error"])
+            self.assertFalse(any(Path(cfg).rglob("*")), "nothing stored")
+            self.assertFalse(self.mod.usage.enabled())
+            out = self.until_done(self.call("construct_command", {"argv": ["metrics", ".", "--usage", "off"],
+                                                                  "project": r["project"]}))
+            self.assertEqual(out.get("exit"), 0, out)
+            self.assertFalse(self.mod.usage.enabled())
+            # the user's own slash command still turns it on
+            self.assertIn("may now read hermes", self.ctx.commands["construct"]["handler"]("usage on hermes"))
+            self.assertTrue(self.mod.usage.enabled("hermes"))
+        skill = (self.pkg / "skills" / "construct" / "SKILL.md").read_text(encoding="utf-8")
+        self.assertNotIn('"--usage", "on"', skill)
+
+    @unittest.skipUnless(shutil.which("node"), "needs Node.js to run the Desktop half")
+    def test_full_screen_opens_a_workspace_tab_through_the_sdk(self):
+        r = self.run_desktop("""
+const opened = []
+const out = {}
+out.without = openWhole('card-x', 'X', () => 'never')
+sdk.host = { openWorkspace(id, opts) { opened.push({ id, title: opts.title, minWidth: opts.minWidth, page: opts.render() }); return () => opened.push('closed') } }
+out.with = openWhole('card-x', 'X', close => { out.close = close; return 'the card' })
+out.close()
+sdk.host = { openWorkspace() { throw new Error('not here') } }
+out.throws = openWhole('card-y', 'Y', () => 'never')
+out.opened = opened
+console.log(JSON.stringify(out))
+""")
+        self.assertFalse(r["without"])   # an older Hermes: the card grows in place instead
+        self.assertTrue(r["with"])
+        self.assertFalse(r["throws"])
+        self.assertEqual(r["opened"], [{"id": "construct-card-x", "title": "X", "minWidth": 480, "page": "the card"},
+                                       "closed"])
 
     def test_the_world_runs_scheduler_runs_through_construct_command(self):
         """`world schedule` is the one world op construct_command runs (construct_world has no op for it): it reads the

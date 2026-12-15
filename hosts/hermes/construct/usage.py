@@ -124,8 +124,8 @@ def ask_text(hosts=None):
     lines += ["- %s: %s" % (h, HOST_FILES[h]) for h in hosts]
     lines.append("Only token counts, tool calls (how many, and which tool), model calls, the model, the session id, the "
                  "working folder and the time are read; no conversation text is kept, and nothing leaves this machine. Say yes for any of them "
-                 "(`construct metrics --usage on --host <host>`); `--usage off` takes it back at any time. Without a "
-                 "yes, only the time and the rounds are recorded.")
+                 "(`construct metrics --usage on --host <host>`; in Hermes, type `/construct usage on <host>`); `--usage off` "
+                 "takes it back at any time. Without a yes, only the time and the rounds are recorded.")
     return "\n".join(lines)
 
 
@@ -917,7 +917,8 @@ def lines(time_, usage, notes=(), rounds=(), estimate=False, off=None):
         out.append("Builds: %d" % t["builds"])
     if usage is None:
         out.append("Tokens: not read (no host's records may be read yet: `construct metrics --usage on --host <host>` "
-                   "after the user agrees)" if off is None else "Tokens: not read (%s)" % off)
+                   "after the user agrees; in Hermes the user types `/construct usage on <host>`)" if off is None
+                   else "Tokens: not read (%s)" % off)
     elif not usage["tokens"]["sessions"]:
         out.append("Tokens: none found (no host session is recorded for this project)")
     else:

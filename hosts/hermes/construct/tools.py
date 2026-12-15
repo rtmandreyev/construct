@@ -10,6 +10,8 @@ import re
 import shutil
 import threading
 import time
+import urllib.parse
+import urllib.request
 from pathlib import Path
 
 from . import jobs, readback, runtime, schemas, usage
@@ -977,6 +979,26 @@ READS = {"request_file": "--request-file",   # files read whole into what Constr
          "import_report": "--import-report", "defects": "--defects", "attach": "--attach", "pack": "resume", "with_projects": "--with"}
 
 
+# usage reading is the user's to turn on: an agent may ask, never answer for them (it may always turn it off)
+USAGE_IS_THE_USERS = ("Reading a host's usage records is turned on by the user, not by a tool call: ask them in plain "
+                      "words (only usage numbers are read, nothing leaves the machine), and they turn it on themselves "
+                      "with /construct usage on <host> (or Turn on in a project's info panel), or for Hermes as a whole "
+                      "with CONSTRUCT_USAGE in its environment. `metrics --usage off` is allowed.")
+
+
+def local_source(value):
+    """The local path a fetch argument names (a path, or a file: URL in any spelling), else None (a web address,
+    which Construct itself fetches only from public destinations)."""
+    if not isinstance(value, str) or not value:
+        return None
+    scheme = urllib.parse.urlsplit(value).scheme.lower()
+    if scheme == "file":
+        return urllib.request.url2pathname(urllib.parse.urlsplit(value).path) or "/"
+    if "://" in value or scheme in ("http", "https"):
+        return None
+    return value
+
+
 def parsed(argv):
     """argv as Construct's own parser reads it, in a child (nothing runs): {name: value}, or a refusal."""
     spec = runtime.data_dir() / "work" / (".argv-%s.json" % runtime.new_id())
@@ -1087,6 +1109,8 @@ def command(args):
     if sub == "rounds" and values.get("action") == "run":
         raise ConstructError("rounds run calls a model over the network; use rounds packet, a delegated critic and "
                              "rounds record")
+    if sub == "metrics" and values.get("usage") == "on":   # the user's answer, never the agent's (off is allowed)
+        raise ConstructError(USAGE_IS_THE_USERS)
     project = runtime.project_id(args["project"]) if args.get("project") else None
     folder = runtime.project_dir(project) if project else runtime.data_dir() / "work"
     folder.mkdir(parents=True, exist_ok=True)
@@ -1125,9 +1149,10 @@ def command(args):
     if sub == "trace-photo" and not runtime.inside(where(values.get("photo") or "."), roots):
         raise ConstructError("trace-photo reads %s, outside the project and the plugin's data folder; save the photo "
                              "into the project with fetch first" % values.get("photo"))
-    if sub == "fetch":   # a file the user attached is copied from inside the projects only; addresses are fetched
+    if sub == "fetch":   # a file the user attached (a path or a file:// URL) is copied from inside the projects only
         for v in values.get("urls") or []:
-            if isinstance(v, str) and "://" not in v and not runtime.inside(where(v), roots):
+            local = local_source(v)
+            if local is not None and not runtime.inside(where(local), roots):
                 raise ConstructError("fetch reads %s, outside the project and the plugin's data folder; put the "
                                      "attached file inside the project (a relative path)" % v)
     if sub == "board" and not runtime.inside(where(values.get("target") or "."), roots):

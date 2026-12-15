@@ -92,23 +92,44 @@ function notify(kind, message) {
 }
 
 // a thin bar that runs while the gateway works (a rebuild, an export, a picture): something is happening
-let busyCss = false
+// (its keyframes travel with it, inside the plugin's own markup: nothing is added to Hermes's document)
 function BusyBar() {
-  if (!busyCss && typeof document !== 'undefined') {
-    busyCss = true
-    const st = document.createElement('style')
-    st.textContent = '@keyframes construct-busy{0%{transform:translateX(-100%)}100%{transform:translateX(250%)}}'
-    document.head.appendChild(st)
-  }
-  return jsx('div', { style: { position: 'relative', height: 2, overflow: 'hidden', borderRadius: 1, background: 'var(--ui-stroke-secondary)', width: '100%' },
-    children: jsx('div', { style: { position: 'absolute', top: 0, bottom: 0, width: '40%', background: 'var(--ui-text-accent, #4deaff)',
-      animation: 'construct-busy 1.3s ease-in-out infinite' } }) })
+  return jsxs('div', { style: { position: 'relative', height: 2, overflow: 'hidden', borderRadius: 1, background: 'var(--ui-stroke-secondary)', width: '100%' },
+    children: [jsx('style', { children: '@keyframes construct-busy{0%{transform:translateX(-100%)}100%{transform:translateX(250%)}}' }, 'k'),
+      jsx('div', { style: { position: 'absolute', top: 0, bottom: 0, width: '40%', background: 'var(--ui-text-accent, #4deaff)',
+        animation: 'construct-busy 1.3s ease-in-out infinite' } }, 'b')] })
 }
 
-// Hermes's title bar: its window controls sit over the top of the page. The classic shell's bar is 34px; the redesigned
-// shell (data-shell="portal", Hermes Desktop after 0.23.6) drags the window from the top down to 79px, so a full-screen
-// view starts below that or its own header would move the window instead of taking clicks.
-const fullTop = () => (document.documentElement.getAttribute('data-shell') === 'portal' ? 79 : 34)
+// Full screen: the card opens again in a tab of Hermes's main workspace (the SDK's host.openWorkspace), which Hermes
+// places, sizes and closes (its tab's Close, or Cmd/Ctrl+W) in either shell. Nothing of Hermes's own window is read.
+// An older Hermes without it: the card grows in place in the chat (FULL_INLINE tall), never laid over the window.
+const FULL_INLINE = '85vh'
+function openWhole(id, title, render) {
+  const host = sdk.host
+  if (!host || typeof host.openWorkspace !== 'function') return false
+  const exit = { close: null }
+  try {
+    exit.close = host.openWorkspace('construct-' + id, { title, minWidth: 480, render: () => render(() => exit.close && exit.close()) })
+  } catch { return false }
+  return true
+}
+
+// the height of the card's own root (a workspace tab sizes it): the picture takes what its bars leave
+function useOwnHeight(on) {
+  const ref = useRef(null)
+  const [h, setH] = useState(0)
+  useEffect(() => {
+    const el = ref.current
+    if (!on || !el) return undefined
+    const read = () => setH(el.clientHeight || 0)
+    read()
+    if (typeof ResizeObserver !== 'function') return undefined
+    const ro = new ResizeObserver(read)
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [on])
+  return [ref, h]
+}
 
 function errorText(err) {
   const text = String((err && (err.message || err.detail)) || err || 'unknown error')
@@ -525,7 +546,7 @@ function MetricsTable({ onOpen }) {
         cell(r.sessions ? tokens(r.new) : '—', true), cell(r.sessions ? tokens(r.cached) : '—', true), cell(r.sessions ? tokens(r.output) : '—', true),
         cell(r.sessions ? String(r.tool_calls || 0) : '—', true)] }, r.project)) }, 'b')] }),
     jsx('div', { style: Object.assign({}, S.meta, { marginTop: 6, whiteSpace: 'normal' }),
-      children: 'Tokens and tool calls come from this machine\'s own host records, usage numbers only, for the hosts you agreed to (construct metrics --usage on|off --host <host>).' })] })
+      children: 'Tokens and tool calls come from this machine\'s own host records, usage numbers only, for the hosts you agreed to (you turn a host on or off with /construct usage on|off <host>).' })] })
 }
 
 // ---------------------------------------------------------------------------- a page in a frame (constructs, kits)
@@ -1028,7 +1049,7 @@ function useRunPreview(project, jobId) {
 }
 
 // The toolbar and title around a live construct; `sessionId` enables the actions that ask the agent.
-function ConstructCard({ project, build, loaderUrl, title, parts, sessionId, height, extra, jobId, drop, period, onPeriod }) {
+function ConstructCard({ project, build, loaderUrl, title, parts, sessionId, height, extra, jobId, drop, period, onPeriod, whole, onExit }) {
   const control = useRef(null)
   const [card, setCard] = useState(null)
   const [view, setView] = useState({ ready: false, mode: 'light', solid: false, hasSolid: false })
@@ -1044,7 +1065,8 @@ function ConstructCard({ project, build, loaderUrl, title, parts, sessionId, hei
   const [saving, setSaving] = useState(false)
   const [picking, setPicking] = useState(false)
   const [selectNext, setSelectNext] = useState(drop && drop.select ? drop.select : null)   // a construct just placed: chosen once its build is shown
-  const [full, setFull] = useState(false)               // the card over the whole window, inside Hermes
+  const [full, setFull] = useState(false)               // grown in place in the chat (a Hermes without workspace tabs)
+  const [rootRef, rootHeight] = useOwnHeight(!!whole)   // whole: the card is a workspace tab of its own
   const [metricsOpen, setMetricsOpen] = useState(false)   // How it was made, under the title (closed by default)
   const [choosing, setChoosing] = useState(false)       // a construct's card: choosing the world to drop it into
   // Finish: colours chosen by hand in the solid view; the part clicked, the colour and finish chosen, this part or its kind
@@ -1253,13 +1275,19 @@ function ConstructCard({ project, build, loaderUrl, title, parts, sessionId, hei
   // full screen: the picture gives room to what is open under it (the library, the chosen construct's bar)
   if (card && card.kind === 'board') return jsx(BoardCard, { project, build: shownBuild, title: name, sessionId, height })
   const below = (isWorld ? 140 : 110) + (picking ? 360 : 0) + (arr.selected ? 50 : 0) + (choosing ? 200 : 0) + (fin.on ? 50 : 0)
-  const frameHeight = full ? 'calc(100vh - ' + (fullTop() + below) + 'px)' : height || 420
+  const frameHeight = whole ? Math.max(240, rootHeight - below) : full ? FULL_INLINE : height || 420
+  const goWhole = () => {   // the same build, member and period, in a workspace tab; else grown in place
+    if (openWhole('card-' + project, name, close => jsx(ConstructCard, { project, build: shownBuild, title: name, parts, sessionId,
+      loaderUrl: shownBuild === build && !member ? loaderUrl : null, period: view.period || period, whole: true, onExit: close }))) return
+    setFull(true)
+  }
   return jsxs('div', {
-    // full screen: over the whole window below Hermes's title bar (its own controls stay clickable), on an opaque
-    // ground (Hermes's page colours are see-through tints over its window)
-    style: full ? Object.assign({}, S.card, { position: 'fixed', top: fullTop(), left: 0, right: 0, bottom: 0, zIndex: 900, borderRadius: 0, margin: 0,
-      maxWidth: 'none', background: 'var(--ui-bg-chrome, var(--ui-bg-sidebar, #0b0b10))', display: 'flex', flexDirection: 'column',
-      overflowY: 'auto' }) : S.card,
+    ref: rootRef,
+    // whole: filling the workspace tab Hermes gives it, on an opaque ground (Hermes's page colours are see-through
+    // tints over its window)
+    style: whole ? Object.assign({}, S.card, { height: '100%', borderRadius: 0, margin: 0, maxWidth: 'none',
+      background: 'var(--ui-bg-chrome, var(--ui-bg-sidebar, #0b0b10))', display: 'flex', flexDirection: 'column', overflowY: 'auto' })
+      : full ? Object.assign({}, S.card, { maxWidth: 'none' }) : S.card,
     children: [
       jsx(Head, {
         title: name,
@@ -1280,8 +1308,9 @@ function ConstructCard({ project, build, loaderUrl, title, parts, sessionId, hei
             onClick: () => setMember(null) }, 'member') : null,
           jsx(Button, { icon: 'info', active: metricsOpen, title: 'How it was made: mode, rounds, time, models; tokens and cost with your yes',
             onClick: () => setMetricsOpen(!metricsOpen) }, 'metrics'),
-          jsx(Button, { label: full ? 'Exit full screen' : 'Full screen', icon: full ? 'screen-normal' : 'screen-full', active: full,
-            title: full ? 'Back to the card (Esc)' : 'The whole window, inside Hermes', onClick: () => setFull(!full) }, 'full'),
+          whole ? (onExit ? jsx(Button, { label: 'Close', icon: 'close', title: 'Close this tab (the card stays in the chat)', onClick: onExit }, 'full') : null)
+            : jsx(Button, { label: full ? 'Exit full screen' : 'Full screen', icon: full ? 'screen-normal' : 'screen-full', active: full,
+              title: full ? 'Back to the card (Esc)' : 'Open it large, in a tab of its own inside Hermes', onClick: () => (full ? setFull(false) : goWhole()) }, 'full'),
           jsx(Button, { label: 'Open in browser', icon: 'link-external', disabled: !(card && card.page), onClick: () => openPath(card.page),
             title: 'Open the page in your browser' }, 'open')]
       }),
@@ -2091,13 +2120,14 @@ async function followJob(sessionId, out, onNote) {
 
 // The evidence board in the large frame construct pages use: made on request, kept as a board build, its sources'
 // links open in the browser. `build`: one board; none: the project's newest (or the offer to make one).
-function BoardCard({ project, build, title, sessionId, height, loaderUrl, wide }) {
+function BoardCard({ project, build, title, sessionId, height, loaderUrl, wide, whole, onExit }) {
   const [card, setCard] = useState(null)
   const [shown, setShown] = useState(build || null)
   const [none, setNone] = useState(false)
   const [making, setMaking] = useState('')
   const [error, setError] = useState('')
-  const [full, setFull] = useState(false)
+  const [full, setFull] = useState(false)   // grown in place (a Hermes without workspace tabs)
+  const [rootRef, rootHeight] = useOwnHeight(!!whole)
   useEffect(() => {
     if (!full || !CTX) return undefined
     return CTX.addEventListener(window, 'keydown', e => { if (e.key === 'Escape') setFull(false) })
@@ -2142,7 +2172,12 @@ function BoardCard({ project, build, title, sessionId, height, loaderUrl, wide }
     } catch (err) { setError(errorText(err)) } finally { setMaking('') }
   }
   const stale = !!(card && card.stale)
-  const frameHeight = full ? 'calc(100vh - ' + (fullTop() + 52) + 'px)' : height || 640
+  const frameHeight = whole ? Math.max(240, rootHeight - 52) : full ? FULL_INLINE : height || 640
+  const goWhole = () => {
+    if (openWhole('board-' + project, 'Evidence board: ' + (title || (card && card.title) || project), close => jsx(BoardCard, {
+      project, build: shown, title, sessionId, loaderUrl: shown === build ? loaderUrl : null, wide: true, whole: true, onExit: close }))) return
+    setFull(true)
+  }
   // in a project view the trail above names the construct: the head keeps to the board and its buttons
   const head = jsx(Head, { icon: 'checklist', title: 'Evidence board',
     meta: [wide ? null : title || (card && card.title) || project, card && card.created ? 'made ' + when(card.created) : null],
@@ -2150,8 +2185,9 @@ function BoardCard({ project, build, title, sessionId, height, loaderUrl, wide }
         title: 'The construct or its dossier changed after this board was made', children: 'older than the construct' }, 'stale') : null,
       shown || stale ? jsx(Button, { label: making ? 'Making…' : stale ? 'Make it again' : 'Make again', icon: 'refresh', disabled: !!making,
         title: 'Draw the board again from the construct and its dossier as they are now', onClick: make }, 'again') : null,
-      jsx(Button, { label: full ? 'Exit full screen' : 'Full screen', icon: full ? 'screen-normal' : 'screen-full', active: full, disabled: !shown,
-        title: full ? 'Back (Esc)' : 'The whole window, inside Hermes', onClick: () => setFull(!full) }, 'full'),
+      whole ? (onExit ? jsx(Button, { label: 'Close', icon: 'close', title: 'Close this tab', onClick: onExit }, 'full') : null)
+        : jsx(Button, { label: full ? 'Exit full screen' : 'Full screen', icon: full ? 'screen-normal' : 'screen-full', active: full, disabled: !shown,
+          title: full ? 'Back (Esc)' : 'Open it large, in a tab of its own inside Hermes', onClick: () => (full ? setFull(false) : goWhole()) }, 'full'),
       jsx(Button, { label: 'Open in browser', icon: 'link-external', disabled: !(card && card.page), onClick: () => openPath(card.page),
         title: 'Open the board in your browser' }, 'open')] })
   const empty = jsxs('div', { style: { height: typeof frameHeight === 'number' ? Math.min(frameHeight, 360) : 360, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center',
@@ -2163,8 +2199,9 @@ function BoardCard({ project, build, title, sessionId, height, loaderUrl, wide }
       making ? jsx('div', { style: S.meta, children: making }) : null,
       error ? jsx('div', { style: Object.assign({}, S.meta, { whiteSpace: 'normal' }), children: error }) : null] })
   return jsxs('div', {
-    style: full ? Object.assign({}, S.card, { position: 'fixed', top: fullTop(), left: 0, right: 0, bottom: 0, zIndex: 900, borderRadius: 0, margin: 0, maxWidth: 'none',
-      background: 'var(--ui-bg-chrome, var(--ui-bg-sidebar, #0b0b10))' }) : Object.assign({}, S.card, wide ? { maxWidth: 'none' } : {}),
+    ref: rootRef,
+    style: whole ? Object.assign({}, S.card, { height: '100%', borderRadius: 0, margin: 0, maxWidth: 'none',
+      background: 'var(--ui-bg-chrome, var(--ui-bg-sidebar, #0b0b10))' }) : Object.assign({}, S.card, wide || full ? { maxWidth: 'none' } : {}),
     children: [head,
       making && shown ? jsxs('div', { style: Object.assign({}, S.bar, { borderTop: 0, borderBottom: '1px solid var(--ui-stroke-secondary)' }), children: [
         jsx('div', { style: Object.assign({}, S.meta, { flex: '1 1 auto' }), children: making }), jsx('div', { style: { width: 160 }, children: jsx(BusyBar, {}) })] }) : null,

@@ -25,6 +25,7 @@ import json
 import os
 import re
 import shutil
+import stat
 import subprocess
 import time
 import zipfile
@@ -776,6 +777,69 @@ def _open_lines(s):
 
 # ---------------------------------------------------------------------------- resume
 
+_UNSAFE_IN_NAME = re.compile(r"[\x00-\x1f\x7f/\\:]")
+
+
+def safe_name(name):
+    """A single safe folder name for a restored project: one path component, no separator, drive or control
+    character, not hidden (no leading dot) and not padded with spaces. A pack's project and member names must be."""
+    return (isinstance(name, str) and 0 < len(name) <= 255 and name == name.strip() and not name.startswith(".")
+            and not _UNSAFE_IN_NAME.search(name))
+
+
+def safe_member_path(name):
+    """A pack's file name that stays inside the pack and inside whatever it is restored into: relative, written with
+    forward slashes, no empty, `.` or `..` part, no drive, no NUL, and starting where a pack's files start (the
+    manifest, the handoff, project/, members/<safe name>/, attachments/)."""
+    if not isinstance(name, str) or not name or "\\" in name or "\x00" in name or name.startswith("/") \
+            or re.match(r"^[A-Za-z]:", name):
+        return False
+    parts = name.split("/")
+    if any(p in ("", ".", "..") for p in parts):
+        return False
+    if len(parts) == 1:
+        return name in (MANIFEST, HANDOFF)
+    if parts[0] == "members":
+        return len(parts) >= 3 and safe_name(parts[1])
+    return parts[0] in ("project", ATTACHMENTS)
+
+
+def _no_links_below(root, name):
+    """True when no part of root/name, below root, is a link (so reading it cannot leave root)."""
+    p = Path(root)
+    for part in name.split("/"):
+        p = p / part
+        if p.is_symlink():
+            return False
+    return True
+
+
+def _check_paths(man):
+    """Refuse a manifest whose names would put anything outside the folder it is resumed into."""
+    if not safe_name(man.get("name")):
+        raise PackError("refused: the pack's project name %r is not a single safe folder name" % (man.get("name"),))
+    files = man.get("files")
+    if not isinstance(files, dict):
+        raise PackError("refused: the manifest lists no files")
+    bad = [n for n in files if not safe_member_path(n)]
+    for m in man.get("members") or []:
+        if not isinstance(m, dict):
+            bad.append(repr(m))
+            continue
+        p = m.get("packed")   # where a member's files are in the pack (its copy's .source.json is checked at relinking)
+        if p is not None and not (isinstance(p, str) and safe_member_path(p + "/x")):
+            bad.append(str(p))
+    if bad:
+        raise PackError("refused: the pack names files outside itself: %s" % ", ".join(bad[:4]))
+
+
+def _directly_under(into, name):
+    """into/name, refused unless it resolves to a folder directly under `into` (no link, no other place)."""
+    d = into / name
+    if d.is_symlink() or d.resolve().parent != into.resolve():
+        raise PackError("refused: %s would not be restored directly under %s" % (name, into))
+    return d
+
 class _Pack:
     """A pack as a zip or a folder: its names and their bytes."""
 
@@ -790,7 +854,11 @@ class _Pack:
             self._names = sorted(n for n in self.zip.namelist() if not n.endswith("/"))
         else:
             raise PackError("%s is not a pack (a folder or a .zip holding manifest.json)" % self.path)
-        bad = [n for n in self._names if n.startswith("/") or ".." in Path(n).parts or "\\" in n]
+        bad = [n for n in self._names if not safe_member_path(n)]
+        if self.zip:   # a link stored in the zip is never followed or restored as one
+            bad += [i.filename for i in self.zip.infolist() if stat.S_ISLNK(i.external_attr >> 16)]
+        else:   # a folder pack holds no links: nothing in it may lead outside it
+            bad += sorted(p.relative_to(self.path).as_posix() for p in self.path.rglob("*") if p.is_symlink())
         if bad:
             raise PackError("refused: the pack names files outside itself: %s" % ", ".join(bad[:4]))
 
@@ -798,7 +866,13 @@ class _Pack:
         return self._names
 
     def read(self, name):
-        return self.zip.read(name) if self.zip else (self.path / name).read_bytes()
+        if not safe_member_path(name):
+            raise PackError("refused: the pack names a file outside itself: %s" % name)
+        if self.zip:
+            return self.zip.read(name)
+        if not _no_links_below(self.path, name):
+            raise PackError("refused: the pack names a file outside itself: %s" % name)
+        return (self.path / name).read_bytes()
 
     def close(self):
         if self.zip:
@@ -887,6 +961,7 @@ def resume(pack_path, into=None, member=None):
             raise PackError("the manifest cannot be read: %s" % exc)
         if not isinstance(man, dict) or man.get("format") != FORMAT:
             raise PackError("not a Construct pack (format %r)" % (man.get("format") if isinstance(man, dict) else None))
+        _check_paths(man)
         if not isinstance(man.get("version"), int) or man["version"] > VERSION:
             raise PackError("this pack's format is version %s; this Construct reads up to %d: update Construct to "
                             "resume it" % (man.get("version"), VERSION))
@@ -912,8 +987,8 @@ def resume(pack_path, into=None, member=None):
         dest = {}
         for t in tops:
             name = man["name"] if t == "project" else t.split("/", 1)[1]
-            dest[t] = into / name
-        taken = [str(d) for d in dest.values() if d.exists()]
+            dest[t] = _directly_under(into, name)
+        taken = [str(d) for d in dest.values() if d.exists() or d.is_symlink()]
         if taken:
             raise PackError("refused: %s already exist%s; resume into another folder (--into), nothing is overwritten"
                             % (", ".join(taken), "s" if len(taken) == 1 else ""))
@@ -1014,8 +1089,10 @@ def _relink(stage, man, dest):
     for m in man["members"]:
         if m["kind"] != "project" or not m.get("origin") or not m["packed"].startswith("members/"):
             continue
-        new_folder = dest[m["packed"]]
+        new_folder = dest.get(m["packed"])
         src = world / Path(m["construct"]).parent / ".source.json"
+        if new_folder is None or not _inside(src, world) or src.is_symlink():
+            continue
         rec = _json(src)
         if not rec:
             continue

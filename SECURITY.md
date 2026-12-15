@@ -25,6 +25,12 @@ address you find in this repository.
 - **The toolkit is local.** It reads and writes files you point it at. It never installs anything, and it uses
   only Python's standard library. It downloads only what `construct fetch` is given: each picture or page into the
   project's `dossier/`, at most 20 MB, never replacing a file, with a generic User-Agent and nothing about you.
+  It fetches only public web addresses: an address that leads to this machine, a private or link-local network, a
+  multicast or reserved address is refused, for every address a name resolves to and at every redirect, and the
+  connection is made to an address that was checked.
+- **A pack is checked before it is resumed.** `construct resume` restores a project only as a single safe folder
+  name directly under the folder you chose, and refuses a pack that names a file outside itself (`..`, an absolute
+  path, a drive) or holds a link; nothing is written until the whole pack verifies.
 - **One library is bundled, never fetched:** three.js r180 (MIT) with GLTFLoader and OrbitControls, as one file
   (`construct_hologram/viewer/three-bundle.min.js`), used only by viewers that read an exported glTF: the evidence
   board (`construct board`, also a self-contained page that makes no network calls) and the Hermes plugin's glTF
@@ -41,7 +47,8 @@ address you find in this repository.
   records: Hermes's `state.db` (opened read only), Claude Code's `~/.claude/projects/*/*.jsonl`, Codex's `~/.codex/sessions/**/*.jsonl` and Antigravity's `~/.gemini/antigravity/brain/<conversation>/.system_generated/logs/transcript_full.jsonl` (the last only for conversations a project records). Nothing is read for a host until the user says yes to it: the agent first says which files it
   would read, and the answer is stored in Construct's config (`~/.config/construct/config.json`,
   `%APPDATA%\construct\config.json` on Windows) by `construct metrics --usage on --host <host>`; `--usage off`
-  takes it back, and `CONSTRUCT_USAGE=off` turns every host off for a process. Without a yes only the time and
+  takes it back, and `CONSTRUCT_USAGE=off` turns every host off for a process. In Hermes the yes is only the
+  user's: `/construct usage on <host>` (or Turn on in the info panel), which a tool call cannot do. Without a yes only the time and
   the rounds are recorded. Of each record only the token counts, the number of tool calls, the model, the session
   id, the working folder and the time are read; the conversation text is never kept, copied or sent, and nothing
   leaves the machine. The numbers go into the project's `metrics.json` and `metrics.html`. No money is shown
