@@ -3,7 +3,7 @@
 
     python3 scripts/build_netlogo_extension.py --netlogo "/Applications/NetLogo 7.0.4" [--javac PATH] [--out dist/]
 
-Compiles hosts/netlogo/ (Java 17) against the NetLogo you point to, and zips construct.jar with the
+Compiles hosts/netlogo/ (Java 17) against the NetLogo you point to, and zips construct.jar and the demo model (Construct Demo.nlogox) with the
 part of Construct that construct:draw runs (the construct_hologram package as committed, standard library
 only, without its tests, test data, examples or skill), its LICENSE and NOTICE. Unzipped into NetLogo's extensions folder as construct/, a model can say
 `extensions [construct]`. The draw needs Python 3.10 or newer on the computer; recording does not.
@@ -23,6 +23,7 @@ sys.path.insert(0, str(ROOT))
 from construct_hologram import product  # noqa: E402
 
 SRC = ROOT / "hosts" / "netlogo" / "src"
+DEMO = ROOT / "hosts" / "netlogo" / "demo" / "Construct Demo.nlogox"
 SKIP = {"__pycache__", "examples", "evaluation", "testdata", "skill", ".DS_Store"}   # folders the draw never reads
 MANIFEST = """Manifest-Version: 1.0
 Extension-Name: construct
@@ -84,7 +85,8 @@ def runtime_files():
 
 
 def build(netlogo, javac, out_dir):
-    """The extension zip: construct.jar, construct_hologram/, LICENSE and NOTICE at its root. Returns its path."""
+    """The extension zip: construct.jar, construct_hologram/, LICENSE, NOTICE, README.md and Construct Demo.nlogox at
+    its root. Returns its path."""
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     path = out_dir / ("construct-%s.zip" % product.VERSION)
@@ -97,6 +99,7 @@ def build(netlogo, javac, out_dir):
             for name in ("LICENSE", "NOTICE"):
                 z.writestr(fixed(name), (ROOT / name).read_bytes())
             z.writestr(fixed("README.md"), (ROOT / "hosts" / "netlogo" / "README.md").read_bytes())
+            z.writestr(fixed(DEMO.name), DEMO.read_bytes())   # the demo model: a button for each primitive, an Info tab
     return path
 
 

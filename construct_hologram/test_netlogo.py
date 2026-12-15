@@ -1023,6 +1023,7 @@ class Extension(unittest.TestCase):
             with zipfile.ZipFile(next(Path(d).glob("construct-*.zip"))) as z:   # closed, or Windows cannot remove d
                 self.assertIn("construct.jar", z.namelist())
                 self.assertIn("construct_hologram/netlogo.py", z.namelist())
+                self.assertIn("Construct Demo.nlogox", z.namelist())   # the demo model ships in the zip
                 manifest = zipfile.ZipFile(io.BytesIO(z.read("construct.jar"))).read("META-INF/MANIFEST.MF").decode()
                 self.assertIn("Class-Manager: construct.netlogo.ConstructExtension", manifest)
                 self.assertIn("NetLogo-Extension-API-Version: 7.0", manifest)
@@ -1051,6 +1052,33 @@ class Extension(unittest.TestCase):
             self.assertIn("ran m for 20 runs of go", r.stdout)
             self.assertIn("view: space-time", r.stdout)
             self.assertEqual(len(netlogo.read_run(Path(d, "m-run.jsonl"))["frames"]), 21)
+            # the demo model (hosts/netlogo/demo, shipped in the zip): its buttons, step by step and in one press
+            demo = Path(d, "Construct Demo.nlogox")   # a copy of one's own, beside the extension's folder
+            shutil.copyfile(Path(d, "construct", "Construct Demo.nlogox"), demo)
+
+            def press(*commands):
+                return subprocess.run([str(java), "-Djava.awt.headless=true", "-cp", os.pathsep.join([str(jar), d]), "Drive",
+                                       str(demo)] + list(commands), cwd=d, capture_output=True, text=True, timeout=600,
+                                      env=dict(os.environ, CONSTRUCT_SILENT="1"))
+            r = press("finish-recording", "start-recording", "repeat 400 [ go ]", "if recording? [ error \"still recording\" ]",
+                      'set view "network-time" draw-it', 'set view "phase" draw-it')
+            self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+            run = netlogo.read_run(Path(demo.parent, "rumour-run.jsonl"))
+            self.assertEqual((run["header"]["seed"], run["header"]["reporters"], run["header"]["turtle-vars"]),
+                             (7, ["heard", "not yet"], ["heard?"]))
+            self.assertEqual(run["end"], len(run["frames"]) - 1)          # go closed the recording when the rumour stopped
+            self.assertEqual(json.loads(Path(demo.parent, "rumour-construct", "audit.json").read_text())["errors"], [])
+            r = press("set people-move? true", "start-recording", "repeat 400 [ go ]", 'set view "space-time" draw-it')
+            self.assertEqual(r.returncode, 0, r.stdout + r.stderr)    # people who wander: their paths in space-time
+            moved = netlogo.read_run(Path(demo.parent, "rumour-run.jsonl"))
+            first, last = ({row[0]: (row[2], row[3]) for row in f["turtles"]} for f in (moved["frames"][0], moved["frames"][-1]))
+            self.assertTrue(sum(first[k] != last[k] for k in first) > len(first) // 2)
+            self.assertEqual(json.loads(Path(demo.parent, "rumour-construct", "audit.json").read_text())["errors"], [])
+            r = press("construct:run")
+            self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+            self.assertIn("stopped by itself", r.stdout)
+            self.assertIn("view: network-time", r.stdout)
+
             r = drive("setup construct:record")
             self.assertIn("construct:start first", r.stdout)
             r = drive('setup construct:start "C" construct:record', '(construct:draw "phase" "y" "infected")')

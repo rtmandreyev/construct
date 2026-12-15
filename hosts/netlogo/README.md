@@ -4,6 +4,12 @@ A NetLogo 7 extension that records a model's run and draws it as a construct: a 
 run in which height is time. Recording needs nothing but NetLogo; drawing runs Construct, which
 the extension carries, with Python 3.10 or newer.
 
+**Start with the demo:** open `Construct Demo.nlogox` (in the extension's folder; in Construct's source,
+[hosts/netlogo/demo](demo/)) and save a copy of your own. A rumour spreads through a
+network of friends; each button calls one of the extension's primitives (one button to run, record and draw;
+start, go, finish and draw step by step; the five views, a 3D model, a film; where the recording is; which Python
+draws), and its Info tab explains each primitive and its arguments.
+
 **The quickest way:** add `extensions [construct]` at the top of the model's Code tab, then type
 in the Command Center:
 
@@ -80,13 +86,23 @@ Construct's command line works on it too: `construct netlogo run.jsonl --view ..
 direction with `--art art.json`, and the data lock that keeps an art layer from changing the run's
 data. See [docs/NETLOGO.md](../../docs/NETLOGO.md).
 
+## Good to know
+
+- Drawing needs Python 3.10 or newer (`python3`, `python` on Windows; `construct:set-python` names another). Recording
+  needs only NetLogo.
+- The recording and the construct are written beside the model, so save a model before you record it (the demo
+  included: save a copy of your own first).
+- `construct:draw` draws the recording of this NetLogo session: after reopening a model, record again (or draw the
+  saved `-run.jsonl` with Construct's command line: `construct netlogo rumour-run.jsonl --view network-time`).
+
 ## Building
 
 ```
 python3 scripts/build_netlogo_extension.py --netlogo "/Applications/NetLogo 7.0.4"
 ```
 
-needs a Java 17 or newer `javac`, and writes `dist/construct-<version>.zip`. Unzip it into a
-folder called `construct` in NetLogo's `extensions` folder, or beside your model.
+needs a Java 17 or newer `javac`, and writes `dist/construct-<version>.zip` (construct.jar, the part of Construct
+the draw runs, the demo model, README, LICENSE and NOTICE). Unzip it into a folder called `construct` in NetLogo's
+`extensions` folder, or beside your model.
 
 Apache-2.0, like the rest of Construct (NetLogo itself is GPL-2.0-or-later, which allows it).

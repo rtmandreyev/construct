@@ -19,7 +19,9 @@ run.jsonl             ──►  construct netlogo --view …    ──►  scen
 
 Or, inside NetLogo 7, with the [Construct extension](../hosts/netlogo/README.md): a few
 `construct:` lines in the model record the run, and `construct:draw "phase"` in the Command Center
-draws it and opens it in the browser. Both write the same recording.
+draws it and opens it in the browser. Both write the same recording. To learn the extension by pressing
+buttons, open its demo model, [Construct Demo](../hosts/netlogo/demo/) (also inside the extension's zip): a
+button for each primitive and an Info tab that explains them.
 An AI agent can do all of it over MCP: `construct_netlogo_instrument` returns the recording copy of
 a model, and `construct_netlogo_draw` turns a recording into a construct (with an art layer, solids
 and the run's colours on request), for `construct_compile` and `construct_export`.

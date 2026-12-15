@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.4.1 — 2026-12-14
+
+**The NetLogo extension's demo model.** The extension now ships `Construct Demo.nlogox`: a rumour spreading through
+a network of friends (who stay put or wander), with a button for each primitive (one to run, record and draw; start, go, finish and draw step
+by step, in any of the five views, with a 3D model or a film; where the recording is; which Python draws) and an
+Info tab that explains each primitive and its arguments. It is also in [hosts/netlogo/demo](hosts/netlogo/demo/).
+Asked for when the extension joined NetLogo's library (NetLogo-Libraries#91). The extension's README starts with it
+and says what is good to know: Python for drawing only, files beside the model, a draw within the session that
+recorded.
+
 ## 1.4.0 — 2026-12-12
 
 **Historical mode:** a thing as it was and as it stands, then and now, every part saying how it stands in time and
