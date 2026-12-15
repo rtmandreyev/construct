@@ -1,5 +1,23 @@
 # Changelog
 
+## 1.4.2 — unreleased
+
+**Security hardening**, asked for in the review of the Hermes plugin catalog entry:
+
+- **Resuming a pack** restores a project only as a single safe folder name directly under the folder you chose.
+  A pack whose project or member name, or any file it names, would land outside it (`..`, an absolute path, a
+  drive, a backslash) is refused before anything is written, and so is a pack holding a link.
+- **`construct fetch` reaches public web addresses only.** An address that leads to this machine, a private or
+  link-local network, a multicast or reserved address is refused, for every address a name resolves to and at
+  every redirect, and the connection goes only to an address that was checked.
+- **In Hermes, a file given to fetch as a `file:` URL** is held to the projects like a path.
+- **In Hermes, reading a host's usage records is turned on by you only**: `/construct usage on <host>` or Turn on
+  in the info panel (or `CONSTRUCT_USAGE` in Hermes's environment). The agent can ask and can turn it off, but a
+  tool call can no longer turn it on.
+- **In Hermes Desktop, Full screen opens the card in a workspace tab** of its own (Hermes's SDK), instead of being
+  laid over the window; an older Hermes Desktop shows the card taller in the chat. The plugin no longer reads or
+  writes Hermes's own page.
+
 ## 1.4.1 — 2026-12-14
 
 **The NetLogo extension's demo model.** The extension now ships `Construct Demo.nlogox`: a rumour spreading through

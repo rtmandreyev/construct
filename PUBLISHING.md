@@ -2,7 +2,7 @@
 
 This repository has two branches to publish:
 
-- `main`: the source, tagged at each release (the latest is `v1.4.1`);
+- `main`: the source, tagged at each release (the latest is `v1.4.2`);
 - `gh-pages`: the Construct site (the construct database, with its gallery view, the films, kits and the tour), a
   static site served from the branch's root.
 
@@ -43,7 +43,7 @@ Making it public later: **Settings → General → Danger Zone → Change visibi
 cd construct    # your checkout
 git remote add origin https://github.com/rtmandreyev/construct.git
 git push -u origin main
-git push origin v1.4.1
+git push origin v1.4.2
 ```
 
 ## 3. Push the gallery
@@ -65,9 +65,9 @@ After a minute or two the gallery is at https://rtmandreyev.github.io/construct/
 Pages shows the address once it is live). Open it, open two or three examples, and check
 that they assemble and that the README's animations link to them.
 
-Optionally, publish a release: **Releases → Draft a new release**, tag `v1.4.1`, and
+Optionally, publish a release: **Releases → Draft a new release**, tag `v1.4.2`, and
 its notes: [docs/releases/v1.4.0.md](docs/releases/v1.4.0.md) for 1.4, its CHANGELOG entry for a fix release. Attach the two zips from `dist/`:
-`construct-blender-1.4.1.zip` (`python3 scripts/build_blender_extension.py`) and `construct-1.4.1.zip`,
+`construct-blender-1.4.2.zip` (`python3 scripts/build_blender_extension.py`) and `construct-1.4.2.zip`,
 the NetLogo extension (`python3 scripts/build_netlogo_extension.py --netlogo "<NetLogo 7 folder>"`, with a
 JDK 17 or newer: `--javac` names it). Attach the kits too, `construct-kit-<slug>.zip`, one per kit in
 `examples/kits.json` (`python3 scripts/build_kit_zips.py`, about ten minutes): the gallery, the README and the docs
