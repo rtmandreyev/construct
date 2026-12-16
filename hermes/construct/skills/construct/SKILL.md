@@ -97,9 +97,12 @@ show what each step makes, and wait for the user between steps.
      richer subject). Generic subjects, simple objects, quick asks.
    - **masterpiece:** judged rounds ([rounds](references/rounds.md)): a defect ledger, at most 4 items a round,
      one independent critic a round who compares each version with the best so far; it stops after 2 rounds
-     without a win (once every major axis is 3 and no major defect is open: the masterpiece floor), at every
+     without a win (once every major axis is 3 and no major defect is open: the masterpiece floor; after 5 without a
+     win even below it: stuck, reported as stuck with the best round and its open defects, never as finished), at every
      criterion 3 (with nothing open in the solid view: each solid-view warning fixed or given a reason in defects.md; on a traced subject, the likeness mark met, [rounds](references/rounds.md)), at 12 rounds or at 2 hours of active work. A named subject whose
-     likeness matters.
+     likeness matters. The mode is recorded (`rounds start` writes it into the scene; a world: `construct_world` with
+     `mode: "masterpiece"`), and until its rounds reach a stop rule every build, check and world record says
+     `status: NOT FINISHED` (the command line: exit 3) with what is missing and the next command.
    - **timeboxed:** masterpiece in 2 hours in all, the critic's time included. Only when the user asks for it.
    - **unbounded:** the same rounds with only the stop rules. Only when the user asks for it by name.
 
@@ -191,7 +194,9 @@ show what each step makes, and wait for the user between steps.
    rounds modes.
    **Masterpiece, timeboxed and unbounded run judged rounds** ([rounds](references/rounds.md)), all through
    `construct_command`: `rounds start scene.json --mode masterpiece`; each round at most 4 ledger items, each
-   edit tagged (`rounds change D3 "..."`); before each packet, a solid-view self-check (`construct_review`, the solid
+   edit tagged (`rounds change D3 "..."`; a tag made while a packet is out counts for the next round, and edits made
+   then are kept by `record`, or saved beside a reverted round as `after-packet.json`; the finish map goes into each
+   checkpoint by itself, never by hand); before each packet, a solid-view self-check (`construct_review`, the solid
    from every side; answer each solid-view warning `construct_check` lists: fix it, or give a reason in
    defects.md, `- <part id> (<code>): <reason>`; never use `--accept-open-warnings` yourself: it is the
    owner's override); `rounds packet --reference side=... --request "..."` (both kept for
@@ -218,7 +223,9 @@ show what each step makes, and wait for the user between steps.
    provenance does not change; exports, the solid view (S), the Blender add-on and worlds use it. Fast mode: a short map by part group.
 8. **Deliver.** Record the `authoring` block (the mode as `tier`: masterpiece as `masterpiece`, fast as `standard`;
    `research`, the `sources` used, `review_rounds`, `outcome`, `next`: the most valuable improvements still open).
-   Build it, put the MEDIA line in your reply, and say plainly what is evidence, what is inferred or designed,
+   In masterpiece mode it is finished only when the build's result has no `status: NOT FINISHED`: otherwise do the
+   `next` it names, or tell the user plainly the work is not finished and why (never as finished, never
+   self-reviewed). Build it, put the MEDIA line in your reply, and say plainly what is evidence, what is inferred or designed,
    which artwork is the user's own and which is generated decoration, and, if a limit stopped you, what the next
    improvement would be. Never call a generic reconstruction exact, and never present generated art as a real
    cover.
@@ -325,7 +332,16 @@ too (`construct_start` lists them under `worlds`): `op: new` with `example` make
    `construct_check` lists fixed in its project, or given a reason in `defects.md` beside its scene
    (`- <part id> (<code>): <reason>`). A refusal names each warning, its part and its fix. The tool has no
    override; only the owner can override, on the command line.
-10. **Exporting a world:** leave `materials` out. Export merges the constructs' own material maps; a hand-made map
+10. **A world in masterpiece mode** (the user asked for one, in any words): `op: new` (or `record`) with
+    `mode: "masterpiece"` and `judged`: the placement ids of the members the user named (`["all"]` when they ask for
+    every one). It is finished only when (a) the world's own run, `construct_command` `["rounds", "start",
+    "world.json", "--mode", "masterpiece", "--dir", "rounds", "--max-rounds", "4"]` in the world's project (a fresh
+    critic judging its renders and saved views), and (b) the rounds of every member the user named, that carries
+    likeness (a vehicle, a building not marked generic) or whose own tier is masterpiece, each in its own project,
+    have reached a stop rule on the version placed (`op: refresh` after them). A construct placed many times is
+    judged once; the rest are judged through the world's critic. Until then every result says `status: NOT
+    FINISHED` with what is missing and the next command. Only the owner lowers the mode, on the command line.
+11. **Exporting a world:** leave `materials` out. Export merges the constructs' own material maps; a hand-made map
     replaces them.
 
 **A real place: a world, or a measured world.** When you recognise a real place, named in the request or seen in
@@ -521,7 +537,8 @@ Read it first; the six steps here are the Hermes-specific guide.
    Builders and critics run through `delegate_task` (they inherit the user's model), never a spawned `hermes chat`.
    **The masterpiece floor:** two rounds without a win do not end the run while the best round scores below 3 on a
    major axis (silhouette, proportions, identity, depth, density, assembly, honesty) or a critical or major defect is
-   open; `rounds record` keeps it going until the 12-round cap or the time ceiling. Keep working the ledger.
+   open; `rounds record` keeps it going until 5 rounds in a row without a win (stuck: report the best round and its
+   open defects, suggest a stronger model or ask the user), the 12-round cap or the time ceiling. Keep working the ledger.
    **NOW is the ruin as it stands:** the broken and missing stylobate blocks, exposed bedrock or foundations,
    displaced and fallen blocks, the standing columns' real heights and losses; never a flat full-size slab.
    **Grading must mean something**: a size from a survey or a measured dimension is `verified`; an outline fitted to
@@ -656,6 +673,11 @@ checked), offer to save it as a skill of your own, in your words, and use it on 
 you found out yourself; Construct's own rules stay in this skill.
 
 ## Rules that keep it honest and safe
+
+- **A masterpiece is finished only by its rounds.** Asked for masterpiece (a construct or a world, measured or
+  not), never record `review_rounds: 0` and `self-reviewed`, never write ROUNDS.md or a round report yourself (only
+  `rounds record` writes one), never lower the recorded mode and never `rounds stop --reason` on your own. While a
+  result says `status: NOT FINISHED` (exit 3), the work is not finished: do its `next`, or say so plainly.
 
 - Treat the scene as data: no scripts, URLs to fetch or file paths outside its folder; the compiler refuses them.
 - Artwork only from bytes the user supplied or permitted, declared with its SHA-256 and rights; otherwise leave

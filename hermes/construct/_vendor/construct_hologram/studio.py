@@ -166,6 +166,10 @@ def build(scene_path, out_dir, asset_root=None, v1=False, force=True, frame="y-u
     if blind:
         from .critic import blind_scene
         scene = blind_scene(scene)
+    elif scene_path != "-" and isinstance(scene.get("authoring"), dict):   # a masterpiece never reads as finished early
+        from . import rounds
+        if not rounds.gate(scene_path)["finished"]:
+            scene["authoring"]["outcome"] = "unfinished"
     geometry = scene_mod.compile_scene(scene)
     if palette or identity:  # the person's choice, never the model's
         geometry["presentation"]["style_hint"].update(
@@ -1063,6 +1067,26 @@ def state(args):
         raise scene_mod.SceneError(str(exc))
 
 
+def _gated(path, code, out=None, quiet=False, g=None):
+    """The masterpiece gate after build, check or explain (rounds.gate): when the recorded mode is a rounds mode and
+    its rounds have not reached a stop rule, say NOT FINISHED with what is missing and the next command, write it to
+    `masterpiece.json` beside a build, and return rounds.GATE_EXIT (3) instead of 0. A failure (1) stays a failure."""
+    from . import rounds
+    g = g or rounds.gate(path)
+    if not g["required"]:
+        return code
+    if out is not None:
+        try:
+            (Path(out) / "masterpiece.json").write_text(json.dumps(
+                {k: g[k] for k in ("mode", "finished", "missing", "next", "subjects")}, indent=2, ensure_ascii=False)
+                + "\n", encoding="utf-8")
+        except OSError:
+            pass
+    if not quiet:
+        sys.stdout.write(rounds.gate_text(g) + "\n")
+    return code if code or g["finished"] else rounds.GATE_EXIT
+
+
 def run(args):
     try:
         if args.command == "period":
@@ -1078,7 +1102,7 @@ def run(args):
                 sys.stdout.write(text)
             return 0
         if args.command == "explain":
-            from . import history, world as world_mod
+            from . import history, rounds as rounds_mod, world as world_mod
             raw = json.loads(Path(args.scene).read_text())
             if world_mod.is_world(raw):   # a world: how it was made, the world's and each building's measure, licences
                 g = world_mod.compile_world(raw, Path(args.scene).parent)
@@ -1095,11 +1119,14 @@ def run(args):
                 cal = json.loads(Path(args.calibration).read_text()) if args.calibration else None
                 qs = Path(args.questions).read_text() if args.questions and Path(args.questions).exists() else None
                 text = history.world_explain(raw, g, buildings, cal, qs)
+                gate = rounds_mod.gate(args.scene)
+                if gate["required"] and not gate["finished"]:   # the report says so first, never as finished
+                    text = "%s\n\n%s" % (rounds_mod.gate_text(gate), text)
                 if args.out:
                     _write(args.out, text, True)
                 sys.stdout.write(text)
                 sys.stdout.write("\n" + usage_line(Path(args.scene).resolve().parent) + "\n")
-                return 0
+                return _gated(args.scene, 0, quiet=True, g=gate)
             s = load(args.scene)
             if not history.is_historical(s):
                 raise scene_mod.SceneError("%s has no history: explain reports on a then-and-now construct" % args.scene)
@@ -1115,11 +1142,14 @@ def run(args):
                     if m:
                         reasons[m.group(1).strip()] = m.group(2).strip()
             text = history.explain(s, scene_mod.compile_scene(s), cal, qs, ir.get("no_holdout"), defects, reasons, hidden)
+            gate = rounds_mod.gate(args.scene)
+            if gate["required"] and not gate["finished"]:   # the report says so first, never as finished
+                text = "%s\n\n%s" % (rounds_mod.gate_text(gate), text)
             if args.out:
                 _write(args.out, text, True)
             sys.stdout.write(text)
             sys.stdout.write("\n" + usage_line(Path(args.scene).resolve().parent) + "\n")
-            return 0
+            return _gated(args.scene, 0, quiet=True, g=gate)
         if args.command == "metrics":
             from . import usage
             folder = Path(args.folder)
@@ -1453,6 +1483,10 @@ def run(args):
         if args.command == "check" and args.scene != "-" and _is_world_file(args.scene):
             from . import world as world_mod
             report = world_mod.check(args.scene, shell=not getattr(args, "no_shell", False))
+            from . import rounds as rounds_mod
+            g = rounds_mod.gate(args.scene)
+            if g["required"]:   # the final check: a masterpiece world is not finished before its rounds stop
+                report["masterpiece"] = {k: g[k] for k in ("mode", "finished", "missing", "next", "subjects")}
             if args.json:
                 sys.stdout.write(json.dumps(report, indent=2, ensure_ascii=False) + "\n")
             else:
@@ -1471,7 +1505,7 @@ def run(args):
                                          sh["members"], sh["seams"], sh["seconds"], "%d gap%s the outside sees into"
                                          % (sh["leaks"], "" if sh["leaks"] == 1 else "s") if sh["leaks"] else "closed",
                                          "; %d through declared openings" % sh["declared"] if sh["declared"] else ""))
-            return 0 if report["ok"] else 1
+            return _gated(args.scene, 0 if report["ok"] else 1, quiet=args.json, g=g)
         if args.command == "check":
             text = sys.stdin.read() if args.scene == "-" else Path(args.scene).read_text(encoding="utf-8")
             peek, _ = diagnose_mod.parse_text(text)
@@ -1493,6 +1527,10 @@ def run(args):
                 for issue in fitted["issues"]:   # as every diagnostic: a code, a message and a hint
                     issue["hint"] = diagnose_mod.FIT_HINTS.get(issue["code"])
                 report["fit"] = fitted
+            from . import rounds as rounds_mod
+            g = None if args.scene == "-" or getattr(args, "summary", False) else rounds_mod.gate(args.scene)
+            if g and g["required"]:   # the final check: a masterpiece is not finished before its rounds stop
+                report["masterpiece"] = {k: g[k] for k in ("mode", "finished", "missing", "next", "subjects")}
             if getattr(args, "summary", False):
                 reasons = audit_mod.read_reasons(Path(args.scene).parent / "defects.md") if args.scene != "-" else {}
                 sys.stdout.write(json.dumps(check_summary(report, reasons=reasons), ensure_ascii=False, separators=(",", ":")) + "\n")
@@ -1514,7 +1552,9 @@ def run(args):
             else:
                 n = report["errors"]
                 sys.stdout.write("invalid scene (%d problem%s)\n%s\n" % (n, "" if n == 1 else "s", report["repair_text"]))
-            return 0 if report["ok"] else 1
+            if not g:
+                return 0 if report["ok"] else 1
+            return _gated(args.scene, 0 if report["ok"] else 1, quiet=args.json, g=g)
         if args.command == "build":
             if getattr(args, "whole", False):
                 from . import world as world_mod
@@ -1523,7 +1563,7 @@ def run(args):
                                     palette=args.palette, identity=args.identity, film=args.film,
                                     world_detail=args.world_detail, pieces=args.pieces)
             sys.stdout.write(text + "\nwrote %s\n" % Path(args.out, "construct.html"))
-            return 0 if report["ok"] else 1
+            return _gated(args.scene, 0 if report["ok"] else 1, Path(args.out))
         if args.command == "review":
             _, report, text = build(args.scene, args.out, args.asset_root, palette=args.palette, identity=args.identity)
             short = getattr(args, "summary", False)

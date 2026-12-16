@@ -90,6 +90,15 @@ def validate(doc):
             isinstance(x, str) and 0 < len(x.strip()) <= 400 for x in planned)):
         err("world.authoring.members", "expected a list of the world's planned member projects (names beside the "
                                        "world, or paths): what is built for it and not placed yet (docs/PORTABLE.md)")
+    auth = doc.get("authoring") if isinstance(doc.get("authoring"), dict) else {}
+    if "mode" in auth and auth["mode"] not in ("fast", "masterpiece", "timeboxed", "unbounded"):
+        err("world.authoring.mode", "expected fast, masterpiece, timeboxed or unbounded: the mode the world was asked "
+                                    "for (`world new|record --mode`)")
+    judged = auth.get("judged")
+    if judged is not None and judged != "all" and not (isinstance(judged, list) and len(judged) <= 500 and all(
+            isinstance(x, str) and 0 < len(x.strip()) <= 120 for x in judged)):
+        err("world.authoring.judged", "expected \"all\" or the members the user named (placement ids or construct "
+                                      "names): each gets its own rounds in masterpiece mode")
     if doc.get("format") != WORLD_FORMAT:
         err("world.format", "expected %r" % WORLD_FORMAT)
     if doc.get("version") != WORLD_VERSION:
@@ -313,6 +322,17 @@ _r = scene_mod._r
 
 # ---------------------------------------------------------------------------- compiling
 
+def _authoring(doc, base_dir):
+    """The world's authoring record as the build carries it: a masterpiece (timeboxed, unbounded) world whose rounds
+    have not reached a stop rule reads outcome "unfinished", whatever was written there (rounds.gate)."""
+    a = json.loads(json.dumps(doc["authoring"]))
+    if base_dir is not None and isinstance(a, dict) and a.get("mode") in ("masterpiece", "timeboxed", "unbounded"):
+        from . import rounds
+        if not rounds.gate(Path(base_dir, "world.json"), doc)["finished"]:
+            a["outcome"] = "unfinished"
+    return a
+
+
 def compile_world(doc, base_dir=".", resolver=None, solid=False, _depth=0, _stack=(), _cache=None, blind=False,
                   detail=None, instances=None):
     """The world as one geometry (the shape a construct compiles to, plus `world`). Raises WorldError.
@@ -435,7 +455,7 @@ def compile_world(doc, base_dir=".", resolver=None, solid=False, _depth=0, _stac
             import sys
             sys.stderr.write("note: %d solid triangles, over the world budget of %d: built whole as asked (--whole); "
                              "it may be slow to open on a smaller machine\n" % (n[1], WORLD_MAX_SOLID_TRIS))
-    g = _finish(doc, out, records, n, solid)
+    g = _finish(doc, out, records, n, solid, base_dir if _depth == 0 else None)
     if shown == "overview":   # a world drawn whole is written as it always was
         g["world"]["detail"] = shown
         g["whole_counts"] = {k: sum(r["detail"]["whole"][k] for r in records) for k in ("lines", "triangles")}
@@ -787,7 +807,7 @@ def _append(out, g, pid, xf, start, span, sky=False):
         out.checked.append(dict(c, reference=_pre(pid, c["reference"])))
 
 
-def _finish(doc, out, records, n, solid):
+def _finish(doc, out, records, n, solid, base_dir=None):
     first = out.first
     main = _bounds(out.parts) or ([0, 0, 0], [1, 1, 1])
     every = [p for p in out.parts]
@@ -841,7 +861,7 @@ def _finish(doc, out, records, n, solid):
                     "summary": doc.get("summary", "%d constructs placed together" % len(records))},
         "scene_sha256": scene_mod.canonical_sha256(doc),
         "provenance": {"sources": out.sources, "facts": out.facts, "assets": out.assets,
-                       **({"authoring": json.loads(json.dumps(doc["authoring"]))} if doc.get("authoring") else {}),
+                       **({"authoring": _authoring(doc, base_dir)} if doc.get("authoring") else {}),
                        **({"checked": out.checked} if out.checked else {})},
         "bounds": bounds, "anchors": anchors,
         "stages": [{"stage": i, "index": i} for i in range(len(records))],

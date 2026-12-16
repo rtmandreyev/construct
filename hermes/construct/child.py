@@ -622,6 +622,10 @@ def world(spec):
     got = budget.summary(folder)   # what the world's members have spent against its budget (docs/PORTABLE.md)
     if got:
         out["budget"] = got
+    from construct_hologram import rounds
+    mp = rounds.gate(Path(folder) / "world.json", doc)   # the masterpiece gate: what the recorded mode still requires
+    if mp["required"]:
+        out["masterpiece"] = rounds.gate_summary(mp)
     if moved is not None or spec.get("settle"):
         out["doc"], out["moved"] = doc, moved or []
     return out

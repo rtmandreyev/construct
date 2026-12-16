@@ -148,6 +148,15 @@ the same text; they have no override (it is the owner's, on the command line). `
 THEN=c540bc` says which of a member's own periods shows in a world period (left out: the same id, then the same
 kind, then the nearest date). `--json` prints the result for a program.
 
+**Masterpiece mode.** `world new|record --mode masterpiece` (or timeboxed, unbounded) keeps the mode the world was
+asked for in `authoring.mode`, and `--judged a,b` (or `all`) the members the user named (`authoring.judged`). Such a
+world is finished only when its own rounds run (`rounds start world.json --dir <world>/rounds`: a critic on its renders
+and saved views) and the runs of its judged members, members that carry likeness and members whose own tier is
+masterpiece have reached a stop rule on the versions placed. Until then `build`, `check`, `explain` and `world
+record` say NOT FINISHED, list what is missing and the next command, and exit 3; the built world's outcome reads
+`unfinished`. Only the owner lowers the mode, `--accept-mode-change "<why>"`, kept in `authoring.mode_changes`.
+The rules: the skill's [rounds](../skills/construct/references/rounds.md) reference, The masterpiece gate.
+
 `construct board yard` makes the world's [evidence board](BOARD.md): a tag per construct (one for a construct
 placed many times), lines by what each rests on or how well it is documented, the world's sources and the
 photograph it was built from with their licences, each construct's own board on a click, and then and now for a
@@ -206,7 +215,10 @@ average against 1.9, with 4 full verifications against 23, and the guard stepped
   now (after improving them), checked and rebuilt; a check that fails leaves the copies as they were;
 - `op: tidy` with `projects`: scratch projects made on the way archived (kept, off the Constructs page);
 - `op: record` with `approach` and `sources`: how the world is made and what it rests on (below), kept in the
-  world (`authoring.approach`, `sources`); `op: new` takes them too, and `op: list` shows them.
+  world (`authoring.approach`, `sources`); `op: new` takes them too, and `op: list` shows them. `mode` and `judged`
+  record a masterpiece world (above); while its rounds have not reached a stop rule, `record`, `list` and every
+  rebuild say `status: NOT FINISHED` with what is missing and the next command. The tool never lowers a recorded
+  masterpiece mode (the owner does, on the command line).
 
 In Hermes Desktop a world's card has **Arrange**. Click a construct and drag it, and it rides on whatever is under the
 pointer (a floor, a table, a roof; a wall stops it; Alt keeps its level). Shift-drag or Q/E turns it, the arrows

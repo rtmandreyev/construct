@@ -56,6 +56,10 @@ LOG = "rounds.md"
 ANSWER = "construct-round"
 MAX_ITEMS = 4  # ledger items worked on in one round: small batches say which edit did what
 NO_GAIN = 2  # rounds in a row that do not beat the best end the run
+# the stuck rule (owner, 2026-12-16, after Sedlec Ossuary's pillar kept round 3 as its best through round 12): below
+# the masterpiece floor, this many rounds in a row without a win end the run as stuck, never as a finished masterpiece
+STUCK = 5
+STUCK_STOP = "stuck: %d rounds in a row did not beat round %d"
 KNOWN_LIMIT = 3  # kept rounds that attempted a fix without progress make a known limit
 IDLE = 10 * 60  # nothing written for longer than this before a command: the run was left alone
 LONG = 45 * 60  # a silence between two writes longer than this is an interruption (a usage limit)
@@ -246,18 +250,24 @@ def extend_rounds(folder, rounds, now=None):
     if not (isinstance(rounds, int) and not isinstance(rounds, bool) and 1 <= rounds <= 12):
         raise RoundsError("extend by 1 to 12 rounds")
     _refuse_requested_stop(st)
-    if st["status"] == "stopped" and not re.match(r"the \d+-round cap\b", str(st.get("stop", ""))):
-        raise RoundsError("the run stopped on %s: only a run stopped on its round cap takes more rounds"
+    stuck = st["status"] == "stopped" and str(st.get("stop", "")).startswith("stuck:")
+    if st["status"] == "stopped" and not stuck and not re.match(r"the \d+-round cap\b", str(st.get("stop", ""))):
+        raise RoundsError("the run stopped on %s: only a run stopped on its round cap, or stuck, takes more rounds"
                           % st.get("stop"))
-    if not st.get("max_rounds"):
+    if stuck:   # the person tries again (a stronger model, a new idea): the stuck count starts over
+        st["no_gain"] = 0
+        if st.get("max_rounds"):
+            st["max_rounds"] = max(int(st["max_rounds"]), st["round"] - 1 + rounds)
+    elif not st.get("max_rounds"):
         raise RoundsError("this run has no round cap to raise")
-    st["max_rounds"] = int(st["max_rounds"]) + rounds
+    else:
+        st["max_rounds"] = int(st["max_rounds"]) + rounds
     if st["status"] == "stopped":
         st["status"] = "running"
         st.pop("stop", None)
         st.pop("stop_command", None)
-    st["extension_reason"] = "%d more round%s at the person's request: the cap is now %d" % (
-        rounds, "" if rounds == 1 else "s", st["max_rounds"])
+    st["extension_reason"] = "%d more round%s at the person's request%s: the cap is now %s" % (
+        rounds, "" if rounds == 1 else "s", " after a stuck stop" if stuck else "", st.get("max_rounds") or "none")
     st["last_step_at"] = time.time() if now is None else now
     _save(folder, STATE, st)
     with open(Path(folder, LOG), "a", encoding="utf-8") as f:
@@ -488,7 +498,30 @@ def start(scene_path, tier="masterpiece", folder=None, now=None, max_rounds=None
         for m in MEDIUM]})
     Path(folder, LOG).write_text("# Rounds: %s\n\nTier %s. One section per round, appended; checkpoints in "
                                  "`checkpoints/round-NN/`.\n" % (scene_path.name, tier), encoding="utf-8")
+    _record_mode(scene_path, tier)
     return st
+
+
+def _record_mode(scene_path, tier):
+    """The mode becomes the subject's recorded fact when its run starts (the masterpiece gate reads it): a world's
+    authoring.mode, a construct's authoring.tier. Only the authoring block changes (the critic's hash leaves it out)."""
+    try:
+        doc = json.loads(Path(scene_path).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return
+    if not isinstance(doc, dict):
+        return
+    if doc.get("format") == "construct-world":
+        a = doc.setdefault("authoring", {})
+        if a.get("mode") == tier:
+            return
+        a["mode"] = tier
+    else:
+        a = doc.get("authoring")
+        if not isinstance(a, dict) or a.get("tier") == tier:
+            return
+        a["tier"] = tier
+    Path(scene_path).write_text(_scene_text(doc), encoding="utf-8")
 
 
 # ---------------------------------------------------------------------------- authoring a round
@@ -509,6 +542,10 @@ def change(folder, item, text, now=None):
     if len(worked) > MAX_ITEMS:
         raise RoundsError("a round works on at most %d ledger items (this one: %s): check it in and let the critic "
                           "judge first" % (MAX_ITEMS, ", ".join(sorted(worked))))
+    if st.get("step") in ("checkpointed", "packet"):   # the round is out for judging: the tag is the next round's
+        st.setdefault("next_changes", []).append({"ledger": item, "change": str(text)[:300]})
+        _save(folder, STATE, st)
+        return st
     st["changes"].append({"ledger": item, "change": str(text)[:300]})
     step(folder, st, "authoring", now)
     return st
@@ -574,21 +611,48 @@ def _scene_text(sc):
     return text
 
 
-def _world_files(doc, src, dst, materials=True):
-    """A world's round carries what it places by path (its constructs' folders, its material map), so a checkpoint
-    is the whole world as it was judged and a reverted round puts the constructs back too."""
-    if not (isinstance(doc, dict) and doc.get("format") == "construct-world"):
-        return
+def _world_files(doc, src, dst, materials=True, scene_name=None, guard=None):
+    """What a round carries beside its scene: a world's constructs (the folders it places by path) and its material
+    map, so a checkpoint is the whole world as it was judged and a reverted round puts the constructs back too; a
+    construct's own finish map (`<scene>.materials.json` or `scene.materials.json`, export.map_beside), so its
+    checkpoint's solid renders show its colours (Golden Lane, 2026-12). Copied to the checkpoint as
+    `scene.materials.json`, the name a checkpoint's `scene.json` reads.
+
+    `guard` (a revert: the losing round's checkpoint): a construct whose working copy is no longer the one that
+    round judged was changed by something else meanwhile (its own run) and is left as it is. Returns the folders
+    left so."""
     src, dst = Path(src), Path(dst)
+    kept = []
+    if not (isinstance(doc, dict) and doc.get("format") == "construct-world"):
+        if materials and scene_name:
+            from . import export
+            m = export.map_beside(src / scene_name)
+            if m is not None:
+                shutil.copyfile(m, dst / "scene.materials.json")
+        return kept
     for p in doc.get("placements", []):
         c = p.get("construct") if isinstance(p, dict) else None
         if isinstance(c, str) and c.endswith(".json") and not Path(c).is_absolute() and ".." not in Path(c).parts:
             if (src / c).is_file() and (src / c).parent.resolve() != src.resolve():
+                if guard is not None and (dst / c).is_file() and (Path(guard) / c).is_file() and \
+                        _crit(dst / c) != _crit(Path(guard) / c):
+                    if str(Path(c).parent) not in kept:
+                        kept.append(str(Path(c).parent))
+                    continue
                 shutil.copytree(src / Path(c).parent, dst / Path(c).parent, dirs_exist_ok=True)
     for name in ("world.materials.json", "scene.materials.json") if materials else ():
         if (src / name).is_file():
             shutil.copyfile(src / name, dst / "scene.materials.json")
             break
+    return kept
+
+
+def _crit(path):
+    """A scene file's critic hash (None when it does not read)."""
+    try:
+        return tiers.critic_hash(json.loads(Path(path).read_text(encoding="utf-8")))
+    except Exception:   # noqa: BLE001
+        return None
 
 
 def _asset_paths(doc):
@@ -891,7 +955,7 @@ def packet(folder, scene_path, references=(), request=None, out=None, browser=No
     rd = _round_dir(folder, n)
     rd.mkdir(parents=True, exist_ok=True)
     (rd / "scene.json").write_text(text, encoding="utf-8")
-    _world_files(doc, Path(scene_path).parent, rd)   # a world: its constructs come with it
+    _world_files(doc, Path(scene_path).parent, rd, scene_name=Path(scene_path).name)   # a world's constructs; a finish map
     best = st.get("best_round")
     _copy_assets(doc, Path(scene_path).parent, rd,   # its artwork: the packet is built from the checkpoint
                  [e for e in {_round_dir(folder, k) for k in (n - 1, best) if k} if e != rd])
@@ -1626,7 +1690,8 @@ def _record(folder, answer, scene_path=None, model=None, now=None, compact=True,
             old = lock.get(v["view"])
             lock[v["view"]] = {"iou": max(v["iou"], old["iou"]) if old else v["iou"],
                                "edge": min(v["edge"], old["edge"]) if old else v["edge"], "round": n}
-    if not won and key is not None:   # the pick and the scores disagree: the losing version scored higher
+    picked_new = key is not None and answer["pairwise"]["winner"] == ("A" if key["A"] == "new" else "B")
+    if not won and key is not None and not picked_new:   # the pick and the scores disagree: the loser scored higher
         best = next((h for h in st["history"] if h["round"] == st["best_round"]), None)
         if best and sum(scores.values()) >= sum(best["scores"].values()) + 2 and \
                 all(scores[k] >= best["scores"][k] for k in FLOOR_AXES):
@@ -1698,6 +1763,8 @@ def _record(folder, answer, scene_path=None, model=None, now=None, compact=True,
         pass
     elif st["no_gain"] >= NO_GAIN and not floor and not st.get("awaiting_confirmation"):
         stop = "%d rounds in a row did not beat round %d" % (NO_GAIN, st["best_round"])
+    elif st["no_gain"] >= STUCK and not st.get("awaiting_confirmation"):   # below the floor: stuck, not finished
+        stop = STUCK_STOP % (STUCK, st["best_round"])
     elif st.get("max_rounds") and n >= st["max_rounds"]:
         stop = "the %d-round cap (best: round %d)" % (st["max_rounds"], st["best_round"])
     elif st.get("limit_seconds") and st["tier"] in tiers.IN_ALL and \
@@ -1705,7 +1772,7 @@ def _record(folder, answer, scene_path=None, model=None, now=None, compact=True,
         stop = "the %d-minute ceiling on working time, the critic's included" % (st["limit_seconds"] // 60)
     elif st.get("limit_seconds") and st["active_seconds"] >= st["limit_seconds"]:
         stop = "the %d-minute ceiling on active time" % (st["limit_seconds"] // 60)
-    st.update({"round": n + 1, "changes": [], "round_started_active": st["active_seconds"]})
+    st.update({"round": n + 1, "changes": st.pop("next_changes", []), "round_started_active": st["active_seconds"]})
     st.pop("packet_at", None)
     if stop:
         st.update({"status": "stopped", "stop": stop})
@@ -1720,16 +1787,43 @@ def _record(folder, answer, scene_path=None, model=None, now=None, compact=True,
     # Both survive a generator replacing scene.json (the embedded timeline remains a legacy mirror).
     _save_history(folder, st, scene_path)
     # the working scene is now the judged version (kept) or the best one (reverted), with the critic's
-    # record bound to it and the round history (the timeline in construct.html and review)
+    # record bound to it and the round history (the timeline in construct.html and review). Edits made after the
+    # packet (while the critic judged) are never thrown away: on a kept round they stay the working scene (the next
+    # round's work, built on the version that won); on a reverted one they are saved beside the round
+    after = None
+    if scene_path:
+        try:
+            working = json.loads(Path(scene_path).read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            working = None
+        if isinstance(working, dict) and tiers.critic_hash(working) != tiers.critic_hash(doc):
+            (rd / "after-packet.json").write_text(_scene_text(working), encoding="utf-8")
+            after = working
+            entry["after_packet"] = (
+                "the scene changed after the packet: those edits stay the working scene, the next round's work (tag "
+                "them with `rounds change`; a copy is in %s)" % _rel(rd / "after-packet.json", folder) if won else
+                "the scene changed after the packet, on the version that lost: the working scene is round %d again; "
+                "those edits are saved in %s (take what still fits)" % (st["best_round"], _rel(rd / "after-packet.json",
+                                                                                              folder)))
     if won:
         sc, _ = critic.record(json.loads((rd / "scene.json").read_text(encoding="utf-8")), crit, entry["critic_model"],
                               round=n)   # the model the round recorded, so check can read it
         (rd / "scene.json").write_text(_scene_text(sc), encoding="utf-8")
+        if after is not None:
+            sc = after
     else:
         sc = json.loads((_round_dir(folder, restored) / "scene.json").read_text(encoding="utf-8"))
         if scene_path:
-            _world_files(sc, _round_dir(folder, restored), Path(scene_path).parent, materials=False)   # its constructs go back too
+            kept = _world_files(sc, _round_dir(folder, restored), Path(scene_path).parent, materials=False,
+                                guard=rd)   # its constructs go back too, unless their own runs changed them since
+            if kept:
+                entry["kept_members"] = kept
             _copy_assets(sc, _round_dir(folder, restored), Path(scene_path).parent)   # and its artwork
+    notes = [x for x in (entry.get("after_packet"), entry.get("kept_members") and "left as their own runs made them "
+                         "since the packet: %s" % ", ".join(entry["kept_members"])) if x]
+    if notes:   # said in the round's section of the log too
+        with open(Path(folder, LOG), "a", encoding="utf-8") as f:
+            f.write("".join("Note: %s.\n" % x for x in notes))
     if scene_path:
         sc.setdefault("authoring", {"tier": st["tier"], "research": "unavailable"})["rounds"] = timeline(st)
         Path(scene_path).write_text(_scene_text(sc), encoding="utf-8")
@@ -1836,6 +1930,11 @@ def _floor(st, led):
     return "the masterpiece floor: " + why if why else None
 
 
+STUCK_TEXT = ("Stuck, not masterpiece completion: round %s stays the best, with its open defects. Try a stronger model "
+              "(the builder, or the critic) or ask the user how to go on; only at the person's request, `rounds extend "
+              "--rounds N` resumes it.")
+
+
 def _floor_report(st, led):
     """Quality and budget are separate: reaching a cap is not reaching the floor."""
     if st.get("tier") not in FLOOR_TIERS:
@@ -1848,8 +1947,10 @@ def _floor_report(st, led):
     stop = str(st.get("stop", ""))
     budget = st.get("status") == "stopped" and ("cap" in stop or "ceiling" in stop or "round budget" in stop) and \
         (st.get("stop_command") or {}).get("kind") != "request"
+    stuck = st.get("status") == "stopped" and stop.startswith("stuck:")
     return "Masterpiece floor: NOT MET — %s.%s" % (
-        floor, " Budget exhausted, not masterpiece completion; deliver the best round with its open defects." if budget else "")
+        floor, " Budget exhausted, not masterpiece completion; deliver the best round with its open defects." if budget
+        else " " + STUCK_TEXT % st.get("best_round") if stuck else "")
 
 
 def _write_log(folder, e, led, stop):
@@ -1894,7 +1995,10 @@ def _write_log(folder, e, led, stop):
     if limits:
         lines.append("Known limits: " + ", ".join(limits))
     if e.get("contradiction"):
-        lines.append("The pick contradicts the scores: %s. Read both answers: the next round should settle it." % e["contradiction"])
+        lines.append("The pick contradicts the scores: %s. The pick stands (scores decide nothing): round %s stays "
+                     "the best and the working scene is back to it. Next: work from round %s on this critic's requests "
+                     "(its regressions first) and let the next round's fresh critic settle it; do not re-apply the lost "
+                     "version whole." % (e["contradiction"], e.get("against"), e.get("against")))
     if e.get("vote_contradiction"):
         lines.append("The vote contradicted the critic's own lines and was kept after being sent back once: %s." % e["vote_contradiction"])
     if e.get("awaiting_confirmation"):
@@ -1927,6 +2031,10 @@ def summary(e):
         e["minutes"], e["active_minutes"], e["critic_minutes"])
     if e.get("unclean"):
         head += " " + e["unclean"][0].upper() + e["unclean"][1:] + "."
+    if e.get("after_packet"):   # edits made while the critic judged: kept, or saved beside the round
+        head += " " + e["after_packet"][0].upper() + e["after_packet"][1:] + "."
+    if e.get("kept_members"):
+        head += " Left as their own runs made them since the packet: %s." % ", ".join(e["kept_members"])
     out = [head, "Changed: " + (", ".join("[%s] %s" % (c["ledger"], c["change"][:70]) for c in e["changes"]) or "nothing tagged")]
     out.append("The critic (%s) asks: " % (e.get("critic_model") or "model not recorded")
                + ("; ".join(r[:110] for r in e["requests"]) or "nothing"))
@@ -2158,3 +2266,261 @@ def run(pk_dir, base_url, model, key=None, log=None):
 def scene_of(folder):
     """The run's working scene."""
     return Path(folder, state(folder)["scene"])
+
+
+# ---------------------------------------------------------------------------- the masterpiece gate
+#
+# Two agents asked for "a measured world, in masterpiece mode" delivered whole worlds with no critic round, recorded
+# as self-reviewed, with round reports they wrote themselves (December 2026). The mode is a recorded fact (a world's
+# authoring.mode, a scene's authoring.tier, a run's state.json), and until every subject it requires has a run that
+# `rounds record` judged and a stop rule closed, on the very version delivered, build, check, explain and world record
+# say NOT FINISHED and exit GATE_EXIT. A round report counts only when `rounds record` wrote it: a rounds.md beside no
+# run is named as what it is.
+
+GATE_EXIT = 3   # the work is written and valid, but a masterpiece is not finished (1 stays an audit's failure)
+ALL = "all"     # `world record --judged all`: every member gets its own rounds
+
+
+def _doc(path):
+    try:
+        return json.loads(Path(path).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+
+
+def _runs_in(dirs):
+    """[(folder, state)]: the rounds runs (a state.json of format construct-rounds) in these folders, their rounds/
+    and their run-*/ folders."""
+    seen, out = set(), []
+    for d in dirs:
+        d = Path(d)
+        if not d.is_dir():
+            continue
+        for c in [d, d / "rounds"] + sorted(d.glob("run-*")):
+            f = c / STATE
+            key = c.resolve()
+            if key in seen or not f.is_file():
+                continue
+            seen.add(key)
+            st = _doc(f)
+            if isinstance(st, dict) and st.get("format") == "construct-rounds":
+                out.append((c, st))
+    return out
+
+
+def judged_rounds(folder, st):
+    """The rounds a critic judged through `rounds record`: an answer recorded with its hash, its round.json still in
+    the checkpoint and unchanged. A hand-written history has none."""
+    out = []
+    for h in st.get("history") or []:
+        if not isinstance(h, dict) or not isinstance(h.get("answer_sha256"), str) or not isinstance(h.get("round"), int):
+            continue
+        f = _round_dir(folder, h["round"]) / "round.json"
+        if f.is_file() and hashlib.sha256(f.read_bytes()).hexdigest() == h["answer_sha256"]:
+            out.append(h["round"])
+    return out
+
+
+def _best_hash(folder, st):
+    best = st.get("best_round")
+    sc = _doc(_round_dir(folder, best) / "scene.json") if isinstance(best, int) else None
+    if not isinstance(sc, dict):
+        return None
+    try:
+        return tiers.critic_hash(sc)
+    except Exception:   # noqa: BLE001 (a checkpoint that no longer reads is no proof)
+        return None
+
+
+def run_verdict(folder, st, want=None):
+    """(done, why): whether a run closes a masterpiece subject. Done when it stopped on a stop rule after at least one
+    round `rounds record` judged, and its best checkpoint is the version delivered (`want`: its critic hash)."""
+    judged = judged_rounds(folder, st)
+    if st.get("status") != "stopped":
+        return False, "its rounds are still running (round %s; %d judged): no stop rule has fired yet" % (
+            st.get("round"), len(judged))
+    if not judged or st.get("best_round") is None:
+        return False, "the run stopped with no round judged by a critic through `rounds record`"
+    if want is not None and _best_hash(folder, st) != want:
+        return False, "the version delivered is not the run's best judged round (round %s): it changed after the " \
+                      "run, or the run judged another version" % st.get("best_round")
+    how = "a stop at the person's request" if str(st.get("stop", "")).startswith(REQUESTED) else "a stop rule"
+    return True, "%s after %d judged round%s (best: round %s): %s" % (
+        how, len(judged), "" if len(judged) == 1 else "s", st["best_round"], st.get("stop", "stopped"))
+
+
+def _rel(path, base):
+    try:
+        return os.path.relpath(path, base)
+    except ValueError:   # another drive (Windows)
+        return str(path)
+
+
+def _subject(name, path, runs, want, mode, start_cmd, why, base):
+    """One subject's row: the run that closes it, or the nearest one and what it lacks."""
+    row = {"subject": name, "path": _rel(path, base), "why": why, "finished": False}
+    if want is None:
+        row["missing"] = "%s does not load, so no run can be matched to it" % name
+        row["next"] = "construct check %s" % path
+        return row
+    nearest = None
+    for folder, st in runs:
+        done, text = run_verdict(folder, st, want)
+        if done:
+            row.update(finished=True, run=_rel(folder, base), stop=text)
+            return row
+        if _best_hash(folder, st) == want or (nearest is None and Path(folder, st.get("scene", "")).resolve() ==
+                                              Path(path).resolve()):
+            nearest = (folder, st, text)
+    if nearest:
+        folder, st, text = nearest
+        row["run"] = _rel(folder, base)
+        row["missing"] = "%s: %s" % (name, text)
+        row["next"] = ("construct rounds status --dir %s" % folder if st.get("status") != "stopped" else
+                       "construct rounds start %s --mode %s (a new run: this one judged another version)" % (path, mode))
+        return row
+    row["missing"] = "%s has no rounds run judged by a critic (`rounds record`)" % name
+    row["next"] = start_cmd
+    return row
+
+
+def _handwritten(dirs):
+    """Round reports with no run beside them: written by hand, so not rounds."""
+    out = []
+    for d in dict.fromkeys(Path(x) for x in dirs):
+        if not d.is_dir() or Path(d, STATE).is_file():
+            continue
+        for f in sorted(d.iterdir()):   # by the names on disk: a case-blind disk finds one file under three spellings
+            if f.name.lower() == "rounds.md" and f.is_file() and str(f) not in out:
+                out.append(str(f))
+    return out
+
+
+def scene_mode(doc, runs=()):
+    """A construct's mode: its authoring.tier or a run's tier beside it, the stricter (a rounds mode wins)."""
+    tier = ((doc or {}).get("authoring") or {}).get("tier") if isinstance(doc, dict) else None
+    for _, st in runs:
+        if st.get("tier") in tiers.ROUNDS:
+            return st["tier"]
+    return tier if tier in tiers.ROUNDS else (tiers.MODE_OF.get(tier) if tier else None)
+
+
+def world_required(doc, base):
+    """[(placement id, scene path, why)] the distinct member constructs a masterpiece world judges in their own rounds:
+    the ones the user named (authoring.judged, or "all"), the ones that carry likeness (a vehicle, architecture not
+    marked generic) and the ones whose own tier is a rounds mode. A construct placed many times counts once."""
+    from . import compare as compare_mod, world as world_mod
+    named = (doc.get("authoring") or {}).get("judged") or []
+    every = named == ALL or named == [ALL]
+    out, seen = [], set()
+    for p in doc.get("placements") or []:
+        rel = p.get("construct")
+        if not isinstance(rel, str) or rel in seen:
+            continue
+        seen.add(rel)
+        try:
+            path = world_mod.default_resolver(rel, base)
+        except Exception:   # noqa: BLE001 (the world's own check names a construct that is not there)
+            continue
+        sc = _doc(path) if Path(path).name != "world.json" else None
+        key = Path(rel).parent.name or p.get("id")
+        why = None
+        if every:
+            why = "every member (judged: all)"
+        elif p.get("id") in named or key in named:
+            why = "the user named it"
+        elif isinstance(sc, dict) and compare_mod.needs_likeness(sc):
+            why = "it carries likeness (%s)" % (sc.get("subject") or {}).get("category")
+        elif isinstance(sc, dict) and ((sc.get("authoring") or {}).get("tier") in tiers.ROUNDS):
+            why = "its own tier is %s" % sc["authoring"]["tier"]
+        if why:
+            out.append((p.get("id") or key, Path(path), why))
+    return out
+
+
+def gate(path, doc=None):
+    """The masterpiece gate for a scene or a world at `path` (`doc`: its document as it is about to be written, else
+    read from `path`): {"mode", "required", "finished", "subjects": [...], "missing": [...], "next": [...],
+    "handwritten": [...]}; "required" False when the recorded mode is not a rounds mode."""
+    path = Path(path).resolve()
+    doc = _doc(path) if doc is None else doc
+    base = path.parent
+    res = {"path": str(path), "kind": "construct", "mode": None, "required": False, "finished": True, "subjects": [], "missing": [],
+           "next": [], "handwritten": []}
+    if not isinstance(doc, dict):
+        return res
+    world = doc.get("format") == "construct-world"
+    if world:
+        res["kind"] = "world"
+        mode = (doc.get("authoring") or {}).get("mode")
+        res["mode"] = mode
+        if mode not in tiers.ROUNDS:
+            return res
+        res["required"] = True
+        rows = [_subject("the world (its own critic, on its renders and saved views)", path,
+                         _runs_in([base, base / "rounds"]), _safe_hash(doc), mode,
+                         "construct rounds start %s --mode %s --dir %s --max-rounds 4" % (path, mode, base / "rounds"),
+                         "a masterpiece world is judged whole", base)]
+        planned = [base.parent / m if not Path(m).is_absolute() else Path(m)
+                   for m in (doc.get("authoring") or {}).get("members") or [] if isinstance(m, str)]
+        members_dir = [d for d in sorted((base / "members").glob("*")) if d.is_dir()] if (base / "members").is_dir() else []
+        dirs = [base] + members_dir + planned
+        for pid, scene, why in world_required(doc, base):
+            dirs.append(scene.parent)
+            near = [scene.parent]
+            src = _doc(scene.parent / ".source.json")   # worldcli.SOURCE: where the copy came from
+            if isinstance(src, dict) and isinstance(src.get("origin"), str):
+                near.append(Path(src["origin"]).parent)
+            mdoc = _doc(scene)
+            runs = _runs_in(near + members_dir + planned)
+            origin = Path(src["origin"]) if len(near) > 1 else scene
+            rows.append(_subject(pid, scene, runs, _safe_hash(mdoc), mode,
+                                 "construct rounds start %s --mode %s" % (origin, mode), why, base))
+        res["handwritten"] = _handwritten(dirs)
+    else:
+        runs = _runs_in([base])
+        mode = scene_mode(doc, runs)
+        res["mode"] = mode
+        if mode not in tiers.ROUNDS:
+            return res
+        res["required"] = True
+        rows = [_subject(doc.get("title") or path.name, path, runs, _safe_hash(doc), mode,
+                         "construct rounds start %s --mode %s" % (path, mode), "its mode is %s" % mode, base)]
+        res["handwritten"] = _handwritten([base])
+    res["subjects"] = rows
+    res["missing"] = [r["missing"] for r in rows if not r["finished"]]
+    res["next"] = list(dict.fromkeys(r["next"] for r in rows if not r["finished"]))
+    res["missing"] += ["%s is a round report written by hand (no run beside it): only `rounds record` writes rounds"
+                       % f for f in res["handwritten"]]
+    res["finished"] = not res["missing"]
+    return res
+
+
+def _safe_hash(doc):
+    if not isinstance(doc, dict):
+        return None
+    try:
+        return tiers.critic_hash(doc)
+    except Exception:   # noqa: BLE001
+        return None
+
+
+def gate_summary(g):
+    """What a tool result carries: the gate without its file paths' noise."""
+    return {k: g[k] for k in ("mode", "finished", "missing", "next", "subjects")}
+
+
+def gate_text(g):
+    """The gate in plain words: '' when nothing is required or it is finished (then one line saying so)."""
+    if not g.get("required"):
+        return ""
+    if g["finished"]:
+        n = len(g["subjects"])
+        return "FINISHED (%s): %d subject%s judged in rounds and closed by a stop rule" % (
+            g["mode"], n, "" if n == 1 else "s")
+    lines = ["NOT FINISHED (%s mode): the rounds have not reached a stop rule for everything this %s requires." % (
+        g["mode"], g.get("kind", "construct")),
+        "Its outcome is \"unfinished\" until they do; a self-review never finishes a masterpiece."]
+    lines += ["  missing: %s" % m for m in g["missing"]]
+    lines += ["  next: %s" % c for c in g["next"]]
+    return "\n".join(lines)

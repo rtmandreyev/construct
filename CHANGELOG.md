@@ -1,5 +1,39 @@
 # Changelog
 
+## Unreleased
+
+**A masterpiece is finished only by its rounds.** Two agents asked for "a measured world, in masterpiece mode"
+delivered whole worlds with no critic round, recorded as self-reviewed, with round reports they wrote themselves;
+nothing in Construct stopped them. Now:
+
+- **The mode is a recorded fact.** `world new|record --mode masterpiece` keeps it in the world (`authoring.mode`);
+  `rounds start` writes it into the scene or world it starts on. Only the owner lowers it
+  (`--accept-mode-change "<why>"`, kept in the world's record); the Hermes world tool never does.
+- **What masterpiece means for a world:** the world's own rounds (a critic on its renders and saved views, 4 rounds
+  suggested), and the rounds of each member the user named (`--judged`), that carries likeness or whose own tier is
+  masterpiece; a construct placed many times is judged once, the rest through the world's critic.
+- **The gate.** Until every required run has stopped with a round judged through `rounds record`, on the very version
+  delivered, `build`, `check`, `explain` and `world record` say NOT FINISHED with what is missing and the next
+  command, and exit 3; `--json` and the Hermes tools carry `masterpiece: {finished, missing, next}`, a build writes
+  `masterpiece.json`, and the outcome reads `unfinished`. A rounds.md with no run beside it is named as written by
+  hand.
+
+**The rounds, from a real masterpiece world run** (Golden Lane, 21 constructs; Sedlec Ossuary):
+
+- **Stuck stops the run.** Below the masterpiece floor, 5 rounds in a row without a win now stop a masterpiece,
+  timeboxed or unbounded run as stuck (it used to grind on to the 12-round cap): `record` reports the best round and
+  its open defects and suggests a stronger model or asking the user, never a finished masterpiece; `rounds extend
+  --rounds N` resumes it at the person's request. Above the floor, 2 rounds without a win stop it as before.
+- **A checkpoint carries the construct's finish map**, so a packet's solid renders show its colours (they came out
+  monochrome unless the map was copied in by hand).
+- **Edits made while the critic judges are kept.** `rounds record` used to overwrite the working scene with the
+  judged checkpoint, losing them; now a kept round keeps them as the next round's work and a reverted one saves them
+  as `after-packet.json`, and a tag made while a packet is out counts for the next round. A world's lost round no
+  longer puts back a member construct its own run improved meanwhile.
+- **"The pick contradicts the scores"** is said only when the critic's pick went against the new version (not when
+  the audit held back a version the critic picked), and it now says what to do: the pick stands, work from the best
+  on the critic's requests.
+
 ## 1.4.2 — 2026-12-15
 
 **Security hardening**, asked for in the review of the Hermes plugin catalog entry:

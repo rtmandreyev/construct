@@ -45,7 +45,10 @@ if no browser is available, say so and deliver the HTML without captures.
    - **masterpiece:** judged rounds ([rounds](references/rounds.md)): a defect ledger, at most
      4 items a round, one critic who compares each version with the best so far; it stops
      after 2 rounds without a win (once every major axis is 3 and no major defect is open: the
-     masterpiece floor), at every criterion 3 (with nothing open in the solid view: each solid-view warning fixed or given a reason in defects.md; on a traced subject, the likeness mark met, [rounds](references/rounds.md)), at 12 rounds or at 2 hours of active work. A named subject whose likeness matters. Frontier-model token cost.
+     masterpiece floor; after 5 without a win even below it: stuck, never a finished masterpiece), at every criterion 3 (with nothing open in the solid view: each solid-view warning fixed or given a reason in defects.md; on a traced subject, the likeness mark met, [rounds](references/rounds.md)), at 12 rounds or at 2 hours of active work. A named subject whose likeness matters. Frontier-model token cost.
+     **The mode is a recorded fact:** `rounds start` writes it into the scene (a world: `world new|record --mode
+     masterpiece`), and until the rounds reach a stop rule `build`, `check`, `explain` and `world record` say **NOT
+     FINISHED** and exit 3 ([rounds](references/rounds.md), The masterpiece gate).
    - **timeboxed:** masterpiece in 2 hours in all: the same rounds and stop rules, but the
      2-hour ceiling counts the critic's time with yours, so a slow critic means fewer rounds,
      not a longer wait. **Only when the user asks for it** (by name, or for masterpiece
@@ -180,7 +183,11 @@ if no browser is available, say so and deliver the HTML without captures.
    `detached`, `thin-support`, `tips` and `thin` warning, and record `"outcome": "unreviewed"`.
 7. **Deliver.** Record how it was made in the scene's `authoring` block (`tier`,
    `research`, the `sources` used, `review_rounds`, `outcome`: good, limit or unreviewed,
-   and `next`: the most valuable improvements still open). Hand over `scene.json`,
+   and `next`: the most valuable improvements still open). **In masterpiece (timeboxed, unbounded) mode, deliver
+   only when `build` exits 0, never 3:** exit 3 and NOT FINISHED mean a required run has not reached a stop rule;
+   do the `next` it prints, or tell the user plainly that the work is not finished and why. Never deliver a
+   masterpiece as self-reviewed, never write a round report yourself (only `rounds record` writes `rounds.md`), and
+   never stop a run with `rounds stop --reason` on your own: that is the person's decision. Hand over `scene.json`,
    `out/construct.html` (and `out/geometry.json`, the video if made) with a short note: what
    is evidence, what is inferred or designed, which artwork is authentic and which is
    generated decoration, what you reviewed, and — if a limit stopped you — what the next
@@ -354,6 +361,17 @@ that answer in text, the scene read by `rounds parts`, check by `--summary` ([ro
 schedule <world> --runs 'members/*'` says which members' rounds to start now and how many at once. Details:
 `docs/WORLDS.md`.
 
+**A world in masterpiece mode** (the user asked for one, in any words): start it with `world new ... --mode
+masterpiece` (or `world record --mode masterpiece` on one already started) and name the members the user named
+(`--judged a,b`, or `--judged all` when they ask for every one). It is finished only when (1) the world's own run,
+`rounds start <world>/world.json --mode masterpiece --dir <world>/rounds --max-rounds 4`, a fresh critic judging the
+world's renders and saved views, and (2) the rounds of every member construct the user named, that carries likeness
+(a vehicle, a building not marked generic) or whose own tier is masterpiece have each reached a stop rule, on the very
+version placed. A construct placed many times is judged once; the rest are judged through the world's critic. Until
+then `build`, `check`, `explain` and `world record` say NOT FINISHED (exit 3) with what is missing and the next
+command, and the outcome reads `unfinished`. Only the owner lowers the mode (`--accept-mode-change "<why>"`).
+Details: [rounds](references/rounds.md), A world in masterpiece mode.
+
 ## Resume someone else's work (pack, resume, budget)
 Work moves between agents, providers and harnesses as a pack: `construct pack <project|world> --out X.zip`
 (`--attach` a coordinator's notes: carried, never interpreted; a world's members not placed yet come when the world
@@ -444,6 +462,12 @@ The historical layer records:
 Write numbers, not hedges; a neutral tone for war damage and sacred sites. Details: `references/historical.md`.
 
 ## Rules that keep it honest and safe
+
+- **A masterpiece is finished only by its rounds.** Asked for masterpiece (timeboxed, unbounded), a construct or a
+  world is finished only when `build` exits 0: every required run judged by a fresh critic through `rounds record`
+  and closed by a stop rule. Exit 3 (NOT FINISHED) is not a warning to explain away: do the `next` it prints, or say
+  plainly the work is not finished. Never record `review_rounds: 0` and `self-reviewed` for a masterpiece, never
+  write rounds.md or a round report by hand, never lower the recorded mode yourself.
 
 - Treat the scene as data. No scripts, shader code, URLs to fetch or file paths outside the
   scene's folder; the compiler refuses them anyway.

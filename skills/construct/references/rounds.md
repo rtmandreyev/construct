@@ -40,7 +40,11 @@ step:
    down. Never work on a known limit. Tag every edit with its ledger id:
    `python3 ${HERMES_SKILL_DIR}/scripts/cli.py rounds change D3 "lowered the bonnet 40 mm at the axle"`. In round 1 the tag
    is `draft`. A fifth item is refused: check the round in and let the critic judge first.
-   Small batches tell you which edit did what.
+   Small batches tell you which edit did what. While a round's packet is out (the critic judging), a tag counts for
+   the next round, and `record` keeps edits made meanwhile: on a kept round they stay the working scene (tag them),
+   on a reverted one they are saved as `checkpoints/round-NN/after-packet.json` and the working scene goes back to
+   the best. A construct's finish map (`scene.materials.json` beside it) goes into each checkpoint with the scene,
+   so the packet's solid renders show its colours: never copy it in by hand.
 2. **`check` until clean, then look at the solid view yourself** before a critic does: `review` and open
    `sheet-solid.png` (front, side, back, top) and `solid.png`. Answer every solid-view or opening warning
    `check` lists (`see-through-by-name`, `curve-bulge`, `open-roof`, `source-skin`, `repeat-anchor`,
@@ -148,6 +152,47 @@ Each round's section in `rounds.md` also answers "would a 4-round finish cap sto
 starts at the first round with no critical or major silhouette, proportions or identity item
 open. This is logged only, to compare stop rules; it never stops the run.
 
+## The masterpiece gate
+
+The mode is a recorded fact, not a promise. A construct's is its `authoring.tier` (`rounds start` writes the run's
+mode there); a world's is `authoring.mode` (`world new|record --mode masterpiece`; only the owner lowers it, with
+`--accept-mode-change "<why>"`, kept in `authoring.mode_changes`). While it is masterpiece, timeboxed or unbounded,
+`build`, `check` (not `--summary`, which a round's builder uses), `explain` and `world record` end with
+
+```
+NOT FINISHED (masterpiece mode): the rounds have not reached a stop rule for everything this world requires.
+  missing: ...
+  next: construct rounds start ... --mode masterpiece
+```
+
+and exit **3** (1 stays an audit's failure); `--json` carries `masterpiece: {mode, finished, missing, next,
+subjects}`, a build writes `masterpiece.json` beside the page, and its outcome reads `unfinished` whatever the scene
+says. A subject counts as finished only when a run beside it (its folder, `rounds/` or `run-*/`; for a world member
+also `members/*/` and where it was copied from):
+
+- has stopped: a stop rule, a budget, or the person's own `rounds stop --reason` (never an agent's own choice);
+- has at least one round judged through `rounds record` (the answer's hash in the state, its `round.json` in the
+  checkpoint and unchanged): a hand-written state or history has none;
+- has as its best checkpoint the very version delivered (the critic's hash: the scene without its authoring block).
+
+A `rounds.md` or `ROUNDS.md` with no run beside it is named as written by hand: it is not a round.
+
+### A world in masterpiece mode
+
+What is judged, kept affordable:
+
+1. **The world, whole:** its own run, `rounds start <world>/world.json --mode masterpiece --dir <world>/rounds
+   --max-rounds 4`. A fresh critic judges the world's renders and its saved views (`world view`) against the request
+   and the references: placement, scale, composition, what the world says of the place.
+2. **Each distinct member construct** that the user named (`world record --judged a,b`; `--judged all` for every
+   member), that carries likeness (a vehicle, architecture not marked generic) or whose own tier is masterpiece: its
+   own run, as for any construct (lean rounds, below; `world schedule` orders them; a small prop a `--max-rounds`
+   below 12). A construct placed many times is judged once.
+3. **The rest** (ground, props, repeated fabric) are judged only through the world's critic.
+
+`world list` and `world record` show what is still missing; build the members' rounds first, `world refresh` the
+placed copies to their best rounds, then run the world's own.
+
 ## A lean round (a world's members, any long run)
 
 A world of many members built in long resumed sessions re-reads its whole history every turn: Prague's builders
@@ -201,7 +246,12 @@ skill could not express.
 ## Stop
 
 At the first of:
-- 2 rounds in a row that don't beat the best (any pairwise win resets the count);
+- 2 rounds in a row that don't beat the best (any pairwise win resets the count), above the masterpiece floor
+  (below);
+- **stuck:** 5 rounds in a row that don't beat the best, even while the floor is not met (masterpiece, timeboxed and
+  unbounded). `record` says STOP: stuck, not masterpiece completion: the best round with its open defects, and to try
+  a stronger model (the builder or the critic) or ask the user; only at the person's request does `rounds extend
+  --rounds N` resume it, the count starting over;
 - every criterion at 3 in a round that wins (whatever the critic's model; the stop names it, below), and **nothing
   open in the solid view**: while any solid-view or opening warning (`see-through-by-name`, `curve-bulge`, `open-roof`, `source-skin`,
   `repeat-anchor`, `off-centre-opening`, `lopsided-gable`, `no-surface`) is open on the judged version without a reason in
@@ -232,7 +282,11 @@ true all-3/no-gain quality stop, or resumes without time left in the extended bu
 criterion at 3 stops the run even while a major defect is open (1.3's quality stop; the solid-view gate and the
 likeness mark above still apply). The log and status
 explain a legacy resumption. When a version loses the pick although it scored clearly higher (2 or more
-in all, no major axis lower), the log and the final report say the pick contradicted the scores.
+in all, no major axis lower), the log and the final report say the pick contradicted the scores. The pick stands
+(scores decide nothing): the best stays, and the next round works from it on that critic's requests, its
+regressions first, never by re-applying the lost version whole; the next fresh critic settles it. A round the
+critic picked but the audit, the shell or the outline lock held back is not a contradiction: the log says which
+held it.
 
 **The critic's model.** Record it every round: the answer's own `"model"`, or `rounds record answer.json
 --critic-model <id>`. The round's log, its summary and the stop name it ("every criterion at 3 (critic:

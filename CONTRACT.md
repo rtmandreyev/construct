@@ -268,6 +268,12 @@ bound to the hash of the scene without its authoring block) and `compare` (`{vie
 iou, edge, pass, scene_sha256}`: silhouette comparisons). `outcome` adds `outstanding` and
 `self-reviewed`; `tier` adds `masterpiece`. Readers may ignore all of it.
 
+`outcome` also adds `unfinished` (after 1.4.2): a construct or world asked for in masterpiece (timeboxed, unbounded) mode
+whose rounds have not reached a stop rule; the build writes it into `provenance.authoring` whatever the source says. A
+world's `authoring` may carry `mode` (`fast | masterpiece | timeboxed | unbounded`: the mode it was asked for),
+`judged` (`"all"` or the members the user named) and `mode_changes` (the owner's recorded reasons for lowering it).
+Readers may ignore them.
+
 ## The architecture kit (additions within 0.2)
 
 Shapes `tower`, `roof`, `dormer`, `facade`, `battlements`, `buttress` and `shell` (fields in the

@@ -345,7 +345,7 @@ def handle(raw_args="", event=None, inject=None, **kwargs):
             if st.get("state") == "running":
                 prog = st.get("progress") or {}
                 return "Job %s is running%s." % (jid, " (%s%%)" % prog["percent"] if prog.get("percent") is not None else "")
-            return "Job %s %s%s." % (jid, {"done": "finished", "warned": "finished, with problems to fix"}.get(st.get("state"), "failed"),
+            return "Job %s %s%s." % (jid, jobs.STATE_WORDS.get(st.get("state"), "failed"),
                                      " (build %s)" % st["build"] if st.get("build") else
                                      " (file %s)" % st["file_path"] if st.get("file_path") else
                                      (": " + str(st.get("error"))[:300] if st.get("error") else ""))

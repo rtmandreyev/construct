@@ -134,7 +134,7 @@ You write data, never code.
 - **fast** (the default for most requests): one pass with self-review, no rounds loop: the
   standard tier, or showcase for a richer subject. Generic subjects, simple objects, quick asks.
 - **masterpiece**: the rounds loop judged by an independent critic, until 2 rounds without a
-  win (not while a major axis is below 3 or a major defect is open: the masterpiece floor), every criterion 3 in a winning round, 12 rounds or 2 hours of active work. A named subject whose likeness
+  win (not while a major axis is below 3 or a major defect is open: the masterpiece floor; 5 without a win stop it even below the floor, as stuck), every criterion 3 in a winning round, 12 rounds or 2 hours of active work. A named subject whose likeness
   matters (a car model, a landmark, a named building).
 - **timeboxed**: masterpiece in 2 hours in all, the critic's time counted with the author's.
   Only when the user asks for it.

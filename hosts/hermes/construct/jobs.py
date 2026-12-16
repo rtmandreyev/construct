@@ -133,11 +133,17 @@ def wait(job_id, seconds):
 
 
 
+STATE_WORDS = {"done": "finished", "warned": "finished, with problems to fix",
+               "unfinished": "built, but NOT FINISHED: a masterpiece whose rounds have not reached a stop rule"}
+
+
 def outcome(done, tail):
     """A finished job's state: "done"; "warned" when the command wrote its output and listed problems to fix
     (the construct CLI then exits 1, as `check` does on warnings); "failed" otherwise."""
     if done.get("code") == 0:
         return "done"
+    if done.get("code") == 3:   # written and valid, but a masterpiece whose rounds have not reached a stop rule
+        return "unfinished"
     if done.get("code") == 1 and any(line.startswith("wrote ") for line in (tail or "").splitlines()):
         return "warned"
     return "failed"
@@ -334,7 +340,7 @@ def watch(job_id, label, every=2.0, post_every=15.0):
                         job_id)
                 else:
                     text = "Construct: %s %s (job %s). Ask for the result, or the agent reads it with construct_job." % (
-                        label, {"done": "finished", "warned": "finished, with problems to fix"}.get(state, "failed"), job_id)
+                        label, STATE_WORDS.get(state, "failed"), job_id)
                 try:
                     handle.edit(text)
                 except Exception:

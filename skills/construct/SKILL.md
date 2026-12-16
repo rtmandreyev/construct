@@ -109,9 +109,11 @@ Work in a folder of your own. `out/construct.html` opens in any browser.
    - **fast:** one pass with self-review, no rounds loop: at most 10 minutes, 2 review rounds,
      5 searches, 3 sources, 3 reference images (30 minutes and 4 reviews for a richer
      subject). Generic subjects, simple objects, quick asks; DeepSeek V4.1 Flash is fine here.
-   - **masterpiece:** judged rounds (below), stopping after 2 rounds without a win (not while a major axis is below 3 or a major defect is open: the masterpiece floor), at every
+   - **masterpiece:** judged rounds (below), stopping after 2 rounds without a win (not while a major axis is below 3 or a major defect is open: the masterpiece floor; 5 without a win stop it even below the floor, as stuck), at every
      criterion 3, at 12 rounds or at 2 hours of active work. A named subject whose likeness
-     matters. Frontier-model token cost.
+     matters. Frontier-model token cost. The mode is recorded (`rounds start` writes it into the scene; a world:
+     `world new|record --mode masterpiece`), and until its rounds reach a stop rule `build`, `check`, `explain` and
+     `world record` say NOT FINISHED and exit 3.
    - **timeboxed:** masterpiece in 2 hours in all: the same rounds and stop rules, but the
      2-hour ceiling counts the critic's time with yours, so a slow critic means fewer rounds,
      not a longer wait. **Only when the user asks for it** (by name, or for masterpiece
@@ -206,13 +208,19 @@ Work in a folder of your own. `out/construct.html` opens in any browser.
    `--request` the critic gets no request), with ONE delegated critic a round (or
    `rounds run --base-url ...`), and `rounds record answer.json`. A version is kept only when
    it beats the best so far, and its regressions lead the next round. After every round,
-   report its summary in chat. Stop when `record` says STOP: two rounds without a win (not while a major axis is below 3 or a major defect is open: the masterpiece floor), every
+   report its summary in chat. Stop when `record` says STOP: two rounds without a win (not while a major axis is below 3 or a major defect is open: the masterpiece floor), five without a win even below the floor (stuck: report the best round and its open defects, and suggest a stronger model or ask the user; never as a finished masterpiece), every
    criterion at 3 (whatever the critic's model; record it with `--critic-model`, and the stop names it), or, in
    masterpiece, 12 rounds or 2 hours of active work. Only when the user asks, `rounds start --confirm-family` makes
    an all-3 verdict wait for a critic of another model family first. After an interruption run
-   `rounds status` and redo only the step it names.
+   `rounds status` and redo only the step it names. **A world in masterpiece mode** (`world new ... --mode
+   masterpiece`, `--judged` the members the user named, or `all`) is finished only when the world's own run
+   (`rounds start <world>/world.json --mode masterpiece --dir <world>/rounds --max-rounds 4`: a critic on its renders
+   and saved views) and the runs of every member the user named, that carries likeness (a vehicle, a building not
+   marked generic) or whose own tier is masterpiece have each reached a stop rule on the version placed; the rest
+   are judged through the world's critic (`references/rounds.md`, The masterpiece gate).
 6. **Deliver.** Record `authoring` in the scene (tier, research, sources used, outcome,
-   `next` improvements). Give the user `out/construct.html` (and the video if asked), and say
+   `next` improvements). In masterpiece mode deliver only when `build` exits 0: exit 3 (NOT FINISHED) names what
+   is missing and the next command; do it, or tell the user plainly the work is not finished. Give the user `out/construct.html` (and the video if asked), and say
    plainly what is evidence, what is inferred or designed, which artwork is the user's own
    and which is generated decoration, and — if a limit stopped you — what the next
    improvement would be. Never call a generic reconstruction exact. Then run
@@ -335,10 +343,15 @@ to a fresh critic on the unchanged sealed packet with no earlier answer or autho
   (14 covers a masterpiece run; `0` means no limit), to run interactively, or use a second model
   as the critic (`rounds run --base-url ... --model ... --key-env ...`).
 - **Ending the rounds before the loop does.** A one-shot session can run out before the masterpiece loop's
-  stop rules (the critic's all-3, two rounds in a row without a win past the masterpiece floor, 12 rounds, 2 active
+  stop rules (the critic's all-3, two rounds in a row without a win past the masterpiece floor, five below it, 12 rounds, 2 active
   hours). Then `rounds
   pause` and tell the user the run can be resumed (`rounds status`); do not record the outcome as `limit`,
   which means a stop rule ended it.
+- **A masterpiece delivered without its rounds.** Asked for masterpiece (a construct or a world), recording
+  `review_rounds: 0` and `self-reviewed`, or writing your own ROUNDS.md, finishes nothing: only `rounds record`
+  writes a round, and `build` exits 3 (NOT FINISHED, outcome `unfinished`) until every required run has stopped on a
+  stop rule. Never lower the recorded mode (only the owner does, `--accept-mode-change`), and never `rounds stop
+  --reason` on your own.
 - **Messages that are too large.** A message larger than about 8 MB stops the run. Do not attach
   several full-size review stills at once: ask for smaller ones (`review --size 1280x800`) and
   only the sheets you need (`--sheets assembly,views`). The saved scene survives the stop.
@@ -351,5 +364,6 @@ to a fresh critic on the unchanged sealed packet with no earlier answer or autho
 - `out/construct.html` exists; `out/review/hero.png` shows the requested thing, recognisably.
 - Facts in the scene match the user's words and the cited sources; nothing unknown is filled in.
 - `authoring` records the tier, whether research was done, the outcome and what comes next.
+- In masterpiece (timeboxed, unbounded) mode, `build` exits 0 and prints FINISHED, never NOT FINISHED (exit 3).
 - For a quick self-test: `python3 ${HERMES_SKILL_DIR}/scripts/cli.py check ${HERMES_SKILL_DIR}/assets/examples/cd.json`
   must report `audit: PASS (0 errors, 0 warnings)`.

@@ -16,6 +16,7 @@ from . import runtime, tools
 from .runtime import ConstructError
 
 OPS = ("new", "place", "move", "remove", "list", "view", "tidy", "refresh", "record")
+MODES = ("fast", "masterpiece", "timeboxed", "unbounded")   # tiers.MODES: fast first, then the rounds modes
 MAX_BATCH = 64
 VIEW_KEYS = ("label", "target", "yaw", "pitch", "distance", "eye", "fov")
 HOUSE_LENS = 34   # a view's lens without fov (construct_hologram.scene.VIEW_FOV: this process never imports the engine)
@@ -320,6 +321,19 @@ def _save_checked(path, doc, folder, surfaces_of=None):
     return res
 
 
+def _gated(res, checked):
+    """A world tool's result with the masterpiece gate the check found (child.world): NOT FINISHED, what is missing
+    and the next command, while the recorded mode's rounds have not reached a stop rule."""
+    mp = checked.get("masterpiece")
+    if mp:
+        res["masterpiece"] = mp
+        if not mp.get("finished"):
+            res["status"] = "NOT FINISHED"
+            res["next"] = "NOT FINISHED (%s mode): %s. Next: %s" % (mp.get("mode"), "; ".join(mp.get("missing") or []),
+                                                                    "; ".join(mp.get("next") or []))
+    return res
+
+
 def _summary(res):
     return {k: res[k] for k in ("placements", "counts", "warnings", "notes") if k in res}
 
@@ -438,17 +452,19 @@ def world(args):
             res.update(world=_summary(checked), refreshed=refreshed, skipped=skipped)
         return res
     if op == "record":   # how the world is made (a world, or a measured world) and its sources: no rebuild
-        if args.get("approach") is None and args.get("sources") is None and args.get("members") is None:
+        if all(args.get(k) is None for k in ("approach", "sources", "members", "mode", "judged")):
             raise ConstructError("record takes approach {mode, place?, date?, fast?, data?}, sources [{id, kind, "
-                                 "title, rights, ref?, date?, licence?, credit?}] and/or members [project ids]")
+                                 "title, rights, ref?, date?, licence?, credit?}], members [project ids], mode "
+                                 "(fast, masterpiece, timeboxed, unbounded) and/or judged ([\"all\"] or placement ids)")
         before = json.loads(path.read_text(encoding="utf-8"))
         _record(doc, args)
         checked = _save_checked(path, doc, folder)
         _log(folder, before, {"op": "record", "by": "agent", "placement": "",
-                              "args": {k: v for k, v in args.items() if k in ("approach", "sources", "members")}})
-        return {"world": slug, "approach": _approach((doc.get("authoring") or {}).get("approach")),
-                "sources": [x["id"] for x in doc.get("sources", [])], **_summary(checked),
-                "next": "kept in the world's record: later changes read it (op list) and keep its mode"}
+                              "args": {k: v for k, v in args.items() if k in ("approach", "sources", "members", "mode",
+                                                                              "judged")}})
+        return _gated({"world": slug, "approach": _approach((doc.get("authoring") or {}).get("approach")),
+                       "sources": [x["id"] for x in doc.get("sources", [])], **_summary(checked),
+                       "next": "kept in the world's record: later changes read it (op list) and keep its mode"}, checked)
     if op == "list":
         got = check(doc, folder, args.get("id"))
         if got.get("errors"):
@@ -462,7 +478,7 @@ def world(args):
             res["sources"] = [{k: x.get(k) for k in ("id", "kind", "title", "credit", "licence") if x.get(k)} for x in doc["sources"]]
         if args.get("id"):
             res["surfaces"] = got.get("surfaces", [])
-        return res
+        return _gated(res, got)
     pid = args.get("id")
     if op == "tidy":   # the scratch work of a world archived: kept, off the Constructs page
         names = args.get("projects")
@@ -573,6 +589,28 @@ def _record(doc, args):
                                  "date?, fast?, data?, note?}")
         auth = doc.setdefault("authoring", {})
         auth["approach"] = _approach(dict(auth.get("approach") or {}, **a))
+    mode = args.get("mode")
+    if mode is not None:   # the mode the world was asked for: a recorded fact the masterpiece gate reads
+        if mode not in MODES:
+            raise ConstructError("mode is one of %s" % ", ".join(MODES))
+        auth = doc.setdefault("authoring", {})
+        if auth.get("mode") in MODES[1:] and mode != auth["mode"]:
+            raise ConstructError("the world was asked for in %s mode: only the owner changes that, from the command "
+                                 "line (`construct world record <world> --mode M --accept-mode-change \"<why>\"`); "
+                                 "this tool never does" % auth["mode"])
+        auth["mode"] = mode
+    judged = args.get("judged")
+    if judged == ["all"]:
+        judged = "all"
+    if judged is not None:   # the members the user named: each gets its own rounds in masterpiece mode
+        if judged != "all" and not (isinstance(judged, list) and len(judged) <= 500 and
+                                    all(isinstance(x, str) and 0 < len(x.strip()) <= 120 for x in judged)):
+            raise ConstructError("judged is [\"all\"] or a list of the members the user named (placement ids)")
+        auth = doc.setdefault("authoring", {})
+        if judged == "all" or judged:
+            auth["judged"] = judged if judged == "all" else list(dict.fromkeys(x.strip() for x in judged))
+        else:
+            auth.pop("judged", None)
     srcs = args.get("sources")
     if srcs is not None:
         if not isinstance(srcs, list) or not all(isinstance(x, dict) and isinstance(x.get("id"), str) for x in srcs):

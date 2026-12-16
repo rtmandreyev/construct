@@ -199,7 +199,8 @@ def check_approach(a, err, where, source_ids=None):
     if "data" in a and a["data"] not in ("found", "none"):
         err(where + ".data", "expected \"found\" or \"none\" (measured, but no usable open data: say so)")
 # outstanding and good are an independent critic's verdicts; self-reviewed is the author's own
-OUTCOMES = ("outstanding", "good", "self-reviewed", "limit", "unreviewed")
+# unfinished: a masterpiece (timeboxed, unbounded) whose rounds have not reached a stop rule; the build writes it
+OUTCOMES = ("outstanding", "good", "self-reviewed", "limit", "unreviewed", "unfinished")
 VERDICTS = ("outstanding", "good", "improve")
 MAX_IDENTITY = 16
 MAX_NEXT = 8

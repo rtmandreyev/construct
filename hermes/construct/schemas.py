@@ -291,6 +291,16 @@ WORLD = _tool(
                  "description": "new or record: the world's planned member projects (project ids), built for it and "
                                 "not placed yet (a placeholder stands in): a pack of the world (construct_command "
                                 "[\"pack\"]) carries them with it; [] clears the list."},
+     "mode": {"type": "string", "enum": ["fast", "masterpiece", "timeboxed", "unbounded"],
+              "description": "new or record: the mode the user asked for, kept in the world's record. In masterpiece "
+                             "(timeboxed, unbounded) mode every build, check and record says NOT FINISHED until the "
+                             "world's own rounds and each judged member's rounds reach a stop rule (the skill's "
+                             "rounds reference, A world in masterpiece mode). Only the owner lowers it, from the "
+                             "command line."},
+     "judged": {"type": "array", "items": {"type": "string"},
+                "description": "new or record: [\"all\"], or the placement ids of the members the user named: in "
+                               "masterpiece mode each gets its own rounds, as does every member that carries likeness "
+                               "(a vehicle, a building not marked generic); [] clears it."},
      "projects": {"type": "array", "items": {"type": "string"},
                   "description": "tidy: project ids of scratch work for this world (trial copies, superseded builds) to "
                                  "archive: kept, out of the Constructs page's way."},

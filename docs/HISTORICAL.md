@@ -602,7 +602,8 @@ The critic and the audit flag under-claims as hard as over-claims:
   Each is open unless `--defects defects.md` gives its reason (`- <part id>: <reason>`); an open one marks the report
   **not done**.
 - **The masterpiece floor:** two rounds without a win do not end a masterpiece run while the best round is below 3
-  on a major axis or a major defect is open (the cap and the time ceiling still end it).
+  on a major axis or a major defect is open (the cap and the time ceiling still end it, and so do 5 rounds in a row
+  without a win: stuck, reported with the best round and its open defects, never as finished).
 
 ### Worlds: placement provenance
 

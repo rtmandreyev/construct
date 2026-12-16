@@ -295,6 +295,37 @@ def _members_arg(text):
     return got
 
 
+MODES = ("fast", "masterpiece", "timeboxed", "unbounded")
+
+
+def _mode(doc, mode=None, judged=None, why=None):
+    """--mode and --judged: the mode the world was asked for, a recorded fact the masterpiece gate reads (rounds.gate).
+    A rounds mode is lowered only with the owner's words (--accept-mode-change), kept in authoring.mode_changes."""
+    from . import tiers
+    auth = doc.setdefault("authoring", {})
+    if mode is not None:
+        if mode not in MODES:
+            raise WorldCliError("--mode is fast, masterpiece, timeboxed or unbounded")
+        was = auth.get("mode")
+        if was in tiers.ROUNDS and mode != was:
+            if not why or len(why.strip()) < 8:
+                raise WorldCliError("the world was asked for in %s mode: only the owner changes that, in words "
+                                    "(--accept-mode-change \"WHY\"); an agent never lowers it on its own" % was)
+            auth.setdefault("mode_changes", []).append({"from": was, "to": mode, "why": why.strip()[:400],
+                                                        "at": time.strftime("%Y-%m-%dT%H:%M:%S")})
+        auth["mode"] = mode
+    if judged is not None:
+        names = [x.strip() for x in judged.split(",") if x.strip()]
+        if names == ["all"]:
+            auth["judged"] = "all"
+        elif names:
+            auth["judged"] = list(dict.fromkeys(names))
+        else:
+            auth.pop("judged", None)
+    if not auth:
+        doc.pop("authoring")
+
+
 def _record(doc, approach=None, sources=None, members=None):
     if members is not None:   # the world's plan: projects built for it, not placed yet (a pack carries them)
         auth = doc.setdefault("authoring", {})
@@ -365,6 +396,7 @@ def run(args):
             doc["summary"] = args.summary[:400]
         _record(doc, _json_arg(args.approach, "--approach"), _json_arg(args.sources, "--sources"),
                 _members_arg(getattr(args, "members", None)))
+        _mode(doc, getattr(args, "mode", None), getattr(args, "judged", None))
         made = not (folder / "constructs").exists()
         try:
             rel = _bring(folder, args.construct[0], accept, log)
@@ -407,14 +439,18 @@ def run(args):
                 return dict(check(doc, folder), undone=last.get("op"), placement=last.get("placement"))
         raise WorldCliError("nothing to undo")
     if op == "record":
-        if args.approach is None and args.sources is None and args.members is None:
-            raise WorldCliError("record takes --approach JSON, --sources JSON (or a JSON file's path) and/or --members")
+        mode, judged = getattr(args, "mode", None), getattr(args, "judged", None)
+        if args.approach is None and args.sources is None and args.members is None and mode is None and judged is None:
+            raise WorldCliError("record takes --approach JSON, --sources JSON (or a JSON file's path), --members, "
+                                "--mode and/or --judged")
         _record(doc, _json_arg(args.approach, "--approach"), _json_arg(args.sources, "--sources"),
                 _members_arg(getattr(args, "members", None)))
+        _mode(doc, mode, judged, getattr(args, "accept_mode_change", None))
         res = _save(path, doc, folder, "record", "")
         return dict(res, approach=(doc.get("authoring") or {}).get("approach"),
                     sources=[x["id"] for x in doc.get("sources", [])],
-                    members=(doc.get("authoring") or {}).get("members", []))
+                    members=(doc.get("authoring") or {}).get("members", []),
+                    mode=(doc.get("authoring") or {}).get("mode"), judged=(doc.get("authoring") or {}).get("judged"))
     if op == "refresh":
         res = _refresh(path, folder, doc, args.id, accept, log)
         if log:
@@ -566,6 +602,16 @@ def add_parser(sub):
     p.add_argument("--members", help="new, record: the world's planned member projects, built for it and not placed "
                                      "yet (names beside the world, or paths; comma separated or a JSON list; \"\" "
                                      "clears it): `construct pack` carries them with the world")
+    p.add_argument("--mode", choices=MODES, help="new, record: the mode the world was asked for, kept in its record; "
+                                                "in masterpiece (timeboxed, unbounded) mode build, check, explain and "
+                                                "record say NOT FINISHED (exit 3) until its rounds reach a stop rule "
+                                                "(references/rounds.md, A world in masterpiece mode)")
+    p.add_argument("--judged", help="new, record: the members the user named (placement ids or construct names, comma "
+                                    "separated; \"all\" for every member; \"\" clears it): in masterpiece mode each gets "
+                                    "its own rounds, as does every member that carries likeness")
+    p.add_argument("--accept-mode-change", metavar="WHY",
+                   help="record: the OWNER's words for lowering a world asked for in masterpiece (timeboxed, "
+                        "unbounded) mode, kept in authoring.mode_changes; an agent never uses it on its own")
     p.add_argument("--target", help="view: a placement id, or x,y,z")
     p.add_argument("--pitch", type=float, help="view: degrees")
     p.add_argument("--distance", type=float, help="view: metres")
@@ -631,9 +677,17 @@ def main(args, out):
         import sys
         sys.stderr.write("world %s: %s\n" % (args.op, exc))
         return 1
+    from . import rounds
+    g, code = None, 0
+    if args.op in ("new", "record", "list"):   # the masterpiece gate: what the recorded mode still requires
+        g = rounds.gate(Path(args.folder).expanduser() / "world.json")
+        if g["required"]:
+            res["masterpiece"] = {k: g[k] for k in ("mode", "finished", "missing", "next", "subjects")}
+            if not g["finished"] and args.op == "record":
+                code = rounds.GATE_EXIT
     if args.json:
         out.write(json.dumps(res, indent=2, ensure_ascii=False) + "\n")
-        return 0
+        return code
     rows = res.get("placements") or []
     out.write("%s: %d placement%s\n" % (res.get("title") or args.folder, len(rows), "" if len(rows) == 1 else "s"))
     for r in rows:
@@ -654,4 +708,6 @@ def main(args, out):
     for k in ("changed", "undone", "refreshed", "skipped", "undo", "next"):
         if res.get(k):
             out.write("%s: %s\n" % (k, res[k] if isinstance(res[k], str) else json.dumps(res[k])))
-    return 0
+    if g and g["required"]:
+        out.write(rounds.gate_text(g) + "\n")
+    return code

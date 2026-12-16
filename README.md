@@ -385,7 +385,8 @@ flowchart LR
 - **The critic is independent.** It is a fresh model that compares each new version with the best
   so far without knowing which is which. Only a better version is kept.
 - **Masterpiece stops when it stops improving:** after two rounds without a better version (not
-  while a major axis is below 3 or a major defect is open: the masterpiece floor), when a winning
+  while a major axis is below 3 or a major defect is open: the masterpiece floor; after five without one, even
+  below it, as stuck, never as a finished masterpiece), when a winning
   round scores every criterion 3, after 12 rounds, or after two hours. In the author's own blind comparisons, on two subjects, there was
   no visible improvement after about round 12, so more rounds mostly cost time.
 

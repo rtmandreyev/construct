@@ -575,6 +575,10 @@ def publish(slug, build_id, out, scene, tail="", kind="construct", extra_card=No
     except (OSError, ValueError):
         audit = {}
     info = audit.get("info", {})
+    try:   # the masterpiece gate (construct_hologram/rounds.py): written beside a build whose mode is a rounds mode
+        gate = json.loads((Path(out) / "masterpiece.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        gate = None
     title = _title_of(page) or slug
     card = {"project": slug, "build": build_id, "title": title, "parts": info.get("parts"), "kind": kind,
             "counts": info.get("counts", {}), "size_m": info.get("dimensions_m"), "audit_ok": audit.get("ok"),
@@ -582,6 +586,8 @@ def publish(slug, build_id, out, scene, tail="", kind="construct", extra_card=No
             "created": runtime.stamp_iso(), "page": str(page), "scene": str(scene), "engine": runtime.version()}
     card.update(runtime.scene_stamp(scene))
     card.update(extra_card or {})
+    if isinstance(gate, dict):
+        card["masterpiece_finished"] = bool(gate.get("finished"))
     shown = runtime.show(slug, build_id, page, card, thumb=Path(out) / "thumb.png", site=Path(out) / "site")
     runtime.prune(Path(out).parent)
     _record_metrics(slug)
@@ -603,6 +609,14 @@ def publish(slug, build_id, out, scene, tail="", kind="construct", extra_card=No
               "next": "put the MEDIA line in your reply; review it with construct_review"}
     if first == loader:
         result["page_in_browser"] = str(full)
+    if isinstance(gate, dict) and not gate.get("finished"):   # never reads as finished: say so first, and what is next
+        result["status"] = "NOT FINISHED"
+        result["masterpiece"] = gate
+        result["next"] = ("NOT FINISHED (%s mode): %s. Next: %s. Say so in your reply; a self-review never finishes a "
+                          "masterpiece, and only `rounds record` writes a round" % (
+                              gate.get("mode"), "; ".join(gate.get("missing") or []), "; ".join(gate.get("next") or [])))
+    elif isinstance(gate, dict):
+        result["masterpiece"] = {"mode": gate.get("mode"), "finished": True}
     return result
 
 
@@ -1227,7 +1241,9 @@ def _finish_command(rec, done, tail):
     shown = [p for p in written if Path(p).suffix.lower() in (".png", ".jpg", ".mp4", ".gif", ".glb", ".3mf", ".stl")][:8]
     out = {"state": jobs.outcome(done, tail), "exit": done.get("code"), "argv": f["argv"],
            "output": tail.strip()[-6000:], "files": written[:LIST_CAP],
-           "note": "exit 1 is Construct's own 'has problems' (read the output); 2 means a capture was not possible"}
+           "note": "exit 1 is Construct's own 'has problems' (read the output); 2 means a capture was not possible; "
+                   "3 means NOT FINISHED: a masterpiece whose rounds have not reached a stop rule (the output says "
+                   "what is missing and the next command)"}
     slug, sub = rec.get("project"), f["argv"][0]
     if slug and sub == "rounds":
         _record_metrics(slug)
