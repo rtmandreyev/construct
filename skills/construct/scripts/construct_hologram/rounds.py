@@ -2356,12 +2356,43 @@ def _rel(path, base):
         return str(path)
 
 
+_SHIPPED = None
+SHIPPED_TEXT = "a shipped example, unchanged (an edit makes it new work, which its own rounds must finish)"
+
+
+def shipped_hashes():
+    """The critic hashes of the examples that ship beside this engine (the repository's examples/, the Claude skill's
+    and the Hermes plugin's). An unchanged copy of one is finished work, not a new masterpiece; any edit changes its
+    hash and makes it new work, which its own rounds must finish. Computed once, on first need. The Hermes hub
+    skill keeps its examples in assets/examples."""
+    global _SHIPPED
+    if _SHIPPED is None:
+        here = Path(__file__).resolve().parent
+        files = set(here.joinpath("examples").rglob("*.json")) if here.joinpath("examples").is_dir() else set()
+        for ex in [d for anc in list(here.parents)[:2] for d in (anc / "examples", anc / "assets" / "examples")]:
+            if ex.is_dir():
+                files.update(ex.glob("*.json"))
+                files.update(ex.glob("*/scene.json"))
+        found = set()
+        for f in sorted(files):
+            doc = _doc(f)
+            if isinstance(doc, dict) and isinstance(doc.get("parts"), list):
+                h = _safe_hash(doc)
+                if h:
+                    found.add(h)
+        _SHIPPED = found
+    return _SHIPPED
+
+
 def _subject(name, path, runs, want, mode, start_cmd, why, base):
     """One subject's row: the run that closes it, or the nearest one and what it lacks."""
     row = {"subject": name, "path": _rel(path, base), "why": why, "finished": False}
     if want is None:
         row["missing"] = "%s does not load, so no run can be matched to it" % name
         row["next"] = "construct check %s" % path
+        return row
+    if want in shipped_hashes():
+        row.update(finished=True, stop=SHIPPED_TEXT)
         return row
     nearest = None
     for folder, st in runs:
@@ -2516,8 +2547,11 @@ def gate_text(g):
         return ""
     if g["finished"]:
         n = len(g["subjects"])
-        return "FINISHED (%s): %d subject%s judged in rounds and closed by a stop rule" % (
-            g["mode"], n, "" if n == 1 else "s")
+        shipped = sum(1 for r in g["subjects"] if r.get("stop") == SHIPPED_TEXT)
+        if shipped == n:
+            return "FINISHED (%s): %s" % (g["mode"], SHIPPED_TEXT)
+        return "FINISHED (%s): %d subject%s judged in rounds and closed by a stop rule%s" % (
+            g["mode"], n, "" if n == 1 else "s", ", %d of them shipped examples, unchanged" % shipped if shipped else "")
     lines = ["NOT FINISHED (%s mode): the rounds have not reached a stop rule for everything this %s requires." % (
         g["mode"], g.get("kind", "construct")),
         "Its outcome is \"unfinished\" until they do; a self-review never finishes a masterpiece."]

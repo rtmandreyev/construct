@@ -175,6 +175,9 @@ also `members/*/` and where it was copied from):
 
 A `rounds.md` or `ROUNDS.md` with no run beside it is named as written by hand: it is not a round.
 
+An unchanged copy of an example that ships with Construct counts as finished (its critic hash matches the
+shipped one); the first edit makes it new work, which its own rounds must finish.
+
 ### A world in masterpiece mode
 
 What is judged, kept affordable:

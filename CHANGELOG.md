@@ -16,7 +16,8 @@ nothing in Construct stopped them. Now:
   delivered, `build`, `check`, `explain` and `world record` say NOT FINISHED with what is missing and the next
   command, and exit 3; `--json` and the Hermes tools carry `masterpiece: {finished, missing, next}`, a build writes
   `masterpiece.json`, and the outcome reads `unfinished`. A rounds.md with no run beside it is named as written by
-  hand.
+  hand. An unchanged copy of a shipped example counts as finished (its critic hash matches); an edit makes it new
+  work.
 
 **The rounds, from a real masterpiece world run** (Golden Lane, 21 constructs; Sedlec Ossuary):
 

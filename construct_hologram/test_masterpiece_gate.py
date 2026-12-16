@@ -143,6 +143,29 @@ class ConstructGate(unittest.TestCase):
         self.assertTrue(any("written by hand" in m for m in g["missing"]))
 
 
+class ShippedExamples(unittest.TestCase):
+    """A shipped example is finished work, not new work: an unchanged copy checks clean (owner, 2026-12-16); an edit
+    changes its critic hash and makes it a new masterpiece, which its own rounds must finish."""
+
+    def test_an_unchanged_copy_of_a_shipped_example_is_finished_and_an_edit_is_not(self):
+        src = HERE.parent / "examples" / "braun-sk4-knob" / "scene.json"
+        if not src.is_file():
+            src = HERE / "examples" / "v2" / "porsche-911-964.json"
+        doc = json.loads(src.read_text(encoding="utf-8"))
+        self.assertIn(doc["authoring"]["tier"], tiers.ROUNDS)
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / "scene.json"
+            path.write_text(json.dumps(doc), encoding="utf-8")
+            g = rounds.gate(path)
+            self.assertTrue(g["finished"], g["missing"])
+            self.assertIn("shipped example", rounds.gate_text(g))
+            doc["parts"][0]["at"] = [p + 0.01 for p in doc["parts"][0].get("at", [0, 0, 0])]
+            path.write_text(json.dumps(doc), encoding="utf-8")
+            g = rounds.gate(path)
+            self.assertFalse(g["finished"])
+            self.assertIn("NOT FINISHED", rounds.gate_text(g))
+
+
 class WorldGate(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()

@@ -193,7 +193,8 @@ class RoundsIntegration(unittest.TestCase):
         st = rounds.state(self.run_dir)
         st["scene"] = self.path.name
         self.write(self.folder / rounds.STATE, st)
-        self.cli("build", self.path, "--out", self.folder / "legacy")
+        # Its run is still running, so the masterpiece gate says NOT FINISHED (exit 3) after writing the build.
+        self.cli("build", self.path, "--out", self.folder / "legacy", code=rounds.GATE_EXIT)
         glb = self.folder / "legacy.glb"
         self.cli("export", self.path, "--out", glb)
         self.assertEqual(self.root_metadata(glb)["rounds"], self.expected)
