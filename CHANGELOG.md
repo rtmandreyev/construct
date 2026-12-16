@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.4.2 — unreleased
+## 1.4.2 — 2026-12-15
 
 **Security hardening**, asked for in the review of the Hermes plugin catalog entry:
 
