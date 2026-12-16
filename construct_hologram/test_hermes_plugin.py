@@ -1291,7 +1291,7 @@ console.log(JSON.stringify(out))
                 out = self.call("construct_command", {"argv": ["fetch", arg, "--into", "."], "project": r["project"]})
                 self.assertIn("outside the project", out.get("error", ""), (arg, out))
         tools = self.mod.tools
-        self.assertEqual(tools.local_source("file:///a/b.png"), "/a/b.png")
+        self.assertEqual(Path(tools.local_source("file:///a/b.png")), Path("/a/b.png"))   # a Windows path on Windows
         self.assertEqual(tools.local_source("photos/a.png"), "photos/a.png")
         self.assertIsNone(tools.local_source("https://example.org/a.png"))
         self.assertIsNone(tools.local_source("HTTP://example.org/a.png"))

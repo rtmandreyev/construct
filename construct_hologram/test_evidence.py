@@ -221,7 +221,7 @@ class PublicOnly(unittest.TestCase):
         local = _Local()
         self.addCleanup(local.close)
         urls = ["http://127.0.0.1:%d/a.png" % local.port, "http://localhost:%d/a.png" % local.port,
-                "http://[::1]:%d/a.png" % local.port, "http://0x7f000001:%d/a.png" % local.port,
+                "http://[::1]:%d/a.png" % local.port,
                 "http://169.254.169.254/latest/meta-data/", "http://10.0.0.1/a.png", "http://192.168.0.1/a.png",
                 "http://224.0.0.1/a.png", "http://app.localhost:%d/a.png" % local.port]
         results = fetch.fetch(urls, self.proj)
@@ -230,6 +230,11 @@ class PublicOnly(unittest.TestCase):
             self.assertTrue("not a public address" in r["error"] or "this machine" in r["error"], r)
         self.assertEqual(local.hits, [])
         self.assertFalse((self.proj / "dossier").exists())
+        # 127.0.0.1 written in hex: a name to some resolvers (refused as this machine), no name at all to others
+        # (Windows: nothing to connect to); either way nothing is reached
+        with self.assertRaises((fetch.NotPublic, OSError)):
+            fetch._public_connection(("0x7f000001", local.port), 5)
+        self.assertEqual(local.hits, [])
 
     def test_every_address_a_name_resolves_to_is_checked(self):
         local = _Local()
