@@ -8,7 +8,11 @@ reproduced here before its fix:
 3. "the pick contradicts the scores" was said of a round the critic picked but the audit held (house-19 round 2),
    and a genuine contradiction did not say what to do next;
 4. a run below the masterpiece floor that stopped winning ground on to the round cap (Sedlec: the pillar's best
-   stayed round 3 through round 12): the stuck rule stops it after 5 rounds in a row without a win."""
+   stayed round 3 through round 12): the stuck rule stops it after 5 rounds in a row without a win;
+5. a reverted round put back the scene and its artwork but not the construct's finish map, so the lost round's
+   colour edits stayed in the working copy, unjudged (Sedlec's pillar: round 10 lost, its crown colour carried into
+   round 11);
+6. a manual `rounds stop --reason` finished a masterpiece; it never does, whoever asked (owner, 2026-12-17)."""
 
 import json
 import tempfile
@@ -189,6 +193,72 @@ class Stuck(Run):
         self.round(_doc(title="v2"), win=False, **_cited(top))
         e = self.round(_doc(title="v3"), win=False, **_cited(top))
         self.assertEqual(e["stop"], "2 rounds in a row did not beat round 1")
+
+
+def _map(color):
+    return json.dumps({"about": "test", "materials": [{"parts": ["body"], "name": "c", "color": color, "finish": "paint"}]})
+
+
+class FinishMapOnRevert(Run):
+    def packet(self, doc, seed):
+        _check_in(self.folder, doc, seed=seed)
+        rd = self.folder / "checkpoints" / ("round-%02d" % rounds.state(self.folder)["round"])
+        rounds._world_files(doc, self.folder, rd, scene_name=self.path.name)   # what `rounds packet` copies
+        return rd
+
+    def test_a_lost_round_puts_the_best_rounds_finish_map_back_and_keeps_the_lost_one(self):
+        m = self.folder / "scene.materials.json"
+        m.write_text(_map("#c8fbff"), encoding="utf-8")
+        self.start()
+        self.packet(self.doc, 1)
+        rounds.record(self.folder, _round_answer(self.folder, 1), self.path, compact=False)
+        m.write_text(_map("#ff00ff"), encoding="utf-8")   # the round-2 colour fix
+        rd = self.packet(_doc(title="v2"), 2)
+        e = rounds.record(self.folder, _round_answer(self.folder, 2, win=False), self.path, compact=False)
+        self.assertEqual(m.read_text(), _map("#c8fbff"))   # round 1's map, as the scene is round 1's
+        self.assertEqual((rd / rounds.REVERTED_MAP).read_text(), _map("#ff00ff"))
+        self.assertIn(rounds.REVERTED_MAP, e["reverted_map"])
+
+    def test_a_map_named_after_the_scene_is_restored_in_place(self):
+        path = self.folder / "house.json"
+        path.write_text(json.dumps(self.doc), encoding="utf-8")
+        self.path = path
+        m = self.folder / "house.materials.json"
+        m.write_text(_map("#112233"), encoding="utf-8")
+        rounds.start(path, folder=self.folder, now=100)
+        self.packet(self.doc, 1)
+        rounds.record(self.folder, _round_answer(self.folder, 1), path, compact=False)
+        m.write_text(_map("#445566"), encoding="utf-8")
+        self.packet(_doc(title="v2"), 2)
+        rounds.record(self.folder, _round_answer(self.folder, 2, win=False), path, compact=False)
+        self.assertEqual(m.read_text(), _map("#112233"))
+        self.assertFalse((self.folder / "scene.materials.json").exists())
+
+    def test_a_won_round_keeps_its_map(self):
+        m = self.folder / "scene.materials.json"
+        m.write_text(_map("#c8fbff"), encoding="utf-8")
+        self.start()
+        self.packet(self.doc, 1)
+        rounds.record(self.folder, _round_answer(self.folder, 1), self.path, compact=False)
+        m.write_text(_map("#00ff00"), encoding="utf-8")
+        self.packet(_doc(title="v2"), 2)
+        e = rounds.record(self.folder, _round_answer(self.folder, 2), self.path, compact=False)
+        self.assertEqual(m.read_text(), _map("#00ff00"))
+        self.assertNotIn("reverted_map", e)
+
+
+class ManualStopIsUnfinished(Run):
+    def test_a_stop_at_the_persons_request_never_finishes_a_masterpiece(self):
+        self.start()
+        self.round(self.doc)
+        rounds.stop(self.folder, reason="the person wants it now", scene_path=self.path)
+        st = rounds.state(self.folder)
+        done, why = rounds.run_verdict(self.folder, st)
+        self.assertFalse(done)
+        self.assertIn("stopped by request, unfinished", why)
+        g = rounds.gate(self.path)
+        self.assertFalse(g["finished"])
+        self.assertIn("NOT FINISHED", rounds.gate_text(g))
 
 
 if __name__ == "__main__":

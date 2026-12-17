@@ -27,6 +27,14 @@ def _cli(*argv):
     return code, out.getvalue() + err.getvalue()
 
 
+def _stop_by_rule(folder):
+    """The run stops as a stop rule stops it (`rounds record` sets this): a stop by request never finishes a
+    masterpiece (owner, 2026-12-17)."""
+    st = rounds.state(folder)
+    st.update(status="stopped", stop="2 rounds in a row did not beat round %s" % st["best_round"])
+    rounds._save(folder, rounds.STATE, st)
+
+
 def _masterpiece(**over):
     doc = base(subject={"category": "object", "accuracy": "approximate", "synthetic": True})
     doc["authoring"] = {"tier": "masterpiece", "research": "not_needed", "review_rounds": 0, "outcome": "self-reviewed"}
@@ -101,7 +109,7 @@ class ConstructGate(unittest.TestCase):
 
     def test_a_stopped_run_with_a_judged_round_on_this_version_finishes_it(self):
         self.judge()
-        rounds.stop(self.folder, reason="the person has seen enough")
+        _stop_by_rule(self.folder)
         g = rounds.gate(self.path)
         self.assertTrue(g["finished"], g["missing"])
         self.assertIn("1 judged round", g["subjects"][0]["stop"])
@@ -113,7 +121,7 @@ class ConstructGate(unittest.TestCase):
 
     def test_a_version_changed_after_the_run_is_not_finished(self):
         self.judge()
-        rounds.stop(self.folder, reason="the person has seen enough")
+        _stop_by_rule(self.folder)
         doc = json.loads(self.path.read_text())
         doc["parts"][0]["shape"]["size"] = [2, 1, 1]
         self.path.write_text(json.dumps(doc), encoding="utf-8")
@@ -130,7 +138,7 @@ class ConstructGate(unittest.TestCase):
 
     def test_a_hand_written_history_is_no_round(self):
         self.judge()
-        rounds.stop(self.folder, reason="the person has seen enough")
+        _stop_by_rule(self.folder)
         st = json.loads((self.folder / rounds.STATE).read_text())
         st["history"][0]["answer_sha256"] = "0" * 64   # a verdict nobody recorded
         (self.folder / rounds.STATE).write_text(json.dumps(st), encoding="utf-8")
@@ -204,7 +212,7 @@ class WorldGate(unittest.TestCase):
         rounds.start(self.prop, folder=self.prop.parent, now=100)
         _check_in(self.prop.parent, doc)
         rounds.record(self.prop.parent, _round_answer(self.prop.parent, 1), self.prop, compact=False)
-        rounds.stop(self.prop.parent, reason="the person has seen enough")
+        _stop_by_rule(self.prop.parent)
         _cli("world", "new", self.world, "--title", "A square", "--construct", self.prop, "--mode", "masterpiece",
              "--judged", "all")
         g = rounds.gate(self.world / "world.json")

@@ -387,6 +387,7 @@ def stop(folder, reason=None, scene_path=None, now=None):
             flight = True
             _world_files(sc, bdir, scene_path.parent, materials=False)
             _copy_assets(sc, bdir, scene_path.parent)
+            _restore_map(sc, bdir, scene_path, _round_dir(folder, n))
             sc.setdefault("authoring", {"tier": st["tier"], "research": "unavailable"})["rounds"] = timeline(st)
             scene_path.write_text(_scene_text(sc), encoding="utf-8")
             restored = True
@@ -646,6 +647,45 @@ def _world_files(doc, src, dst, materials=True, scene_name=None, guard=None):
             break
     return kept
 
+
+REVERTED_MAP = "reverted.materials.json"   # a lost round's working finish map, kept beside its checkpoint
+
+
+def _working_map(doc, scene_path):
+    """Where the working scene's finish map is (or would be): a world's world.json-side map, a construct's
+    export.map_beside, else scene.materials.json beside it."""
+    folder = Path(scene_path).parent
+    if isinstance(doc, dict) and doc.get("format") == "construct-world":
+        for name in ("world.materials.json", "scene.materials.json"):
+            if (folder / name).is_file():
+                return folder / name
+        return folder / "scene.materials.json"
+    from . import export
+    return export.map_beside(scene_path) or folder / "scene.materials.json"
+
+
+def _restore_map(doc, best_dir, scene_path, keep):
+    """On a revert, put the best checkpoint's finish map back as the working one, as the scene and its artwork go
+    back (Sedlec's pillar, 2026-12: a lost round's colour fix stayed in the working copy, unjudged). The working map,
+    when it differs, is moved to `keep` (the lost round's checkpoint) as reverted.materials.json. A checkpoint with
+    no map leaves the working one alone (checkpoints made before 1.4.3 never carried a construct's map). Returns a
+    note, or None when nothing changed."""
+    saved = Path(best_dir) / "scene.materials.json"
+    if not saved.is_file():
+        return None
+    target = _working_map(doc, scene_path)
+    best = saved.read_bytes()
+    kept = None
+    if target.is_file():
+        if target.read_bytes() == best:
+            return None
+        Path(keep).mkdir(parents=True, exist_ok=True)
+        kept = Path(keep) / REVERTED_MAP
+        shutil.copyfile(target, kept)
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_bytes(best)
+    return "the finish map went back with the scene (%s, from %s)%s" % (
+        target.name, Path(best_dir).name, "; the one that lost is kept as %s" % kept if kept else "")
 
 def _crit(path):
     """A scene file's critic hash (None when it does not read)."""
@@ -1819,7 +1859,10 @@ def _record(folder, answer, scene_path=None, model=None, now=None, compact=True,
             if kept:
                 entry["kept_members"] = kept
             _copy_assets(sc, _round_dir(folder, restored), Path(scene_path).parent)   # and its artwork
-    notes = [x for x in (entry.get("after_packet"), entry.get("kept_members") and "left as their own runs made them "
+            mnote = _restore_map(sc, _round_dir(folder, restored), scene_path, rd)   # and its finish map
+            if mnote:
+                entry["reverted_map"] = mnote
+    notes = [x for x in (entry.get("after_packet"), entry.get("reverted_map"), entry.get("kept_members") and "left as their own runs made them "
                          "since the packet: %s" % ", ".join(entry["kept_members"])) if x]
     if notes:   # said in the round's section of the log too
         with open(Path(folder, LOG), "a", encoding="utf-8") as f:
@@ -2344,7 +2387,10 @@ def run_verdict(folder, st, want=None):
     if want is not None and _best_hash(folder, st) != want:
         return False, "the version delivered is not the run's best judged round (round %s): it changed after the " \
                       "run, or the run judged another version" % st.get("best_round")
-    how = "a stop at the person's request" if str(st.get("stop", "")).startswith(REQUESTED) else "a stop rule"
+    if str(st.get("stop", "")).startswith(REQUESTED):   # whoever asked: a stop by request never finishes it (owner, 2026-12-17)
+        return False, "stopped by request, unfinished, after %d judged round%s (best: round %s): %s" % (
+            len(judged), "" if len(judged) == 1 else "s", st["best_round"], st["stop"])
+    how = "a stop rule"
     return True, "%s after %d judged round%s (best: round %s): %s" % (
         how, len(judged), "" if len(judged) == 1 else "s", st["best_round"], st.get("stop", "stopped"))
 

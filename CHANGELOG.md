@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.4.3 — 2026-12-17
 
 **A masterpiece is finished only by its rounds.** Two agents asked for "a measured world, in masterpiece mode"
 delivered whole worlds with no critic round, recorded as self-reviewed, with round reports they wrote themselves;
@@ -19,6 +19,10 @@ nothing in Construct stopped them. Now:
   hand. An unchanged copy of a shipped example counts as finished (its critic hash matches); an edit makes it new
   work.
 
+- **A stop by request never finishes a masterpiece** (owner, 2026-12-17). After `rounds stop --reason`, whoever
+  asked, the gate reads "stopped by request, unfinished", says NOT FINISHED and exits 3; `build` still writes the page,
+  labelled so.
+
 **The rounds, from a real masterpiece world run** (Golden Lane, 21 constructs; Sedlec Ossuary):
 
 - **Stuck stops the run.** Below the masterpiece floor, 5 rounds in a row without a win now stop a masterpiece,
@@ -29,7 +33,9 @@ nothing in Construct stopped them. Now:
   monochrome unless the map was copied in by hand).
 - **Edits made while the critic judges are kept.** `rounds record` used to overwrite the working scene with the
   judged checkpoint, losing them; now a kept round keeps them as the next round's work and a reverted one saves them
-  as `after-packet.json`, and a tag made while a packet is out counts for the next round. A world's lost round no
+  as `after-packet.json`, and a tag made while a packet is out counts for the next round. A reverted round (and a
+  `rounds stop` that reverts) puts back the best round's finish map too, keeping the lost one as
+  `reverted.materials.json` in its checkpoint (Sedlec's pillar: a lost round's colour fix stayed in the working copy). A world's lost round no
   longer puts back a member construct its own run improved meanwhile.
 - **"The pick contradicts the scores"** is said only when the critic's pick went against the new version (not when
   the audit held back a version the critic picked), and it now says what to do: the pick stands, work from the best

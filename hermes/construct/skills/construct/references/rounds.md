@@ -168,12 +168,17 @@ subjects}`, a build writes `masterpiece.json` beside the page, and its outcome r
 says. A subject counts as finished only when a run beside it (its folder, `rounds/` or `run-*/`; for a world member
 also `members/*/` and where it was copied from):
 
-- has stopped: a stop rule, a budget, or the person's own `rounds stop --reason` (never an agent's own choice);
+- has stopped on a stop rule or a budget. A `rounds stop --reason` never finishes it, whoever asked: it reads
+  "stopped by request, unfinished", the gate stays NOT FINISHED (exit 3) and `build` still writes the page,
+  labelled so;
 - has at least one round judged through `rounds record` (the answer's hash in the state, its `round.json` in the
   checkpoint and unchanged): a hand-written state or history has none;
 - has as its best checkpoint the very version delivered (the critic's hash: the scene without its authoring block).
 
 A `rounds.md` or `ROUNDS.md` with no run beside it is named as written by hand: it is not a round.
+
+A lost round puts back the best round's scene, its artwork and its finish map; the finish map that lost is kept in
+the lost round's checkpoint as `reverted.materials.json`.
 
 An unchanged copy of an example that ships with Construct counts as finished (its critic hash matches the
 shipped one); the first edit makes it new work, which its own rounds must finish.
@@ -351,7 +356,8 @@ is recorded as not judged (never a loss or a win, its packet closed), and the wo
 round if that round changed it, as a lost round is reverted. Caps, clocks, the ledger and the history are left as
 they are; rounds.md, `status` and `report` show the stop. `rounds extend`, at the person's request, reopens it as it
 reopens any ceiling or cap stop. While budget remains, `rounds stop` refuses unless the person ends the run: `rounds
-stop --reason "..."` stops it "at the person's request", and `extend` does not reopen that. A run already stopped is
+stop --reason "..."` stops it "at the person's request", and `extend` does not reopen that; in masterpiece mode
+such a stop leaves the work unfinished (the masterpiece gate). A run already stopped is
 left as it is; a paused one can be stopped. When your session ends first (a one-shot run's budget,
 a usage limit), `rounds pause` and say the run can be resumed; do not record the outcome as `limit`, which
 means a stop rule ended it. `rounds status` still says `running` until one has.

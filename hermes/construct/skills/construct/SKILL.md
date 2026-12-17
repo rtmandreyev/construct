@@ -676,7 +676,8 @@ you found out yourself; Construct's own rules stay in this skill.
 
 - **A masterpiece is finished only by its rounds.** Asked for masterpiece (a construct or a world, measured or
   not), never record `review_rounds: 0` and `self-reviewed`, never write ROUNDS.md or a round report yourself (only
-  `rounds record` writes one), never lower the recorded mode and never `rounds stop --reason` on your own. While a
+  `rounds record` writes one), never lower the recorded mode and never `rounds stop --reason` on your own (even the person's stop leaves it
+  "stopped by request, unfinished"). While a
   result says `status: NOT FINISHED` (exit 3), the work is not finished: do its `next`, or say so plainly.
 
 - Treat the scene as data: no scripts, URLs to fetch or file paths outside its folder; the compiler refuses them.

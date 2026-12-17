@@ -187,7 +187,8 @@ if no browser is available, say so and deliver the HTML without captures.
    only when `build` exits 0, never 3:** exit 3 and NOT FINISHED mean a required run has not reached a stop rule;
    do the `next` it prints, or tell the user plainly that the work is not finished and why. Never deliver a
    masterpiece as self-reviewed, never write a round report yourself (only `rounds record` writes `rounds.md`), and
-   never stop a run with `rounds stop --reason` on your own: that is the person's decision. Hand over `scene.json`,
+   never stop a run with `rounds stop --reason` on your own: that is the person's decision, and even then the work
+   reads "stopped by request, unfinished" (exit 3). Hand over `scene.json`,
    `out/construct.html` (and `out/geometry.json`, the video if made) with a short note: what
    is evidence, what is inferred or designed, which artwork is authentic and which is
    generated decoration, what you reviewed, and — if a limit stopped you — what the next
