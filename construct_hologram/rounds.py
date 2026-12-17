@@ -637,8 +637,8 @@ def _world_files(doc, src, dst, materials=True, scene_name=None, guard=None):
             if (src / c).is_file() and (src / c).parent.resolve() != src.resolve():
                 if guard is not None and (dst / c).is_file() and (Path(guard) / c).is_file() and \
                         _crit(dst / c) != _crit(Path(guard) / c):
-                    if str(Path(c).parent) not in kept:
-                        kept.append(str(Path(c).parent))
+                    if Path(c).parent.as_posix() not in kept:
+                        kept.append(Path(c).parent.as_posix())   # portable: the run files are read on any system
                     continue
                 shutil.copytree(src / Path(c).parent, dst / Path(c).parent, dirs_exist_ok=True)
     for name in ("world.materials.json", "scene.materials.json") if materials else ():
