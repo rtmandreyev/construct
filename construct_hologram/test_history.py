@@ -437,8 +437,8 @@ class PanelsApart(unittest.TestCase):
                 for in_card in (False, True):
                     b = render.Browser(w, h, 1.0)
                     try:
-                        b.open(page.as_uri())
                         try:
+                            b.open(page.as_uri())   # the page reports a missing WebGL2 as it opens
                             b.evaluate("HOLO.ready")
                         except render.CaptureError as e:
                             # 17 Dec: a CI runner's browser came up without WebGL2 (v1.4.3 tag run, ubuntu): the
