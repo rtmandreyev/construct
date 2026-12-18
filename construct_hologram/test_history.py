@@ -438,7 +438,14 @@ class PanelsApart(unittest.TestCase):
                     b = render.Browser(w, h, 1.0)
                     try:
                         b.open(page.as_uri())
-                        b.evaluate("HOLO.ready")
+                        try:
+                            b.evaluate("HOLO.ready")
+                        except render.CaptureError as e:
+                            # 17 Dec: a CI runner's browser came up without WebGL2 (v1.4.3 tag run, ubuntu): the
+                            # page cannot start there, which says nothing about the layout under test
+                            if "WebGL2 is not available" in str(e):
+                                self.skipTest("this browser has no WebGL2")
+                            raise
                         if in_card:
                             b.evaluate("(() => { const d = document.createElement('div'); d.innerHTML = %r; document.head.appendChild(d.firstChild); })()" % card)
                         b.evaluate("HOLO.action('skip')")
