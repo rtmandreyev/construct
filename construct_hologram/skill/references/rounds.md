@@ -167,8 +167,10 @@ NOT FINISHED (masterpiece mode): the rounds have not reached a stop rule for eve
 
 and exit **3** (1 stays an audit's failure); `--json` carries `masterpiece: {mode, finished, missing, next,
 subjects}`, a build writes `masterpiece.json` beside the page, and its outcome reads `unfinished` whatever the scene
-says. A subject counts as finished only when a run beside it (its folder, `rounds/` or `run-*/`; for a world member
-also `members/*/` and where it was copied from):
+says. A subject counts as finished only when one of its runs (found beside it, in its folder, `rounds/` or
+`run-*/`; for a world member also in `members/*/`, where it was copied from, and under the world's `rounds/`, in
+`rounds/<placement id>/` or any run there on this construct; and wherever `rounds start --dir` put it, through the
+`run` that `rounds record` notes in `<scene stem>.rounds.json`):
 
 - has stopped on a stop rule or a budget. A `rounds stop --reason` never finishes it, whoever asked: it reads
   "stopped by request, unfinished", the gate stays NOT FINISHED (exit 3) and `build` still writes the page,
@@ -178,6 +180,10 @@ also `members/*/` and where it was copied from):
 - has as its best checkpoint the very version delivered (the critic's hash: the scene without its authoring block).
 
 A `rounds.md` or `ROUNDS.md` with no run beside it is named as written by hand: it is not a round.
+
+When a world's placed copy no longer matches its run's best (world rounds edited it, or its source changed), the gate
+says so: the copy differs from round N's best. `world refresh <world> --id <placement>` puts the best back in the
+copy; or judge the change in new rounds.
 
 A lost round puts back the best round's scene, its artwork and its finish map; the finish map that lost is kept in
 the lost round's checkpoint as `reverted.materials.json`.

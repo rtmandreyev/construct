@@ -203,7 +203,7 @@ class RoundRegression(unittest.TestCase):
         saved = json.loads(sidecar.read_text())
         expected = rounds.timeline(full)
         self.assertEqual(saved, {"format": "construct-round-history", "version": 1,
-                                 "tier": "masterpiece", "rounds": expected})
+                                 "tier": "masterpiece", "rounds": expected, "run": "."})   # the run's folder, for the gate
         self.path.write_text(json.dumps(self.doc))  # a generator removes all authoring metadata
         before = self.path.read_bytes()
         loaded = rounds.with_history(self.doc, self.path)

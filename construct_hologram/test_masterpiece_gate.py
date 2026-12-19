@@ -220,6 +220,55 @@ class WorldGate(unittest.TestCase):
         self.assertEqual(len(g["missing"]), 1)
         self.assertIn("the world", g["missing"][0])
 
+    def _judged_run(self, scene, folder, stop=True):
+        """One round judged on `scene` through `rounds record`, the run kept in `folder` (`rounds start --dir`)."""
+        doc = json.loads(Path(scene).read_text())
+        rounds.start(scene, folder=folder, now=100)
+        _check_in(folder, doc)
+        rounds.record(folder, _round_answer(folder, 1), scene, compact=False)
+        if stop:
+            _stop_by_rule(folder)
+
+    def test_member_runs_kept_in_the_worlds_rounds_folder_are_found(self):
+        # Golden Lane (December 2026): every member's run in <world>/rounds/<member>/, from `rounds start --dir`
+        _cli("world", "new", self.world, "--title", "A square", "--construct", self.prop, "--mode", "masterpiece",
+             "--judged", "all")
+        copy = self.world / "constructs" / "prop" / "scene.json"
+        self._judged_run(copy, self.world / "rounds" / "prop")
+        g = rounds.gate(self.world / "world.json")
+        self.assertEqual([r["finished"] for r in g["subjects"]], [False, True], g["missing"])
+        self.assertEqual(g["subjects"][1]["run"], str(Path("rounds", "prop")))
+        self.assertEqual(json.loads(rounds.history_path(copy).read_text())["run"], "../../rounds/prop")
+
+    def test_a_member_run_anywhere_in_the_world_is_followed_from_its_scene(self):
+        _cli("world", "new", self.world, "--title", "A square", "--construct", self.prop, "--mode", "masterpiece",
+             "--judged", "all")
+        copy = self.world / "constructs" / "prop" / "scene.json"
+        self._judged_run(copy, self.world / "work" / "judging" / "prop-1", stop=False)
+        g = rounds.gate(self.world / "world.json")
+        self.assertIn("still running", g["missing"][1])   # found, and named for what it lacks
+        self.assertNotIn("no rounds run", g["missing"][1])   # (the world itself has none yet: right)
+        _stop_by_rule(self.world / "work" / "judging" / "prop-1")
+        self.assertTrue(rounds.gate(self.world / "world.json")["subjects"][1]["finished"])
+
+    def test_a_placed_copy_edited_after_its_run_says_so(self):
+        # Sedlec (December 2026): world rounds edited the placed copies; the gate said "no rounds run judged"
+        self._judged_run(self.prop, self.prop.parent)
+        _cli("world", "new", self.world, "--title", "A square", "--construct", self.prop, "--mode", "masterpiece",
+             "--judged", "all")
+        copy = self.world / "constructs" / "prop" / "scene.json"
+        self.assertTrue(rounds.gate(self.world / "world.json")["subjects"][1]["finished"])
+        doc = json.loads(copy.read_text())
+        doc["parts"][0]["shape"]["size"] = [2, 1, 1]
+        copy.write_text(json.dumps(doc), encoding="utf-8")
+        g = rounds.gate(self.world / "world.json")
+        row = g["subjects"][1]
+        self.assertFalse(row["finished"])
+        self.assertNotIn("no rounds run", row["missing"])
+        self.assertIn("differs from round 1's best", row["missing"])
+        self.assertIn("world refresh", row["next"])
+        self.assertIn("--id prop", row["next"])
+
     def test_only_the_owner_lowers_the_mode(self):
         _cli("world", "new", self.world, "--title", "A square", "--construct", self.prop, "--mode", "masterpiece")
         code, text = _cli("world", "record", self.world, "--mode", "fast")

@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.4.4 — 2026-12-18
+
+**The masterpiece gate finds every run, and says what is wrong** (from the Golden Lane and Sedlec worlds):
+
+- **A run is found wherever `rounds start --dir` put it.** Golden Lane kept its 21 member runs in
+  `<world>/rounds/<member>/`, where the gate did not look, so every member read "no rounds run judged" after 8 to 12
+  judged rounds each. The gate now also looks under the world's `rounds/` (by placement id, folder name or the run's
+  own scene), and `rounds record` notes its run's folder in `<scene stem>.rounds.json` (`run`), which the gate follows
+  inside the world or construct folder when that run's state names the scene.
+- **An edited copy is named for what it is.** When a world's placed copy no longer matches the best round of the run
+  on its source (world rounds edited it), the gate said "no rounds run judged"; it now says the copy differs from
+  round N's best, and the next step is `world refresh <world> --id <placement>` or new rounds on the change.
+
 ## 1.4.3 — 2026-12-17
 
 **A masterpiece is finished only by its rounds.** Two agents asked for "a measured world, in masterpiece mode"

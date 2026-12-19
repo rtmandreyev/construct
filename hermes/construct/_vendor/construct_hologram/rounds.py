@@ -1897,7 +1897,15 @@ def _save_history(folder, st, scene_path=None):
     target = Path(scene_path) if scene_path is not None else Path(folder, st["scene"])
     path = history_path(target)
     _save(path.parent, path.name, {"format": "construct-round-history", "version": 1,
-                                  "tier": st["tier"], "rounds": timeline(st)})
+                                  "tier": st["tier"], "rounds": timeline(st), "run": _rel_posix(folder, target.parent)})
+
+
+def _rel_posix(path, base):
+    """`path` relative to `base` with forward slashes, the same on every system (absolute across Windows drives)."""
+    try:
+        return Path(os.path.relpath(Path(path).resolve(), Path(base).resolve())).as_posix()
+    except ValueError:
+        return Path(path).resolve().as_posix()
 
 
 def with_history(doc, scene_path):
@@ -2430,8 +2438,59 @@ def shipped_hashes():
     return _SHIPPED
 
 
-def _subject(name, path, runs, want, mode, start_cmd, why, base):
-    """One subject's row: the run that closes it, or the nearest one and what it lacks."""
+def _run_scene(folder, st):
+    try:
+        return Path(folder, st.get("scene", "")).resolve()
+    except (OSError, ValueError):
+        return None
+
+
+def _pointed_runs(scene, within):
+    """The run a scene's history sidecar names (`rounds record` writes it there): followed only inside `within`
+    (the world's or the construct's folder), and counted only when that run's own state names this scene."""
+    saved = _doc(history_path(scene))
+    rel = saved.get("run") if isinstance(saved, dict) else None
+    if not isinstance(rel, str) or not rel:
+        return []
+    try:
+        d = (Path(scene).parent / rel).resolve()
+    except (OSError, ValueError):
+        return []
+    root = Path(within).resolve()
+    if d != root and root not in d.parents:
+        return []
+    return [(f, st) for f, st in _runs_in([d]) if f.resolve() == d and _run_scene(f, st) == Path(scene).resolve()]
+
+
+def _runs_for(scene, dirs, names=(), within=None, origin=None):
+    """The runs that may judge `scene`: in `dirs` (beside it, its origin, the world's members/), in `within`/rounds/
+    under one of `names` (a placement id, the construct's folder name), any run under `within`/rounds/ whose scene is
+    this one or its origin, and the run its history sidecar names. `rounds start --dir` may keep a run anywhere."""
+    runs = _runs_in(dirs)
+    if within is not None:
+        scenes = {Path(scene).resolve()} | ({Path(origin).resolve()} if origin else set())
+        pool = Path(within) / "rounds"
+        subs = [d for d in sorted(pool.iterdir()) if d.is_dir()] if pool.is_dir() else []
+        named = {n for n in names if n}
+        for f, st in _runs_in(subs):
+            if f.resolve().relative_to(pool.resolve()).parts[0] in named or _run_scene(f, st) in scenes:
+                runs.append((f, st))
+        runs += _pointed_runs(scene, within)
+        if origin:
+            runs += _pointed_runs(origin, Path(origin).parent)
+    else:
+        runs += _pointed_runs(scene, Path(scene).parent)
+    seen, out = set(), []
+    for f, st in runs:
+        if f.resolve() not in seen:
+            seen.add(f.resolve())
+            out.append((f, st))
+    return out
+
+
+def _subject(name, path, runs, want, mode, start_cmd, why, base, origin=None, refresh_cmd=None):
+    """One subject's row: the run that closes it, or the nearest one and what it lacks. `origin`: where a world's
+    placed copy came from (a run there judged the copy's source); `refresh_cmd` puts the source back in the copy."""
     row = {"subject": name, "path": _rel(path, base), "why": why, "finished": False}
     if want is None:
         row["missing"] = "%s does not load, so no run can be matched to it" % name
@@ -2441,20 +2500,35 @@ def _subject(name, path, runs, want, mode, start_cmd, why, base):
         row.update(finished=True, stop=SHIPPED_TEXT)
         return row
     nearest = None
+    scenes = {Path(path).resolve()} | ({Path(origin).resolve()} if origin else set())
     for folder, st in runs:
         done, text = run_verdict(folder, st, want)
         if done:
             row.update(finished=True, run=_rel(folder, base), stop=text)
             return row
-        if _best_hash(folder, st) == want or (nearest is None and Path(folder, st.get("scene", "")).resolve() ==
-                                              Path(path).resolve()):
+        if _best_hash(folder, st) == want:
+            nearest = (folder, st, text)
+        elif nearest is None and _run_scene(folder, st) in scenes:
             nearest = (folder, st, text)
     if nearest:
         folder, st, text = nearest
         row["run"] = _rel(folder, base)
         row["missing"] = "%s: %s" % (name, text)
-        row["next"] = ("construct rounds status --dir %s" % folder if st.get("status") != "stopped" else
-                       "construct rounds start %s --mode %s (a new run: this one judged another version)" % (path, mode))
+        stale = (st.get("status") == "stopped" and judged_rounds(folder, st) and st.get("best_round") is not None
+                 and _best_hash(folder, st) != want)
+        if st.get("status") != "stopped":
+            row["next"] = "construct rounds status --dir %s" % folder
+        elif stale and origin and _run_scene(folder, st) == Path(origin).resolve() and refresh_cmd:
+            row["missing"] = ("%s: the placed copy differs from round %s's best, the version its run (%s) judged: it "
+                              "was edited after the run, or the run's source changed" % (
+                                  name, st["best_round"], _rel(folder, base)))
+            row["next"] = ("%s (puts round %s's best back in the copy), or judge the change: construct rounds start "
+                           "%s --mode %s" % (refresh_cmd, st["best_round"], path, mode))
+        elif stale:   # run_verdict's words: not the run's best judged round (round N)
+            row["next"] = ("put round %s's best back (%s), or judge the change: construct rounds start %s --mode %s" % (
+                st["best_round"], _round_dir(folder, st["best_round"]) / "scene.json", path, mode))
+        else:
+            row["next"] = "construct rounds start %s --mode %s (a new run: this one judged another version)" % (path, mode)
         return row
     row["missing"] = "%s has no rounds run judged by a critic (`rounds record`)" % name
     row["next"] = start_cmd
@@ -2549,13 +2623,15 @@ def gate(path, doc=None):
             if isinstance(src, dict) and isinstance(src.get("origin"), str):
                 near.append(Path(src["origin"]).parent)
             mdoc = _doc(scene)
-            runs = _runs_in(near + members_dir + planned)
-            origin = Path(src["origin"]) if len(near) > 1 else scene
+            origin = Path(src["origin"]) if len(near) > 1 else None
+            runs = _runs_for(scene, near + members_dir + planned, (pid, scene.parent.name), base, origin)
+            refresh = ("construct world refresh %s --id %s" % (base, pid)) if origin else None
             rows.append(_subject(pid, scene, runs, _safe_hash(mdoc), mode,
-                                 "construct rounds start %s --mode %s" % (origin, mode), why, base))
+                                 "construct rounds start %s --mode %s" % (origin or scene, mode), why, base,
+                                 origin=origin, refresh_cmd=refresh))
         res["handwritten"] = _handwritten(dirs)
     else:
-        runs = _runs_in([base])
+        runs = _runs_for(path, [base])
         mode = scene_mode(doc, runs)
         res["mode"] = mode
         if mode not in tiers.ROUNDS:

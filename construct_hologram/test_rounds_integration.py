@@ -91,7 +91,8 @@ class RoundsIntegration(unittest.TestCase):
         before = self.path.read_bytes()
         history_before = rounds.history_path(self.path).read_bytes()
         out, glb = self.folder / "build", self.folder / "scene.glb"
-        self.cli("build", self.path, "--out", out)
+        # its masterpiece run (kept with --dir, found through the sidecar's `run`) is still going: written, NOT FINISHED
+        self.cli("build", self.path, "--out", out, code=rounds.GATE_EXIT)
         geo = json.loads((out / "geometry.json").read_text())
         self.assertEqual(geo["provenance"]["authoring"]["rounds"], self.expected)
         self.assertIn(self.expected[0]["summary"], (out / "construct.html").read_text())
