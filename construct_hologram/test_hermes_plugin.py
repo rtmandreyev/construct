@@ -1322,6 +1322,10 @@ console.log(JSON.stringify(out))
             # the user's own slash command still turns it on
             self.assertIn("may now read hermes", self.ctx.commands["construct"]["handler"]("usage on hermes"))
             self.assertTrue(self.mod.usage.enabled("hermes"))
+            # for the active profile's database only, never another profile's
+            u = self.mod.usage
+            self.assertTrue(u.enabled("hermes", hermes_db=u.state_db(self.mod.runtime.data_dir())))
+            self.assertFalse(u.hermes_allowed(Path(cfg) / "profiles" / "other" / "state.db"))
         skill = (self.pkg / "skills" / "construct" / "SKILL.md").read_text(encoding="utf-8")
         self.assertNotIn('"--usage", "on"', skill)
 

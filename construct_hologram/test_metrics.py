@@ -288,5 +288,92 @@ class DesktopRoutes(HomeAway):
         self.assertNotIn("@router.post", api)                                            # reading only
 
 
+class HermesConsentByProfile(HomeAway):
+    """Hermes's records are read only with Hermes's own yes, for the profile the request acts for: another host's
+    yes, or a yes given in another Hermes profile, opens no Hermes database (review of the Metrics routes)."""
+
+    def setUp(self):
+        super().setUp()
+        self.cfg = tempfile.TemporaryDirectory()
+        os.environ["XDG_CONFIG_HOME"] = os.environ["APPDATA"] = self.cfg.name   # Construct's config: empty, no yes
+        self.roots = {}
+        for name in ("work", "personal"):
+            home = Path(self._home.name) / ".hermes" / "profiles" / name
+            root = self.roots[name] = home / "plugin-data" / "construct"
+            proj = root / "projects" / "lamp"
+            (proj / "builds" / "20261114-101500-ab12").mkdir(parents=True)
+            build = root / "shown" / "lamp" / "20261114-101500-ab12"
+            build.mkdir(parents=True)
+            (build / "card.json").write_text(json.dumps({"title": "Lamp", "kind": "construct", "scene": str(proj / "scene.json"),
+                                                         "created": "2026-11-14T10:15:00"}))
+            db = sqlite3.connect(home / "state.db")
+            db.execute(SESSIONS)
+            db.execute(MESSAGES)
+            session(db, "s-" + name, new=7)
+            message(db, "s-" + name, direct("construct_build", project="lamp"))
+            db.commit()
+            db.close()
+        self.api = _load(PLUGIN / "dashboard" / "plugin_api.py", "construct_api_consent_under_test")
+        self.u = self.api._usage()
+
+    def tearDown(self):
+        self.u._scans.clear()
+        self.cfg.cleanup()
+        super().tearDown()
+
+    def every_route(self, root):
+        """Every Metrics and How-it-was-made route on one profile's data, and the databases they opened."""
+        from unittest import mock
+        real = sqlite3.connect
+        with mock.patch.object(self.u.sqlite3, "connect", side_effect=real) as opened, \
+                mock.patch.object(self.u, "hermes_attribute", wraps=self.u.hermes_attribute) as attributed:
+            out = (self.api.metrics(root, "lamp"), self.api.metrics_table(root), self.api.made(root, "lamp"))
+        return out, [str(c.args[0]) for c in opened.call_args_list], attributed.call_count
+
+    def test_another_hosts_yes_opens_no_hermes_database(self):
+        self.u.set_consent(True, ["claude-code"])
+        self.assertTrue(self.u.enabled())
+        self.assertFalse(self.u.enabled("hermes"))
+        for root in self.roots.values():
+            (m, table, made), opened, attributed = self.every_route(root)
+            self.assertEqual((opened, attributed), ([], 0))   # neither read: no open, no connect
+            self.assertEqual(m["usage"]["tokens"]["sessions"], 0)
+            self.assertEqual(table[0]["sessions"], 0)
+            self.assertEqual([o["host"] for o in made["usage"]["off"]], ["hermes"])
+            self.assertNotIn("s-work", json.dumps([m, table, made]))
+
+    def test_a_yes_in_one_profile_reads_that_profiles_database_only(self):
+        work_db = self.u.state_db(self.roots["work"])
+        self.u.set_consent(True, ["hermes"], hermes_db=work_db)   # /construct usage on hermes, in the work profile
+        (m, table, made), opened, attributed = self.every_route(self.roots["personal"])
+        self.assertEqual((opened, attributed), ([], 0))
+        self.assertEqual(made["usage"]["state"], "off")
+        (m, table, made), opened, attributed = self.every_route(self.roots["work"])
+        self.assertTrue(opened)
+        self.assertTrue(all(o.endswith(str(work_db)) or str(work_db) in o for o in opened), opened)
+        self.assertEqual(m["usage"]["tokens"]["sessions"], 1)
+        self.assertEqual(made["usage"]["state"], "on")
+        self.assertNotIn("s-personal", json.dumps([m, table, made]))
+        self.u.set_consent(False, ["hermes"], hermes_db=work_db)   # taken back
+        self.u._scans.clear()
+        _, opened, attributed = self.every_route(self.roots["work"])
+        self.assertEqual((opened, attributed), ([], 0))
+
+    def test_a_yes_that_named_no_profile_counts_for_the_default_database_only(self):
+        self.u.config_path().parent.mkdir(parents=True)
+        self.u._write(self.u.config_path(), {"usage": {"hermes": True}})   # stored by 1.4.4 and earlier
+        self.assertTrue(self.u.hermes_allowed(Path(self._home.name) / ".hermes" / "state.db"))
+        for root in self.roots.values():
+            self.assertFalse(self.u.hermes_allowed(self.u.state_db(root)))
+            _, opened, attributed = self.every_route(root)
+            self.assertEqual((opened, attributed), ([], 0))
+
+    def test_the_off_switch_wins_over_a_stored_yes(self):
+        self.u.set_consent(True, ["hermes"], hermes_db=self.u.state_db(self.roots["work"]))
+        os.environ["CONSTRUCT_USAGE"] = "off"
+        _, opened, attributed = self.every_route(self.roots["work"])
+        self.assertEqual((opened, attributed), ([], 0))
+
+
 if __name__ == "__main__":
     unittest.main()

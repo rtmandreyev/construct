@@ -365,7 +365,8 @@ def handle(raw_args="", event=None, inject=None, **kwargs):
             from . import usage
             if len(words) < 3 or words[1] not in ("on", "off") or words[2] not in usage.HOSTS:
                 return "Usage: /construct usage on|off <host> (hosts: %s)" % ", ".join(usage.HOSTS)
-            usage.set_consent(words[1] == "on", [words[2]])
+            # Hermes's yes is for this profile's database only
+            usage.set_consent(words[1] == "on", [words[2]], hermes_db=usage.state_db(runtime.data_dir()))
             return ("Construct may now read %s's usage records: %s. /construct usage off %s takes it back." % (
                 words[2], usage.HOST_FILES[words[2]], words[2]) if words[1] == "on" else
                 "Construct no longer reads %s's usage records." % words[2])

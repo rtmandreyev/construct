@@ -300,6 +300,33 @@ def _load_materials(materials):
     return out
 
 
+def shadowed_rules(materials, part_ids):
+    """The finish map's rules that can never apply: each matches some of the construct's parts, but for every one of
+    them an earlier rule matches first (the first matching rule wins), often a catch-all `*` placed above it. The
+    meaning is unchanged; this only says so. [{rule, name, parts, by, by_name, by_parts, matched}], `by` the earlier
+    rule that takes most of its parts."""
+    rules = _load_materials(materials)
+    wins, taken = set(), {}
+    for pid in part_ids:
+        first = None
+        for k, r in enumerate(rules):
+            if any(fnmatch.fnmatchcase(pid, p) for p in r["patterns"]):
+                if first is None:
+                    first = k
+                    wins.add(k)
+                else:
+                    taken.setdefault(k, {}).setdefault(first, 0)
+                    taken[k][first] += 1
+    out = []
+    for k in sorted(taken):
+        if k in wins:
+            continue
+        by = max(sorted(taken[k]), key=lambda j: taken[k][j])
+        out.append({"rule": k, "name": rules[k]["name"], "parts": rules[k]["patterns"], "by": by,
+                    "by_name": rules[by]["name"], "by_parts": rules[by]["patterns"], "matched": sum(taken[k].values())})
+    return out
+
+
 def page_colours(g, materials):
     """The page's solid view (S) in an export's colours: a part without its own colour (look.color) takes its
     finish map's (the first rule that matches its id, as an export reads it) or, unmapped, its name's finish (a

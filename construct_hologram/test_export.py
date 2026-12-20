@@ -368,6 +368,36 @@ class Finishes(unittest.TestCase):
             names = {m.get("name", "") for m in export.read_glb(out.read_bytes())[0]["materials"]}
             self.assertFalse(any(n.startswith("construct:mass") for n in names), names)
 
+    def test_a_rule_that_can_never_apply_is_said_with_the_rule_that_hides_it(self):
+        """The first matching rule wins: a rule after the catch-all, or after a broader rule, finishes nothing. The
+        audit names each such rule and the earlier one that takes its parts; what the map means is unchanged."""
+        sc = load("book")
+        g = scene.compile_scene(sc)
+        rules = {"materials": [{"parts": ["*-board"], "name": "cloth boards", "color": "#203040"},
+                               {"parts": ["spine*"], "name": "spine", "color": "#402020"},
+                               {"parts": ["*"], "name": "paper", "color": "#eeeeee"},
+                               {"parts": ["front-board"], "name": "red front", "color": "#ff0000"},   # under *-board
+                               {"parts": ["pages", "headband"], "color": "#ffffff"},                  # under *
+                               {"parts": ["no-such-part"], "color": "#000000"}]}                    # names nothing
+        dead = export.shadowed_rules(rules, [q["id"] for q in g["parts"]])
+        self.assertEqual([(d["rule"], d["by"], d["matched"]) for d in dead], [(3, 0, 1), (4, 2, 2)])
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d, "scene.materials.json")
+            path.write_text(json.dumps(rules), encoding="utf-8")
+            rep = audit.audit(sc, g, materials=path)
+            said = [w for w in rep["warnings"] if w["code"] == "finish-rule-shadowed"]
+            self.assertEqual(len(said), 2)
+            self.assertIn('materials[3] "red front" (front-board) never applies: materials[0] "cloth boards" (*-board) '
+                          'comes first', said[0]["message"])
+            self.assertIn("materials[4] (pages, headband) never applies: materials[2] \"paper\" (*) comes first and "
+                          "takes all 2 parts", said[1]["message"])
+            self.assertEqual(said[0]["fix"], "move materials[3] above materials[0], or narrow materials[0]")
+            self.assertTrue(rep["ok"])                                                       # a warning, not an error
+            self.assertFalse([w for w in audit.audit(sc, g)["warnings"] if w["code"] == "finish-rule-shadowed"])
+            page = export.page_colours(g, path)[0]   # first match still wins: nothing is drawn red
+            self.assertIn("#203040", json.dumps(page.get("style_colors")))
+            self.assertNotIn("#ff0000", json.dumps(page.get("style_colors")))
+
     def test_tyres_are_rubber_and_chrome_is_chrome_without_a_map(self):
         self.assertEqual(export.name_finish("front-left-tyre"), "rubber")
         self.assertEqual(export.name_finish("chrome-bumper"), "chrome")

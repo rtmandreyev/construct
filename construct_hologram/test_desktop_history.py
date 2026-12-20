@@ -235,7 +235,7 @@ class Made(Data):
         folder, scene = self.project("temple", temple(), measure=MEASURE)
         self.rounds(folder)
         self.hermes_db(folder)
-        self.api._usage().set_consent(True, ["hermes"])   # the panel's Turn on, after its question
+        self.api._usage().set_consent(True, ["hermes"], hermes_db=self.db)   # the panel's Turn on, after its question
         usage = self.api.made(self.root, "temple", self.db)["usage"]
         self.assertEqual(usage["state"], "on")
         hermes = usage["hosts"][0]
@@ -258,7 +258,7 @@ class Made(Data):
     def test_an_older_hermes_database_says_not_recorded(self):
         folder, scene = self.project("temple", temple())
         self.hermes_db(folder, api_calls=False, tool_names=False)
-        self.api._usage().set_consent(True, ["hermes"])
+        self.api._usage().set_consent(True, ["hermes"], hermes_db=self.db)
         row = self.api.made(self.root, "temple", self.db)["usage"]["hosts"][0]["rows"][0]
         self.assertIsNone(row["api_calls"])
         self.assertEqual((row["tools"], row["tools_unnamed"]), ([], row["tool_calls"]))
@@ -276,7 +276,7 @@ class Made(Data):
         usage = self.api._usage()
         usage.add_session(folder, "antigravity", "ag-1", "gemini-4-hydrogen-high", "builder")
         usage.add_session(folder, "claude-code", "cc-1", role="critic")
-        usage.set_consent(True, ["hermes", "antigravity"])   # Claude Code: no yes yet
+        usage.set_consent(True, ["hermes", "antigravity"], hermes_db=self.db)   # Claude Code: no yes yet
         u = self.api.made(self.root, "parthenon", self.db)["usage"]
         self.assertEqual(u["state"], "partial")
         self.assertEqual([h["host"] for h in u["hosts"]], ["hermes", "antigravity"])

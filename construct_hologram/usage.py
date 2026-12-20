@@ -60,7 +60,7 @@ _scans = {}   # Hermes db path -> {"last": newest message id read, "calls": {ses
 
 # what each host's reader opens, for the question the agent asks before any reading
 HOST_FILES = {
-    "hermes": "Hermes's session database (~/.hermes/state.db, opened read only)",
+    "hermes": "Hermes's session database (the profile's state.db, ~/.hermes/state.db by default; opened read only)",
     "claude-code": "Claude Code's session logs (~/.claude/projects/*/*.jsonl)",
     "codex": "Codex's session logs (~/.codex/sessions/**/*.jsonl)",
     "antigravity": "Antigravity's conversation logs (~/.gemini/antigravity/brain/<conversation>/.system_generated/"
@@ -78,29 +78,76 @@ def _config():
     return doc if isinstance(doc, dict) else {}
 
 
-def consent():
+def consent(hermes_db=None):
     """{host: True or False}: which hosts' records the user agreed may be read. Off unless the user said yes (stored
     in Construct's config by `construct metrics --usage on --host X`). CONSTRUCT_USAGE=off turns every host off;
-    CONSTRUCT_USAGE=on (or a list of hosts) turns them on for one process (tests, a host's own setting)."""
+    CONSTRUCT_USAGE=on (or a list of hosts) turns them on for one process (tests, a host's own setting).
+    Hermes's yes belongs to one Hermes database, the profile's it was given in: with `hermes_db`, Hermes's answer is
+    that database's own (see hermes_allowed); without, whether any Hermes yes is stored."""
     env = str(os.environ.get("CONSTRUCT_USAGE", "")).strip().lower()
     if env in OFF:
         return {h: False for h in HOSTS}
     if env in ("on", "1", "true", "yes", "all"):
         return {h: True for h in HOSTS}
     named = {h.strip() for h in env.split(",") if h.strip() in HOSTS}
+    stored = _stored()
+    out = {h: h in named or stored.get(h) is True for h in HOSTS}
+    if "hermes" not in named:
+        out["hermes"] = hermes_allowed(hermes_db) if hermes_db is not None else bool(
+            stored.get("hermes") is True or _hermes_yes(stored))
+    return out
+
+
+def _stored():
     stored = _config().get("usage")
-    stored = stored if isinstance(stored, dict) else {}
-    return {h: h in named or stored.get(h) is True for h in HOSTS}
+    return stored if isinstance(stored, dict) else {}
 
 
-def enabled(host=None):
-    """Whether a host's records may be read (any host's, with no host given)."""
-    c = consent()
+def _hermes_yes(stored):
+    """The Hermes databases the user said yes for (resolved paths)."""
+    dbs = stored.get("hermes_dbs")
+    return [d for d in dbs if isinstance(d, str)] if isinstance(dbs, list) else []
+
+
+def _db_key(path):
+    try:
+        return str(Path(path).expanduser().resolve())
+    except (OSError, RuntimeError, ValueError):
+        return None
+
+
+def default_hermes_db():
+    """The database a machine-wide yes names: $HERMES_HOME's, or ~/.hermes's (what HOST_FILES tells the user)."""
+    return hermes_db()
+
+
+def hermes_allowed(db_path):
+    """Whether this Hermes database may be read: the user said yes for it (in its own profile), or for every host in
+    this process (CONSTRUCT_USAGE). A yes stored before 1.4.5, which named no profile, counts for ~/.hermes's only.
+    No database is opened to decide."""
+    env = str(os.environ.get("CONSTRUCT_USAGE", "")).strip().lower()
+    if env in OFF:
+        return False
+    if env in ("on", "1", "true", "yes", "all") or "hermes" in {h.strip() for h in env.split(",")}:
+        return True
+    key = _db_key(db_path) if db_path else None
+    if not key:
+        return False
+    stored = _stored()
+    if key in _hermes_yes(stored):
+        return True
+    return stored.get("hermes") is True and key == _db_key(_home(".hermes", "state.db"))
+
+
+def enabled(host=None, hermes_db=None):
+    """Whether a host's records may be read (any host's, with no host given); Hermes's for `hermes_db`, if given."""
+    c = consent(hermes_db)
     return c.get(host, False) if host else any(c.values())
 
 
-def set_consent(on, hosts=None):
-    """Store the user's answer for some hosts (all, with none named): what `construct metrics --usage on|off` does."""
+def set_consent(on, hosts=None, hermes_db=None):
+    """Store the user's answer for some hosts (all, with none named): what `construct metrics --usage on|off` does.
+    Hermes's answer is stored for one database: `hermes_db` (the profile the user answered in), else the default."""
     hosts = list(hosts or HOSTS)
     bad = [h for h in hosts if h not in HOSTS]
     if bad:
@@ -109,11 +156,20 @@ def set_consent(on, hosts=None):
     doc = _config()
     stored = doc.get("usage") if isinstance(doc.get("usage"), dict) else {}
     for h in hosts:
+        if h == "hermes":
+            key = _db_key(hermes_db or default_hermes_db())
+            dbs = [d for d in _hermes_yes(stored) if d != key]
+            if on and key:
+                dbs.append(key)
+            stored["hermes_dbs"] = dbs
+            if not on and (not hermes_db or key == _db_key(_home(".hermes", "state.db"))):
+                stored.pop("hermes", None)   # the pre-1.4.5 yes, which meant ~/.hermes's
+            continue
         stored[h] = bool(on)
     doc["usage"] = stored
     path.parent.mkdir(parents=True, exist_ok=True)
     _write(path, doc)
-    return consent()
+    return consent(hermes_db)
 
 
 def ask_text(hosts=None):
@@ -673,21 +729,25 @@ def state_db(data_dir):
     return Path(data_dir).resolve().parent.parent / "state.db"
 
 
-def project_sessions(folder, slug=None, db_path=None, roots=None, attributed=None):
+def project_sessions(folder, slug=None, db_path=None, roots=None, attributed=None, allowed=None):
     """Every session that counts toward the project, from every host's records (nothing when usage reading is
-    off). `roots` overrides where each host keeps them (tests)."""
-    allowed = consent()
-    if not any(allowed.values()):
-        return []
+    off). `roots` overrides where each host keeps them (tests). `allowed`: the consent already resolved by the
+    caller (the Hermes plugin resolves it for the active profile); Hermes's records are read only from a database
+    the user said yes for."""
     roots = roots or {}
     folder = Path(folder)
+    hermes_path = roots.get("hermes") or db_path or hermes_db(folder)
+    allowed = dict(allowed if allowed is not None else consent(hermes_path))
+    allowed["hermes"] = bool(allowed.get("hermes")) and hermes_allowed(hermes_path)
+    if not any(allowed.values()):
+        return []
     rec, _ = recorded(folder)
     by = {h: {s["id"]: s for s in rec if s["host"] == h} for h in HOSTS}
     roles = {h: {i: s["role"] for i, s in by[h].items() if s.get("role")} for h in HOSTS}
     slug = slug if slug is not None else (folder.name if SLUG.match(folder.name) else None)
     out = []
     readers = (
-        ("hermes", lambda: hermes_sessions(roots.get("hermes") or db_path or hermes_db(folder), folder, slug,
+        ("hermes", lambda: hermes_sessions(hermes_path, folder, slug,
                                            set(by["hermes"]), roles["hermes"], attributed)),
         ("claude-code", lambda: claude_code_sessions(folder, set(by["claude-code"]), roles["claude-code"],
                                                      roots.get("claude-code"))),
@@ -976,8 +1036,8 @@ def measure(folder, slug=None, db_path=None, roots=None, attributed=None, estima
     folder = Path(folder)
     t, rs = time_of(folder), rounds_of(folder)
     _, notes = recorded(folder)
-    allowed = consent()
-    usage = summarise(project_sessions(folder, slug, db_path, roots, attributed)) if any(allowed.values()) else None
+    allowed = consent((roots or {}).get("hermes") or db_path or hermes_db(folder))
+    usage = summarise(project_sessions(folder, slug, db_path, roots, attributed, allowed)) if any(allowed.values()) else None
     off = "CONSTRUCT_USAGE=off" if str(os.environ.get("CONSTRUCT_USAGE", "")).strip().lower() in OFF else None
     return {"time": t, "rounds": rs, "usage": usage, "notes": notes, "consent": allowed, "estimate": estimate,
             "lines": lines(t, usage, notes, rs, estimate, off), "off": off}

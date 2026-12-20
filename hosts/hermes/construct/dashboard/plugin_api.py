@@ -896,15 +896,25 @@ def _world_members(rows, world):
     return [r["project"] for r in rows if r.get("in_world") == world["title"] and not r.get("world")]
 
 
-def _measure(root, name, usage, owned, db):
+def _measure(root, name, usage, owned, db, allowed):
     """A project's time and its session records from every host (Hermes by its Construct calls, by working folder or
     by recorded id; the other hosts by folder or id); no records when usage reading is off."""
     folder = Path(root) / "projects" / name
-    return usage.time_of(folder), usage.project_sessions(folder, name, db, attributed=owned) if usage.enabled() else []
+    return usage.time_of(folder), (usage.project_sessions(folder, name, db, attributed=owned, allowed=allowed)
+                                   if any(allowed.values()) else [])
 
 
-def _summary(usage, records):
-    return usage.summarise(records) if usage.enabled() else None
+def _summary(usage, records, allowed):
+    return usage.summarise(records) if any(allowed.values()) else None
+
+
+def _reading(root, db_path=None):
+    """(the active profile's Hermes database, the consent resolved for it, Hermes's attribution or {}): both from the
+    profile this request acts for, and Hermes's database opened only with Hermes's own yes for that database."""
+    usage = _usage()
+    db = db_path or usage.state_db(root)
+    allowed = usage.consent(db)
+    return db, allowed, usage.hermes_attribute(db) if allowed.get("hermes") else {}
 
 
 def metrics(root, name, db_path=None):
@@ -912,10 +922,9 @@ def metrics(root, name, db_path=None):
     host records (read only). A world adds its constructs' (those made for it or placed in it) as a sum."""
     _project_folder(root, name)
     usage = _usage()
-    db = db_path or usage.state_db(root)
-    owned = usage.hermes_attribute(db) if usage.enabled() else {}
-    t, records = _measure(root, name, usage, owned, db)
-    own = _summary(usage, records)
+    db, allowed, owned = _reading(root, db_path)
+    t, records = _measure(root, name, usage, owned, db, allowed)
+    own = _summary(usage, records, allowed)
     _, notes = usage.recorded(Path(root) / "projects" / name)
     rs = usage.rounds_of(Path(root) / "projects" / name)
     out = {"project": name, "time": t, "usage": own, "lines": usage.lines(t, own, notes, rs)}
@@ -925,10 +934,10 @@ def metrics(root, name, db_path=None):
         members = _world_members(rows, row)
         times, every = [t], list(records)
         for m in members:
-            mt, mr = _measure(root, m, usage, owned, db)
+            mt, mr = _measure(root, m, usage, owned, db, allowed)
             times.append(mt)
             every += mr
-        total_t, total = usage.add_times(times), _summary(usage, every)
+        total_t, total = usage.add_times(times), _summary(usage, every, allowed)
         out["world"] = {"constructs": len(members), "time": total_t, "usage": total, "lines": usage.lines(total_t, total)}
         line = _budget_line(Path(root) / "projects" / name, total_t, total, usage)
         if line:
@@ -1092,7 +1101,7 @@ def _usage_part(root, names, db):
     """The usage half: per host that may be read, its rows by model and role; per host that may not, what it would
     read and the question to ask. `names`: the project and, for a world, its constructs."""
     usage = _usage()
-    consent = usage.consent()
+    consent = usage.consent(db)
     relevant = {"hermes"}
     for n in names:
         relevant |= {x["host"] for x in usage.recorded(Path(root) / "projects" / n)[0]}
@@ -1104,7 +1113,7 @@ def _usage_part(root, names, db):
         owned = usage.hermes_attribute(db) if consent.get("hermes") else {}
         records = []
         for n in names:
-            records += usage.project_sessions(Path(root) / "projects" / n, n, db, attributed=owned)
+            records += usage.project_sessions(Path(root) / "projects" / n, n, db, attributed=owned, allowed=consent)
         every = sum(usage.total(r["tokens"]) * r.get("share", 1.0) for r in records) or 0
         for h in on:
             mine = [r for r in records if r["host"] == h]
@@ -1143,15 +1152,14 @@ def made(root, name, db_path=None):
 def metrics_table(root, db_path=None):
     """Every project's numbers in one table (a world's row with its constructs' added)."""
     usage = _usage()
-    db = db_path or usage.state_db(root)
-    owned = usage.hermes_attribute(db) if usage.enabled() else {}
+    db, allowed, owned = _reading(root, db_path)
     rows = projects(root)
     out = []
     for r in rows:
         names = [r["project"]] + (_world_members(rows, r) if r.get("world") else [])
         times, records = [], []
         for n in names:
-            t, rec = _measure(root, n, usage, owned, db)
+            t, rec = _measure(root, n, usage, owned, db, allowed)
             times.append(t)
             records += rec
         t, u = usage.add_times(times), usage.summarise(records)
@@ -1162,7 +1170,7 @@ def metrics_table(root, db_path=None):
                     "new": k["new"], "cached": k["cached"], "output": k["output"], "paid_usd": c["paid_usd"],
                     "api_equivalent_usd": c["api_equivalent_usd"], "included_sessions": c["included_sessions"],
                     "unknown_sessions": c["unknown_sessions"], "unpriced_sessions": c["unpriced_sessions"],
-                    "tool_calls": k.get("tool_calls", 0), "off": not usage.enabled()})
+                    "tool_calls": k.get("tool_calls", 0), "off": not any(allowed.values())})
     return out
 
 

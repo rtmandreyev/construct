@@ -259,6 +259,37 @@ class Audit(unittest.TestCase):
         hits = [w for w in world.audit(inside, world.compile_world(inside))["warnings"] if w["code"] == "collides"]
         self.assertEqual([w["part"] for w in hits], ["c"])
 
+    def test_a_turned_lane_part_is_tried_as_it_is_turned(self):
+        """A house on a lane turned 16.8 degrees (Golden Lane) clears the lane's long kerb by 0.3 m: the kerb's square
+        world box reaches over the house, its turned box does not, so no collides. On the kerb, it still collides."""
+        def one_box(pid, size, at):
+            d = json.loads((V2 / "book.json").read_text(encoding="utf-8"))
+            d["parts"] = [{"id": pid, "role": "structure", "certainty": "inferred", "stage": 0, "basis": ["book.size"],
+                           "shape": {"type": "box", "size": size}, "at": at}]
+            d["articulations"], d["labels"], d["annotations"], d["anchors"] = [], [], [], {}
+            d["presentation"]["views"] = [v for v in d["presentation"].get("views", []) if not v.get("target")]
+            d.pop("animation", None)
+            return d
+        yaw = 16.8
+        a = math.radians(yaw)
+        with tempfile.TemporaryDirectory() as d:
+            lane, house = Path(d, "lane.json"), Path(d, "house.json")
+            lane.write_text(json.dumps(one_box("kerb", [10, 0.2, 0.3], [0, 0.1, 0])))
+            house.write_text(json.dumps(one_box("wall", [1, 2, 1], [0, 1, 0])))
+
+            def collides(off):   # the house 3 m along the kerb and `off` metres beside it, in the lane's own frame
+                at = [3 * math.cos(a) + off * math.sin(a), 0, -3 * math.sin(a) + off * math.cos(a)]
+                doc = place({"id": "lane", "construct": str(lane), "yaw": yaw},
+                            {"id": "house", "construct": str(house), "on": "lane", "at": at, "yaw": yaw})
+                g = world.compile_world(doc)
+                kerb = next(b for p in g["parts"] if p["id"] == "lane/kerb" for b in p["instances"])
+                wall = next(b for p in g["parts"] if p["id"] == "house/wall" for b in p["instances"])
+                square = all(min(kerb["max"][k], wall["max"][k]) - max(kerb["min"][k], wall["min"][k]) > 0.01 for k in range(3))
+                return square, [w["part"] for w in world.audit(doc, g)["warnings"] if w["code"] == "collides"]
+
+            self.assertEqual(collides(0.8), (True, []))          # the square boxes cross; the parts are 0.3 m apart
+            self.assertEqual(collides(0.0), (True, ["house"]))   # standing on the kerb: a real meeting, still said
+
     def test_what_opens_needs_room(self):
         """A CD's lid opens up and back: a book standing where it opens is in its way, though nothing touches shut."""
         cd = world.compile_world(place({"id": "cd", "construct": lit("cd.json")}))

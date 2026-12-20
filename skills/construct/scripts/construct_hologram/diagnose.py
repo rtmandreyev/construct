@@ -130,6 +130,9 @@ AUDIT_HINTS = {
     "no-open-view": "Add presentation.views {\"id\": \"open\", \"yaw\": ..., \"pitch\": ...} facing what opening reveals "
                     "(roughly the yaw the opened part's inside or the taken-out part faces; check review/view-open.png "
                     "if you can see images). A joint that only poses a part (an elbow) needs none: ignore this.",
+    "finish-rule-shadowed": "In a finish map the first rule that matches a part wins: move this rule above the one "
+                            "named (narrow rules first, the catch-all \"*\" last), or narrow that earlier rule; if "
+                            "the earlier rule's finish is the one wanted, delete this rule.",
     "glass-name": "Rename the part with glass, glazing or window in its id (\"hood-door-glass\"), and every reference "
                   "to it (basis, motions, articulations, identity, stages).",
     "no-surface": "First say what it is. A mark that belongs on a surface (a seam, a crease, grain, a course, a body "

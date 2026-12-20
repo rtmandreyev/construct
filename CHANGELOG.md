@@ -1,5 +1,30 @@
 # Changelog
 
+## 1.4.5 — 2026-12-20
+
+**Hermes's usage is read only with Hermes's own yes, for the profile it was given in** (review of the Hermes
+plugin's Metrics routes):
+
+- **Another host's yes opens no Hermes database.** The Metrics routes (`/metrics`, `/metrics-table`) read Hermes's
+  `state.db` whenever any host was on; they now check Hermes's own yes before both reads (the attribution by
+  Construct calls and the project's sessions), as How it was made already did.
+- **A yes is for one profile.** `/construct usage on hermes` records the yes for the active profile's `state.db`
+  only; every read resolves the yes and the database from the profile the request acts for, so a yes in one
+  profile never opens another's. A yes stored before 1.4.5, which named no profile, counts for `~/.hermes` only.
+  Tests: another host's yes, a yes in another profile, a yes taken back and `CONSTRUCT_USAGE=off` all open no
+  Hermes database (no connect at all).
+
+**The world audit tries a turned part as it is turned.** `collides` (a placement against the parts of what it
+stands on) tested each host part by its square world box, so a long part at an angle reached over everything beside
+it: Golden Lane's lane, turned 16.8 degrees, gave 15 warnings no house could clear. The host part's oriented box is
+used now, as the overlap check already did; Golden Lane goes from 15 warnings to the 2 houses that really meet the
+lane (4 meetings, each over 1 cm, as the worlds' own exact proofs found).
+
+**A finish rule that can never apply is said.** In a finish map the first rule that matches a part wins, so a rule
+placed after the catch-all `*`, or after a broader rule, finishes nothing, silently. `check` and `build` now warn
+for each one (`finish-rule-shadowed`), naming the rule, the earlier rule that takes its parts and the fix (move it
+above, or narrow the earlier one). What a map means is unchanged.
+
 ## 1.4.4 — 2026-12-18
 
 **The masterpiece gate finds every run, and says what is wrong** (from the Golden Lane and Sedlec worlds):

@@ -985,10 +985,10 @@ def audit(doc, g):
             continue
         host, _, support = on.partition("/")
         A, hits = boxes[pid], []
-        for hid, lo, hi, _ in parts_of.get(host, []):
+        for hid, lo, hi, hob in parts_of.get(host, []):
             if support and hid == on or not _meets((lo, hi), A):
                 continue
-            if meeting(pid, lo, hi):
+            if meeting(pid, lo, hi, hob):   # the host's part as it is turned (a lane at an angle), not its square box
                 hits.append(hid)
         if hits:
             shown = sorted(set(hits))

@@ -292,7 +292,8 @@ OBJ of the construct. Author and review the construct first, as above; then:
   pattern (`{"materials": [{"parts": ["body", "door-*"], "color": "#2b4a6f", "finish": "paint"}]}`;
   finishes: paint, brushed, chrome, wood, rubber, plastic, glass, light), when the user wants a
   finished model. Keep the map beside the scene as `<scene>.materials.json`: colours are the
-  user's choice, never facts in the scene.
+  user's choice, never facts in the scene. The first rule that matches a part wins: put narrow rules
+  above broad ones and the catch-all `*` last (`check` warns `finish-rule-shadowed` for a rule that never applies).
 - For physics: `--pieces glued` makes what stays put one body and each door, lid or tailgate one more on its
   own hinge (`hosts/godot/construct_joints.gd` makes them Godot joints); `--pieces` alone, pieces that break
   apart and settle; `--colliders`, a collision box per part.

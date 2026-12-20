@@ -174,13 +174,14 @@ def build(scene_path, out_dir, asset_root=None, v1=False, force=True, frame="y-u
     if palette or identity:  # the person's choice, never the model's
         geometry["presentation"]["style_hint"].update(
             {k: v for k, v in (("palette", palette), ("identity", identity)) if v}, note="chosen by the person (host option)")
-    report = audit_mod.audit(scene, geometry, base=Path(scene_path).resolve().parent)
+    from . import export as export_mod
+    finish_map = export_mod.map_beside(scene_path)
+    report = audit_mod.audit(scene, geometry, base=Path(scene_path).resolve().parent, materials=finish_map)
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
     root = asset_root or str(Path(scene_path).resolve().parent)
     # the solid view (S) in the colours an export gives: the finish map beside the scene (export.map_beside)
-    from . import export as export_mod
-    page, glass, map_notes, mapped = export_mod.page_colours(geometry, export_mod.map_beside(scene_path))
+    page, glass, map_notes, mapped = export_mod.page_colours(geometry, finish_map)
     html, notes = render.build_html(page, root, film=film, solid=render.solid_payload(scene, page, glass=glass, mapped=mapped))
     notes = map_notes + notes
     _write(out / "geometry.json", json.dumps(geometry, separators=(",", ":")) + "\n", force)
@@ -1540,9 +1541,11 @@ def run(args):
                 scene, _ = diagnose_mod.parse_text(text)
                 if params_mod.is_params(scene):
                     scene = params_mod.expand(scene)
+                from . import export as export_mod   # the finish map beside it: its rules that never apply
                 sys.stdout.write(audit_mod.format_report(audit_mod.audit(
                     scene, scene_mod.compile_scene(scene), base=Path(args.scene).resolve().parent,
-                    verify_traces=getattr(args, "verify_traces", False))) + "\n")
+                    verify_traces=getattr(args, "verify_traces", False),
+                    materials=None if args.scene == "-" else export_mod.map_beside(args.scene))) + "\n")
                 if report.get("shell") is not None:
                     sys.stdout.write("\n" + shell_text(report) + "\n")
                 if not report["ok"]:

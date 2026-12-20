@@ -114,7 +114,7 @@ def before_holders(geometry, stage=None):
     return _before_holders(parts, inst, near, at, ground, tol, stage or {p["id"]: p["stage"] for p in parts})
 
 
-def audit(scene, geometry, base=None, verify_traces=False):
+def audit(scene, geometry, base=None, verify_traces=False, materials=None):
     errors, warnings, info = [], [], {}
 
     def add(target, code, part, message, measured=None, fix=None):
@@ -391,6 +391,26 @@ def audit(scene, geometry, base=None, verify_traces=False):
         problem = netlogo.lock_problem(scene)
         if problem:
             add(errors, "data-lock", None, problem)
+
+    # ---- the finish map: a rule that every part it names reaches only after an earlier rule never applies
+    if materials is not None:
+        try:
+            dead = export_mod.shadowed_rules(materials, [p["id"] for p in parts])
+        except (OSError, ValueError, TypeError, KeyError):   # a map that cannot be read: the build notes it
+            dead = []
+        name = Path(materials).name if isinstance(materials, (str, Path)) else "the finish map"
+
+        def said(r, k):
+            own = "" if re.match(r"^map:\d+$", r) else " \"%s\"" % r
+            return "materials[%d]%s" % (k, own)
+        for d in dead:
+            add(warnings, "finish-rule-shadowed", None,
+                "%s: %s (%s) never applies: %s (%s) comes first and takes %s %d part%s (the first rule that matches a "
+                "part wins)" % (name, said(d["name"], d["rule"]), ", ".join(d["parts"]), said(d["by_name"], d["by"]),
+                                ", ".join(d["by_parts"]), "all" if d["matched"] > 1 else "its", d["matched"],
+                                "" if d["matched"] == 1 else "s"),
+                measured={"rule": d["rule"], "by": d["by"], "parts": d["matched"]},
+                fix="move materials[%d] above materials[%d], or narrow materials[%d]" % (d["rule"], d["by"], d["by"]))
 
     lo, hi = geometry["bounds"]["min"], geometry["bounds"]["max"]
     dims = [round(hi[k] - lo[k], 4) for k in range(3)]
