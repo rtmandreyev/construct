@@ -20,7 +20,7 @@ import unittest
 from pathlib import Path
 
 from . import rounds, tiers
-from .test_scene import _check_in, _round_answer, base
+from .test_scene import _check_in, _round_answer, researched as base
 
 
 def _cited(scores):

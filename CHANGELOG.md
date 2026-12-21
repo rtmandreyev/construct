@@ -1,5 +1,24 @@
 # Changelog
 
+## 1.4.6 — unreleased
+
+**Research comes first, in every mode** (owner, 2026-12-21: "Research is the core of construct, the most important
+part"). A masterpiece commission of an original eight-wheeled car "in the language of" real cars went straight from
+the brief to 627 parts with one source (the request) and no facts, and nothing stopped it.
+
+- **`check` refuses a construct with no research record**, in every mode (fast included): `authoring.research` must
+  be `"done"` (with the fetched sources it cites), `"off"` (only when the user said so) or `"unavailable"` (only when
+  the host cannot fetch at all). `"not_needed"` and `"skipped"` are still read in older scenes but no longer pass:
+  a generic or original design researches the real things it rests on (real examples of its kind, their sizes,
+  joints, mechanisms and materials). Worlds keep their own per-building research. An unchanged shipped example
+  made before the rule passes; any edit makes it new work, which researches.
+- **`rounds start` refuses such a scene** before writing anything, and **the masterpiece gate** does not count a run
+  whose best round was made without research as finished.
+- **No silent stamp.** When a scene recorded no research, the rounds history stamped it `"unavailable"`; it now
+  says `"skipped"`, which is what happened.
+- The research text (SKILL.md, references/effort.md, both Hermes skills, the prompts and the author runner's host
+  note) says so.
+
 ## 1.4.5 — 2026-12-20
 
 **Hermes's usage is read only with Hermes's own yes, for the profile it was given in** (review of the Hermes

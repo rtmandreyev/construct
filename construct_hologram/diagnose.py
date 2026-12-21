@@ -14,6 +14,7 @@ validation, budgets and the audit (support, assembly order, overclaims, accuracy
 import json
 import re
 
+from . import tiers as tiers_mod
 from . import audit as audit_mod
 from . import params as params_mod
 from . import scene as scene_mod
@@ -252,6 +253,9 @@ def diagnose(scene, prior=(), base=None, verify_traces=False, shell=False):
     items = scene_mod.validate_items(scene)
     for item in items:
         diags.append(_diag("error", item["code"], _path(item["where"]), item["message"], item["hint"]))
+    gap = tiers_mod.research_gap(scene)   # every mode researches first: research is the core of a construct (1.4.6)
+    if gap and not _shipped(scene):   # an unchanged shipped example made before the rule passes; an edit is new work
+        diags.append(_diag("error", "research", "$.authoring.research", gap, RESEARCH_HINT))
     geometry = None
     pres = scene.get("presentation") if isinstance(scene, dict) else None
     hint = pres.get("style_hint") if isinstance(pres, dict) else None
@@ -407,3 +411,17 @@ def diagnose_params(doc, prior=(), shell=False):
         return out
     # facts, sources and assets keep their paths: the builder copies them first, in order
     return diagnose(params_mod.expand(doc), diags, shell=shell)
+
+
+RESEARCH_HINT = ("Look up the real things the design rests on (real examples of its kind, their sizes, joints and "
+                 "materials), save them with `fetch`, cite them as the scene's sources, and record "
+                 "authoring {\"tier\": ..., \"research\": \"done\", \"sources\": [their ids]}.")
+
+
+def _shipped(scene):
+    """Whether this scene is an unchanged example that ships with the engine (its critic hash)."""
+    try:
+        from . import rounds
+        return tiers_mod.critic_hash(scene) in rounds.shipped_hashes()
+    except Exception:   # noqa: BLE001 (no proof of a shipped example: treat it as new work)
+        return False

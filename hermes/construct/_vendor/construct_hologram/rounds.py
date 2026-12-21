@@ -388,7 +388,7 @@ def stop(folder, reason=None, scene_path=None, now=None):
             _world_files(sc, bdir, scene_path.parent, materials=False)
             _copy_assets(sc, bdir, scene_path.parent)
             _restore_map(sc, bdir, scene_path, _round_dir(folder, n))
-            sc.setdefault("authoring", {"tier": st["tier"], "research": "unavailable"})["rounds"] = timeline(st)
+            sc.setdefault("authoring", {"tier": st["tier"], "research": "skipped"})["rounds"] = timeline(st)
             scene_path.write_text(_scene_text(sc), encoding="utf-8")
             restored = True
     when = time.strftime("%Y-%m-%dT%H:%M:%S", time.localtime(time.time() if now is None else now))
@@ -474,6 +474,14 @@ def start(scene_path, tier="masterpiece", folder=None, now=None, max_rounds=None
     if tier not in tiers.ROUNDS:
         raise RoundsError("the rounds loop is the masterpiece and unbounded modes; %s is fast mode: one pass with "
                           "self-review" % tier)
+    from . import diagnose
+    try:
+        doc, _ = diagnose.parse_text(scene_path.read_text(encoding="utf-8"))
+    except OSError:
+        doc = None
+    gap = tiers.research_gap(doc)
+    if gap:   # refused before anything is written: research comes before the rounds (1.4.6)
+        raise RoundsError("%s cannot start its rounds yet: %s" % (scene_path.name, gap))
     lim = dict(tiers.limits(tier))
     if max_rounds is not None:   # a lower cap than the mode's: a prop seen small and many times in a world
         if not isinstance(max_rounds, int) or max_rounds < 2:
@@ -1868,7 +1876,7 @@ def _record(folder, answer, scene_path=None, model=None, now=None, compact=True,
         with open(Path(folder, LOG), "a", encoding="utf-8") as f:
             f.write("".join("Note: %s.\n" % x for x in notes))
     if scene_path:
-        sc.setdefault("authoring", {"tier": st["tier"], "research": "unavailable"})["rounds"] = timeline(st)
+        sc.setdefault("authoring", {"tier": st["tier"], "research": "skipped"})["rounds"] = timeline(st)
         Path(scene_path).write_text(_scene_text(sc), encoding="utf-8")
     out = dict(entry, stop=stop, restored=restored, best_round=st["best_round"])
     if critic_session:   # the critic ran in a session of its own (an Antigravity conversation, a subagent): it counts
@@ -1945,7 +1953,7 @@ def with_history(doc, scene_path):
     authoring = doc.get("authoring", {})
     if not isinstance(authoring, dict):   # leave malformed scene data for its ordinary validator
         return doc
-    return dict(doc, authoring={"tier": tier, "research": "unavailable", **authoring, "rounds": history})
+    return dict(doc, authoring={"tier": tier, "research": "skipped", **authoring, "rounds": history})
 
 
 def timeline(st):
@@ -2395,6 +2403,10 @@ def run_verdict(folder, st, want=None):
     if want is not None and _best_hash(folder, st) != want:
         return False, "the version delivered is not the run's best judged round (round %s): it changed after the " \
                       "run, or the run judged another version" % st.get("best_round")
+    best = _doc(_round_dir(folder, st["best_round"]) / "scene.json")
+    gap = tiers.research_gap(best) if isinstance(best, dict) else None
+    if gap:   # 1.4.6: a run that never researched does not finish its subject
+        return False, "its best round (round %s) was made without research: %s" % (st["best_round"], gap)
     if str(st.get("stop", "")).startswith(REQUESTED):   # whoever asked: a stop by request never finishes it (owner, 2026-12-17)
         return False, "stopped by request, unfinished, after %d judged round%s (best: round %s): %s" % (
             len(judged), "" if len(judged) == 1 else "s", st["best_round"], st["stop"])

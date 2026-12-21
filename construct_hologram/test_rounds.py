@@ -9,7 +9,7 @@ import unittest
 from pathlib import Path
 
 from . import critic, diagnose, render, rounds, scene, tiers
-from .test_scene import _check_in, _round_answer, base
+from .test_scene import _check_in, _round_answer, researched as base
 
 
 class RoundRegression(unittest.TestCase):
@@ -204,6 +204,7 @@ class RoundRegression(unittest.TestCase):
         expected = rounds.timeline(full)
         self.assertEqual(saved, {"format": "construct-round-history", "version": 1,
                                  "tier": "masterpiece", "rounds": expected, "run": "."})   # the run's folder, for the gate
+        self.doc = {k: v for k, v in self.doc.items() if k != "authoring"}
         self.path.write_text(json.dumps(self.doc))  # a generator removes all authoring metadata
         before = self.path.read_bytes()
         loaded = rounds.with_history(self.doc, self.path)
@@ -831,6 +832,7 @@ class RoundStop(unittest.TestCase):
     def test_stop_over_mcp_and_the_command_line(self):
         from .test_scene import EXAMPLES, McpV2
         doc = json.loads((EXAMPLES / "cd.json").read_text())
+        doc.setdefault("authoring", {"tier": "standard", "research": "off"})   # a rounds run needs its research (1.4.6)
         with tempfile.TemporaryDirectory() as d:
             out = McpV2.session(self, [("construct_rounds", {"action": "start", "project": "disc", "document": doc}),
                                        ("construct_rounds", {"action": "stop", "project": "disc"}),

@@ -23,13 +23,21 @@ HERE = Path(__file__).resolve().parent
 EXAMPLES = HERE / "examples" / "v2"
 
 
+def researched(**over):
+    """A scene whose research is recorded, as a rounds run needs before it starts (1.4.6)."""
+    doc = base(**over)
+    doc.setdefault("authoring", {"tier": "standard", "research": "off"})
+    return doc
+
+
 def base(**over):
     s = {"format": "construct-scene", "version": 2, "id": "t", "title": "Test", "units": "m", "seed": 1,
          "subject": {"category": "object", "accuracy": "generic", "synthetic": True},
          "sources": [{"id": "req", "kind": "user_request", "title": "test", "rights": "synthetic"}],
          "facts": [{"key": "h", "value": 1.0, "certainty": "inferred", "source": "req"}],
          "parts": [{"id": "body", "role": "mass", "certainty": "inferred", "stage": 0,
-                    "shape": {"type": "box", "size": [1, 1, 1], "anchor": "base"}}]}
+                    "shape": {"type": "box", "size": [1, 1, 1], "anchor": "base"}}],
+         "authoring": {"tier": "standard", "research": "off"}}   # every scene records its research (1.4.6)
     s.update(over)
     return s
 
@@ -1205,6 +1213,12 @@ class Build(unittest.TestCase):
         cli = str(HERE / "cli.py")
         with tempfile.TemporaryDirectory() as d:
             subprocess.run([sys.executable, cli, "new", "machine", "--output", "m.json"], cwd=d, check=True, capture_output=True)
+            r = subprocess.run([sys.executable, cli, "check", "m.json"], cwd=d, capture_output=True, text=True)
+            self.assertEqual(r.returncode, 1, r.stdout + r.stderr)   # a new scene researches before it passes (1.4.6)
+            self.assertIn("[research]", r.stdout)
+            m = json.loads(Path(d, "m.json").read_text())
+            m["authoring"] = {"tier": "standard", "research": "off"}   # the user said so
+            Path(d, "m.json").write_text(json.dumps(m))
             r = subprocess.run([sys.executable, cli, "check", "m.json"], cwd=d, capture_output=True, text=True)
             self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
             self.assertIn("audit: PASS", r.stdout)

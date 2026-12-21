@@ -13,7 +13,7 @@ from pathlib import Path
 
 from . import dossier, history, render, rounds, scene
 from .test_history import ruin
-from .test_scene import _check_in, _round_answer, base
+from .test_scene import _check_in, _round_answer, researched as base
 
 HERE = Path(__file__).resolve().parent
 CAPTURE = bool(render.find_browser()) and os.environ.get("HOLOGRAM_SKIP_CAPTURE") != "1"
@@ -126,7 +126,7 @@ class HeldOut(unittest.TestCase):
     def test_rounds_start_and_import_say_it(self):
         with tempfile.TemporaryDirectory() as t:
             d = Path(t)
-            (d / "scene.json").write_text(json.dumps(ruin()))
+            (d / "scene.json").write_text(json.dumps(dict(ruin(), authoring={"tier": "masterpiece", "research": "off"})))
             self.assertIn("no heldout/holdout.json", rounds.holdout_note(d / "scene.json"))
             (d / "heldout").mkdir()
             (d / "heldout" / "holdout.json").write_text(json.dumps({"checks": []}))
@@ -228,6 +228,7 @@ class Pictures(unittest.TestCase):
             src = json.loads((HERE / "examples" / "v2" / "cd.json").read_text()) if (HERE / "examples" / "v2" / "cd.json").exists() \
                 else json.loads((HERE.parent / "examples" / "cd.json").read_text())
             scene_path = d / "cd.json"
+            src.setdefault("authoring", {"tier": "masterpiece", "research": "off"})   # a run needs its research (1.4.6)
             scene_path.write_text(json.dumps(src))
             rounds.start(str(scene_path), "masterpiece", d)
             pk, key = rounds.packet(d, scene_path, out=str(d / "pk1"), compact=True)

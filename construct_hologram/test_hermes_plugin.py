@@ -52,6 +52,14 @@ def manifest(path):
     return out
 
 
+
+def _researched(path):
+    """Record the scene's research as its user would (1.4.6: `check` refuses a construct without one)."""
+    path = Path(path)
+    doc = json.loads(path.read_text(encoding="utf-8"))
+    doc["authoring"] = dict(doc.get("authoring") or {"tier": "standard"}, research="off")
+    path.write_text(json.dumps(doc), encoding="utf-8")
+
 class FakeContext:
     """The parts of Hermes's PluginContext the plugin uses, recording what it registers."""
 
@@ -376,6 +384,9 @@ class Plugin(unittest.TestCase):
         self.assertTrue(scene.resolve().is_relative_to(self.data.resolve()))
         self.assertTrue((scene.parent / "assets" / "disc-cover.png").is_file())   # the artwork it names came along
 
+        check = self.call("construct_check", {"project": project})   # a started project is new work: it researches
+        self.assertIn("research", [d["code"] for d in check.get("diagnostics", [])] or str(check))
+        _researched(scene)
         check = self.call("construct_check", {"project": project})
         self.assertEqual((check["ok"], check["needs_repair"], check["errors"]), (True, False, 0))
 
@@ -433,6 +444,7 @@ class Plugin(unittest.TestCase):
         r = self.call("construct_start", {"archetype": "object", "variant": "synth", "title": "A Synth"})
         self.assertEqual(r["kind"], "parameter document")
         self.assertTrue(r["scene"].endswith("scene.params.json"))
+        _researched(r["scene"])
         self.assertTrue(self.call("construct_check", {"project": r["project"]})["ok"])
         b = self.call("construct_build", {"project": r["project"], "thumbnail": False})
         self.assertTrue(b.get("success"), b)
@@ -442,6 +454,7 @@ class Plugin(unittest.TestCase):
         src = Path(self.tmp.name) / "elsewhere" / "lamp.json"
         src.parent.mkdir()
         shutil.copyfile(V2 / "lighthouse.json", src)
+        _researched(src)
         r = self.call("construct_check", {"scene": str(src)})
         self.assertTrue(r.get("ok"), r)
         b = self.call("construct_build", {"scene": str(src), "thumbnail": False})

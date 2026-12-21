@@ -12,7 +12,7 @@ from pathlib import Path
 from unittest import mock
 
 from . import critic, params, render, rounds, scene, studio, tiers, world
-from .test_scene import _check_in, _round_answer, base
+from .test_scene import _check_in, _round_answer, researched as base
 
 REPO = Path(__file__).resolve().parent.parent
 SCRATCH = REPO / ".local" / "tmp"

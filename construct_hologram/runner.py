@@ -156,8 +156,8 @@ def _host_note(lim, research, images):
                      '(kind reference_image) and record "research": "done" with their ids in authoring.sources.'
                      % (" (%d from the web)" % len(web) if web else ""))
     else:
-        lines.append('Research: none is possible here. Record "research": "not_needed" for a generic subject, '
-                     'otherwise "unavailable", and say in authoring.next what research would improve.')
+        lines.append('Research: none is possible here. Record "research": "unavailable", mark accuracy honestly, '
+                     'and say in authoring.next what research would improve.')
     return "\n".join(lines)
 
 

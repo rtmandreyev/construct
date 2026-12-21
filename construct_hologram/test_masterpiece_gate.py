@@ -14,7 +14,7 @@ from pathlib import Path
 
 from . import rounds, tiers, worldcli
 from .__main__ import main as cli
-from .test_scene import _check_in, _round_answer, base
+from .test_scene import _check_in, _round_answer, researched as base
 
 HERE = Path(__file__).resolve().parent
 
@@ -37,7 +37,7 @@ def _stop_by_rule(folder):
 
 def _masterpiece(**over):
     doc = base(subject={"category": "object", "accuracy": "approximate", "synthetic": True})
-    doc["authoring"] = {"tier": "masterpiece", "research": "not_needed", "review_rounds": 0, "outcome": "self-reviewed"}
+    doc["authoring"] = {"tier": "masterpiece", "research": "off", "review_rounds": 0, "outcome": "self-reviewed"}
     doc.update(over)
     return doc
 
@@ -335,3 +335,92 @@ class HermesGate(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ResearchFirst(unittest.TestCase):
+    """Research is the core of a construct, in every mode (owner, 2026-12-21). An original eight-wheeled car "in the
+    language of" real cars went from the brief to 627 parts with one source (the request) and no facts: these tests
+    hold the rule that stops it."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.folder = Path(self.tmp.name)
+        self.path = self.folder / "scene.json"
+
+    def write(self, research=None, **subject):
+        doc = base(subject=dict({"category": "vehicle", "accuracy": "original", "synthetic": False}, **subject))
+        if research is None:
+            doc.pop("authoring", None)
+        else:
+            doc["authoring"] = {"tier": "standard", "research": research}
+        self.path.write_text(json.dumps(doc), encoding="utf-8")
+        return doc
+
+    def test_the_gap_names_every_unaccepted_record(self):
+        for research in (None, "not_needed", "skipped"):
+            doc = self.write(research)
+            self.assertIn("researches first", tiers.research_gap(doc), research)
+        for research in ("done", "off", "unavailable"):
+            self.assertIsNone(tiers.research_gap(self.write(research)), research)
+        self.assertIsNone(tiers.research_gap({"format": "construct-world"}))   # worlds research per building
+
+    def test_check_refuses_an_unresearched_construct_in_fast_mode(self):
+        for research in (None, "not_needed", "skipped"):
+            self.write(research)
+            code, text = _cli("check", self.path, "--no-shell", "--json")
+            self.assertNotEqual(code, 0, research)
+            report = json.loads(text)
+            self.assertFalse(report["ok"])
+            self.assertIn("research", [d["code"] for d in report["diagnostics"]])
+        self.write("off")
+        code, text = _cli("check", self.path, "--no-shell", "--json")
+        self.assertNotIn("research", [d["code"] for d in json.loads(text)["diagnostics"]])
+
+    def test_a_generic_subject_researches_too(self):
+        self.write("not_needed", accuracy="generic", synthetic=True)
+        code, text = _cli("check", self.path, "--no-shell", "--json")
+        self.assertIn("research", [d["code"] for d in json.loads(text)["diagnostics"]])
+
+    def test_rounds_start_refuses_before_writing_anything(self):
+        for research in (None, "not_needed", "skipped"):
+            self.write(research)
+            with self.assertRaises(rounds.RoundsError) as cm:
+                rounds.start(self.path, folder=self.folder / "run", now=100)
+            self.assertIn("cannot start its rounds yet", str(cm.exception))
+            self.assertFalse((self.folder / "run").exists())
+        self.write("off")
+        rounds.start(self.path, folder=self.folder / "run", now=100)
+        self.assertTrue((self.folder / "run" / rounds.STATE).is_file())
+
+    def test_the_gate_does_not_finish_a_run_whose_best_round_skipped_research(self):
+        doc = self.write("off")
+        doc["authoring"]["tier"] = "masterpiece"
+        self.path.write_text(json.dumps(doc), encoding="utf-8")
+        rounds.start(self.path, folder=self.folder, now=100)
+        _check_in(self.folder, doc)
+        rounds.record(self.folder, _round_answer(self.folder, 1), self.path, compact=False)
+        _stop_by_rule(self.folder)
+        best = rounds._round_dir(self.folder, 1) / "scene.json"
+        sc = json.loads(best.read_text())
+        sc["authoring"]["research"] = "skipped"   # as if the run had never researched
+        best.write_text(json.dumps(sc))
+        done, why = rounds.run_verdict(self.folder, rounds.state(self.folder))
+        self.assertFalse(done)
+        self.assertIn("without research", why)
+
+    def test_an_unchanged_shipped_example_passes_and_an_edited_copy_does_not(self):
+        from . import diagnose
+        shipped = None
+        for f in sorted((HERE.parent / "examples").glob("*/scene.json")):
+            doc = json.loads(f.read_text())
+            if tiers.research_gap(doc):
+                shipped = doc
+                break
+        if shipped is None:
+            self.skipTest("every shipped example records its research")
+        codes = [d["code"] for d in diagnose.diagnose(shipped)["diagnostics"]]
+        self.assertNotIn("research", codes)
+        edited = dict(shipped, title=shipped.get("title", "") + " (my copy)")
+        codes = [d["code"] for d in diagnose.diagnose(edited)["diagnostics"]]
+        self.assertIn("research", codes)

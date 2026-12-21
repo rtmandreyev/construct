@@ -86,6 +86,26 @@ RESEARCH = ("auto", "on", "off")  # the request: decide by the policy, or the us
 # host), off (the user said so); skipped (looked up nothing though it could) is still read in older scenes but no
 # longer a choice: a named real subject is always researched (prompts.RESEARCH)
 RESEARCH_RECORD = ("done", "not_needed", "skipped", "unavailable", "off")
+# what every construct must record, in every mode (owner, 2026-12-21: "research is the core of construct"): it looks at
+# the real things a design rests on, even an original or generic one (an eight-wheeled car "in the language of" real
+# cars started from nothing); `check` refuses anything else and a rounds run will not start without it
+ROUNDS_RESEARCH = ("done", "unavailable", "off")
+
+
+def research_gap(doc):
+    """Why a construct's research record does not open (or close) a rounds run, or None. Worlds research per
+    building and are judged by their own rules."""
+    if not isinstance(doc, dict) or doc.get("format") == "construct-world":
+        return None
+    a = doc.get("authoring") if isinstance(doc.get("authoring"), dict) else {}
+    r = a.get("research")
+    if r in ROUNDS_RESEARCH:
+        return None
+    said = "no research is recorded" if r is None else "research is recorded as %r" % r
+    return ("%s: every construct researches first, in every mode, even an original or generic design (the real "
+            "things each part rests on: sizes, photographs, drawings), saved with `fetch` and cited in the scene. Record "
+            "authoring.research \"done\" with those sources in authoring.sources; \"off\" only when the user said "
+            "so; \"unavailable\" only when this host cannot fetch at all" % said)
 
 # Critics differ in leniency by model family: on the same Parthenon bundles, Gemini 4 Hydrogen critics gave a round
 # eight 3s and a 2 where Claude Opus gave all 2s and a 1, with the same winner both times. A run that asks for it

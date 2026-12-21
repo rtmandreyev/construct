@@ -129,10 +129,13 @@ Work in a folder of your own. `out/construct.html` opens in any browser.
    building); never unbounded. On a smaller or cheaper model with a hard named subject, say so
    and recommend GPT-6.1 Sol or Claude Opus 5.5 (or a model of that class) for masterpiece, with fast as the option here.
    <!-- research: generated from prompts.RESEARCH by scripts/sync_research.py; edit it there -->
-   **Research comes first, always.** For any named real subject (a brand and model, a named building
-   or place, a species), research before the first part, in every mode: fast mode models less, never
-   researches less. A generic subject ("a desk lamp") needs none, and "research: off" from the user
-   is the user's call. Climb the ladder, and stop when the shape is answered:
+   **Research comes first, always: it is the core of a construct.** Research before the first part,
+   in every mode and for every subject: fast mode models less, never researches less. A named real
+   subject (a brand and model, a named building or place, a species) is researched by name. A generic
+   or original subject ("a desk lamp", an invented car) researches the real things it rests on: real
+   examples of its kind, their sizes, joints, mechanisms and materials. Only "research: off" from the
+   user skips it, and that is the user's call; `check` refuses a scene with no research record.
+   Climb the ladder, and stop when the shape is answered:
    1. measured drawings, blueprints, plans, patents, templates (a guitar body template, a luthier's
       plan, a car blueprint);
    2. dimension tables and spec sheets;

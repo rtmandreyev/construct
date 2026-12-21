@@ -26,10 +26,13 @@ You write data, never code.
 
 ## Research
 
-**Research comes first, always.** For any named real subject (a brand and model, a named building
-or place, a species), research before the first part, in every mode: fast mode models less, never
-researches less. A generic subject ("a desk lamp") needs none, and "research: off" from the user
-is the user's call. Climb the ladder, and stop when the shape is answered:
+**Research comes first, always: it is the core of a construct.** Research before the first part,
+in every mode and for every subject: fast mode models less, never researches less. A named real
+subject (a brand and model, a named building or place, a species) is researched by name. A generic
+or original subject ("a desk lamp", an invented car) researches the real things it rests on: real
+examples of its kind, their sizes, joints, mechanisms and materials. Only "research: off" from the
+user skips it, and that is the user's call; `check` refuses a scene with no research record.
+Climb the ladder, and stop when the shape is answered:
 1. measured drawings, blueprints, plans, patents, templates (a guitar body template, a luthier's
    plan, a car blueprint);
 2. dimension tables and spec sheets;
@@ -46,8 +49,8 @@ principle or decision. When the host cannot fetch (a sandbox), say so and ask th
 bridge does); never skip the step. Record `"research": "done"` with the sources used.
 
 - A generic subject ("a watch", "a desk lamp", "a fictional moss snail"): a typical,
-  well-proportioned example from general knowledge: `subject.accuracy` "generic", facts
-  `inferred` or `decorative`; record `"research": "not_needed"`.
+  well-proportioned example, its proportions and mechanisms taken from real examples you looked
+  up: `subject.accuracy` "generic", facts cited or `inferred`; record `"research": "done"`.
 - Each value is documented (`verified`, citing and quoting the saved page), traced (from the
   saved drawing or photo, `trace.md`) or invented (`inferred` with a note, or `decorative`).
 - A new design (the user's own product, an invented machine): `subject.accuracy` "original". What

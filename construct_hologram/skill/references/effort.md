@@ -5,10 +5,13 @@ Aim for genuinely good, and always stop within the mode's limits. Both rules hol
 ## Research: first, for every named subject
 
 <!-- research: generated from prompts.RESEARCH by scripts/sync_research.py; edit it there -->
-**Research comes first, always.** For any named real subject (a brand and model, a named building
-or place, a species), research before the first part, in every mode: fast mode models less, never
-researches less. A generic subject ("a desk lamp") needs none, and "research: off" from the user
-is the user's call. Climb the ladder, and stop when the shape is answered:
+**Research comes first, always: it is the core of a construct.** Research before the first part,
+in every mode and for every subject: fast mode models less, never researches less. A named real
+subject (a brand and model, a named building or place, a species) is researched by name. A generic
+or original subject ("a desk lamp", an invented car) researches the real things it rests on: real
+examples of its kind, their sizes, joints, mechanisms and materials. Only "research: off" from the
+user skips it, and that is the user's call; `check` refuses a scene with no research record.
+Climb the ladder, and stop when the shape is answered:
 1. measured drawings, blueprints, plans, patents, templates (a guitar body template, a luthier's
    plan, a car blueprint);
 2. dimension tables and spec sheets;
@@ -28,11 +31,12 @@ bridge does); never skip the step. Record `"research": "done"` with the sources 
 | subject | record |
 |---|---|
 | a named real subject, researched as above | `"research": "done"`, with the sources used |
-| a generic subject: "a watch", "a desk lamp", "a fictional moss snail": a typical, well-proportioned example from general knowledge, `subject.accuracy: generic`, facts `inferred` or `decorative` | `"not_needed"` |
+| a generic or original subject: "a watch", "a desk lamp", an invented car: real examples of its kind looked up for proportions, joints and materials, `subject.accuracy: generic` or `original` | `"done"`, with the sources used |
 | the user says "research: off" | `"off"` |
 | no way to fetch, even through the host: mark accuracy honestly and say in `next` what research would improve | `"unavailable"` |
 
-`"skipped"` (looked up nothing, though it could) is still read in older scenes; it is no longer a choice. Record it
+`"skipped"` (looked up nothing, though it could) and `"not_needed"` are still read in older scenes; neither is a
+choice any more, and `check` refuses both (1.4.6). Record it
 in the scene: `"authoring": {"tier": "standard", "research": "done", "sources": ["maker-specs", "ref-front"]}`,
 every id also in the scene's `sources`. Each value is documented (`verified`, quoted from the saved page), traced
 (from the saved drawing or photo, [tracing](tracing.md)) or invented (`inferred` with a note, or `decorative`).
