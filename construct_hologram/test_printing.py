@@ -20,6 +20,7 @@ HERE = Path(__file__).resolve().parent
 def scene_of(*parts):
     sc = studio.starter("object", "A print test")
     sc["parts"] = [dict({"role": "mass", "certainty": "inferred", "stage": 0}, **p) for p in parts]
+    sc["authoring"] = {"tier": "standard", "research": "off"}   # the MCP tools check first; research is recorded (1.4.6)
     return sc
 
 
@@ -185,6 +186,7 @@ class Print(unittest.TestCase):
             [sys.executable, "-m", __package__ + ".mcp_server"], cwd=HERE.parent, capture_output=True, text=True,
             input="".join(json.dumps(x) + "\n" for x in m)).stdout.splitlines() if x.strip()]
         book = json.loads(run(msgs)[1]["result"]["content"][0]["text"])
+        book["authoring"] = {"tier": "standard", "research": "off"}   # a starter's research is the user's (1.4.6)
         out = run(msgs[:1] + [{"jsonrpc": "2.0", "id": 3, "method": "tools/call",
                                "params": {"name": "construct_print", "arguments": {"document": book}}}])[1]
         self.assertNotIn("error", out)

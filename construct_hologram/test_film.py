@@ -37,6 +37,7 @@ def write_wav(path, samples, sr=RATE):
 def scene_with_assembly(seconds):
     s = json.loads((EXAMPLES / "lighthouse.json").read_text())
     s.setdefault("animation", {}).setdefault("assembly", {})["seconds"] = seconds
+    s.setdefault("authoring", {"tier": "standard", "research": "off"})   # an edited example is new work (1.4.6)
     return s
 
 

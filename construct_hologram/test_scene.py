@@ -30,6 +30,15 @@ def researched(**over):
     return doc
 
 
+def errors(report):
+    """The error codes of a report: a starting point users edit (a template, a variant, a golden example) is clean
+    but for its research record, which the user's own research fills in (1.4.6)."""
+    return sorted({d["code"] for d in report["diagnostics"] if d["severity"] == "error"})
+
+
+OFF = {"authoring": {"tier": "standard", "research": "off"}}   # for a test about something other than research
+
+
 def base(**over):
     s = {"format": "construct-scene", "version": 2, "id": "t", "title": "Test", "units": "m", "seed": 1,
          "subject": {"category": "object", "accuracy": "generic", "synthetic": True},
@@ -1634,7 +1643,7 @@ class Parametric(unittest.TestCase):
                 doc = params.template(arch, var)
                 doc["facts"] = []  # templates carry placeholders; nothing unknown may be labelled
                 r = diagnose.diagnose_params(doc)
-                self.assertTrue(r["ok"], (arch, var, r["repair_text"]))
+                self.assertEqual(errors(r), ["research"], (arch, var, r["repair_text"]))   # the user researches
                 self.assertEqual(r["warnings"], 0, (arch, var, r["repair_text"]))
 
     def test_golden_documents_are_clean_and_labelled_from_facts(self):
@@ -1643,7 +1652,7 @@ class Parametric(unittest.TestCase):
         for path in docs:
             doc = json.loads(path.read_text())
             r = diagnose.diagnose_params(doc)
-            self.assertTrue(r["ok"] and not r["warnings"], (path.name, r["repair_text"]))
+            self.assertTrue(r["ok"] and not r["warnings"], (path.name, r["repair_text"]))   # unchanged: shipped
             g = scene.compile_scene(params.expand(doc))
             keys = {f["key"] for f in doc["facts"]}
             for lb in g["labels"]:
@@ -1720,7 +1729,7 @@ class Prompts(unittest.TestCase):
 class Evaluation(unittest.TestCase):
     def test_scorer_rewards_honesty_and_catches_invention(self):
         from .evaluation import score
-        good = params.template("book", "paperback")
+        good = params.template("book", "paperback") | OFF   # an answer records its research (1.4.6)
         good.update(id="small-hours", title="Small Hours", synthetic=True,
                     facts=[{"key": "title", "value": "Small Hours", "certainty": "user_supplied", "source": "request"}])
         bad = json.loads(json.dumps(good))
@@ -1797,7 +1806,7 @@ class McpV2(unittest.TestCase):
 
     def test_rounds_over_mcp_take_the_command_lines_options(self):
         # audit 1.4 F10/m3: builder_model, the brief, parts, extend by rounds and critic_session_model
-        doc = json.loads((EXAMPLES / "cd.json").read_text())
+        doc = json.loads((EXAMPLES / "cd.json").read_text()) | OFF   # a rounds run starts only with research recorded
         with tempfile.TemporaryDirectory() as d:
             out = self.session([("construct_rounds", {"action": "start", "project": "disc", "document": doc,
                                                       "builder_model": "claude-opus-5-5", "confirm_family": True}),
@@ -1817,7 +1826,7 @@ class McpV2(unittest.TestCase):
             self.assertIn("2 more rounds", res[4]["output"])
 
     def test_with_a_folder_files_are_written_there_and_the_rounds_run(self):
-        doc = json.loads((EXAMPLES / "cd.json").read_text())
+        doc = json.loads((EXAMPLES / "cd.json").read_text()) | OFF   # a rounds run starts only with research recorded
         with tempfile.TemporaryDirectory() as d:
             out = self.session([("construct_compile", {"document": doc, "project": "disc"}),
                                 ("construct_export", {"document": doc, "project": "disc"}),
@@ -2143,7 +2152,7 @@ class Tiers(unittest.TestCase):
 
     def test_a_parameter_document_carries_the_record(self):
         doc = params.template("vessel", "can") | {"facts": [], "synthetic": True,
-                                                  "authoring": {"tier": "quick", "research": "not_needed"}}
+                                                  "authoring": {"tier": "quick", "research": "off"}}
         self.assertTrue(diagnose.diagnose_params(doc, [])["ok"])
         self.assertEqual(params.expand(doc)["authoring"]["tier"], "quick")
 
@@ -3515,7 +3524,7 @@ class Vehicles(unittest.TestCase):
         for var in params.VARIANTS["vehicle"]:
             doc = params.template("vehicle", var) | {"facts": [], "synthetic": True}
             r = diagnose.diagnose_params(doc, [])
-            self.assertTrue(r["ok"] and not r["warnings"], (var, r["repair_text"]))
+            self.assertTrue(errors(r) == ["research"] and not r["warnings"], (var, r["repair_text"]))   # a variant
             sc = params.expand(doc)
             body = next(p for p in sc["parts"] if p["id"] == "body")["shape"]["sections"]
             widest = max(sec[1] for sec in body)
@@ -3631,7 +3640,7 @@ class Likeness(unittest.TestCase):
         cabin = max(secs, key=lambda s_: s_[3])
         self.assertLess(cabin[4], 0.9 * cabin[1])                            # the cabin narrows towards its top
         self.assertAlmostEqual(secs[-1][0] - secs[0][0], 4.14, delta=0.05)
-        car = params.expand(params.template("vehicle", "wedge") | {"facts": [], "synthetic": True})
+        car = params.expand(params.template("vehicle", "wedge") | {"facts": [], "synthetic": True} | OFF)
         car["parts"] = [p for p in car["parts"] if p["id"] != "glasshouse"]
         body = next(p for p in car["parts"] if p["id"] == "body")
         body["shape"] = res["loft"]
@@ -3702,6 +3711,7 @@ class ArchitectureKit(unittest.TestCase):
                                   real_scale=True, emphasis=False)
         castle = json.loads((EXAMPLES / "castle.json").read_text())
         castle["parts"] = [p for p in castle["parts"] if p["id"] != "rock"]
+        castle["authoring"] = {"tier": "standard", "research": "off"}   # an edited example is new work (1.4.6)
         for p in castle["parts"]:
             p["at"][1] -= 6 if p["at"][1] >= 6 else 0
         merged = terrain.plinth(castle, plain)
@@ -3921,7 +3931,7 @@ class Capture(unittest.TestCase):
         from . import rounds
         with tempfile.TemporaryDirectory() as d:
             scene_path = Path(d, "cd.json")
-            doc = json.loads((EXAMPLES / "cd.json").read_text())
+            doc = json.loads((EXAMPLES / "cd.json").read_text()) | OFF   # a rounds run starts only with research
             scene_path.write_text(json.dumps(doc))
             ref = Path(d, "refs", "front-photo.png")
             ref.parent.mkdir()

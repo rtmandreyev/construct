@@ -32,11 +32,18 @@ def database():
 DB = database()
 
 
+def fixture(scene):
+    """A solid-view fixture as a builder's scene: with its research recorded, as every construct is (1.4.6)."""
+    doc = json.loads((SOLID / ("%s.json" % scene)).read_text())
+    doc.setdefault("authoring", {"tier": "standard", "research": "off"})
+    return json.dumps(doc, indent=2) + "\n"
+
+
 def project(root, scene="bulging-tube.fixed", name="garden-pipe"):
     """A project folder as a builder leaves it: the scene, a finish map, a still, a dossier of photographs."""
     p = Path(root, name)
     (p / "maps").mkdir(parents=True)
-    shutil.copyfile(SOLID / ("%s.json" % scene), p / "scene.json")
+    (p / "scene.json").write_text(fixture(scene))
     (p / "maps" / "finish.json").write_text(json.dumps({"materials": [{"parts": "*", "name": "zinc", "color": "#999999"}]}))
     (p / "hero.jpg").write_bytes(JPG)
     photos = p / "dossier" / "photos"
@@ -363,7 +370,7 @@ def yard(root, pipe="bulging-tube.fixed"):
     w = Path(root, "yard")
     for name, src in (("pipe", pipe), ("gable", "open-gable.fixed")):
         (w / "constructs" / name).mkdir(parents=True)
-        shutil.copyfile(SOLID / ("%s.json" % src), w / "constructs" / name / "scene.json")
+        (w / "constructs" / name / "scene.json").write_text(fixture(src))
         (w / "constructs" / name / "thumb.jpg").write_bytes(JPG)
     (w / "thumb.jpg").write_bytes(JPG)
     (w / "world.json").write_text(json.dumps({

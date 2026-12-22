@@ -204,6 +204,8 @@ def build(coastlines, title="Earth", source_title="Coastline data", source_ref=N
                         title, points, format(int(round(scale, -3)), ","),
                         ", the axis at its %.2f° tilt" % OBLIQUITY_DEG if tilt else "")},
         "units": "m", "seed": 7, "sources": sources, "facts": facts, "parts": parts,
+        # the coastline data and the documented radius (and tilt) are this scene's research (1.4.6)
+        "authoring": {"tier": "standard", "research": "done", "sources": [s["id"] for s in sources]},
         "presentation": {"framing": {"yaw": 0, "pitch": 12, "fit": 1.0},
                          "views": [{"id": "north", "label": "From above the North Pole", "yaw": 0, "pitch": 80,
                                     "distance": 1.0}]},

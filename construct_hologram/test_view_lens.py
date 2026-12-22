@@ -20,6 +20,7 @@ V2 = HERE / "examples" / "v2"
 def cd(views):
     s = json.loads((V2 / "cd.json").read_text())
     s["presentation"]["views"] = views
+    s["authoring"] = {"tier": "standard", "research": "off"}   # an edited example is new work (1.4.6)
     return s
 
 

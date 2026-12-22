@@ -446,6 +446,8 @@ def build(dem, center=None, extent=None, bbox=None, crs=None, resolution=72, cls
         scene["parts"].append({"id": "route", "label": "Route", "role": "data", "certainty": "user_supplied", "source": "track",
                                "stage": 2, "shape": {"type": "curve", "points": pts}, "look": {"glow": 0.8}})
         scene["annotations"].append({"id": "route", "text": "Route", "part": "route"})
+    # the elevation data is this scene's research: every height, contour and ridge is read from it (1.4.6)
+    scene["authoring"] = {"tier": "standard", "research": "done", "sources": ["dem"]}
     for i, mark in enumerate(marks):
         name, _, coords = mark.partition("=")
         try:
@@ -551,6 +553,10 @@ def plinth(host, terrain_scene):
     host.setdefault("sources", []).extend(s_ for s_ in terrain_scene["sources"] if s_["id"] not in ids)
     keys = {f.get("key") for f in host.get("facts", [])}
     host.setdefault("facts", []).extend(f for f in terrain_scene["facts"] if f["key"] not in keys)
+    a = host.get("authoring")
+    if isinstance(a, dict) and a.get("research") == "done":   # the elevation data joins the research it already cites
+        a["sources"] = list(a.get("sources") or []) + [s_["id"] for s_ in terrain_scene["sources"]
+                                                       if s_.get("kind") == "dataset" and s_["id"] not in (a.get("sources") or [])]
     return host
 
 

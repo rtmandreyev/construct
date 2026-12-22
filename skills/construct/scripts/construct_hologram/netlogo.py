@@ -1167,6 +1167,8 @@ def scene_from_run(run, view, title=None, **opts):
                                     "every agent at every tick, make its film (construct netlogo-film).")
     if h.get("clock") == "steps":   # a model that never starts the tick counter: its records are steps
         sc = _in_steps(sc)
+    # the recorded run is this scene's research: everything it draws is read from it (1.4.6)
+    sc["authoring"] = {"tier": "standard", "research": "done", "sources": ["run"]}
     return lock(sc)
 
 
@@ -1522,6 +1524,9 @@ def compare(runs, view, labels=None, title=None, **opts):
                       "clock": dict(a["reading"]["clock"])}
     if series:
         out["reading"]["series"] = series
+    runs_cited = ["run-" + LETTERS[k] for k in range(len(runs))]   # the recorded runs are its research (1.4.6)
+    out["authoring"] = {"tier": "standard" if len(runs_cited) <= 6 else "showcase", "research": "done",
+                        "sources": runs_cited}
     ids = ", ".join("run-" + LETTERS[k] for k in range(len(runs)))
     out["facts"].append({"key": LOCK, "value": data_lock(out, "run-a"), "certainty": "verified", "source": "run-a",
                          "note": "Every run's data as the bridge drew them, under one lock (sources %s)." % ids})

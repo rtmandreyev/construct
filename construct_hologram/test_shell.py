@@ -19,6 +19,7 @@ CELLS = 160   # coarser than check's lattice, for speed: the gaps below are thre
 def scene_of(*parts):
     sc = studio.starter("object", "A shell test")
     sc["parts"] = [dict({"role": "mass", "certainty": "inferred", "stage": 0}, **p) for p in parts]
+    sc["authoring"] = {"tier": "standard", "research": "off"}   # check and the rounds need research recorded (1.4.6)
     return sc
 
 

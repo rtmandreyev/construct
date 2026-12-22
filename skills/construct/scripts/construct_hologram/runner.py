@@ -161,16 +161,37 @@ def _host_note(lim, research, images):
     return "\n".join(lines)
 
 
+def _host_research(a, research):
+    """The research record this host can vouch for: "off" when the user said so; otherwise the draft's own record,
+    or "unavailable" when it has none, since this runner has no web tool (it cannot fetch)."""
+    if research == "off":
+        return "off"
+    return a.get("research") if a.get("research") in tiers.RESEARCH_RECORD else "unavailable"
+
+
+def _with_host_research(text, lim, research):
+    """A draft with the host's research record in its authoring block, as it will be delivered, so `check` judges
+    what the runner records rather than asking the model to fetch on a host that cannot (1.4.6)."""
+    doc, _ = diagnose.parse_text(text)
+    if not isinstance(doc, dict) or not isinstance(doc.get("authoring", {}), dict):
+        return text
+    a = dict(doc.get("authoring") or {})
+    r = _host_research(a, research)
+    if a.get("research") == r and a.get("tier"):
+        return text
+    a.setdefault("tier", lim["tier"])
+    a["research"] = r
+    doc["authoring"] = a
+    return json.dumps(doc, indent=2, ensure_ascii=False)
+
+
 def _stamp(doc, lim, budget, outcome, nxt, research, critic_record=None):
     """Record how the construct was made in its authoring block, kept valid against the scene's sources."""
     a = dict(doc.get("authoring") or {}) if isinstance(doc.get("authoring"), dict) else {}
     a["tier"] = lim["tier"]
     known = {s.get("id"): s.get("kind") for s in doc.get("sources", []) if isinstance(s, dict)}
     a["sources"] = [s for s in a.get("sources", []) if isinstance(s, str) and s in known]
-    if research == "off":
-        a["research"] = "off"
-    elif a.get("research") not in tiers.RESEARCH_RECORD:
-        a["research"] = "unavailable"
+    a["research"] = _host_research(a, research)
     if a["research"] == "done" and not any(known.get(s) != "user_request" for s in a["sources"]):
         a["research"] = "skipped"  # claimed without a cited source: it came from what the model knew
     if not a["sources"]:
@@ -299,7 +320,7 @@ def author(request, base_url, model, key=None, use_params=False, rounds=None, lo
             used = round_checks[0] if uncapped else budget.checks
             if used >= lim["check_rounds"]:
                 raise LimitReached("check rounds (%d%s)" % (lim["check_rounds"], " in one round" if uncapped else ""))
-            text = budget.ask(base_url, model, messages, key)
+            text = _with_host_research(budget.ask(base_url, model, messages, key), lim, research)
             budget.checks += 1
             round_checks[0] += 1
             report = diagnose.diagnose_text(text)
@@ -457,6 +478,10 @@ def run(args, out):
     doc, _ = diagnose.parse_text(text)
     if doc is None:
         raise RunnerError("the model never produced a JSON object" + (" (%s)" % meta["stopped_by"] if meta["stopped_by"] else ""))
+    if ((doc.get("authoring") or {}) if isinstance(doc, dict) else {}).get("research") == "unavailable":
+        # this host truly cannot fetch: the runner, not the model, records the refusal `check` asks for (1.4.6)
+        from . import fetch as fetch_mod
+        fetch_mod.refused(str(Path(args.out).resolve().parent), [], "the author runner's host has no web tool")
     with open(args.out, "w", encoding="utf-8") as fh:
         json.dump(doc, fh, indent=2, ensure_ascii=False)
         fh.write("\n")

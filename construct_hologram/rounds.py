@@ -2443,6 +2443,12 @@ def shipped_hashes():
         found = set()
         for f in sorted(files):
             doc = _doc(f)
+            if isinstance(doc, dict) and not isinstance(doc.get("parts"), list):
+                try:   # a shipped parameter document is checked as the scene it expands to (diagnose_params)
+                    from . import params as params_mod
+                    doc = params_mod.expand(doc) if params_mod.is_params(doc) else doc
+                except Exception:   # noqa: BLE001 (not a parameter document that expands: not an example scene)
+                    pass
             if isinstance(doc, dict) and isinstance(doc.get("parts"), list):
                 h = _safe_hash(doc)
                 if h:

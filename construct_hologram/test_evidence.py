@@ -157,7 +157,9 @@ def lamp():
             "parts": [{"id": "base", "role": "mass", "shape": {"type": "box", "size": [0.2, 0.05, 0.2], "anchor": "base"},
                        "certainty": "inferred", "stage": 0},
                       {"id": "stem", "role": "identity", "shape": {"type": "box", "size": [0.02, 0.45, 0.02], "anchor": "base"},
-                       "at": [0, 0.05, 0], "certainty": "inferred", "stage": 1}]}
+                       "at": [0, 0.05, 0], "certainty": "inferred", "stage": 1}],
+            # the maker's page is its research, as every construct records (1.4.6)
+            "authoring": {"tier": "standard", "research": "done", "sources": ["maker"]}}
 
 
 def codes(scene, base, code):
@@ -623,6 +625,7 @@ def tug():
     s["sources"] = [{"id": "request", "kind": "user_request", "title": "The brief", "rights": "user_private"},
                     {"id": "radiators", "kind": "document", "title": "Radiator pointing", "rights": "public_domain",
                      "ref": "https://ntrs.example/radiators"}]
+    s["authoring"] = {"tier": "standard", "research": "done", "sources": ["radiators"]}   # the real thing it rests on
     s["facts"] = [{"key": "decks", "value": 2, "certainty": "user_supplied", "source": "request", "requirement": True},
                   {"key": "panel-width", "value": 1.2, "unit": "m", "certainty": "user_supplied", "source": "request"}]
     s["parts"][0]["basis"] = [{"kind": "measured", "fact": "panel-width", "scale": 0.5, "note": "half a panel"},
