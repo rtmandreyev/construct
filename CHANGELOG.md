@@ -21,6 +21,13 @@ the brief to 627 parts with one source (the request) and no facts, and nothing s
   says `"skipped"`, which is what happened.
 - The research text (SKILL.md, references/effort.md, both Hermes skills, the prompts and the author runner's host
   note) says so.
+- **No more striped surfaces in the solid view** (owner, 2026-12-22: Sedlec, Golden Lane, the Pagoda in Safari).
+  Faces of two parts in one plane (a building's floor flush with the ground of another placement, a deck over a
+  floor, a moulding on its gable) had no rule for which one shows, and fought in stripes as the view moved: only a
+  detail sat forward. Each part now sits a few steps of the depth buffer toward the eye by what it is (measured
+  terrain, then ground laid on it, then the rest, then details) and, among parts of one kind, by its place in the
+  list, so flush faces resolve the same way every frame. Under a pixel at the distance looked at; every existing
+  world is fixed by rebuilding its page; the hologram's lines and fills are unchanged.
 
 ## 1.4.5 — 2026-12-20
 

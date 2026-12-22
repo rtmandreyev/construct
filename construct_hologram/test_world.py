@@ -1029,7 +1029,70 @@ class Glitter(unittest.TestCase):
         js = (HERE / "viewer" / "hologram.js").read_text(encoding="utf-8")
         self.assertIn("gl.renderbufferStorageMultisample(gl.RENDERBUFFER, n, gl.RGBA8, w, h);", js)
         self.assertIn("gl.blitFramebuffer(x, y, x + w, y + h, x, y, x + w, y + h, gl.COLOR_BUFFER_BIT, gl.NEAREST);", js)
-        self.assertIn("if (abs(sc.z - 2.0) < 0.5) gl_Position.z -= uDetailBias * gl_Position.w;", js)
+        self.assertIn("gl_Position.z -= fract(sc.z) * 64.0 * uDepthUnit * gl_Position.w;", js)
+
+    def test_each_part_sits_whole_depth_steps_forward_by_what_it_is_under_half_a_role_code(self):
+        """Terrain, then the ground laid on it, then the rest, then a detail; among parts of one kind a tie by their
+        place in the list. The steps ride in the role code's fraction (64ths), which must stay under a half."""
+        js = (HERE / "viewer" / "hologram.js").read_text(encoding="utf-8")
+        m = re.search(r"const DEPTH_STEPS = \{ terrain: (\d+), ground: (\d+), part: (\d+), detail: (\d+) \}, "
+                      r"DEPTH_TIE = (\d+), DEPTH_TIE_STEP = (\d+);", js)
+        terrain, ground, part, detail, tie, step = map(int, m.groups())
+        top = part + step * (tie - 1)
+        self.assertLess(terrain, ground)
+        self.assertLess(ground, part)
+        self.assertGreaterEqual(detail - top, 4)          # a detail stays in front of any main part it is laid on
+        self.assertGreaterEqual(min(ground - terrain, part - ground, step), 3)   # a step or two is within rounding
+        self.assertLess(detail + step * (tie - 1), 32)    # the role's whole number is never changed
+
+    @unittest.skipUnless(render.find_browser(), "no browser")
+    def test_faces_flush_in_one_plane_never_fight_in_the_solid_view(self):
+        """Sedlec, Golden Lane, the Pagoda (owner, 22 Dec): a building's floor flush with the ground of another
+        placement, and two parts of one construct in one plane, flickered in stripes as the view moved. Seen at many
+        turns and distances, the ground never shows through the floor or the deck, and the two flush parts of one
+        kind resolve the same way every time."""
+        def box(id, role, size, at, colour):
+            return {"id": id, "role": role, "shape": {"type": "box", "size": size}, "at": at, "certainty": "inferred",
+                    "source": "sketch", "stage": 0, "look": {"fill": "dark", "color": colour}}
+        def con(id, parts):
+            sc = _wall_with_a_window()
+            sc.update(id=id, title=id, parts=parts)
+            return sc
+        with tempfile.TemporaryDirectory() as d:
+            Path(d, "ground.json").write_text(json.dumps(con("ground", [
+                box("slab", "ground", [120, 1, 120], [0, -0.5, 0], "#20c020"),           # green, its top y = 0
+                box("deck", "mass", [30, 0.6, 30], [-30, -0.3, 0], "#2040d0"),            # blue, flush
+                box("terrace", "mass", [30, 0.6, 30], [-30, -0.3, 0], "#d0d020")])))      # yellow, the same box
+            Path(d, "house.json").write_text(json.dumps(con("house", [
+                box("floor", "mass", [30, 0.4, 30], [0, -0.2, 0], "#d02020")])))          # red, flush
+            Path(d, "w.json").write_text(json.dumps(place({"id": "ground", "construct": "ground.json"},
+                                                          {"id": "house", "construct": "house.json", "at": [30, 0, 0]})))
+            studio.build(str(Path(d, "w.json")), Path(d, "out"))
+            b = render.open_browser(render._url(Path(d, "out", "construct.html"), capture=1, ui=0), 400, 300, 1.0)
+            try:
+                got = b.evaluate("""(() => {
+                  const H = HOLO, h = H.hologram, gl = h.gl, end = H.timeline().settled + 1, out = [];
+                  const W = gl.drawingBufferWidth, Hh = gl.drawingBufferHeight, px = new Uint8Array(4 * 60 * 30);
+                  H.renderAt(end, {solid: true, reduced: true});
+                  for (const tx of [30, -30]) for (let i = 0; i < 24; i++) {
+                    h.userCamera = Object.assign({}, h.cameraFor('hero'), {target: [tx, 0, 0], yaw: 20 + i * 3.1,
+                                                 pitch: 20 + (i % 6) * 6, dist: 40 + (i % 5) * 20, cut: false});
+                    H.renderAt(end, {solid: true, reduced: true});
+                    gl.readPixels((W >> 1) - 30, (Hh >> 1) - 15, 60, 30, gl.RGBA, gl.UNSIGNED_BYTE, px);
+                    let green = 0, blue = 0, yellow = 0;
+                    for (let k = 0; k < px.length; k += 4) {
+                      const r = px[k], g = px[k + 1], bl = px[k + 2];
+                      if (g > r && g > bl) green++; else if (bl > r && bl > g) blue++; else if (r > bl && g > bl) yellow++;
+                    }
+                    out.push([tx, green, blue, yellow]);
+                  }
+                  return out; })()""")
+            finally:
+                b.close()
+        self.assertEqual(len(got), 48)
+        self.assertEqual([g for _, g, _, _ in got], [0] * 48)   # not one pixel of the ground through what lies on it
+        deck = [(bl, y) for tx, _, bl, y in got if tx < 0]
+        self.assertTrue(all(bl == 0 for bl, _ in deck) or all(y == 0 for _, y in deck), deck)   # one winner, always
 
     @unittest.skipUnless(render.find_browser(), "no browser")
     def test_the_construct_page_and_the_world_pages_solid_views_are_multisampled(self):
