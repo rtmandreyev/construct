@@ -424,3 +424,18 @@ class ResearchFirst(unittest.TestCase):
         edited = dict(shipped, title=shipped.get("title", "") + " (my copy)")
         codes = [d["code"] for d in diagnose.diagnose(edited)["diagnostics"]]
         self.assertIn("research", codes)
+
+    def test_unavailable_needs_the_fetch_tools_own_record_of_a_refusal(self):
+        from . import fetch
+        doc = self.write("unavailable")
+        self.assertIsNone(tiers.research_gap(doc))   # no folder: nothing to verify against
+        self.assertIn("no fetch was ever refused", tiers.research_gap(doc, self.folder))
+        code, text = _cli("check", self.path, "--no-shell", "--json")
+        self.assertIn("research", [d["code"] for d in json.loads(text)["diagnostics"]])
+        with self.assertRaises(rounds.RoundsError):
+            rounds.start(self.path, folder=self.folder / "run", now=100)
+        fetch.refused(self.folder, ["https://example.org/plan"], "no route to host")   # what `fetch` writes offline
+        self.assertIsNone(tiers.research_gap(doc, self.folder))
+        code, text = _cli("check", self.path, "--no-shell", "--json")
+        self.assertNotIn("research", [d["code"] for d in json.loads(text)["diagnostics"]])
+        rounds.start(self.path, folder=self.folder / "run", now=100)

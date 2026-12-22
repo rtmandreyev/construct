@@ -253,7 +253,7 @@ def diagnose(scene, prior=(), base=None, verify_traces=False, shell=False):
     items = scene_mod.validate_items(scene)
     for item in items:
         diags.append(_diag("error", item["code"], _path(item["where"]), item["message"], item["hint"]))
-    gap = tiers_mod.research_gap(scene)   # every mode researches first: research is the core of a construct (1.4.6)
+    gap = tiers_mod.research_gap(scene, base)   # every mode researches first: research is the core of a construct (1.4.6)
     if gap and not _shipped(scene):   # an unchanged shipped example made before the rule passes; an edit is new work
         diags.append(_diag("error", "research", "$.authoring.research", gap, RESEARCH_HINT))
     geometry = None

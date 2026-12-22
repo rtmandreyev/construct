@@ -653,10 +653,28 @@ def fetch(urls, into, name=None, page=None, timeout=30, opener=None):
     return out
 
 
+REFUSED = "fetch-refused.json"   # in dossier/: the tool's own record that this host could not fetch (1.4.6)
+
+
+def refused(into, urls, reason):
+    """Record, in the project's dossier, that this host refused a fetch: the only proof `"research": "unavailable"`
+    is honest (`check` asks for it). Written by the tool, never by the agent."""
+    try:
+        folder = Path(into) / "dossier"
+        folder.mkdir(parents=True, exist_ok=True)
+        path = folder / REFUSED
+        entries = _load_list(path)
+        entries.append({"at": now(), "urls": list(urls)[:12], "reason": str(reason)[:300]})
+        _save_list(path, entries)
+    except OSError:
+        pass
+
+
 def main(args, out):
     try:
         results = fetch(args.urls, args.into, name=args.name, page=args.page)
     except NoNetwork as exc:
+        refused(args.into, args.urls, exc)
         out.write(no_network_message(args.urls, args.into, exc) + "\n")
         return 2
     except FetchError as exc:

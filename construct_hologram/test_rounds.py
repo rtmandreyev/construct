@@ -213,7 +213,8 @@ class RoundRegression(unittest.TestCase):
         self.assertEqual(self.path.read_bytes(), before)
         self.assertEqual(rounds.state(self.folder)["history"], full["history"])
         self.assertEqual(loaded["authoring"]["tier"], "masterpiece")
-        self.assertTrue(diagnose.diagnose(loaded)["ok"])
+        errors = [d["code"] for d in diagnose.diagnose(loaded)["diagnostics"] if d["severity"] == "error"]
+        self.assertEqual(errors, ["research"])   # the overlay says "skipped": a generator keeps its research record
         geo = scene.compile_scene(loaded)
         self.assertEqual(geo["provenance"]["authoring"]["rounds"], expected)
         html, _ = render.build_html(geo)

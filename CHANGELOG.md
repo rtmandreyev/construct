@@ -12,6 +12,9 @@ the brief to 627 parts with one source (the request) and no facts, and nothing s
   a generic or original design researches the real things it rests on (real examples of its kind, their sizes,
   joints, mechanisms and materials). Worlds keep their own per-building research. An unchanged shipped example
   made before the rule passes; any edit makes it new work, which researches.
+- **"unavailable" needs proof.** `construct fetch` now records a refused fetch in `dossier/fetch-refused.json`, and
+  in a project folder `check` accepts `"unavailable"` only with that record: the first test commission searched the
+  web once, never fetched, and recorded `"unavailable"`.
 - **`rounds start` refuses such a scene** before writing anything, and **the masterpiece gate** does not count a run
   whose best round was made without research as finished.
 - **No silent stamp.** When a scene recorded no research, the rounds history stamped it `"unavailable"`; it now

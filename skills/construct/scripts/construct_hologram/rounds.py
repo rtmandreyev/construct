@@ -479,7 +479,7 @@ def start(scene_path, tier="masterpiece", folder=None, now=None, max_rounds=None
         doc, _ = diagnose.parse_text(scene_path.read_text(encoding="utf-8"))
     except OSError:
         doc = None
-    gap = tiers.research_gap(doc)
+    gap = tiers.research_gap(doc, scene_path.parent)
     if gap:   # refused before anything is written: research comes before the rounds (1.4.6)
         raise RoundsError("%s cannot start its rounds yet: %s" % (scene_path.name, gap))
     lim = dict(tiers.limits(tier))
@@ -2404,7 +2404,8 @@ def run_verdict(folder, st, want=None):
         return False, "the version delivered is not the run's best judged round (round %s): it changed after the " \
                       "run, or the run judged another version" % st.get("best_round")
     best = _doc(_round_dir(folder, st["best_round"]) / "scene.json")
-    gap = tiers.research_gap(best) if isinstance(best, dict) else None
+    home = Path(folder, st["scene"]).resolve().parent if isinstance(st.get("scene"), str) else None
+    gap = tiers.research_gap(best, home) if isinstance(best, dict) else None
     if gap:   # 1.4.6: a run that never researched does not finish its subject
         return False, "its best round (round %s) was made without research: %s" % (st["best_round"], gap)
     if str(st.get("stop", "")).startswith(REQUESTED):   # whoever asked: a stop by request never finishes it (owner, 2026-12-17)

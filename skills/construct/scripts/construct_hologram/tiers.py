@@ -92,13 +92,20 @@ RESEARCH_RECORD = ("done", "not_needed", "skipped", "unavailable", "off")
 ROUNDS_RESEARCH = ("done", "unavailable", "off")
 
 
-def research_gap(doc):
-    """Why a construct's research record does not open (or close) a rounds run, or None. Worlds research per
-    building and are judged by their own rules."""
+def research_gap(doc, folder=None):
+    """Why a construct's research record does not pass `check` (or open or close a rounds run), or None. Worlds
+    research per building and are judged by their own rules. `folder`, the scene's project folder: there an
+    "unavailable" record must be backed by the fetch tool's own record of a refused fetch (dossier/fetch-refused.json):
+    a commission that searched the web once and then claimed it could not fetch passed without it (2026-12-21)."""
     if not isinstance(doc, dict) or doc.get("format") == "construct-world":
         return None
     a = doc.get("authoring") if isinstance(doc.get("authoring"), dict) else {}
     r = a.get("research")
+    if r == "unavailable" and folder is not None and not _fetch_refused(folder):
+        return ("research is recorded as \"unavailable\", but no fetch was ever refused in this project "
+                "(dossier/fetch-refused.json, which `construct fetch` writes itself when the host has no network): "
+                "run `construct fetch <url> --into <project folder>` for the real things the design rests on. If it "
+                "works, save what it finds, cite it and record \"done\"; if it is refused, \"unavailable\" stands")
     if r in ROUNDS_RESEARCH:
         return None
     said = "no research is recorded" if r is None else "research is recorded as %r" % r
@@ -574,3 +581,14 @@ def authoring_schema():
                                       "defects": {"type": "integer", "minimum": 0}}},
         },
     }
+
+
+def _fetch_refused(folder):
+    """Whether `construct fetch` recorded a refused fetch in this project's dossier (fetch.refused)."""
+    import json as _json
+    from pathlib import Path as _Path
+    try:
+        entries = _json.loads((_Path(folder) / "dossier" / "fetch-refused.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return False
+    return isinstance(entries, list) and any(isinstance(e, dict) and e.get("at") for e in entries)
