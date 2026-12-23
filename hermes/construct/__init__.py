@@ -68,32 +68,69 @@ def _flagged(handler):
     return run
 
 
-# what each call runs outside Python, for the approval gate
+# what each call runs outside Python, for the approval gate. The engine's table (construct_hologram/programs.py) says
+# which of its commands start which program; the tools below are named by the commands they run.
 BROWSER, FFMPEG, FREECAD, BLENDER, NETLOGO = "a headless browser", "ffmpeg", "FreeCAD", "Blender", "NetLogo (Java)"
-COMMAND_PROGRAMS = {"review": [BROWSER], "video": [BROWSER, FFMPEG], "audio": [FFMPEG], "critique": [BROWSER],
-                    "rounds": [BROWSER], "freecad": [FREECAD], "netlogo-film": [BLENDER]}
+_ALL = [BROWSER, FFMPEG, FREECAD, BLENDER]
+_TABLE = []
+
+
+def _table():
+    """construct_hologram/programs.py, loaded by path (plain data and one function, importing nothing: no other part
+    of the engine comes into Hermes's process); None when it cannot be read."""
+    if not _TABLE:
+        try:
+            import importlib.util
+            path = runtime.vendor_root() / "construct_hologram" / "programs.py"
+            spec = importlib.util.spec_from_file_location("_construct_programs", path)
+            mod = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(mod)
+            _TABLE.append(mod)
+        except Exception:
+            return None
+    return _TABLE[0]
+
+
+def command_programs(argv):
+    """The outside programs a command line (the words after `construct`) can start. Without the engine's table every
+    program is said, so a call is asked about rather than let through."""
+    table = _table()
+    if table is None:
+        return list(_ALL) if argv else []
+    return [{"browser": BROWSER, "ffmpeg": FFMPEG, "freecad": FREECAD, "blender": BLENDER}[p]
+            for p in table.for_argv(argv)]
+
+
+EXPORT_COMMAND = {"glb": "export", "obj": "export", "fbx": "export", "usd": "export", "usdz": "export",
+                  "stl": "print", "3mf": "print", "fcstd": "freecad", "step": "freecad"}   # tools.EXT, by command
 
 
 def programs_for(tool_name, args):
     """The outside programs a call would run (empty: none)."""
     args = args if isinstance(args, dict) else {}
-    if tool_name == "construct_build":
+    if tool_name == "construct_build":   # the gallery's still
         return [BROWSER] if args.get("thumbnail", True) is not False else []
-    if tool_name == "construct_world" and args.get("op") != "list":
+    if tool_name == "construct_world" and args.get("op") != "list":   # thumbnails and pictures of the world
         return [BROWSER]
     if tool_name == "construct_review":
-        return [BROWSER]
-    if tool_name == "construct_film":
-        return [BROWSER, FFMPEG]
-    if tool_name == "construct_export" and args.get("format") in ("fcstd", "step"):
-        return [FREECAD]
+        return command_programs(["review"])
+    if tool_name == "construct_film":   # frames, the music's features, the encoding
+        return [p for p in _ALL if p in command_programs(["video"]) + command_programs(["audio"])]
+    if tool_name == "construct_export":
+        fmt = args.get("format")
+        cmd = EXPORT_COMMAND.get(fmt if isinstance(fmt, str) else None)
+        return command_programs([cmd, "--out", "model." + fmt]) if cmd else []
+    if tool_name == "construct_inspect":   # board=true: the evidence board (`construct board`)
+        return command_programs(["board"]) if args.get("board") else []
+    if tool_name == "construct_check":
+        return command_programs(["check"])
     if tool_name == "construct_netlogo_run":
         return [NETLOGO, BROWSER] if args.get("model") is not None else []
     if tool_name == "construct_netlogo_draw":
         return [BROWSER]
     if tool_name == "construct_command":
         argv = args.get("argv") if isinstance(args.get("argv"), list) else []
-        return list(COMMAND_PROGRAMS.get(argv[0], [])) if argv and isinstance(argv[0], str) else []
+        return command_programs(argv) if argv and isinstance(argv[0], str) else []
     return []
 
 

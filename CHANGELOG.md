@@ -28,6 +28,13 @@ the brief to 627 parts with one source (the request) and no facts, and nothing s
   terrain, then ground laid on it, then the rest, then details) and, among parts of one kind, by its place in the
   list, so flush faces resolve the same way every frame. Under a pixel at the distance looked at; every existing
   world is fixed by rebuilding its page; the hologram's lines and fills are unchanged.
+- **Hermes: every outside program is asked about first** (review of NousResearch/hermes-agent#168940). The approval
+  gate missed `construct_inspect` with `board: true` and `board` (a headless browser), `compact` (ffmpeg or the
+  browser), `trace-photo` (the browser), exports to FBX, USD and USDZ (Blender), `check --verify-traces` (the browser)
+  and ffmpeg in `rounds` (a record shrinks old rounds' pictures). The engine now declares which commands start which
+  program in one table (`construct_hologram/programs.py`), and the plugin's gate reads it instead of keeping its own
+  list; `test_outside_programs.py` follows every command and every tool to the places that start a program and fails
+  when the table or `programs_for` leaves one out.
 
 ## 1.4.5 — 2026-12-20
 

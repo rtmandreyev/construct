@@ -6,7 +6,8 @@ Writes <out>/construct/ (the folder name is the plugin's id). The default, herme
 plugin that `hermes plugins install rtmandreyev/construct#hermes/construct` and the Hermes catalog install; a test
 keeps it equal to a fresh build. It holds:
     the plugin's source from hosts/hermes/construct/ (tools, Desktop half, backend, skill, README)
-    _vendor/construct_hologram/   the runtime as Python source (the same modules as the Hermes skill's) and its data
+    _vendor/construct_hologram/   the runtime as Python source (the same modules as the Hermes skill's) and its data,
+                                  and programs.py, the table the approval gate reads in Hermes's process
     skills/construct/references/  the skill's references, their commands named as `construct <subcommand>`
     examples/<name>/              the finished constructs construct_start can begin from (hosts/hermes/construct/stock.py):
                                   scene.json, scene.materials.json, thumb.jpg, kit-plan.json; examples/catalog.json
@@ -48,6 +49,7 @@ def _stock():
 
 VIEWER = ("hologram.js", "film.js", "reading.js", "history.js", "template.html", "board.html", "three-bundle.min.js")
 PROMPT_EXAMPLES = ("case-jewel.params.json", "book.json")   # the prompts module quotes these
+GATE_TABLE = "programs.py"   # which commands start which outside program: the plugin's approval gate reads it
 THREE = PKG / "viewer" / "three-bundle.min.js"   # the repository's one copy (the board's too)
 THREE_MARK = "/*__THREE_BUNDLE__*/"
 SKIP = {"__pycache__", "_vendor", "examples", ".DS_Store"}
@@ -88,6 +90,7 @@ def build(out):
     rt = pkg / "_vendor" / "construct_hologram"
     for module in _submission().RUNTIME:
         _copy(PKG / module, rt / module)
+    _copy(PKG / GATE_TABLE, rt / GATE_TABLE)
     for name in VIEWER:
         _copy(PKG / "viewer" / name, rt / "viewer" / name)
     for name in PROMPT_EXAMPLES:
