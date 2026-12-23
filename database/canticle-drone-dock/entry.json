@@ -1,0 +1,59 @@
+{
+ "format": "construct-database-entry",
+ "version": 1,
+ "id": "canticle-drone-dock",
+ "title": "Cable-relay drone dock (Canticle)",
+ "author": "the Construct project",
+ "licence": "proprietary",
+ "training": false,
+ "category": "object",
+ "accuracy": "original",
+ "made_with": {
+  "model": "DeepSeek V4.1 Flash (in Hermes); last critic Claude Opus 5.5; a later label fix by Claude",
+  "tier": "masterpiece",
+  "rounds": 13,
+  "construct": "1.4.6"
+ },
+ "verdict": "good",
+ "scores": {
+  "silhouette": 2,
+  "proportions": 2,
+  "identity": 2,
+  "depth": 2,
+  "composition": 2,
+  "assembly": 2,
+  "motion": 2,
+  "density": 2,
+  "honesty": 3
+ },
+ "period": null,
+ "place": null,
+ "sources": [
+  {
+   "id": "request",
+   "title": "The owner's brief for a wall-bolted cable-relay drone dock in a 2070s cyberpunk Prague old-town quarter, matching the Canticle look",
+   "kind": "user_request"
+  },
+  {
+   "id": "canticle-lookdev",
+   "title": "Canticle World: LOOKDEV.md and PLAN.md sections 1 and 7 (the owner's own world: cool-dusk cyan lead, violet accent, local warm practicals, invented Czech/English signage)",
+   "url": "Canticle World/LOOKDEV.md; Canticle World/PLAN.md sections 1 and 7 (read only)",
+   "kind": "document"
+  },
+  {
+   "id": "mood-note",
+   "title": "Deus Ex mood references, atmosphere only, not to be copied (references/mood-deus-ex/NOTE.md)",
+   "url": "references/mood-deus-ex/NOTE.md",
+   "kind": "reference_image"
+  }
+ ],
+ "photos": [],
+ "stills": [
+  "hero.jpg",
+  "thumb.jpg"
+ ],
+ "featured": false,
+ "added": "2026-12-23",
+ "notes": "Made for Canticle, the author's invented 2070s Central European old town. Masterpiece rounds: 13 rounds built by DeepSeek V4.1 Flash in Hermes, judged by independent critics (the last, Claude Opus 5.5); round 13 kept (verdict good). After the rounds, on the owner's review (22 Dec 2026), Claude moved the hatch's bay number off a repair plate; no critic has judged that change. The masterpiece floor (every criterion at 3) was not met: the run stopped at its round cap and delivered its best round with its open defects, as its own record says.",
+ "group": "Buildings and places"
+}

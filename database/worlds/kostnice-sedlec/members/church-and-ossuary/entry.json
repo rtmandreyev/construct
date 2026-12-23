@@ -1,0 +1,86 @@
+{
+ "format": "construct-database-entry",
+ "version": 1,
+ "id": "church-and-ossuary",
+ "title": "Kostnice Sedlec 2070 - Church of All Saints and Ossuary",
+ "author": "the Construct project",
+ "world": "kostnice-sedlec",
+ "licence": "proprietary",
+ "training": false,
+ "category": "architecture",
+ "accuracy": "approximate",
+ "made_with": {
+  "model": "DeepSeek V4.1 Flash (in Hermes)",
+  "tier": "masterpiece",
+  "rounds": 20
+ },
+ "verdict": "improve",
+ "scores": {
+  "silhouette": 2,
+  "proportions": 2,
+  "identity": 2,
+  "depth": 2,
+  "composition": 2,
+  "assembly": 2,
+  "motion": 2,
+  "density": 2,
+  "honesty": 3
+ },
+ "period": null,
+ "place": null,
+ "sources": [
+  {
+   "id": "request",
+   "title": "Owner brief: Sedlec Ossuary measured world, 2070s, 70% cyberpunk / 30% historical",
+   "kind": "user_request"
+  },
+  {
+   "id": "cuzk-inspire",
+   "title": "ČÚZK INSPIRE Buildings WFS, bu:Building BU.1732360, CC BY 4.0",
+   "url": "https://services.cuzk.cz/wfs/inspire-bu-wfs.asp",
+   "kind": "dataset"
+  },
+  {
+   "id": "wiki-en",
+   "title": "Sedlec Ossuary, English Wikipedia (history, Rint 1870, Santini 1703-1710, chandelier, mounds, coat of arms)",
+   "url": "https://en.wikipedia.org/wiki/Sedlec_Ossuary",
+   "kind": "document"
+  },
+  {
+   "id": "wiki-cs",
+   "title": "Kostel Všech svatých (Sedlec), Czech Wikipedia (Santini works, nine vault fields, tilt 0.5 m)",
+   "url": "https://cs.wikipedia.org/wiki/Kostel_V%C5%A1ech_svat%C3%BDch_(Sedlec)",
+   "kind": "document"
+  },
+  {
+   "id": "sedlec-official",
+   "title": "Sedlec.info official visitor site: Ossuary and history; FAQs on the upper and lower chapels",
+   "url": "https://www.sedlec.info/en/ossuary",
+   "kind": "document"
+  },
+  {
+   "id": "photo-interior",
+   "title": "Wikimedia Commons photographs of the Sedlec Ossuary interior (Deror_avi, Windmemories and others; see references/CREDITS.md)",
+   "url": "references/CREDITS.md",
+   "kind": "reference_image"
+  },
+  {
+   "id": "photo-exterior",
+   "title": "Wikimedia Commons photographs of the Church of All Saints exterior (Richard Mortel, Ondřej Kořínek, MONUDET and others; see references/CREDITS.md)",
+   "url": "references/CREDITS.md",
+   "kind": "reference_image"
+  },
+  {
+   "id": "society-design",
+   "title": "Designed 2070s transhumanist reliquary conversion of the Sedlec ossuary and church",
+   "kind": "document"
+  }
+ ],
+ "photos": [],
+ "stills": [
+  "hero.jpg",
+  "thumb.jpg"
+ ],
+ "featured": false,
+ "added": "2026-12-23"
+}

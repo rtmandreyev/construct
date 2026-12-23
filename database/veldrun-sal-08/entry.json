@@ -1,0 +1,71 @@
+{
+ "format": "construct-database-entry",
+ "version": 1,
+ "id": "veldrun-sal-08",
+ "title": "VELDRUN SÁL 08, an eight-wheel grand tourer (Canticle)",
+ "author": "the Construct project",
+ "licence": "proprietary",
+ "training": false,
+ "category": "vehicle",
+ "accuracy": "original",
+ "made_with": {
+  "model": "GPT-6.2 Sol (builder; last critic GPT-6.2 Sol)",
+  "tier": "masterpiece",
+  "rounds": 12,
+  "construct": "1.4.6"
+ },
+ "verdict": "improve",
+ "scores": {
+  "silhouette": 2,
+  "proportions": 2,
+  "identity": 2,
+  "depth": 2,
+  "composition": 2,
+  "assembly": 2,
+  "motion": 2,
+  "density": 2,
+  "honesty": 3
+ },
+ "period": null,
+ "place": null,
+ "sources": [
+  {
+   "id": "request",
+   "title": "Veldrun grand tourer commission",
+   "kind": "user_request"
+  },
+  {
+   "id": "tandem-precedent",
+   "title": "Eight-wheel electrical packaging precedent",
+   "url": "dossier/pages/eliica-background.txt",
+   "kind": "document"
+  },
+  {
+   "id": "coachbuilt-language",
+   "title": "Long-bonnet saloon proportion and stance",
+   "url": "dossier/pages/coachbuilt-proportion.txt",
+   "kind": "document"
+  },
+  {
+   "id": "canticle-lookdev",
+   "title": "Canticle look development",
+   "url": "dossier/pages/canticle-lookdev.txt",
+   "kind": "document"
+  },
+  {
+   "id": "canticle-plan",
+   "title": "Canticle world plan, sections 1 and 7",
+   "url": "dossier/pages/canticle-plan.txt",
+   "kind": "document"
+  }
+ ],
+ "photos": [],
+ "stills": [
+  "hero.jpg",
+  "thumb.jpg"
+ ],
+ "featured": false,
+ "added": "2026-12-23",
+ "notes": "Made for Canticle, the author's invented 2070s Central European old town. Masterpiece rounds: 12 rounds built by GPT-6.2 Sol and judged by critics (the last recorded, GPT-6.2 Sol); round 12 kept (verdict improve). The masterpiece floor (every criterion at 3) was not met: the run stopped at its round cap and delivered its best round with its open defects, as its own record says. The scene's own authoring block says tier standard; the run's status record says masterpiece, and both are kept as found.",
+ "group": "Cars and motorcycles"
+}

@@ -1,0 +1,66 @@
+{
+ "format": "construct-database-entry",
+ "version": 1,
+ "id": "canticle-implant-cart",
+ "title": "DÍLNA HAVRAN implant-repair cart (Canticle)",
+ "author": "the Construct project",
+ "licence": "proprietary",
+ "training": false,
+ "category": "machine",
+ "accuracy": "original",
+ "made_with": {
+  "model": "DeepSeek V4.1 Flash (in Hermes); last critic Claude Opus 5.5; a later label fix by Claude",
+  "tier": "masterpiece",
+  "rounds": 13,
+  "construct": "1.4.6"
+ },
+ "verdict": "good",
+ "scores": {
+  "silhouette": 2,
+  "proportions": 2,
+  "identity": 2,
+  "depth": 2,
+  "composition": 2,
+  "assembly": 2,
+  "motion": 2,
+  "density": 2,
+  "honesty": 3
+ },
+ "period": null,
+ "place": null,
+ "sources": [
+  {
+   "id": "request",
+   "title": "Implant-repair street cart commission (masterpiece mode)",
+   "url": "PROMPT.md in this project folder",
+   "kind": "user_request"
+  },
+  {
+   "id": "canticle-lookdev",
+   "title": "CANTICLE step 0 look-dev gate",
+   "url": "Canticle World/LOOKDEV.md; palette, finish and signage direction",
+   "kind": "document"
+  },
+  {
+   "id": "canticle-plan",
+   "title": "CANTICLE plan v1, sections 1 and 7",
+   "url": "Canticle World/PLAN.md; originality, budgets, bilingual CZ/EN signage",
+   "kind": "document"
+  },
+  {
+   "id": "mood-note",
+   "title": "Deus Ex mood reference note (atmosphere only, nothing copied)",
+   "url": "references/mood-deus-ex/NOTE.md; no image geometry, text, logo or composition was used",
+   "kind": "document"
+  }
+ ],
+ "photos": [],
+ "stills": [
+  "hero.jpg",
+  "thumb.jpg"
+ ],
+ "featured": false,
+ "added": "2026-12-23",
+ "notes": "Made for Canticle, the author's invented 2070s Central European old town. Masterpiece rounds: 13 rounds built by DeepSeek V4.1 Flash in Hermes, judged by independent critics (the last, Claude Opus 5.5); round 13 kept (verdict good). After the rounds, on the owner's review (22 Dec 2026), Claude moved and enlarged the side high-voltage warning plate; no critic has judged that change. The masterpiece floor (every criterion at 3) was not met: the run stopped at its round cap and delivered its best round with its open defects, as its own record says.",
+ "group": "Buildings and places"
+}

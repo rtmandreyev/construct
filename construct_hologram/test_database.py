@@ -644,8 +644,8 @@ class Seeded(unittest.TestCase):
 
     def test_the_worlds_are_worlds_made_as_worlds(self):
         found = {w.name: json.loads((w / "entry.json").read_text()) for w in DB.worlds()}
-        self.assertEqual(sorted(found), ["dresden-neumarkt", "lyra-studio", "rain-harbour", "stortorget-at-christmas",
-                                         "the-complex"])
+        self.assertEqual(sorted(found), ["dresden-neumarkt", "kostnice-sedlec", "lyra-studio", "rain-harbour",
+                                         "sorin-pagoda-hq", "stortorget-at-christmas", "the-complex"])
         for e in found.values():   # every member built for its world
             self.assertTrue(all(m["entry"].startswith("members/") for m in e["members"]), e["id"])
 

@@ -167,8 +167,8 @@ the seven NetLogo-derived entries are under CC BY-NC-SA 3.0, as the models they 
 world is under CC BY-SA 4.0, as the photograph it was made to match is.
 
 **Proprietary entries.** The author's own projects are in the database to be seen, not reused: the LYRA studio,
-the Kagerō, The Complex, CANTICLE's hall and the constructs of the album film Uneen:Seen are
-`"licence": "proprietary"`, under
+the Kagerō, The Complex, CANTICLE's hall, Canticle's districts and street pieces and the constructs of the album film
+Uneen:Seen are `"licence": "proprietary"`, under
 [LICENSE-PROPRIETARY](../database/LICENSE-PROPRIETARY): all rights reserved, viewable on the Construct site for
 personal, non-commercial use, and no redistribution, adaptation, use in other websites, films, games, products or
 datasets, or model training without written permission. Their pages say so and offer no download; `training-set`
@@ -221,4 +221,17 @@ entry, what is published and what is withheld.
   proprietary, the Kagerō, the LYRA studio (22 constructs), The Complex (18 constructs, its layout reconstructed
   from a website's plan) and the album film Uneen:Seen's frozen constructs (the group "Uneen:Seen film", 22
   constructs; their solid-view warnings are lines the film draws as light lines, answered in `defects.md`).
-- **When it is finished:** CANTICLE, as a world. Prague's Old Town Square is not in 1.4.
+- **Added for 1.4.6 (unreleased), proprietary:** two districts of Canticle, the author's invented 2070s Central
+  European old town, as worlds: Kostnice Sedlec 2070 (11 constructs) and SŌRIN pagoda HQ (10), as their final builds
+  of 22 December stand; and the finished street pieces and vehicles made for Canticle (13 props, the VELDRUN SÁL 08
+  car and the VŘETEN SVOR 72 motorcycle). Their records say what their runs say: no masterpiece run of theirs met the
+  masterpiece floor, the fast props were self-reviewed with no critic, and the changes made after the rounds are
+  named.
+- **Not yet:** Golden Lane 2071, Canticle itself and the whole city. Golden Lane fails the check: twelve of its 49
+  constructs (the second author's retrofit kits and tower links) record no research, which `construct check` refuses
+  since 1.4.6; and the six Canticle street props it places are the same scenes Sedlec places, so once it comes in
+  they become single entries both worlds name (a proprietary world's `../../<id>/scene.json` does not yet resolve
+  in the private folder, whose worlds sit one level higher than in `database/worlds/`). Canticle's own district
+  compiles to 2.7 million solid triangles even as an overview (4.0 million whole), over the 2 million a world's page
+  holds, and the whole city of 384 placements is past the 65,535 styles one page can index, so neither has a page
+  the site can build; they wait for that. Prague's Old Town Square is not in 1.4.

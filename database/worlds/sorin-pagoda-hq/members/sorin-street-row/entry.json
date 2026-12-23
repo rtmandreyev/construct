@@ -1,0 +1,57 @@
+{
+ "format": "construct-database-entry",
+ "version": 1,
+ "id": "sorin-street-row",
+ "title": "Street row — old-town houses and SORIN shop corner",
+ "author": "the Construct project",
+ "world": "sorin-pagoda-hq",
+ "licence": "proprietary",
+ "training": false,
+ "category": "architecture",
+ "accuracy": "original",
+ "made_with": {
+  "model": "DeepSeek V4.1 Flash (in Hermes); later edited by Claude",
+  "tier": "masterpiece",
+  "rounds": 13
+ },
+ "verdict": "improve",
+ "scores": {
+  "silhouette": 2,
+  "proportions": 2,
+  "identity": 2,
+  "depth": 2,
+  "composition": 1,
+  "assembly": 2,
+  "motion": 2,
+  "density": 2,
+  "honesty": 3
+ },
+ "period": null,
+ "place": null,
+ "sources": [
+  {
+   "id": "request",
+   "title": "Owner brief: old Prague block, Canticle old-town look, signage in Czech/English/Japanese",
+   "kind": "user_request"
+  },
+  {
+   "id": "canticle-plan",
+   "title": "Canticle PLAN.md: old-town row houses, shopfront fascia signs, tram street, cyan/violet holo accents",
+   "url": "../PLAN.md",
+   "kind": "document"
+  },
+  {
+   "id": "canticle-lookdev",
+   "title": "Canticle LOOKDEV.md palette and signage style",
+   "url": "../LOOKDEV.md",
+   "kind": "document"
+  }
+ ],
+ "photos": [],
+ "stills": [
+  "hero.jpg",
+  "thumb.jpg"
+ ],
+ "featured": false,
+ "added": "2026-12-23"
+}

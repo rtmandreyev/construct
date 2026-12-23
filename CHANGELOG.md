@@ -44,6 +44,15 @@ the brief to 627 parts with one source (the request) and no facts, and nothing s
   when a sheet could not be drawn). Each browser call of a contact sheet waits at most 120 s and fails with an
   error naming the sheet (`construct: sheet-1b.png was not drawn ...`), and a browser's close no longer waits on a
   hung page. Pair sheets take a third sheet past 22 views instead of a sheet past the limit.
+- **The database: two Canticle districts and Canticle's street pieces** (owner, 23 Dec: Construct's showcase; not
+  published yet). Kostnice Sedlec 2070 and SŌRIN pagoda HQ are proprietary worlds, as their final builds of 22
+  December stand (11 and 10 constructs). With them the finished pieces made for Canticle: the DÍLNA HAVRAN implant
+  cart, the drone dock, the KANTIKA hydrant, the ten fast props now in the city's streets, the VELDRUN SÁL 08 car and
+  the VŘETEN SVOR 72 motorcycle. Each record names who built it (DeepSeek V4.1 Flash, GPT-6.2 Sol, the Canticle
+  cards' Gemini 4 Neon and GPT-6.1 Sol), its last critic, the second author's later edits, and that no masterpiece
+  run met the masterpiece floor. Not in it yet (docs/DATABASE.md): Golden Lane, which twelve unresearched
+  second-author pieces keep from passing the check; Canticle itself, 2.7 million solid triangles even as an
+  overview, over the 2 million a world's page holds; and the whole city.
 - **`rounds stop` never discards unjudged work silently.** Stopping puts the best judged round back into the scene
   file, as a lost round is reverted (the run's result is a judged version); canticle-2's world.json, grown by 92
   placements through `world place` after its best round, went from 116 placements to 24 without a word. The working

@@ -1,0 +1,56 @@
+{
+ "format": "construct-database-entry",
+ "version": 1,
+ "id": "canticle-kerb-charger",
+ "title": "KERB 07 kerbside charger (Canticle)",
+ "author": "the Construct project",
+ "licence": "proprietary",
+ "training": false,
+ "category": "machine",
+ "accuracy": "original",
+ "made_with": {
+  "model": "DeepSeek V4.1 Flash (in Hermes)",
+  "tier": "standard",
+  "rounds": 2,
+  "construct": "1.4.6"
+ },
+ "verdict": null,
+ "scores": null,
+ "period": null,
+ "place": null,
+ "sources": [
+  {
+   "id": "request",
+   "title": "The owner's kerbside charger brief",
+   "url": "A slim public EV charger prop for Canticle: cable reel, holster, screen, payment pad, bollard guard and parking-bay marking; ~30 % cyberpunk, 70 % real; three working joints; two saved views; invented Czech/English markings.",
+   "kind": "user_request"
+  },
+  {
+   "id": "ark-akev22",
+   "title": "ARK AKEV22 AC EV Charger Product Overview (v1.0, 2022/01)",
+   "url": "https://ck-prod-public.fra1.cdn.digitaloceanspaces.com/documents/chargers/meaecn/akev22-0f/b273b7d0-6fca-4943-ba96-64ca2e3ee29e.pdf",
+   "kind": "document"
+  },
+  {
+   "id": "type2",
+   "title": "Type 2 connector — general specifications",
+   "url": "https://en.wikipedia.org/wiki/Type_2_connector",
+   "kind": "document"
+  },
+  {
+   "id": "canticle-look",
+   "title": "Canticle look-dev gate and plan (LOOKDEV.md; PLAN.md sections 1 and 7)",
+   "url": "Canticle World/LOOKDEV.md",
+   "kind": "document"
+  }
+ ],
+ "photos": [],
+ "stills": [
+  "hero.jpg",
+  "thumb.jpg"
+ ],
+ "featured": false,
+ "added": "2026-12-23",
+ "notes": "Made for Canticle, the author's invented 2070s Central European old town, and placed in its streets (approved 23 Dec 2026). A fast-mode prop: built and self-reviewed by DeepSeek V4.1 Flash in Hermes with no independent critic, so there is no verdict or score. An original design; mood screenshots were read for atmosphere only.",
+ "group": "Buildings and places"
+}

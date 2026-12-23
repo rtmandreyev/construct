@@ -1,0 +1,43 @@
+{
+ "format": "construct-database-entry",
+ "version": 1,
+ "id": "canticle-container-bar",
+ "title": "PŘÍSTAV 20 container bar (Canticle)",
+ "author": "the Construct project",
+ "licence": "proprietary",
+ "training": false,
+ "category": "object",
+ "accuracy": "original",
+ "made_with": {
+  "model": "DeepSeek V4.1 Flash (in Hermes)",
+  "tier": "standard",
+  "rounds": 2,
+  "construct": "1.4.6"
+ },
+ "verdict": null,
+ "scores": null,
+ "period": null,
+ "place": null,
+ "sources": [
+  {
+   "id": "request",
+   "title": "Owner's brief for a fast-mode pop-up container bar for the Canticle world",
+   "kind": "user_request"
+  },
+  {
+   "id": "canticle-look",
+   "title": "Canticle World — LOOKDEV.md and PLAN.md sections 1 and 7 (owner's look and signage rules)",
+   "url": "Canticle World/LOOKDEV.md; Canticle World/PLAN.md sections 1 and 7",
+   "kind": "document"
+  }
+ ],
+ "photos": [],
+ "stills": [
+  "hero.jpg",
+  "thumb.jpg"
+ ],
+ "featured": false,
+ "added": "2026-12-23",
+ "notes": "Made for Canticle, the author's invented 2070s Central European old town, and placed in its streets (approved 23 Dec 2026). A fast-mode prop: built and self-reviewed by DeepSeek V4.1 Flash in Hermes with no independent critic, so there is no verdict or score. An original design; mood screenshots were read for atmosphere only.",
+ "group": "Buildings and places"
+}

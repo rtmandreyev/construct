@@ -1,0 +1,51 @@
+{
+ "format": "construct-database-entry",
+ "version": 1,
+ "id": "sorin-street-ground",
+ "title": "Sorinova tram street — road, rails, stop, pavements",
+ "author": "the Construct project",
+ "world": "sorin-pagoda-hq",
+ "licence": "proprietary",
+ "training": false,
+ "category": "architecture",
+ "accuracy": "original",
+ "made_with": {
+  "model": "DeepSeek V4.1 Flash (in Hermes)",
+  "tier": "masterpiece",
+  "rounds": 12
+ },
+ "verdict": "improve",
+ "scores": {
+  "silhouette": 1,
+  "proportions": 2,
+  "identity": 1,
+  "depth": 1,
+  "composition": 1,
+  "assembly": 2,
+  "motion": 3,
+  "density": 2,
+  "honesty": 3
+ },
+ "period": null,
+ "place": null,
+ "sources": [
+  {
+   "id": "request",
+   "title": "Owner brief: leave the edges open where streets, cables or a tram line could join; Canticle street look",
+   "kind": "user_request"
+  },
+  {
+   "id": "canticle-plan",
+   "title": "Canticle PLAN.md: tram street, kerbs, pavements, holo stop signage, route numbers",
+   "url": "../PLAN.md",
+   "kind": "document"
+  }
+ ],
+ "photos": [],
+ "stills": [
+  "hero.jpg",
+  "thumb.jpg"
+ ],
+ "featured": false,
+ "added": "2026-12-23"
+}

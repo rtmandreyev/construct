@@ -141,7 +141,7 @@ The featured entries, in the site's order: the worlds first, then each group.
 
 ## Every entry
 
-84 constructs and 5 worlds, grouped as the site groups them. Each links to its live page; the record is the folder
+99 constructs and 7 worlds, grouped as the site groups them. Each links to its live page; the record is the folder
 here. A world's own constructs are entries too, listed on the world's page.
 
 ### Worlds
@@ -153,6 +153,8 @@ here. A world's own constructs are entries too, listed on the world's page.
 | [LYRA studio](https://rtmandreyev.github.io/construct/db/worlds/lyra-studio/), 22 constructs built for it | All rights reserved | [`worlds/lyra-studio`](worlds/lyra-studio/) |
 | [Rain Harbour](https://rtmandreyev.github.io/construct/db/worlds/rain-harbour/), 21 constructs built for it | CC BY 4.0 | [`worlds/rain-harbour`](worlds/rain-harbour/) |
 | [Stortorget at Christmas](https://rtmandreyev.github.io/construct/db/worlds/stortorget-at-christmas/), 13 constructs built for it | CC BY-SA 4.0 | [`worlds/stortorget-at-christmas`](worlds/stortorget-at-christmas/) |
+| [Kostnice Sedlec 2070, a Canticle district](https://rtmandreyev.github.io/construct/db/worlds/kostnice-sedlec/), 11 constructs built for it | All rights reserved | [`worlds/kostnice-sedlec`](worlds/kostnice-sedlec/) |
+| [SŌRIN pagoda HQ, Prague, 2071, a Canticle district](https://rtmandreyev.github.io/construct/db/worlds/sorin-pagoda-hq/), 10 constructs built for it | All rights reserved | [`worlds/sorin-pagoda-hq`](worlds/sorin-pagoda-hq/) |
 
 ### Buildings and places
 
@@ -161,17 +163,30 @@ here. A world's own constructs are entries too, listed on the world's page.
 | [The Parthenon, then and now](https://rtmandreyev.github.io/construct/db/parthenon-then-and-now/) | CC BY 4.0 | [`parthenon-then-and-now`](parthenon-then-and-now/) |
 | [Temple of Apollo at Corinth, then and now](https://rtmandreyev.github.io/construct/db/apollo-at-corinth-then-and-now/) | CC BY 4.0 | [`apollo-at-corinth-then-and-now`](apollo-at-corinth-then-and-now/) |
 | [Arecibo Observatory](https://rtmandreyev.github.io/construct/db/arecibo-observatory/) | CC BY 4.0 | [`arecibo-observatory`](arecibo-observatory/) |
+| [Balcony life (Canticle)](https://rtmandreyev.github.io/construct/db/canticle-balcony-life/) | All rights reserved | [`canticle-balcony-life`](canticle-balcony-life/) |
+| [BALÍKY 24 parcel lockers (Canticle)](https://rtmandreyev.github.io/construct/db/canticle-parcel-lockers/) | All rights reserved | [`canticle-parcel-lockers`](canticle-parcel-lockers/) |
+| [Cable-relay drone dock (Canticle)](https://rtmandreyev.github.io/construct/db/canticle-drone-dock/) | All rights reserved | [`canticle-drone-dock`](canticle-drone-dock/) |
 | [CANTICLE's hall](https://rtmandreyev.github.io/construct/db/canticle-hall/) | All rights reserved | [`canticle-hall`](canticle-hall/) |
 | [Duomo di Milano](https://rtmandreyev.github.io/construct/db/duomo-di-milano/) | CC BY 4.0 | [`duomo-di-milano`](duomo-di-milano/) |
+| [DÍLNA HAVRAN implant-repair cart (Canticle)](https://rtmandreyev.github.io/construct/db/canticle-implant-cart/) | All rights reserved | [`canticle-implant-cart`](canticle-implant-cart/) |
 | [Garden shed](https://rtmandreyev.github.io/construct/db/garden-shed/) | CC BY 4.0 | [`garden-shed`](garden-shed/) |
 | [Garden shed, as planned](https://rtmandreyev.github.io/construct/db/garden-shed-planned/) | CC BY 4.0 | [`garden-shed-planned`](garden-shed-planned/) |
 | [Gothic cathedral nave](https://rtmandreyev.github.io/construct/db/gothic-cathedral-nave/) | CC BY 4.0 | [`gothic-cathedral-nave`](gothic-cathedral-nave/) |
+| [H-07 facade repair scaffold (Canticle)](https://rtmandreyev.github.io/construct/db/canticle-repair-scaffold/) | All rights reserved | [`canticle-repair-scaffold`](canticle-repair-scaffold/) |
+| [K-04 rooftop plant (Canticle)](https://rtmandreyev.github.io/construct/db/canticle-rooftop-tanks/) | All rights reserved | [`canticle-rooftop-tanks`](canticle-rooftop-tanks/) |
 | [K6 telephone kiosk](https://rtmandreyev.github.io/construct/db/k6-telephone-kiosk/) | CC BY 4.0 | [`k6-telephone-kiosk`](k6-telephone-kiosk/) |
+| [Kantika fountain (Canticle)](https://rtmandreyev.github.io/construct/db/canticle-fountain/) | All rights reserved | [`canticle-fountain`](canticle-fountain/) |
+| [KANTIKA H-04 street hydrant (Canticle)](https://rtmandreyev.github.io/construct/db/canticle-hydrant/) | All rights reserved | [`canticle-hydrant`](canticle-hydrant/) |
+| [KANTIKA INFO-PILAR information pillar (Canticle)](https://rtmandreyev.github.io/construct/db/canticle-info-pillar/) | All rights reserved | [`canticle-info-pillar`](canticle-info-pillar/) |
+| [KERB 07 kerbside charger (Canticle)](https://rtmandreyev.github.io/construct/db/canticle-kerb-charger/) | All rights reserved | [`canticle-kerb-charger`](canticle-kerb-charger/) |
 | [The Last Light](https://rtmandreyev.github.io/construct/db/the-last-light/) | CC BY 4.0 | [`the-last-light`](the-last-light/) |
 | [Neuschwanstein Castle](https://rtmandreyev.github.io/construct/db/neuschwanstein/) | CC BY 4.0 | [`neuschwanstein`](neuschwanstein/) |
+| [NUDLE VOLTA night-food cart (Canticle)](https://rtmandreyev.github.io/construct/db/canticle-food-stall/) | All rights reserved | [`canticle-food-stall`](canticle-food-stall/) |
+| [PŘÍSTAV 20 container bar (Canticle)](https://rtmandreyev.github.io/construct/db/canticle-container-bar/) | All rights reserved | [`canticle-container-bar`](canticle-container-bar/) |
 | [Sagrada Família](https://rtmandreyev.github.io/construct/db/sagrada-familia/) | CC BY 4.0 | [`sagrada-familia`](sagrada-familia/) |
 | [Sainte-Chapelle, Paris](https://rtmandreyev.github.io/construct/db/sainte-chapelle/) | CC BY 4.0 | [`sainte-chapelle`](sainte-chapelle/) |
 | [Stari Most, then and now](https://rtmandreyev.github.io/construct/db/stari-most-then-and-now/) | CC BY 4.0 | [`stari-most-then-and-now`](stari-most-then-and-now/) |
+| [Světelnička street shrine (Canticle)](https://rtmandreyev.github.io/construct/db/canticle-street-shrine/) | All rights reserved | [`canticle-street-shrine`](canticle-street-shrine/) |
 | [Sydney Opera House](https://rtmandreyev.github.io/construct/db/sydney-opera-house/) | CC BY 4.0 | [`sydney-opera-house`](sydney-opera-house/) |
 | [Tea house](https://rtmandreyev.github.io/construct/db/tea-house/) | CC BY 4.0 | [`tea-house`](tea-house/) |
 | [Temple of Poseidon, Sounion, then and now](https://rtmandreyev.github.io/construct/db/temple-of-poseidon-sounion/) | CC BY 4.0 | [`temple-of-poseidon-sounion`](temple-of-poseidon-sounion/) |
@@ -187,8 +202,10 @@ here. A world's own constructs are entries too, listed on the world's page.
 | [Nissan Skyline GT-R R34](https://rtmandreyev.github.io/construct/db/nissan-skyline-gt-r-r34/) | CC BY 4.0 | [`nissan-skyline-gt-r-r34`](nissan-skyline-gt-r-r34/) |
 | [Porsche 911 (964)](https://rtmandreyev.github.io/construct/db/porsche-911-964/) | CC BY 4.0 | [`porsche-911-964`](porsche-911-964/) |
 | [Toyota Land Cruiser FJ62](https://rtmandreyev.github.io/construct/db/toyota-land-cruiser-fj62/) | CC BY 4.0 | [`toyota-land-cruiser-fj62`](toyota-land-cruiser-fj62/) |
+| [VELDRUN SÁL 08, an eight-wheel grand tourer (Canticle)](https://rtmandreyev.github.io/construct/db/veldrun-sal-08/) | All rights reserved | [`veldrun-sal-08`](veldrun-sal-08/) |
 | [Vespa GS 150](https://rtmandreyev.github.io/construct/db/vespa-gs150/) | CC BY 4.0 | [`vespa-gs150`](vespa-gs150/) |
 | [VW T1 Samba](https://rtmandreyev.github.io/construct/db/volkswagen-t1-samba/) | CC BY 4.0 | [`volkswagen-t1-samba`](volkswagen-t1-samba/) |
+| [VŘETEN SVOR 72, an electric motorcycle (Canticle)](https://rtmandreyev.github.io/construct/db/vreten-svor-72/) | All rights reserved | [`vreten-svor-72`](vreten-svor-72/) |
 
 ### Spacecraft
 
@@ -304,7 +321,8 @@ and their licences. The full format is in [docs/DATABASE.md](../docs/DATABASE.md
 Entries are under [CC BY 4.0](LICENSE) unless an entry says otherwise, and may be used to train models. The
 NetLogo-derived entries are under CC BY-NC-SA 3.0 and the Stortorget world under CC BY-SA 4.0, and those are not for
 training. The proprietary entries (`"licence": "proprietary"`, "All rights reserved" above: the author's own
-projects: the LYRA studio, the Kagerō, The Complex, CANTICLE's hall and the album film Uneen:Seen) are all rights
+projects: the LYRA studio, the Kagerō, The Complex, CANTICLE's hall, Canticle's districts and street pieces and the
+album film Uneen:Seen) are all rights
 reserved under [LICENSE-PROPRIETARY](LICENSE-PROPRIETARY): viewable on the site, not for reuse or training. Their
 scene files are not in this repository: they are in a private folder (`CONSTRUCT_PRIVATE_DB`, default
 `~/construct-private-db`), and this folder holds only their record and stills. The published site is built where

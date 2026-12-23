@@ -1,0 +1,156 @@
+{
+ "format": "construct-database-world",
+ "version": 1,
+ "id": "sorin-pagoda-hq",
+ "title": "SŌRIN pagoda HQ, Prague, 2071, a Canticle district",
+ "author": "the Construct project",
+ "licence": "proprietary",
+ "training": false,
+ "made_with": {
+  "model": "DeepSeek V4.1 Flash (in Hermes); second-author fixes by Claude",
+  "tier": "masterpiece",
+  "rounds": 5
+ },
+ "verdict": "improve",
+ "scores": {
+  "silhouette": 2,
+  "proportions": 2,
+  "identity": 2,
+  "depth": 2,
+  "composition": 1,
+  "assembly": 2,
+  "motion": 2,
+  "density": 2,
+  "honesty": 2
+ },
+ "period": null,
+ "place": null,
+ "sources": [
+  {
+   "id": "owner-brief",
+   "title": "Owner brief for the SŌRIN Prague HQ world",
+   "url": "PROMPT.md",
+   "kind": "user_request"
+  },
+  {
+   "id": "canticle-plan",
+   "title": "CANTICLE PLAN.md — world frame, society, technology, signage",
+   "url": "../Canticle World/PLAN.md",
+   "kind": "document"
+  },
+  {
+   "id": "site-plan",
+   "title": "Designed site plan of the SORIN Prague HQ (world frame, coordinates, open edges)",
+   "url": "survey/site-plan.md",
+   "kind": "drawing"
+  },
+  {
+   "id": "canticle-lookdev",
+   "title": "CANTICLE LOOKDEV.md — palette and grade",
+   "url": "../Canticle World/LOOKDEV.md",
+   "kind": "document"
+  },
+  {
+   "id": "canticle-world",
+   "title": "CANTICLE world.json — frame, views, presentation",
+   "url": "../Canticle World/world/world.json",
+   "kind": "document"
+  },
+  {
+   "id": "pagoda-survey",
+   "title": "Survey of the Hōryū-ji five-storey pagoda and Chūmon: sizes and how each is known",
+   "url": "survey/pagoda-survey.json",
+   "kind": "dataset"
+  },
+  {
+   "id": "survey-sources",
+   "title": "Survey sources and quotations",
+   "url": "survey/sources.json",
+   "kind": "dataset"
+  },
+  {
+   "id": "reference-credits",
+   "title": "Photograph and reference credits with licences",
+   "url": "references/CREDITS.md",
+   "kind": "document"
+  },
+  {
+   "id": "mood-note",
+   "title": "Atmosphere-only note for the private Deus Ex mood screenshots (never copied)",
+   "url": "references/mood-deus-ex/NOTE.md",
+   "kind": "document"
+  }
+ ],
+ "photos": [],
+ "stills": [
+  "hero.jpg",
+  "thumb.jpg"
+ ],
+ "featured": false,
+ "added": "2026-12-23",
+ "notes": "The 2070s Prague headquarters of SŌRIN, an invented Japanese relic-compute corporation, built around a measured Hōryū-ji five-storey pagoda and its Chūmon gate, relocated: a district of Canticle, the author's invented Central European old town (80% designed, 20% historical). Built by DeepSeek V4.1 Flash in Hermes with masterpiece rounds for each construct and the world (rounds/STATUS.md in its project). After the owner's review (22 Dec 2026) a second author, Claude, lifted the tower's street signs clear of the mullions and rebuilt the street row's facades as Prague tenement fronts; those changes have no judged round. The state of the final build of 22 Dec (10 placements). In the whole Canticle city its tram street runs straight on from Canticle Street's east gate. The masterpiece floor (every criterion at 3) was not met, by the world's run or by any member's: each stop was a round cap or a plateau, as the runs' own records say.",
+ "members": [
+  {
+   "id": "sorin-pagoda",
+   "title": "SŌRIN 001 — Hōryū-ji five-storey pagoda, relocated and retrofitted",
+   "entry": "members/sorin-pagoda",
+   "placements": 1
+  },
+  {
+   "id": "sorin-gate",
+   "title": "SŌRIN gate — Hōryū-ji Chūmon (Middle Gate) as security checkpoint",
+   "entry": "members/sorin-gate",
+   "placements": 1
+  },
+  {
+   "id": "sorin-sanctum",
+   "title": "SŌRIN sanctum — shrine hall turned server sanctum",
+   "entry": "members/sorin-sanctum",
+   "placements": 1
+  },
+  {
+   "id": "sorin-cloister",
+   "title": "SŌRIN cloister — kairō ranges and inner courtyard",
+   "entry": "members/sorin-cloister",
+   "placements": 1
+  },
+  {
+   "id": "sorin-tower",
+   "title": "SŌRIN tower, annex wing, plant podium and skybridges",
+   "entry": "members/sorin-tower",
+   "placements": 1,
+   "note": "Built by DeepSeek V4.1 Flash; after the rounds a second author, Claude, edited it (its street signs lifted clear of the mullions, 22 Dec 2026), and no critic has judged that change."
+  },
+  {
+   "id": "sorin-roofplant",
+   "title": "SŌRIN roof-tier plant — compute decks, cooling platform, beacon ring",
+   "entry": "members/sorin-roofplant",
+   "placements": 1
+  },
+  {
+   "id": "sorin-yard",
+   "title": "SŌRIN service yard — plant, container, cable tray and lane gate",
+   "entry": "members/sorin-yard",
+   "placements": 1
+  },
+  {
+   "id": "sorin-forecourt",
+   "title": "SORIN forecourt — court arch, visitor pavilion, checkpoint",
+   "entry": "members/sorin-forecourt",
+   "placements": 1
+  },
+  {
+   "id": "sorin-street-row",
+   "title": "Street row — old-town houses and SORIN shop corner",
+   "entry": "members/sorin-street-row",
+   "placements": 1,
+   "note": "Built by DeepSeek V4.1 Flash; after the rounds a second author, Claude, edited it (its facades rebuilt as Prague tenement fronts, 22 Dec 2026), and no critic has judged that change."
+  },
+  {
+   "id": "sorin-street-ground",
+   "title": "Sorinova tram street — road, rails, stop, pavements",
+   "entry": "members/sorin-street-ground",
+   "placements": 1
+  }
+ ]
+}

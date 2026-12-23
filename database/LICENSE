@@ -20,10 +20,11 @@ Exceptions, each stated in the entry itself:
   viewable on the Construct site for personal, non-commercial use only, no redistribution, adaptation, use in other
   works or model training without written permission. Such an entry is marked "training": false. They are the
   LYRA studio (worlds/lyra-studio/), the Kagerō (kagero/), The Complex (worlds/the-complex/), CANTICLE's hall
-  (canticle-hall/) and the constructs of the album film Uneen:Seen (lander-2/, and any entry in the group
-  "Uneen:Seen film"). CANTICLE's hall was published earlier under CC BY 4.0; that cannot be taken back,
-  so a copy taken then stays under CC BY 4.0 for whoever took it. The proprietary licence applies to it from
-  4 December 2026.
+  (canticle-hall/), Canticle's districts (worlds/kostnice-sedlec/, worlds/sorin-pagoda-hq/) and its street
+  pieces and vehicles (canticle-*/, veldrun-sal-08/, vreten-svor-72/), and the constructs of the album film
+  Uneen:Seen (lander-2/, and any entry in the group "Uneen:Seen film"). CANTICLE's hall was published earlier
+  under CC BY 4.0; that cannot be taken back, so a copy taken then stays under CC BY 4.0 for whoever took it. The
+  proprietary licence applies to it from 4 December 2026.
 - An entry whose entry.json names another licence carries its own LICENSE file, which governs it, and is marked
   "training": false. The NetLogo-derived entries (database/netlogo-*/) are under CC BY-NC-SA 3.0, as the NetLogo
   Models Library models they derive from are. The Stortorget world (database/worlds/stortorget-at-christmas/) and its

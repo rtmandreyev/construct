@@ -1,0 +1,79 @@
+{
+ "format": "construct-database-entry",
+ "version": 1,
+ "id": "canticle-fountain",
+ "title": "Kantika fountain (Canticle)",
+ "author": "the Construct project",
+ "licence": "proprietary",
+ "training": false,
+ "category": "architecture",
+ "accuracy": "original",
+ "made_with": {
+  "model": "DeepSeek V4.1 Flash (in Hermes)",
+  "tier": "standard",
+  "rounds": 2,
+  "construct": "1.4.6"
+ },
+ "verdict": null,
+ "scores": null,
+ "period": null,
+ "place": null,
+ "sources": [
+  {
+   "id": "request",
+   "title": "Owner's brief: fast-mode Canticle old-town fountain prop",
+   "kind": "user_request"
+  },
+  {
+   "id": "lookdev",
+   "title": "Canticle World LOOKDEV.md — approved look-dev gate",
+   "url": "Canticle World/LOOKDEV.md",
+   "kind": "document"
+  },
+  {
+   "id": "plan",
+   "title": "Canticle PLAN.md — sections 1 and 7",
+   "url": "Canticle World/PLAN.md",
+   "kind": "document"
+  },
+  {
+   "id": "pk-small",
+   "title": "Pískovcová kašna, Památkový katalog (small octagonal fountain, 90–100 cm)",
+   "url": "https://pamatkovykatalog.cz/kasna-15422374",
+   "kind": "document"
+  },
+  {
+   "id": "hrady-ceska-lipa",
+   "title": "Kašna, Česká Lípa — Hrady.cz (Pavel Vítek, 2021)",
+   "url": "https://www.hrady.cz/technicka-pamatka-kasna-ceska-lipa",
+   "kind": "document"
+  },
+  {
+   "id": "pk-samson",
+   "title": "Samsonova kašna, Památkový katalog",
+   "url": "https://pamatkovykatalog.cz/samsonova-kasna-19129397",
+   "kind": "document"
+  },
+  {
+   "id": "krumlov",
+   "title": "Kašny a napajedla ve městě Český Krumlov — Encyklopedie",
+   "url": "https://encyklopedie.ckrumlov.cz/docs/cz/mesto_histor_napaje.xml",
+   "kind": "document"
+  },
+  {
+   "id": "upcodes",
+   "title": "2021 International Plumbing Code §602 Drinking Fountains (UpCodes)",
+   "url": "https://up.codes/s/drinking-fountains",
+   "kind": "document"
+  }
+ ],
+ "photos": [],
+ "stills": [
+  "hero.jpg",
+  "thumb.jpg"
+ ],
+ "featured": false,
+ "added": "2026-12-23",
+ "notes": "Made for Canticle, the author's invented 2070s Central European old town, and placed in its streets (approved 23 Dec 2026). A fast-mode prop: built and self-reviewed by DeepSeek V4.1 Flash in Hermes with no independent critic, so there is no verdict or score. An original design; mood screenshots were read for atmosphere only.",
+ "group": "Buildings and places"
+}

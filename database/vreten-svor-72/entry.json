@@ -1,0 +1,66 @@
+{
+ "format": "construct-database-entry",
+ "version": 1,
+ "id": "vreten-svor-72",
+ "title": "VŘETEN SVOR 72, an electric motorcycle (Canticle)",
+ "author": "the Construct project",
+ "licence": "proprietary",
+ "training": false,
+ "category": "vehicle",
+ "accuracy": "original",
+ "made_with": {
+  "model": "GPT-6.2 Sol (builder; last critic GPT-6.2 Sol)",
+  "tier": "masterpiece",
+  "rounds": 12,
+  "construct": "1.4.6"
+ },
+ "verdict": "good",
+ "scores": {
+  "silhouette": 3,
+  "proportions": 3,
+  "identity": 2,
+  "depth": 2,
+  "composition": 3,
+  "assembly": 3,
+  "motion": 2,
+  "density": 2,
+  "honesty": 3
+ },
+ "period": null,
+ "place": null,
+ "sources": [
+  {
+   "id": "brief",
+   "title": "Original Canticle motorcycle brief",
+   "url": "PROMPT.md",
+   "kind": "user_request"
+  },
+  {
+   "id": "ergonomics",
+   "title": "Electric roadster dimensional reference",
+   "url": "dossier/pages/motospecshub.com-bike-2020-energica-eva-ribelle.txt",
+   "kind": "document"
+  },
+  {
+   "id": "coaxial",
+   "title": "Coaxial swingarm and output shaft: constant centre distance",
+   "url": "dossier/pages/patents.google.com-patent-US11708126B2-en.txt",
+   "kind": "document"
+  },
+  {
+   "id": "cartridge",
+   "title": "Inverted fork cartridge and fork bottoms",
+   "url": "dossier/pages/www.ohlins.com-en-us-landing-pages-motorcycle-motorcycle-front-forks.txt",
+   "kind": "document"
+  }
+ ],
+ "photos": [],
+ "stills": [
+  "hero.jpg",
+  "thumb.jpg"
+ ],
+ "featured": false,
+ "added": "2026-12-23",
+ "notes": "Made for Canticle, the author's invented 2070s Central European old town. Masterpiece rounds: 12 rounds built by GPT-6.2 Sol and judged by critics (the last recorded, GPT-6.2 Sol); round 12 kept (verdict good). The masterpiece floor (every criterion at 3) was not met: the run stopped at its round cap and delivered its best round with its open defects, as its own record says.",
+ "group": "Cars and motorcycles"
+}

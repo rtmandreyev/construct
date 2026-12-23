@@ -1,0 +1,74 @@
+{
+ "format": "construct-database-entry",
+ "version": 1,
+ "id": "cemetery-grounds",
+ "title": "Kostnice Sedlec 2070 - Cemetery Grounds and Wall",
+ "author": "the Construct project",
+ "world": "kostnice-sedlec",
+ "licence": "proprietary",
+ "training": false,
+ "category": "architecture",
+ "accuracy": "approximate",
+ "made_with": {
+  "model": "DeepSeek V4.1 Flash (in Hermes)",
+  "tier": "masterpiece",
+  "rounds": 17
+ },
+ "verdict": "improve",
+ "scores": {
+  "silhouette": 2,
+  "proportions": 2,
+  "identity": 1,
+  "depth": 1,
+  "composition": 1,
+  "assembly": 2,
+  "motion": 2,
+  "density": 1,
+  "honesty": 2
+ },
+ "period": null,
+ "place": null,
+ "sources": [
+  {
+   "id": "request",
+   "title": "Owner brief: Sedlec Ossuary measured world, 2070s, 70% cyberpunk / 30% historical",
+   "kind": "user_request"
+  },
+  {
+   "id": "cuzk-inspire",
+   "title": "ČÚZK INSPIRE Buildings WFS (bu:Building BU.1732360), CC BY 4.0",
+   "url": "https://services.cuzk.cz/wfs/inspire-bu-wfs.asp",
+   "kind": "dataset"
+  },
+  {
+   "id": "cuzk-dmr5g",
+   "title": "ČÚZK DMR 5G digital terrain model, CC BY 4.0",
+   "url": "https://ags.cuzk.gov.cz/arcgis2/rest/services/dmr5g/ImageServer",
+   "kind": "dataset"
+  },
+  {
+   "id": "osm-wall",
+   "title": "OpenStreetMap cemetery wall way 32964439 (source cuzk:km), ODbL 1.0",
+   "url": "https://www.openstreetmap.org/way/32964439",
+   "kind": "dataset"
+  },
+  {
+   "id": "photo-exterior",
+   "title": "Wikimedia Commons photographs of the Sedlec cemetery and church exterior (see references/CREDITS.md)",
+   "url": "references/CREDITS.md",
+   "kind": "reference_image"
+  },
+  {
+   "id": "society-design",
+   "title": "Designed 2070s conversion of the cemetery by the transhumanist memorial society",
+   "kind": "document"
+  }
+ ],
+ "photos": [],
+ "stills": [
+  "hero.jpg",
+  "thumb.jpg"
+ ],
+ "featured": false,
+ "added": "2026-12-23"
+}

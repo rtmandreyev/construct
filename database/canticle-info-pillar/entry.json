@@ -1,0 +1,55 @@
+{
+ "format": "construct-database-entry",
+ "version": 1,
+ "id": "canticle-info-pillar",
+ "title": "KANTIKA INFO-PILAR information pillar (Canticle)",
+ "author": "the Construct project",
+ "licence": "proprietary",
+ "training": false,
+ "category": "object",
+ "accuracy": "original",
+ "made_with": {
+  "model": "DeepSeek V4.1 Flash (in Hermes)",
+  "tier": "standard",
+  "rounds": 0,
+  "construct": "1.4.6"
+ },
+ "verdict": null,
+ "scores": null,
+ "period": null,
+ "place": null,
+ "sources": [
+  {
+   "id": "request",
+   "title": "User's brief for the public information pillar prop",
+   "kind": "user_request"
+  },
+  {
+   "id": "canticle-lookdev",
+   "title": "CANTICLE step 0 look-dev gate (LOOKDEV.md): cool-dusk finish and practical light guidance",
+   "url": "Canticle World/LOOKDEV.md",
+   "kind": "document"
+  },
+  {
+   "id": "canticle-plan",
+   "title": "CANTICLE plan v1, sections 1 and 7 (rules for every piece; signage and text)",
+   "url": "Canticle World/PLAN.md",
+   "kind": "document"
+  },
+  {
+   "id": "mood-note",
+   "title": "Deus Ex mood references NOTE.md: atmosphere only, nothing copied",
+   "url": "references/mood-deus-ex/NOTE.md",
+   "kind": "document"
+  }
+ ],
+ "photos": [],
+ "stills": [
+  "hero.jpg",
+  "thumb.jpg"
+ ],
+ "featured": false,
+ "added": "2026-12-23",
+ "notes": "Made for Canticle, the author's invented 2070s Central European old town, and placed in its streets (approved 23 Dec 2026). A fast-mode prop: built and self-reviewed by DeepSeek V4.1 Flash in Hermes with no independent critic, so there is no verdict or score. An original design; mood screenshots were read for atmosphere only.",
+ "group": "Buildings and places"
+}

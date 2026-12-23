@@ -1,0 +1,74 @@
+{
+ "format": "construct-database-entry",
+ "version": 1,
+ "id": "sorin-pagoda",
+ "title": "SŌRIN 001 — Hōryū-ji five-storey pagoda, relocated and retrofitted",
+ "author": "the Construct project",
+ "world": "sorin-pagoda-hq",
+ "licence": "proprietary",
+ "training": false,
+ "category": "architecture",
+ "accuracy": "original",
+ "made_with": {
+  "model": "DeepSeek V4.1 Flash (in Hermes)",
+  "tier": "masterpiece",
+  "rounds": 11
+ },
+ "verdict": "improve",
+ "scores": {
+  "silhouette": 2,
+  "proportions": 2,
+  "identity": 1,
+  "depth": 2,
+  "composition": 3,
+  "assembly": 2,
+  "motion": 2,
+  "density": 2,
+  "honesty": 3
+ },
+ "period": null,
+ "place": null,
+ "sources": [
+  {
+   "id": "nakahara-2000",
+   "title": "Nakahara et al., Earthquake Response of Ancient Five-Story Pagoda Structure of Horyu-ji Temple in Japan, 12WCEE 2000, paper 1229",
+   "url": "dossier/pages/nakahara-2000.txt",
+   "kind": "report"
+  },
+  {
+   "id": "heritage-restoration-figures",
+   "title": "Restoration figures 基壇 1.11 m + 塔身 22.87 m + 相輪 9.69 m = 33.67 m (斑鳩-巡印, citing the Hōryū-ji restoration report)",
+   "url": "dossier/pages/heritage-restoration-figures.txt",
+   "kind": "document"
+  },
+  {
+   "id": "horyuji-official",
+   "title": "Hōryū-ji official site: Five-storied Pagoda (~32.5 m, pillar felled 594)",
+   "kind": "document"
+  },
+  {
+   "id": "commons-photos",
+   "title": "Wikimedia Commons photographs of Hōryū-ji pagoda (663highland, Nekosuki, Daderot; CC BY 2.5 / CC BY-SA 4.0 / CC0) — references/pagoda/",
+   "url": "references/pagoda/",
+   "kind": "reference_image"
+  },
+  {
+   "id": "survey",
+   "title": "survey/pagoda-survey.json — measured dimensions with how-known grades",
+   "url": "survey/pagoda-survey.json",
+   "kind": "dataset"
+  },
+  {
+   "id": "request",
+   "title": "The owner's brief: real measured pagoda + 80% cyberpunk SŌRIN HQ in Canticle",
+   "kind": "user_request"
+  }
+ ],
+ "photos": [],
+ "stills": [
+  "hero.jpg",
+  "thumb.jpg"
+ ],
+ "featured": false,
+ "added": "2026-12-23"
+}

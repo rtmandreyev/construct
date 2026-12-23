@@ -1,0 +1,49 @@
+{
+ "format": "construct-database-entry",
+ "version": 1,
+ "id": "canticle-balcony-life",
+ "title": "Balcony life (Canticle)",
+ "author": "the Construct project",
+ "licence": "proprietary",
+ "training": false,
+ "category": "architecture",
+ "accuracy": "original",
+ "made_with": {
+  "model": "DeepSeek V4.1 Flash (in Hermes)",
+  "tier": "standard",
+  "rounds": 2,
+  "construct": "1.4.6"
+ },
+ "verdict": null,
+ "scores": null,
+ "period": null,
+ "place": null,
+ "sources": [
+  {
+   "id": "brief",
+   "title": "Balcony-life prop brief, fast mode",
+   "kind": "user_request"
+  },
+  {
+   "id": "lookdev",
+   "title": "Canticle look-dev: cool-dusk cyan/blue finish with local warm practicals",
+   "url": "Canticle World/LOOKDEV.md",
+   "kind": "document"
+  },
+  {
+   "id": "plan",
+   "title": "Canticle plan, sections 1 and 7: original fabric, budgets, invented Czech/English markings",
+   "url": "Canticle World/PLAN.md",
+   "kind": "document"
+  }
+ ],
+ "photos": [],
+ "stills": [
+  "hero.jpg",
+  "thumb.jpg"
+ ],
+ "featured": false,
+ "added": "2026-12-23",
+ "notes": "Made for Canticle, the author's invented 2070s Central European old town, and placed in its streets (approved 23 Dec 2026). A fast-mode prop: built and self-reviewed by DeepSeek V4.1 Flash in Hermes with no independent critic, so there is no verdict or score. An original design; mood screenshots were read for atmosphere only.",
+ "group": "Buildings and places"
+}

@@ -1,0 +1,57 @@
+{
+ "format": "construct-database-entry",
+ "version": 1,
+ "id": "sorin-roofplant",
+ "title": "SŌRIN roof-tier plant — compute decks, cooling platform, beacon ring",
+ "author": "the Construct project",
+ "world": "sorin-pagoda-hq",
+ "licence": "proprietary",
+ "training": false,
+ "category": "architecture",
+ "accuracy": "original",
+ "made_with": {
+  "model": "DeepSeek V4.1 Flash (in Hermes)",
+  "tier": "masterpiece",
+  "rounds": 7
+ },
+ "verdict": "improve",
+ "scores": {
+  "silhouette": 1,
+  "proportions": 1,
+  "identity": 1,
+  "depth": 1,
+  "composition": 1,
+  "assembly": 2,
+  "motion": 1,
+  "density": 1,
+  "honesty": 3
+ },
+ "period": null,
+ "place": null,
+ "sources": [
+  {
+   "id": "request",
+   "title": "Owner brief: data and cooling plant tucked into the roof tiers; Canticle look",
+   "kind": "user_request"
+  },
+  {
+   "id": "survey-roofs",
+   "title": "survey/pagoda-survey.json: roof eave widths, rises and plateau widths from Nakahara 2000 and photo scaling — the surface profile this plant is bolted to",
+   "url": "../../survey/pagoda-survey.json",
+   "kind": "document"
+  },
+  {
+   "id": "canticle-plan",
+   "title": "Canticle PLAN.md: roof-level service pockets, cyan/violet signal colour",
+   "url": "../PLAN.md",
+   "kind": "document"
+  }
+ ],
+ "photos": [],
+ "stills": [
+  "hero.jpg",
+  "thumb.jpg"
+ ],
+ "featured": false,
+ "added": "2026-12-23"
+}

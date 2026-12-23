@@ -1,0 +1,62 @@
+{
+ "format": "construct-database-entry",
+ "version": 1,
+ "id": "canticle-rooftop-tanks",
+ "title": "K-04 rooftop plant (Canticle)",
+ "author": "the Construct project",
+ "licence": "proprietary",
+ "training": false,
+ "category": "object",
+ "accuracy": "original",
+ "made_with": {
+  "model": "DeepSeek V4.1 Flash (in Hermes)",
+  "tier": "standard",
+  "rounds": 1,
+  "construct": "1.4.6"
+ },
+ "verdict": null,
+ "scores": null,
+ "period": null,
+ "place": null,
+ "sources": [
+  {
+   "id": "request",
+   "title": "Owner brief for a fast-mode Canticle rooftop plant cluster prop, saved as PROMPT.md in this project",
+   "url": "PROMPT.md",
+   "kind": "user_request"
+  },
+  {
+   "id": "canticle-lookdev",
+   "title": "CANTICLE step 0 look-dev gate: cool-dusk cyan/blue lead, local warm practicals, wear and repair cues, invented bilingual signage",
+   "url": "Canticle World/LOOKDEV.md (read only)",
+   "kind": "document"
+  },
+  {
+   "id": "canticle-plan",
+   "title": "CANTICLE plan v1 sections 1 and 7: originality rules, budgets, shared world frame, invented Czech/English signage",
+   "url": "Canticle World/PLAN.md sections 1 and 7 (read only)",
+   "kind": "document"
+  },
+  {
+   "id": "roofplant-practice",
+   "title": "General rooftop plant practice: cylindrical steel water tanks on braced four-leg stands, side access hatches, sheet vent stacks with rain cowls, top-discharge air-cooled condensers, ladder-type cable tray on low stanchions, fixed roof ladders with landings, guyed antenna masts",
+   "url": "standard trade practice (designer's working knowledge; no brand cited)",
+   "kind": "document"
+  },
+  {
+   "id": "mood-note",
+   "title": "Deus Ex mood reference note: atmosphere only, nothing to be copied",
+   "url": "references/mood-deus-ex/NOTE.md",
+   "kind": "document"
+  }
+ ],
+ "photos": [],
+ "stills": [
+  "hero.jpg",
+  "thumb.jpg"
+ ],
+ "featured": false,
+ "added": "2026-12-23",
+ "notes": "Made for Canticle, the author's invented 2070s Central European old town, and placed in its streets (approved 23 Dec 2026). A fast-mode prop: built and self-reviewed by DeepSeek V4.1 Flash in Hermes with no independent critic, so there is no verdict or score. An original design; mood screenshots were read for atmosphere only.",
+ "group": "Buildings and places"
+}

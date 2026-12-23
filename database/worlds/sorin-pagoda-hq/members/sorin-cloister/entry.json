@@ -1,0 +1,62 @@
+{
+ "format": "construct-database-entry",
+ "version": 1,
+ "id": "sorin-cloister",
+ "title": "SŌRIN cloister — kairō ranges and inner courtyard",
+ "author": "the Construct project",
+ "world": "sorin-pagoda-hq",
+ "licence": "proprietary",
+ "training": false,
+ "category": "architecture",
+ "accuracy": "original",
+ "made_with": {
+  "model": "DeepSeek V4.1 Flash (in Hermes)",
+  "tier": "masterpiece",
+  "rounds": 10
+ },
+ "verdict": "improve",
+ "scores": {
+  "silhouette": 1,
+  "proportions": 2,
+  "identity": 1,
+  "depth": 1,
+  "composition": 1,
+  "assembly": 2,
+  "motion": 1,
+  "density": 1,
+  "honesty": 2
+ },
+ "period": null,
+ "place": null,
+ "sources": [
+  {
+   "id": "horyuji-official-kairo",
+   "title": "Hōryū-ji official site: the cloister (kairō) connects the gate to the lecture hall and encloses the pagoda and Kondō",
+   "kind": "document"
+  },
+  {
+   "id": "commons-photos",
+   "title": "Wikimedia Commons photographs of the cloister/corridor and courtyard (ONO Masanobu CC0; Jonashtand CC BY-SA 4.0) — references/pagoda/",
+   "url": "references/pagoda/",
+   "kind": "reference_image"
+  },
+  {
+   "id": "canticle-plan",
+   "title": "Canticle PLAN.md: the parvis and old-fabric rules (arcades, worn stone, retrofit organs)",
+   "url": "../PLAN.md",
+   "kind": "document"
+  },
+  {
+   "id": "request",
+   "title": "Owner brief: temple forecourt compound within a Prague block; Canticle look",
+   "kind": "user_request"
+  }
+ ],
+ "photos": [],
+ "stills": [
+  "hero.jpg",
+  "thumb.jpg"
+ ],
+ "featured": false,
+ "added": "2026-12-23"
+}

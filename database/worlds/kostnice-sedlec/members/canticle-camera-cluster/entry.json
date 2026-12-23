@@ -1,0 +1,105 @@
+{
+ "format": "construct-database-entry",
+ "version": 1,
+ "id": "canticle-camera-cluster",
+ "title": "Camera cluster (DOHLED / MONITORING)",
+ "author": "the Construct project",
+ "world": "kostnice-sedlec",
+ "licence": "proprietary",
+ "training": false,
+ "category": "machine",
+ "accuracy": "original",
+ "made_with": {
+  "model": "Gemini 4 Neon (a Canticle card)",
+  "tier": "masterpiece",
+  "rounds": 2
+ },
+ "verdict": "good",
+ "scores": {
+  "silhouette": 2,
+  "proportions": 2,
+  "identity": 2,
+  "depth": 2,
+  "composition": 2,
+  "assembly": 3,
+  "motion": 3,
+  "density": 2,
+  "honesty": 3
+ },
+ "period": null,
+ "place": null,
+ "sources": [
+  {
+   "id": "canticle-card",
+   "title": "CANTICLE card canticle-camera-cluster (CARD.md & PLAN-SOL.data.json)",
+   "kind": "document"
+  },
+  {
+   "id": "axis-q6010e",
+   "title": "AXIS Q6010-E Network Camera Datasheet",
+   "url": "https://www.axis.com/dam/public/e6/b0/ec/datasheet-axis-q6010-e-network-camera-en-US-350856.pdf",
+   "kind": "document"
+  },
+  {
+   "id": "axis-p1455",
+   "title": "AXIS P1455-LE / P1465-LE Outdoor Bullet Camera Datasheets",
+   "url": "https://www.axis.com/dam/public/d8/b3/fd/datasheet-axis-p1455-le-network-camera-en-US-352221.pdf",
+   "kind": "document"
+  },
+  {
+   "id": "pelco-eh3512",
+   "title": "Pelco EH3512/EH3515 Outdoor Camera Enclosure Datasheet",
+   "url": "https://www.surveillance-video.com/media/lanot/attachments/customimport/EH3512-MT.pdf",
+   "kind": "document"
+  },
+  {
+   "id": "axis-m3115",
+   "title": "AXIS M3115-LVE / M3125-LVE Flat-Faced Turret Dome Datasheets",
+   "url": "https://www.axis.com/dam/public/a5/2d/1e/datasheet-axis-m3115%E2%80%93lve-network-camera-en-US-350811.pdf",
+   "kind": "document"
+  },
+  {
+   "id": "axis-t94q01a",
+   "title": "AXIS T94Q01A Wall Mount Datasheet",
+   "url": "https://www.axis.com/dam/public/56/14/7a/datasheet-axis-t94q01a-wall-mount-en-US-338883.pdf",
+   "kind": "document"
+  },
+  {
+   "id": "axis-t91d61",
+   "title": "AXIS T91D61 Wall Mount Datasheet",
+   "url": "https://www.axis.com/dam/public/76/2c/ac/datasheet-axis-t91d61-wall-mount-15-nps-en-US-298612.pdf",
+   "kind": "document"
+  },
+  {
+   "id": "spelsberg-abox",
+   "title": "Spelsberg Abox-i 040-4² Outdoor Junction Box Datasheet",
+   "url": "https://www.spelsberg.com/p/49040401.pdf",
+   "kind": "document"
+  },
+  {
+   "id": "multi-camera-gdynia",
+   "title": "Wikimedia Commons: Surveillance video cameras, Gdynia",
+   "url": "dossier/photos/multi-camera-gdynia.jpg",
+   "kind": "reference_image"
+  },
+  {
+   "id": "bullet-camera-bracket",
+   "title": "Wikimedia Commons: Multi-camera bullet/box/dome hub",
+   "url": "dossier/photos/bullet-camera-bracket.jpg",
+   "kind": "reference_image"
+  },
+  {
+   "id": "dome-camera-mount",
+   "title": "Wikimedia Commons: Masonry wall-mounted CCTV dome camera",
+   "url": "dossier/photos/dome-camera-mount.jpg",
+   "kind": "reference_image"
+  }
+ ],
+ "photos": [],
+ "stills": [
+  "hero.jpg",
+  "thumb.jpg"
+ ],
+ "featured": false,
+ "added": "2026-12-23"
+}

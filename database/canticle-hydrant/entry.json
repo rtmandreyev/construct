@@ -1,0 +1,62 @@
+{
+ "format": "construct-database-entry",
+ "version": 1,
+ "id": "canticle-hydrant",
+ "title": "KANTIKA H-04 street hydrant (Canticle)",
+ "author": "the Construct project",
+ "licence": "proprietary",
+ "training": false,
+ "category": "object",
+ "accuracy": "original",
+ "made_with": {
+  "model": "DeepSeek V4.1 Flash (in Hermes)",
+  "tier": "standard",
+  "rounds": 0,
+  "construct": "1.4.6"
+ },
+ "verdict": null,
+ "scores": null,
+ "period": null,
+ "place": null,
+ "sources": [
+  {
+   "id": "request",
+   "title": "Owner brief for a fast-mode Canticle street fire hydrant, saved as PROMPT.md in this project",
+   "url": "PROMPT.md",
+   "kind": "user_request"
+  },
+  {
+   "id": "canticle-lookdev",
+   "title": "CANTICLE step 0 look-dev gate: cool-dusk cyan/blue lead, local warm practicals, wear and repair cues, invented bilingual signage",
+   "url": "Canticle World/LOOKDEV.md (read only)",
+   "kind": "document"
+  },
+  {
+   "id": "canticle-plan",
+   "title": "CANTICLE plan v1 sections 1 and 7: originality rules, budgets, shared world frame, invented Czech/English signage",
+   "url": "Canticle World/PLAN.md sections 1 and 7 (read only)",
+   "kind": "document"
+  },
+  {
+   "id": "hydrant-standards-cz",
+   "title": "Czech pillar hydrant technical references: Alumo HN typ 2001 (ČSN EN 14384) datasheet, Hawle/Krammer hydrant technical specification, and a Czech hydrant catalogue description of twin chained caps",
+   "url": "alumo.cz/download/Prospekt%20HN%20-%20typ%202001-mala%20hlava.pdf; hawle.com/Group-Assets/4200 - Hawle Czech Republic/Brochures/HCZ-brochure-hydrants-overview-CZ-2019.pdf; jurik.cz H2003 catalogue page (read only for proportions and features)",
+   "kind": "document"
+  },
+  {
+   "id": "mood-note",
+   "title": "Deus Ex mood reference note: atmosphere only, nothing to be copied",
+   "url": "references/mood-deus-ex/NOTE.md",
+   "kind": "document"
+  }
+ ],
+ "photos": [],
+ "stills": [
+  "hero.jpg",
+  "thumb.jpg"
+ ],
+ "featured": false,
+ "added": "2026-12-23",
+ "notes": "Made for Canticle, the author's invented 2070s Central European old town, and placed in its streets (approved 23 Dec 2026). A fast-mode prop: built and self-reviewed by DeepSeek V4.1 Flash in Hermes with no independent critic, so there is no verdict or score. An original design; mood screenshots were read for atmosphere only. Placed ten times along Canticle Street.",
+ "group": "Buildings and places"
+}

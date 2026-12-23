@@ -1,0 +1,67 @@
+{
+ "format": "construct-database-entry",
+ "version": 1,
+ "id": "canticle-street-shrine",
+ "title": "Světelnička street shrine (Canticle)",
+ "author": "the Construct project",
+ "licence": "proprietary",
+ "training": false,
+ "category": "architecture",
+ "accuracy": "original",
+ "made_with": {
+  "model": "DeepSeek V4.1 Flash (in Hermes)",
+  "tier": "standard",
+  "rounds": 2,
+  "construct": "1.4.6"
+ },
+ "verdict": null,
+ "scores": null,
+ "period": null,
+ "place": null,
+ "sources": [
+  {
+   "id": "request",
+   "title": "Owner's brief: fast-mode Canticle street-shrine prop",
+   "kind": "user_request"
+  },
+  {
+   "id": "lookdev",
+   "title": "Canticle World LOOKDEV.md — approved look-dev gate",
+   "url": "Canticle World/LOOKDEV.md",
+   "kind": "document"
+  },
+  {
+   "id": "plan",
+   "title": "Canticle PLAN.md — sections 1 and 7",
+   "url": "Canticle World/PLAN.md",
+   "kind": "document"
+  },
+  {
+   "id": "wiki-cs",
+   "title": "Výklenková kaple – Wikipedie",
+   "url": "https://cs.wikipedia.org/wiki/V%C3%BDklenkov%C3%A1_kaple",
+   "kind": "document"
+  },
+  {
+   "id": "pamatkovykatalog",
+   "title": "Kaple se sochou sv. Jana Nepomuckého – Památkový katalog",
+   "url": "https://www.pamatkovykatalog.cz/kaple-se-sochou-sv-jana-nepomuckeho-16091898",
+   "kind": "document"
+  },
+  {
+   "id": "candle-feemio",
+   "title": "7 Day Candle Glass — FEEMIO product data",
+   "url": "https://www.feemio.com/product/7-day-candle-glass.html",
+   "kind": "document"
+  }
+ ],
+ "photos": [],
+ "stills": [
+  "hero.jpg",
+  "thumb.jpg"
+ ],
+ "featured": false,
+ "added": "2026-12-23",
+ "notes": "Made for Canticle, the author's invented 2070s Central European old town, and placed in its streets (approved 23 Dec 2026). A fast-mode prop: built and self-reviewed by DeepSeek V4.1 Flash in Hermes with no independent critic, so there is no verdict or score. An original design; mood screenshots were read for atmosphere only.",
+ "group": "Buildings and places"
+}

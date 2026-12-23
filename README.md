@@ -589,8 +589,8 @@ Wilensky's NetLogo models and are under CC BY-NC-SA 3.0 instead (see each LICENS
 add-on](hosts/blender/) is under GPL-3.0-or-later, as Blender's extensions platform requires; what
 you make with it is yours. The construct [database](database/) is under CC BY 4.0 (see its [LICENSE](database/LICENSE)), its
 NetLogo-derived entries under CC BY-NC-SA 3.0, and its reference photographs under their own licences. Its
-proprietary entries (the author's own projects: the LYRA studio, the Kagerō, The Complex, CANTICLE's hall, the album film
-Uneen:Seen) are all rights reserved,
+proprietary entries (the author's own projects: the LYRA studio, the Kagerō, The Complex, CANTICLE's hall, Canticle's
+districts and street pieces, the album film Uneen:Seen) are all rights reserved,
 under [LICENSE-PROPRIETARY](database/LICENSE-PROPRIETARY): viewable on the site, not for reuse or training.
 
 Construct's working method is inspired by [Anatomy](https://github.com/wheresryan22/anatomy)'s
