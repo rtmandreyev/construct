@@ -10,7 +10,7 @@ and a picture.
 ## Sonastra
 
 [Sonastra](https://open.spotify.com/artist/2sZD4kxpyZt6QhkxhXZLEt) is the author's music project. Its visual identity,
-for the album *Unseen/Seen* and its film, is made of more than a dozen designed constructs:
+for the album *Unseen/Seen* and [its film](https://www.youtube.com/watch?v=941vift2JRg), is made of more than a dozen designed constructs:
 - the starship ARGUS and its lander;
 - the signal's stream (*The Source*) and Object 001 (*First Contact*);
 - the jellyfish and comb jelly of an ocean world (*Arrival*);
