@@ -570,7 +570,8 @@ def add_commands(sub):
     p.add_argument("--dry-run", action="store_true", help="record: check the answer as record would; write nothing")
     p.add_argument("--compact", action="store_true", help="packet: a packet the critic reads in four files, for hosts "
                                                            "that ask before each file read: packet.md and sheet-1.png "
-                                                           "(part 1, written first), then part2.md and sheet-2-AB.png")
+                                                           "(part 1, written first; a big world's part 1 on more "
+                                                           "sheets, each named), then part2.md and sheet-2-AB.png")
     p.add_argument("--reason", help="stop: why the person ends the run while budget remains (without it, stop "
                                     "closes only a run whose time ceiling or round cap is exhausted)")
     p.add_argument("--rounds", type=int, help="extend: raise the round cap of a run stopped on it by this many rounds "

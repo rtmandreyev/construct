@@ -843,30 +843,75 @@ def contact_sheet(out_png, panels, cols=2, browser=None, box=(640, 400)):
             "Promise.all([...document.images].map(i=>i.decode().catch(()=>0))).then(()=>document.body.setAttribute("
             "'data-ready','1'))</script></body></html>" % (cols, w, w, h, "".join(cells)))
     tmp = Path(tempfile.mkdtemp(prefix="construct-sheet-"))
+    name = Path(out_png).name
     try:
         (tmp / "sheet.html").write_text(page, encoding="utf-8")
         b = render.Browser(cols * (w + 8) + 8, rows * (h + 34) + 8, browser=browser, gpu=False)
-        try:
-            b.open((tmp / "sheet.html").as_uri())
-            b.shot(out_png)
+        try:   # each call bounded: a sheet the browser cannot draw fails in SHEET_WAIT seconds, named, not in 900 s
+            b.open((tmp / "sheet.html").as_uri(), timeout=SHEET_WAIT, what=name)
+            b.shot(out_png, timeout=SHEET_WAIT, what=name)
         finally:
             b.close()
         return True
-    except Exception:   # no browser, or it failed: the separate pictures still carry the same views
+    except Exception as exc:   # no browser, or it failed: the separate pictures still carry the same views
+        print("construct: %s was not drawn (%d panels, %d px tall): %s" % (name, len(panels), rows * (h + 34) + 8, exc),
+              file=sys.stderr)
         return False
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 
 
+# A contact sheet's size, at most. A GPU-off headless Chrome draws a sheet up to about 3,700 px tall reliably (the
+# pair sheets: 11 rows of 334 px), failed on 21 pairs on one sheet (7,000 px, Parthenon round 13), and never answered
+# its frame or its screenshot for a compact sheet-1 of about 55 panels (about 12,000 px, Golden Lane rounds 10 and 11;
+# SwiftShader's largest surface is 8,192 px). So a sheet stays under 4,096 px, a margin under half that limit, and holds
+# 18 panels at most (six rows of three), which also bounds the pictures decoded at once.
+SHEET_HEIGHT = 4096
+SHEET_PANELS = 18
+SHEET_WAIT = 120   # seconds a sheet's browser call may take: a few seconds normally, on a busy machine a minute
+
+
+def sheet_split(n, cols=2, box=(640, 400)):
+    """How many panels go on each of the sheets that hold `n` panels: as few sheets as keep each within
+    SHEET_PANELS and SHEET_HEIGHT, the panels spread evenly. A list of counts (empty for none)."""
+    if n <= 0:
+        return []
+    rows = max(1, (SHEET_HEIGHT - 8) // (box[1] + 34))
+    most = max(1, min(SHEET_PANELS, rows * cols))
+    k = -(-n // most)
+    return [n // k + (1 if i < n % k else 0) for i in range(k)]
+
+
+def sheet_name(out, k):
+    """The k-th (0-based) of several sheets for `out`: sheet-1.png, then sheet-1b.png, sheet-1c.png, ... (a letter,
+    never a number that reads as another part)."""
+    out = Path(out)
+    return out if k == 0 else out.with_name("%s%s%s" % (out.stem, chr(ord("a") + k) if k < 26 else "-%d" % (k + 1),
+                                                        out.suffix))
+
+
+def contact_sheets(out_png, panels, cols=2, browser=None, box=(640, 400)):
+    """Panels on as many contact sheets as keep each within SHEET_PANELS and SHEET_HEIGHT (sheet_split), named by
+    sheet_name. Returns [(path, its panels, drawn)] in order, one for each sheet, drawn or not."""
+    out, start = [], 0
+    for k, count in enumerate(sheet_split(len(panels), cols, box)):
+        part = panels[start:start + count]
+        start += count
+        path = sheet_name(out_png, k)
+        out.append((path, part, contact_sheet(path, part, cols, browser, box)))
+    return out
+
+
 # part 1's pictures that are sheets of their own (the solid view from all around, the shell's gaps close up): never paired
 ONE_ONLY = {"around.png", "shell.png"}
-PAIR_ROWS = 11   # a pair sheet's rows at most; more pairs go on a second sheet (two at most: part 2 stays three files)
+PAIR_ROWS = 11   # a pair sheet's rows at most (3,682 px); more pairs go on further sheets, PAIR_ROWS rows each at most
 
 
 def pair_sheets(two, out, browser=None):
-    """step-2's pairs (A-<tag>-<view>, B-<tag>-<view>) as one contact sheet, or two when there are more than
+    """step-2's pairs (A-<tag>-<view>, B-<tag>-<view>) as one contact sheet, or more when there are more than
     PAIR_ROWS views: one view a row, A always left, B always right, labelled on every panel. Returns the files
-    written (Parthenon round 13: 21 pairs on one sheet failed, and the packet said there was no best to compare)."""
+    written (Parthenon round 13: 21 pairs on one sheet failed, and the packet said there was no best to compare;
+    two sheets at most, as before 1.4.6, made a sheet past SHEET_HEIGHT for more than 22 views)."""
     pairs = []
     for a in Path(two).glob("A-*"):
         b = Path(two) / ("B-" + a.name[2:])
@@ -875,7 +920,7 @@ def pair_sheets(two, out, browser=None):
     pairs.sort()
     if not pairs:
         return []
-    n = 1 if len(pairs) <= PAIR_ROWS else 2
+    n = -(-len(pairs) // PAIR_ROWS)
     per = -(-len(pairs) // n)
     box = (640, 400) if per <= 8 else (480, 300)
     out = Path(out)
@@ -898,7 +943,9 @@ def _compact_packet(pk_dir, digest, pairs, shown, browser=None):
     packet.md holds the round's instructions and part 1 alone (write part 1's scores before opening anything
     else), sheet-1.png part 1's pictures with the references; part2.md holds parts 2 and 3 and the ledger,
     sheet-2-AB.png the pairs. The step folders stay, for the record; the critic need not open them. (Found twice
-    when builders made their own bundles: part 1 written with the history already in view.)"""
+    when builders made their own bundles: part 1 written with the history already in view.) Part 1's pictures go on
+    as many sheets as keep each drawable (contact_sheets: sheet-1.png, sheet-1b.png, ...), and part 1's text names
+    the sheet each picture is on."""
     from . import prompts
     one = Path(pk_dir, "step-1")
     pics = [(Path(p).stem, p) for p in sorted((one / "renders").glob("*.png")) if Path(p).name not in ONE_ONLY]
@@ -912,7 +959,16 @@ def _compact_packet(pk_dir, digest, pairs, shown, browser=None):
              if Path(p).suffix.lower() in PICTURES]
     pics += [("likeness: " + Path(p).stem, p) for p in sorted((one / "likeness").glob("*"))
              if Path(p).suffix.lower() in PICTURES]
-    made1 = contact_sheet(Path(pk_dir, "sheet-1.png"), pics, 3, browser)
+    # part 1's pictures on as many sheets as keep each one drawable (a world's 55 panels on one sheet never drew)
+    sheets1 = contact_sheets(Path(pk_dir, "sheet-1.png"), pics, 3, browser)
+    made1 = [path.name for path, _, drawn in sheets1 if drawn]
+    where = {}   # each picture's place: the sheet it is on, or its own file in step-1/ when its sheet was not drawn
+    for path, part, drawn in sheets1:
+        for label, pic in part:
+            rel = Path(pic).relative_to(one).as_posix()
+            kind = {"references": "reference ", "likeness": "likeness "}.get(rel.split("/", 1)[0], "")
+            where[rel] = "%s: %s%s" % (path.name, kind, Path(pic).name) if drawn else "step-1/" + rel
+    missed = [path.name for path, _, drawn in sheets1 if not drawn]
     # part 2 is there whenever a best round is (`pairs`), whether or not a sheet could be drawn
     sheets2 = []
     if pairs:
@@ -923,25 +979,28 @@ def _compact_packet(pk_dir, digest, pairs, shown, browser=None):
             sheets2.append(dst)
         if not sheets2:
             sheets2 = pair_sheets(Path(pk_dir, "step-2"), Path(pk_dir, "sheet-2-AB.png"), browser)
-    names2 = " and ".join("`%s`" % p.name for p in sheets2)
+    names2 = _and(["`%s`" % p.name for p in sheets2]) if sheets2 else ""
     part1 = (one / "packet.md").read_text(encoding="utf-8") if (one / "packet.md").is_file() else ""
     items = json.dumps({"items": [{k: i[k] for k in ("id", "title", "criterion", "severity", "status")} for i in shown]},
                        indent=1, ensure_ascii=False)
     first = [prompts.build()["round.md"], "", "## This packet, in few files", "",
              "- scene_sha256 `%s`" % digest,
-             "- **Now: this file and %s only.** `sheet-1.png` holds part 1's pictures (this version alone), "
+             "- **Now: this file and %s only.** %s part 1's pictures (this version alone), "
              "each labelled, with the references labelled \"reference\"%s%s." % (
-                 _and(["`%s`" % x for x in ["sheet-1.png"] + own]),
-                 "" if made1 else " (not made here: open step-1/renders/ instead)",
+                 _and(["`%s`" % x for x in (made1 or ["sheet-1.png"]) + own]),
+                 "`%s` holds" % made1[0] if len(made1) == 1 else "%s hold" % _and(["`%s`" % x for x in made1])
+                 if made1 else "`sheet-1.png` would hold",
+                 " (not made here: open step-1/renders/ and step-1/references/ instead)" if not made1 else
+                 " (%s could not be drawn here: the pictures it would hold are named below by their files in step-1/, "
+                 "open those too)" % _and(["`%s`" % x for x in missed]) if missed else "",
                  "; %s" % " and ".join("`%s` %s" % (x, "the solid view from all around (8 yaws at eye level, 8 raised)"
                                                      if "around" in x else "the gaps shell closure measured, close up")
                                         for x in own) if own else ""),
              "- **Write part 1's scores and defects now, before you open `part2.md`.** Do not change them afterwards.",
              "- Then open `part2.md` (parts 2 and 3, the ledger)%s." % (
                  (" and " + names2) if sheets2 else ""),
-             "", "## Part 1: this version's packet", "", part1.replace("renders/around.png", "sheet-around.png").replace(
-                 "renders/shell.png", "sheet-shell.png").replace("renders/", "sheet-1.png: ").replace(
-                 "references/", "sheet-1.png: reference "), ""]
+             "", "## Part 1: this version's packet", "", _sheet_refs(part1.replace(
+                 "renders/around.png", "sheet-around.png").replace("renders/shell.png", "sheet-shell.png"), where), ""]
     second = ["# Parts 2 and 3", "", "Open this only after part 1 is written down.", ""]
     second += (["## Part 2: against the best so far", "",
                 "%s: one view a row, **A in the left column, B in the right**, labelled on every panel (%d views%s). "
@@ -955,6 +1014,18 @@ def _compact_packet(pk_dir, digest, pairs, shown, browser=None):
     second += ["## Part 3: the ledger", "", "```json", items, "```", ""]
     Path(pk_dir, "packet.md").write_text("\n".join(first), encoding="utf-8")
     Path(pk_dir, "part2.md").write_text("\n".join(second), encoding="utf-8")
+
+
+def _sheet_refs(text, where):
+    """Part 1's text with each picture it names (renders/x.png, references/y.jpg, likeness/z.png) pointed at the
+    sheet that holds it (`sheet-1b.png: x.png`), or at its own file in step-1/ when its sheet was not drawn or it is on
+    no sheet (part 1's text is read from the packet's folder, not from step-1/)."""
+    def one(m):
+        rel, end = m.group(0), ""
+        while rel.endswith("."):   # a sentence's full stop is not the file's
+            rel, end = rel[:-1], end + "."
+        return where.get(rel, "step-1/" + rel) + end
+    return re.sub(r"(?<![\w/.-])(?:renders|references|likeness)/[^\s,;:)`'\"]+", one, text)
 
 
 def vote_contradiction(answer):

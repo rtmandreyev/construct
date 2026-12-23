@@ -207,6 +207,117 @@ class Skills(unittest.TestCase):
         self.assertIn("A always in the left column", ref)
 
 
+class BigSheets(unittest.TestCase):
+    """1.4.6: Golden Lane's compact sheet-1 (about 55 panels, about 12,000 px tall) never drew in a GPU-off browser;
+    each call waited out 900 s and the packet lost sheet-1. Part 1's pictures now go on several sheets within the
+    limits, part 1's text names the sheet each picture is on, and a capture that never answers fails fast, named."""
+
+    def test_a_big_panel_count_splits_into_sheets_within_the_limits(self):
+        for n, cols, box in ((55, 3, (640, 400)), (200, 3, (640, 400)), (40, 2, (480, 300)), (5, 3, (640, 400))):
+            counts = rounds.sheet_split(n, cols, box)
+            self.assertEqual(sum(counts), n)
+            self.assertEqual(len(counts), -(-n // min(rounds.SHEET_PANELS, cols * ((rounds.SHEET_HEIGHT - 8) //
+                                                                                   (box[1] + 34)))))
+            for c in counts:
+                self.assertLessEqual(c, rounds.SHEET_PANELS)
+                self.assertLessEqual(-(-c // cols) * (box[1] + 34) + 8, rounds.SHEET_HEIGHT)
+            self.assertLessEqual(max(counts) - min(counts), 1)   # spread evenly, no thin last sheet
+        self.assertEqual(rounds.sheet_split(5, 3), [5])          # a small set stays one sheet, sheet-1.png
+        self.assertEqual(rounds.sheet_split(0, 3), [])
+        self.assertEqual([rounds.sheet_name("p/sheet-1.png", k).name for k in range(3)],
+                         ["sheet-1.png", "sheet-1b.png", "sheet-1c.png"])
+
+    def big_packet(self, fail=()):
+        """A compact packet of a world's size: 22 renders, 30 references and a likeness overlay, drawn by a stand-in
+        for the browser (a sheet named in `fail` is not drawn)."""
+        from unittest import mock
+        from . import png as png_mod
+        d = Path(self.tmp.name)
+        one = d / "pk" / "step-1"
+        for sub, names in (("renders", ["view-%02d.png" % k for k in range(20)] + ["hero.png", "solid.png"]),
+                           ("references", ["photo-%02d.jpg" % k for k in range(30)]),
+                           ("likeness", ["front-overlay.png"])):
+            (one / sub).mkdir(parents=True)
+            for name in names:
+                (one / sub / name).write_bytes(png_mod.encode(4, 4, lambda x, y: (9, 9, 9)))
+        (one / "packet.md").write_text("- hero: renders/hero.png against references/photo-00.jpg.\n"
+                                       "- side: renders/view-19.png; likeness `likeness/front-overlay.png`\n"
+                                       "- Renders: renders/hero.png, renders/solid.png\n", encoding="utf-8")
+        drawn = []
+
+        def sheet(out, panels, cols=2, browser=None, box=(640, 400)):
+            drawn.append((Path(out).name, len(panels), cols, box))
+            if Path(out).name in fail:
+                return False
+            Path(out).write_bytes(b"\x89PNG")
+            return True
+        with mock.patch.object(rounds, "contact_sheet", sheet):
+            rounds._compact_packet(d / "pk", "0" * 64, [], [])
+        return d / "pk", drawn
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+
+    def test_a_worlds_compact_packet_draws_several_sheet_1s_and_names_them_all(self):
+        pk, drawn = self.big_packet()
+        self.assertEqual([x[0] for x in drawn], ["sheet-1.png", "sheet-1b.png", "sheet-1c.png"])   # 53 panels
+        self.assertEqual(sum(x[1] for x in drawn), 53)
+        for name, count, cols, box in drawn:
+            self.assertLessEqual(count, rounds.SHEET_PANELS)
+            self.assertLessEqual(-(-count // cols) * (box[1] + 34) + 8, rounds.SHEET_HEIGHT)
+        text = (pk / "packet.md").read_text()
+        head = text.split("## Part 1")[0]
+        self.assertIn("`sheet-1.png`, `sheet-1b.png` and `sheet-1c.png` hold part 1's pictures", head)
+        part1 = text.split("## Part 1: this version's packet")[1]
+        self.assertIn("sheet-1.png: hero.png against sheet-1b.png: reference photo-00.jpg.", part1)   # sorted order
+        self.assertIn("sheet-1b.png: view-19.png", part1)   # hero, solid, view-00 to view-15 fill sheet-1
+        self.assertIn("sheet-1c.png: likeness front-overlay.png", part1)
+        self.assertNotIn("renders/", part1.replace("step-1/renders/", ""))
+        self.assertNotIn("step-1/", part1)   # every picture is on a sheet that was drawn
+
+    def test_a_sheet_not_drawn_points_its_pictures_at_their_files(self):
+        pk, _ = self.big_packet(fail=("sheet-1b.png",))
+        text = (pk / "packet.md").read_text()
+        self.assertIn("`sheet-1b.png` could not be drawn here", text)
+        self.assertIn("this file and `sheet-1.png` and `sheet-1c.png` only", text)
+        self.assertIn("- side: step-1/renders/view-19.png;", text)   # its sheet was not drawn: its own file
+        self.assertIn("sheet-1.png: hero.png against step-1/references/photo-00.jpg.", text)
+
+    def test_a_capture_that_never_answers_fails_fast_and_names_its_sheet(self):
+        import socket
+        import time
+        from unittest import mock
+
+        class Silent(render.Browser):   # a browser that takes every command and never answers one (no Chrome here)
+            def __init__(self, *a, **k):
+                self.peer, mine = socket.socketpair()
+                self.ws = render._WebSocket.__new__(render._WebSocket)
+                self.ws.sock, self.ws.buf = mine, b""
+                self.ws.sock.settimeout(900)   # the GPU-off patience that each call waited out
+                self.next_id, self.patience = 0, 900
+
+            def close(self):
+                self.ws.close()
+                self.peer.close()
+
+        b = Silent()
+        t0 = time.time()
+        with self.assertRaisesRegex(render.CaptureError, r"^sheet-1c\.png: the browser did not answer "
+                                                          r"Runtime\.evaluate within 0\.2 s"):
+            b.shot(Path(self.tmp.name, "x.png"), timeout=0.2, what="sheet-1c.png")
+        self.assertEqual(b.ws.sock.gettimeout(), 900)   # the patience is put back for the next call
+        b.close()
+        with mock.patch.object(render, "Browser", Silent), mock.patch.object(rounds, "SHEET_WAIT", 0.2):
+            err = io.StringIO()
+            with redirect_stderr(err):
+                made = rounds.contact_sheet(Path(self.tmp.name, "sheet-1b.png"), [("hero", "hero.png")] * 4, 3)
+        self.assertFalse(made)
+        self.assertLess(time.time() - t0, 10)
+        self.assertIn("construct: sheet-1b.png was not drawn (4 panels, 876 px tall): sheet-1b.png: the browser did "
+                      "not answer Page.navigate within 0.2 s", err.getvalue())
+
+
 @unittest.skipUnless(CAPTURE, "no Chromium-family browser (or HOLOGRAM_SKIP_CAPTURE=1)")
 class Pictures(unittest.TestCase):
     """19: the A/B sheet (A left, B right, labelled) and the three-file compact packet, rendered for real."""

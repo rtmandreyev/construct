@@ -35,6 +35,15 @@ the brief to 627 parts with one source (the request) and no facts, and nothing s
   program in one table (`construct_hologram/programs.py`), and the plugin's gate reads it instead of keeping its own
   list; `test_outside_programs.py` follows every command and every tool to the places that start a program and fails
   when the table or `programs_for` leaves one out.
+- **`rounds packet --compact` no longer hangs on a big world.** Golden Lane's sheet-1 (about 55 panels: 20 world
+  views, the renders and 30 reference photos, about 12,000 px tall) never drew in the GPU-off headless browser: its
+  frame and its screenshot never answered, each call waited out the 900 s socket patience at 0% CPU, and the packet
+  lost sheet-1 (rounds 10 and 11). Part 1's pictures now go on as many sheets as keep each one at most 18 panels
+  and under 4,096 px (`sheet-1.png`, `sheet-1b.png`, ...; 3,700 px sheets draw reliably, 7,000 px ones failed);
+  the packet names every sheet, and part 1's text names the sheet each picture is on (or its own file in `step-1/`
+  when a sheet could not be drawn). Each browser call of a contact sheet waits at most 120 s and fails with an
+  error naming the sheet (`construct: sheet-1b.png was not drawn ...`), and a browser's close no longer waits on a
+  hung page. Pair sheets take a third sheet past 22 views instead of a sheet past the limit.
 
 ## 1.4.5 — 2026-12-20
 

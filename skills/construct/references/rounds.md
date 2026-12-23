@@ -85,7 +85,8 @@ step:
    relay only that message to the same critic. For a host that asks before every file read,
    `rounds packet --compact` gives a packet the critic reads in four files, part 1 first and blind:
    `packet.md` (the instructions and part 1 alone) with `sheet-1.png` (part 1's pictures with the
-   references); the critic writes part 1's scores before it opens `part2.md` (parts 2 and 3, the
+   references; a big world's go on `sheet-1b.png`, `sheet-1c.png` and so on, each named in
+   `packet.md`); the critic writes part 1's scores before it opens `part2.md` (parts 2 and 3, the
    ledger) and `sheet-2-AB.png`. Never make your own bundle that puts the history beside part 1.
 
    **A critic with no workspace** (Antigravity's agentapi starts a conversation with none) must

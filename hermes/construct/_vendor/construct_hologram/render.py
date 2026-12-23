@@ -578,32 +578,54 @@ class Browser:
         self.call("Emulation.setDeviceMetricsOverride", width=width, height=height, deviceScaleFactor=scale, mobile=False)
         self.size = (width, height)
 
-    def call(self, method, **params):
+    def call(self, method, _within=None, _what=None, **params):
+        """One DevTools command and its answer. `_within` (seconds): wait that long for the answer instead of the
+        browser's patience, and fail with a CaptureError naming `_what` (a sheet's file name) and the command. A page
+        Chrome cannot draw (a GPU-off contact sheet 12,000 px tall, Golden Lane 2026-12) never answers its frame or
+        its screenshot: without a bound, each call waited out the 900 s socket patience at 0% CPU."""
         self.next_id += 1
         mid = self.next_id
-        self.ws.send(json.dumps({"id": mid, "method": method, "params": params}))
-        while True:
-            msg = json.loads(self.ws.recv())
-            if msg.get("id") == mid:
-                if "error" in msg:
-                    raise CaptureError("%s: %s" % (method, msg["error"].get("message")))
-                return msg.get("result", {})
+        old = None
+        if _within:
+            old = self.ws.sock.gettimeout()
+            self.ws.sock.settimeout(_within)
+        try:
+            self.ws.send(json.dumps({"id": mid, "method": method, "params": params}))
+            while True:
+                msg = json.loads(self.ws.recv())
+                if msg.get("id") == mid:
+                    if "error" in msg:
+                        raise CaptureError("%s: %s" % (method, msg["error"].get("message")))
+                    return msg.get("result", {})
+        except socket.timeout:
+            if not _within:
+                raise
+            raise CaptureError("%s: the browser did not answer %s within %g s (a page it cannot draw, often one too "
+                               "large)" % (_what or "the capture", method, _within)) from None
+        finally:
+            if _within:
+                try:
+                    self.ws.sock.settimeout(old)
+                except OSError:
+                    pass
 
-    def evaluate(self, expression, timeout=None):
-        timeout = timeout or getattr(self, "patience", 60)
-        res = self.call("Runtime.evaluate", expression=expression, awaitPromise=True, returnByValue=True,
-                        timeout=int(timeout * 1000))
+    def evaluate(self, expression, timeout=None, _within=None, _what=None):
+        timeout = timeout or _within or getattr(self, "patience", 60)
+        res = self.call("Runtime.evaluate", _within=_within, _what=_what, expression=expression, awaitPromise=True,
+                        returnByValue=True, timeout=int(timeout * 1000))
         if res.get("exceptionDetails"):
             detail = res["exceptionDetails"]
             text = detail.get("exception", {}).get("description") or detail.get("text")
             raise CaptureError("page script failed: %s" % text)
         return res.get("result", {}).get("value")
 
-    def open(self, url):
-        self.call("Page.navigate", url=url)
+    def open(self, url, timeout=None, what=None):
+        """Load a page and wait for it to say it is ready. `timeout` bounds each browser call (see call)."""
+        self.call("Page.navigate", _within=timeout, _what=what, url=url)
         deadline = time.time() + 60
         while time.time() < deadline:
-            state = self.evaluate("document.readyState + '|' + (document.body ? (document.body.getAttribute('data-error') || document.body.getAttribute('data-ready') || '') : '')")
+            state = self.evaluate("document.readyState + '|' + (document.body ? (document.body.getAttribute('data-error') || document.body.getAttribute('data-ready') || '') : '')",
+                                  _within=timeout, _what=what)
             if state and state.startswith("complete"):
                 flag = state.split("|", 1)[1]
                 if flag == "1":
@@ -613,16 +635,19 @@ class Browser:
             time.sleep(0.05)
         raise CaptureError("the viewer did not become ready")
 
-    def shot(self, path):
-        self.evaluate("new Promise(r => requestAnimationFrame(() => requestAnimationFrame(() => r(1))))")
-        data = self.call("Page.captureScreenshot", format="png", captureBeyondViewport=False)["data"]
+    def shot(self, path, timeout=None, what=None):
+        """Two frames, then the screenshot. `timeout` bounds each of the two calls (see call)."""
+        self.evaluate("new Promise(r => requestAnimationFrame(() => requestAnimationFrame(() => r(1))))",
+                      _within=timeout, _what=what)
+        data = self.call("Page.captureScreenshot", _within=timeout, _what=what, format="png",
+                         captureBeyondViewport=False)["data"]
         Path(path).write_bytes(base64.b64decode(data))
 
     def close(self):
         # asked to quit, Chrome removes the copy of itself it makes on macOS to check its signature
         # (…/X/com.google.Chrome.code_sign_clone); terminated, it leaves one behind, a full app each time
         try:
-            self.call("Browser.close")
+            self.call("Browser.close", _within=10)   # a hung page never holds the close for the 900 s patience
             self.proc.wait(timeout=10)
         except Exception:
             pass
