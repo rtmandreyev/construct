@@ -361,7 +361,11 @@ def stop(folder, reason=None, scene_path=None, now=None):
     request: <reason>"), and `extend` never reopens that. Either way the best round stays the result: a round in
     flight is recorded as not judged (never a loss or a win), and the working scene goes back to the best checkpoint
     when that round changed it, as a lost round is reverted. Caps, clocks, ledger and history are left as they are.
-    A run already stopped is left as it is."""
+    A run already stopped is left as it is.
+
+    Nothing unjudged is lost on the way back (1.4.6): the working file is first kept beside itself as
+    `<name>.before-stop-<time>` (a world's member constructs the revert overwrites too), and the message says how
+    many placements and parts it replaced and where the copy is (_keep_before_stop)."""
     from . import diagnose
     st = state(folder)
     if st["status"] == "stopped":
@@ -375,7 +379,7 @@ def stop(folder, reason=None, scene_path=None, now=None):
     scene_path = Path(scene_path) if scene_path else Path(folder, st["scene"])
     n, best, step_was = st["round"], st.get("best_round"), st.get("step")
     flight = step_was in ("checkpointed", "packet") or bool(st.get("changes"))
-    restored = False
+    restored, kept_work = False, None
     if best is not None:
         bdir = _round_dir(folder, best)
         sc = json.loads((bdir / "scene.json").read_text(encoding="utf-8"))
@@ -385,6 +389,9 @@ def stop(folder, reason=None, scene_path=None, now=None):
             doc = None
         if not isinstance(doc, dict) or tiers.critic_hash(doc) != tiers.critic_hash(sc):   # reverted, as a lost round
             flight = True
+            # what never reached a judged round is kept beside the file first, and said (canticle-2, 2026-12: 92
+            # placements added by `world place` after its best round, reset without a word from 116 to 24)
+            kept_work = _keep_before_stop(scene_path, doc, sc, best, bdir, now)
             _world_files(sc, bdir, scene_path.parent, materials=False)
             _copy_assets(sc, bdir, scene_path.parent)
             _restore_map(sc, bdir, scene_path, _round_dir(folder, n))
@@ -404,6 +411,8 @@ def stop(folder, reason=None, scene_path=None, now=None):
         st["step"] = "authoring"
         st.pop("packet_at", None)
     cmd["restored"] = restored
+    if kept_work:
+        cmd["kept_work"] = {k: kept_work[k] for k in ("backup", "members", "said")}
     st.update({"status": "stopped", "stop": budget or REQUESTED + reason, "stop_command": cmd})
     st.pop("paused", None)
     st.pop("pause", None)
@@ -412,6 +421,8 @@ def stop(folder, reason=None, scene_path=None, now=None):
     lines = ["", "## Stopped with `rounds stop` (round %02d, step %s)" % (n, step_was)]
     if note:
         lines.append(note)
+    if kept_work:
+        lines.append(kept_work["said"])
     if budget and reason:
         lines.append("The person's note: %s" % reason)
     floor_report = _floor_report(st, ledger(folder))
@@ -421,6 +432,8 @@ def stop(folder, reason=None, scene_path=None, now=None):
     with open(Path(folder, LOG), "a", encoding="utf-8") as f:
         f.write("\n".join(lines) + "\n")
     out = ["STOP: %s. `construct rounds report` writes the final report." % st["stop"]]
+    if kept_work:
+        out.insert(0, kept_work["said"])
     if note:
         out.insert(0, note)
     if best is None:
@@ -430,6 +443,70 @@ def stop(folder, reason=None, scene_path=None, now=None):
     elif budget and "cap" in budget:
         out.append("More rounds only at the person's request: `construct rounds extend --rounds N`.")
     return st, "\n".join(out)
+
+
+def _items_changed(now, best, key):
+    """How a list of placements or parts (`key`) differs between the working scene and the best checkpoint:
+    (count now, count in the best, added, removed, changed), matched by id (by content where an item has none)."""
+    def by_id(doc):
+        out = {}
+        for k, item in enumerate(doc.get(key) or [] if isinstance(doc, dict) else []):
+            ident = item.get("id") if isinstance(item, dict) and isinstance(item.get("id"), str) else None
+            out[ident or "#%d %s" % (k, json.dumps(item, sort_keys=True))] = json.dumps(item, sort_keys=True)
+        return out
+    a, b = by_id(now), by_id(best)
+    return (len(a), len(b), len(set(a) - set(b)), len(set(b) - set(a)),
+            sum(1 for k in set(a) & set(b) if a[k] != b[k]))
+
+
+def _keep_before_stop(scene_path, doc, best_doc, best, best_dir, now=None):
+    """Before `rounds stop` puts the best round back, keep what it replaces: the working scene, copied beside itself
+    as `<name>.before-stop-<time>`, and each member construct (a world's) whose file the revert overwrites, copied
+    beside itself the same way. The revert itself stands (the run's result is a judged round, as a lost round is
+    reverted; a lost round's later edits are kept in after-packet.json, these in the backup). Returns
+    {"backup", "members", "said"}, `said` the plain sentence for the person, or None when there is no file."""
+    scene_path = Path(scene_path)
+    if not scene_path.is_file():
+        return None
+    stamp = time.strftime("%Y%m%d-%H%M%S", time.localtime(time.time() if now is None else now))
+
+    def keep(path):
+        dst = path.with_name("%s.before-stop-%s" % (path.name, stamp))
+        k = 2
+        while dst.exists():
+            dst = path.with_name("%s.before-stop-%s-%d" % (path.name, stamp, k))
+            k += 1
+        shutil.copy2(path, dst)
+        return dst
+    backup = keep(scene_path)
+    members = []
+    if isinstance(best_doc, dict) and best_doc.get("format") == "construct-world":
+        base = scene_path.parent
+        for p in best_doc.get("placements", []):
+            c = p.get("construct") if isinstance(p, dict) else None
+            if isinstance(c, str) and c.endswith(".json") and not Path(c).is_absolute() and ".." not in Path(c).parts:
+                mine, theirs = base / c, Path(best_dir) / c
+                if mine.is_file() and theirs.is_file() and mine.read_bytes() != theirs.read_bytes() and \
+                        Path(c).as_posix() not in [m[0] for m in members]:
+                    members.append((Path(c).as_posix(), keep(mine).name))
+    if not isinstance(doc, dict):
+        what = "it did not read as a scene"
+    else:
+        world = "construct-world" in (doc.get("format"), best_doc.get("format"))
+        rows = []
+        for key in ("placements", "parts") if world else ("parts",):
+            if key == "parts" and world and not (doc.get("parts") or best_doc.get("parts")):
+                continue
+            n_now, n_best, added, removed, changed = _items_changed(doc, best_doc, key)
+            rows.append("%d %s where round %d has %d: %d added, %d removed, %d changed" % (
+                n_now, key, best, n_best, added, removed, changed))
+        what = "; ".join(rows) or "its other fields changed"
+    said = ("The working %s had changes no round judged (%s). It is round %d's again, and what it held is kept as "
+            "%s%s: copy it back to carry that work on." % (
+                scene_path.name, what, best, backup,
+                "; member constructs the revert overwrote are kept beside themselves: %s" % ", ".join(
+                    "%s as %s" % m for m in members) if members else ""))
+    return {"backup": str(backup), "members": [m[0] for m in members], "said": said}
 
 
 def _clock_text(st):

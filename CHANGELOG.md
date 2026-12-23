@@ -44,6 +44,12 @@ the brief to 627 parts with one source (the request) and no facts, and nothing s
   when a sheet could not be drawn). Each browser call of a contact sheet waits at most 120 s and fails with an
   error naming the sheet (`construct: sheet-1b.png was not drawn ...`), and a browser's close no longer waits on a
   hung page. Pair sheets take a third sheet past 22 views instead of a sheet past the limit.
+- **`rounds stop` never discards unjudged work silently.** Stopping puts the best judged round back into the scene
+  file, as a lost round is reverted (the run's result is a judged version); canticle-2's world.json, grown by 92
+  placements through `world place` after its best round, went from 116 placements to 24 without a word. The working
+  file is now kept beside itself first (`world.json.before-stop-<time>`, and a member construct the revert
+  overwrites likewise), and the stop says what it replaced (placements and parts added, removed and changed against
+  the best round) and where the copy is; the copy is named in the run's log and `stop_command.kept_work`.
 
 ## 1.4.5 — 2026-12-20
 

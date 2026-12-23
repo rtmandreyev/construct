@@ -362,7 +362,9 @@ round is out with its critic leaves the run `running` with no time left; `rounds
 exhausted. Do not judge another round (it goes over the ceiling) and never edit `state.json`: `python3 ${HERMES_SKILL_DIR}/scripts/cli.py rounds
 stop` closes the run with the stop `record` would have written. The best round stays the result; the round in flight
 is recorded as not judged (never a loss or a win, its packet closed), and the working scene goes back to the best
-round if that round changed it, as a lost round is reverted. Caps, clocks, the ledger and the history are left as
+round if that round changed it, as a lost round is reverted. What it replaces is never lost: the working file is
+kept beside itself first (`world.json.before-stop-<time>`), and the stop says how many placements and parts no round
+judged and where the copy is; copy it back to carry that work on. Caps, clocks, the ledger and the history are left as
 they are; rounds.md, `status` and `report` show the stop. `rounds extend`, at the person's request, reopens it as it
 reopens any ceiling or cap stop. While budget remains, `rounds stop` refuses unless the person ends the run: `rounds
 stop --reason "..."` stops it "at the person's request", and `extend` does not reopen that; in masterpiece mode

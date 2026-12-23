@@ -16,6 +16,7 @@ reproduced here before its fix:
 
 import json
 import tempfile
+import time
 import unittest
 from pathlib import Path
 
@@ -135,6 +136,76 @@ class WorldRevertKeepsMembersImproved(unittest.TestCase):
             self.assertEqual(json.loads(member.read_text())["title"], "A, improved by its own run")
             self.assertEqual(json.loads(path.read_text())["title"], "W")   # the world itself went back
             self.assertIn("constructs/a", " ".join(e.get("kept_members") or []))
+
+
+class StopKeepsUnjudgedWork(Run):
+    """1.4.6: canticle-2's world.json grew by 92 placements through `world place` after its best round (round 2), never
+    judged; `rounds stop` reset it from 116 placements to 24 without a word. The revert stands (the result is a judged
+    round), but what it replaces is kept beside the file first and said."""
+
+    def stop_and_backup(self, path, run, before):
+        st, msg = rounds.stop(run, reason="the person ends it", scene_path=path, now=1_800_000_000)
+        backups = sorted(path.parent.glob(path.name + ".before-stop-*"))
+        self.assertEqual(len(backups), 1)
+        self.assertEqual(backups[0].read_bytes(), before)   # the unjudged file, byte for byte
+        self.assertIn(str(backups[0]), msg)
+        self.assertEqual(st["stop_command"]["kept_work"]["backup"], str(backups[0]))
+        self.assertIn(str(backups[0]), (run / rounds.LOG).read_text())
+        return st, msg, backups[0]
+
+    def test_a_world_grown_after_its_best_round_is_kept_and_said(self):
+        w = self.folder / "w"
+        member = w / "constructs" / "a" / "scene.json"
+        member.parent.mkdir(parents=True)
+        member.write_text(json.dumps(_doc(id="a", title="A")), encoding="utf-8")
+        place = lambda k: {"id": "p%03d" % k, "construct": "constructs/a/scene.json", "at": [k, 0, 0]}
+        world = {"format": "construct-world", "version": 1, "id": "w", "title": "W",
+                 "placements": [place(k) for k in range(24)]}
+        path = w / "world.json"
+        path.write_text(json.dumps(world), encoding="utf-8")
+        run = w / "rounds"
+        rounds.start(path, folder=run, now=100)
+        _check_in(run, world)
+        rounds._world_files(world, w, run / "checkpoints" / "round-01")
+        rounds.record(run, _round_answer(run, 1), path, compact=False)   # round 1, the best: 24 placements
+        grown = dict(world, placements=world["placements"] + [place(k) for k in range(24, 116)])   # `world place`
+        grown["placements"][0] = dict(grown["placements"][0], at=[0, 0, 5])
+        path.write_text(json.dumps(grown), encoding="utf-8")
+        member.write_text(json.dumps(_doc(id="a", title="A, edited after the round")), encoding="utf-8")
+        before, member_before = path.read_bytes(), member.read_bytes()
+        st, msg, backup = self.stop_and_backup(path, run, before)
+        self.assertEqual(len(json.loads(path.read_text())["placements"]), 24)   # the best round is the result
+        self.assertTrue(st["stop_command"]["restored"])
+        self.assertEqual(len(json.loads(backup.read_text())["placements"]), 116)
+        self.assertIn("The working world.json had changes no round judged (116 placements where round 1 has 24: "
+                      "92 added, 0 removed, 1 changed)", msg)
+        self.assertIn("copy it back to carry that work on", msg)
+        kept = sorted(member.parent.glob("scene.json.before-stop-*"))   # the member the revert overwrote, kept too
+        self.assertEqual([k.read_bytes() for k in kept], [member_before])
+        self.assertIn("constructs/a/scene.json as %s" % kept[0].name, msg)
+        self.assertEqual(st["stop_command"]["kept_work"]["members"], ["constructs/a/scene.json"])
+
+    def test_a_construct_changed_after_its_best_round_is_kept_and_said(self):
+        self.start()
+        self.round(self.doc)   # round 1, the best
+        later = json.loads(json.dumps(self.doc))
+        later["parts"] += [dict(later["parts"][0], id="extra-%d" % k) for k in range(3)]
+        self.path.write_text(json.dumps(later), encoding="utf-8")
+        before = self.path.read_bytes()
+        st, msg, backup = self.stop_and_backup(self.path, self.folder, before)
+        self.assertEqual(len(json.loads(self.path.read_text())["parts"]), len(self.doc["parts"]))
+        self.assertIn("(%d parts where round 1 has %d: 3 added, 0 removed, 0 changed)" % (
+            len(later["parts"]), len(self.doc["parts"])), msg)
+        self.assertEqual(backup.name, "scene.json.before-stop-" + time.strftime("%Y%m%d-%H%M%S",
+                                                                                time.localtime(1_800_000_000)))
+
+    def test_a_stop_with_nothing_unjudged_keeps_no_copy(self):
+        self.start()
+        self.round(self.doc)
+        st, msg = rounds.stop(self.folder, reason="done", scene_path=self.path)
+        self.assertEqual(list(self.folder.glob("*.before-stop-*")), [])
+        self.assertNotIn("kept_work", st["stop_command"])
+        self.assertNotIn("no round judged", msg)
 
 
 class PickAndScores(Run):
