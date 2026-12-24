@@ -300,7 +300,7 @@
   "members": {
    "type": "array",
    "minItems": 1,
-   "maxItems": 200,
+   "maxItems": 1000,
    "items": {
     "type": "object",
     "required": [
@@ -361,6 +361,54 @@
     "note": {
      "type": "string",
      "maxLength": 400
+    }
+   }
+  },
+  "pages": {
+   "type": "array",
+   "minItems": 2,
+   "maxItems": 24,
+   "description": "a world too big for one page, published as several (pages.json beside world.json): the first is the world's own page, the others its district pages, each linked from the rest",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "title",
+     "placements"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{1,78}[a-z0-9]$"
+     },
+     "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+     },
+     "placements": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 4096,
+      "description": "how many of the world's placements the page draws"
+     },
+     "detail": {
+      "enum": [
+       "full",
+       "overview"
+      ],
+      "description": "overview: each construct without its detail parts, whole on a double-click"
+     },
+     "still": {
+      "type": "string",
+      "maxLength": 120,
+      "description": "the page's still, a file in the world's folder"
+     },
+     "note": {
+      "type": "string",
+      "maxLength": 600
+     }
     }
    }
   }

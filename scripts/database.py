@@ -67,14 +67,14 @@ RESTRICTED = re.compile(r"\b(nc|non ?commercial|nd|no ?deriv\w*|all rights reser
                         r"editorial)\b")
 STILL_NAMES = ("hero.jpg", "thumb.jpg", "poster.jpg", "hero.png", "thumb.png")
 FILES = {"scene.json", "scene.materials.json", "entry.json", "defects.md", "LICENSE"}
-WORLD_FILES = {"world.json", "world.materials.json", "entry.json", "defects.md", "LICENSE"}
+WORLD_FILES = {"world.json", "world.materials.json", "pages.json", "entry.json", "defects.md", "LICENSE"}
 REFS = "refs"
 # A proprietary entry's scene files (scene.json, scene.materials.json, world.json, world.materials.json, defects.md,
 # a world's members' scenes) are not in this repository: they are in a private folder, CONSTRUCT_PRIVATE_DB (default
 # ~/construct-private-db), laid out as <id>/ for a single entry and <world id>/ (with members/<id>/) for a world.
 # The repository keeps the entry record, its stills and the licence.
 PRIVATE_ENV = "CONSTRUCT_PRIVATE_DB"
-PRIVATE_FILES = ("scene.json", "scene.materials.json", "world.json", "world.materials.json", "defects.md")
+PRIVATE_FILES = ("scene.json", "scene.materials.json", "world.json", "world.materials.json", "pages.json", "defects.md")
 SYSTEM_FILES = {".DS_Store", "Thumbs.db", "desktop.ini"}
 IMAGE_SUFFIXES = (".jpg", ".jpeg", ".png", ".webp", ".svg")
 MB = 1_000_000
@@ -244,6 +244,29 @@ def has_source(folder):
     return any((source_folder(folder) / n).is_file() for n in ("scene.json", "world.json"))
 
 
+PLACED = re.compile(r"^(members|\.\./\.\.)/([a-z0-9][a-z0-9-]*)/scene\.json$")
+
+
+def resolver(world_folder):
+    """How a database world's placements are read, wherever its files are: `members/<id>/scene.json` is its member's
+    scene and `../../<id>/scene.json` the single entry's, each from its own source folder (the repository's, or the
+    private folder's for a proprietary entry). Read relative to the private copy of world.json, `../../<id>` would
+    leave the private folder: its worlds sit one level higher there than in database/worlds/. Anything else as the
+    world module reads it."""
+    world_folder = Path(world_folder)
+    db = world_folder.parent.parent
+
+    def resolve(name, base_dir):
+        m = PLACED.match(str(name))
+        if m:
+            entry = world_folder / MEMBERS / m.group(2) if m.group(1) == MEMBERS else db / m.group(2)
+            scene = source_folder(entry) / "scene.json"
+            if scene.is_file():
+                return scene
+        return world_mod.default_resolver(name, base_dir)
+    return resolve
+
+
 def privatise(folder):
     """Move a proprietary entry's scene files (and a world's members') out of the repository into the private folder
     (a local git repository, never pushed). The record, stills and licence stay. Returns the files moved."""
@@ -262,6 +285,100 @@ def privatise(folder):
     if moved and not (root / ".git").is_dir():
         subprocess.run(["git", "init", "-q"], cwd=root, check=False, capture_output=True)
     return moved
+
+
+PAGES_FORMAT = "construct-world-pages"
+
+
+def pages(folder):
+    """A world published as several pages (pages.json beside its world.json, in its source folder): [] when it has
+    one page. Each page {id, title, summary, detail (full or overview), whole, placements (ids, in the order the page
+    draws them; all of the world's when absent), views (view objects, or ids of the world's own views)}. The first
+    is the world's own page (a city's overview, say), the others its district pages."""
+    f = source_folder(folder) / "pages.json"
+    if not f.is_file():
+        return []
+    doc = json.loads(f.read_text(encoding="utf-8"))
+    return list(doc.get("pages") or []) if isinstance(doc, dict) else []
+
+
+def page_world(folder, page):
+    """One page of a world published as several, as a world document its build reads: the page's placements, each
+    construct named by its full path (resolver()), a placement standing on one not on this page keeping its place
+    without its host, and the page's views and detail."""
+    folder = Path(folder)
+    doc = json.loads((source_folder(folder) / "world.json").read_text(encoding="utf-8"))
+    by_id = {p["id"]: p for p in doc.get("placements") or []}
+    ids = page.get("placements") or list(by_id)
+    resolve, base = resolver(folder), source_folder(folder)
+    out = []
+    for i in ids:
+        q = json.loads(json.dumps(by_id[i]))
+        q["construct"] = str(Path(resolve(q["construct"], str(base))).resolve())
+        out.append(q)
+    keep = set(ids)
+    for q in out:
+        if q.get("on") and q["on"].split("/")[0] not in keep:
+            q.pop("on")
+        g = q.get("ground")
+        if isinstance(g, dict) and g.get("on") and str(g["on"]).split("/")[0] not in keep:
+            q.pop("ground")
+    pres = dict(doc.get("presentation") or {})
+    views = {v.get("id"): v for v in pres.get("views") or [] if isinstance(v, dict)}
+    if page.get("views") is not None:
+        pres["views"] = [views[v] if isinstance(v, str) else v for v in page["views"] if not isinstance(v, str) or v in views]
+    pres["world_detail"] = page.get("detail") or pres.get("world_detail") or "full"
+    page_doc = {k: v for k, v in doc.items() if k not in ("placements", "presentation", "animation")}
+    page_doc.update({"id": "%s-%s" % (doc.get("id") or folder.name, page["id"]), "title": page.get("title") or doc.get("title"),
+                     "placements": out, "presentation": pres})
+    if page.get("summary"):
+        page_doc["summary"] = page["summary"]
+    return page_doc
+
+
+def _pages_problems(folder, entry, doc):
+    """pages.json against world.json and the entry's pages rows."""
+    p = []
+    try:
+        listed = pages(folder)
+    except (ValueError, UnicodeDecodeError) as exc:
+        return ["pages.json is not JSON: %s" % exc]
+    rows = [r for r in entry.get("pages") or [] if isinstance(r, dict)]
+    if not listed:
+        return ["pages: the entry lists pages, and its folder has no pages.json"] if rows else []
+    raw = json.loads((source_folder(folder) / "pages.json").read_text(encoding="utf-8"))
+    if raw.get("format") != PAGES_FORMAT:
+        p.append("pages.json: format is %r, not %r" % (raw.get("format"), PAGES_FORMAT))
+    ids = [pg.get("id") for pg in listed]
+    for dup in sorted({i for i in ids if ids.count(i) > 1}, key=str):
+        p.append("pages.json: page %s is listed twice" % dup)
+    placed = [pl.get("id") for pl in doc.get("placements") or []]
+    on_a_page = set()
+    for pg in listed:
+        if not isinstance(pg.get("id"), str) or not ID.match(pg["id"]):
+            p.append("pages.json: a page's id %r: lowercase letters, digits and hyphens" % pg.get("id"))
+            continue
+        if pg.get("detail") not in (None, "full", "overview"):
+            p.append("pages.json: page %s: detail is full or overview" % pg["id"])
+        ids_here = pg.get("placements") or placed
+        for i in sorted(set(ids_here) - set(placed), key=str):
+            p.append("pages.json: page %s draws %s, which world.json does not place" % (pg["id"], i))
+        if len(set(ids_here)) != len(ids_here):
+            p.append("pages.json: page %s draws a placement twice" % pg["id"])
+        on_a_page |= set(ids_here)
+    for i in [x for x in placed if x not in on_a_page]:
+        p.append("pages.json: placement %s is on no page" % i)
+    if [r.get("id") for r in rows] != ids:
+        p.append("pages: the entry lists %s, pages.json %s (the same pages, in the same order)" % (
+            ", ".join(str(r.get("id")) for r in rows) or "none", ", ".join(map(str, ids))))
+    else:
+        for r, pg in zip(rows, listed):
+            n = len(pg.get("placements") or placed)
+            if r.get("placements") != n:
+                p.append("pages: %s says %s placements, pages.json has %d" % (r["id"], r.get("placements"), n))
+            if r.get("still") and not (Path(folder) / r["still"]).is_file():
+                p.append("pages: %s's still %s is not in the folder" % (r["id"], r["still"]))
+    return p
 
 
 def _is_world(path):
@@ -810,7 +927,9 @@ def quick_world(folder, schemas=None, singles=None):
               "repository" % n for n in PRIVATE_FILES if (folder / n).is_file()]
     elif not (folder / "world.json").is_file():
         return p + ["world.json is missing"], entry
-    fp, total = _files(folder, entry, WORLD_FILES, "world.json", skip_dirs=(MEMBERS,))
+    page_stills = [r["still"] for r in entry.get("pages") or [] if isinstance(r, dict) and isinstance(r.get("still"), str)]
+    fp, total = _files(folder, dict(entry, stills=list(entry.get("stills") or []) + page_stills), WORLD_FILES,
+                       "world.json", skip_dirs=(MEMBERS,))
     p += fp + _local_paths(folder, skip_dirs=(MEMBERS,))
     if wsrc != folder:
         p += _local_paths(wsrc, skip_dirs=(MEMBERS,))
@@ -857,6 +976,7 @@ def quick_world(folder, schemas=None, singles=None):
         for e, r in by_entry.items():
             if r.get("placements") is not None and counts.get(e, 0) != r["placements"]:
                 p.append("members: %s says %d placements, world.json has %d" % (r.get("id"), r["placements"], counts.get(e, 0)))
+        p += _pages_problems(folder, entry, doc)
     except (ValueError, UnicodeDecodeError) as exc:
         p.append("world.json is not JSON: %s" % exc)
     if total > LIMITS["world"]:
@@ -896,7 +1016,7 @@ def audited_world(folder, entry=None):
     p = []
     wsrc = source_folder(folder)
     if (wsrc / "world.json").is_file():
-        rep = world_mod.check(str(wsrc / "world.json"))
+        rep = world_mod.check(str(wsrc / "world.json"), resolver=resolver(folder))
         errs = [d for d in rep.get("diagnostics") or [] if d.get("severity") == "error"]
         if not rep.get("ok"):
             p.append("construct check of world.json: %d error%s (%s)" % (len(errs), "" if len(errs) == 1 else "s",

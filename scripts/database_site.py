@@ -106,7 +106,11 @@ def records(db=None):
         src = ROOT / ent["gallery"] if ent.get("gallery") and (ROOT / ent["gallery"] / "world.json").is_file() \
             else dbm.source_folder(w)
         wr = {"kind": "world", "id": w.name, "path": "db/worlds/%s/" % w.name, "folder": w, "entry": ent, "source": src,
-              "members": [], "live": (src / "world.json").is_file()}
+              "members": [], "live": (src / "world.json").is_file(), "pages": []}
+        for i, row in enumerate(ent.get("pages") or []):   # a world published as several pages: the first is its own
+            wr["pages"].append({"kind": "page", "id": row["id"], "index": i, "folder": w, "entry": row, "world": wr,
+                                "source": src, "live": wr["live"],
+                                "path": wr["path"] if i == 0 else "%spages/%s/" % (wr["path"], row["id"])})
         for row in ent.get("members") or []:
             ref = row.get("entry") or ""
             if ref.startswith("../../"):
@@ -155,16 +159,27 @@ def _public_scene(path, tmp):
 
 def _build_one(job):
     """One live page (run in a worker process): (kind, source folder, destination folder, cache folder, stamp)."""
-    kind, src, dest, cache, stamp = job
+    kind, src, dest, cache, stamp = job[:5]
+    folder, page = (job[5], job[6]) if len(job) > 5 else (None, None)   # a world's page: its database folder, its id
     src, dest = Path(src), Path(dest)
     sys.path.insert(0, str(ROOT))
     from construct_hologram import render, scene as scene_mod, studio, world as world_mod
     main = src / ("world.json" if kind == "world" else "scene.json")
+    doc, members = None, []
+    if kind == "world" and folder:
+        if page is not None:
+            spec = dbm.pages(folder)[page]
+            doc = dbm.page_world(folder, spec)
+            world_mod.WHOLE[0] = bool(spec.get("whole"))   # over the solid budget, built whole as the page asks
+            if spec.get("detail") == "overview":   # a double-click opens a member's own page: the database's
+                members = sorted({Path(q["construct"]).parent for q in doc["placements"]})
     key = None
     if cache:
         files = sorted(p for p in src.rglob("*") if p.is_file() and p.suffix in (".json", ".jpg", ".png", ".webp")
                        and "review" not in p.parts) if kind == "world" else [main, src / "scene.materials.json"]
-        key = hashlib.sha256((stamp + kind + _sha(*files)).encode()).hexdigest()[:24]
+        if doc:
+            files += sorted({Path(q["construct"]) for q in doc["placements"]})
+        key = hashlib.sha256((stamp + kind + str(page) + _sha(*files)).encode()).hexdigest()[:24]
         hit = Path(cache) / key
         if hit.is_dir():
             shutil.rmtree(dest / "live", ignore_errors=True)
@@ -179,9 +194,17 @@ def _build_one(job):
             tmp = Path(tmp)
             dest.mkdir(parents=True, exist_ok=True)
             if kind == "world":
-                world_mod.build(main, tmp / "w", pieces=True)
+                world_mod.build(main, tmp / "w", pieces=True, resolver=dbm.resolver(folder) if folder else None,
+                                doc=doc, member_pages=False)
                 shutil.rmtree(dest / "live", ignore_errors=True)
                 shutil.copytree(tmp / "w" / "site", dest / "live")
+                wdest, dbout = Path(job[7]), Path(job[8])
+                for m in members:   # live/members/<folder>/construct.html sends the reader on to the database's page
+                    here = dest / "live" / "members" / m.name
+                    there = (wdest / dbm.MEMBERS / m.name if m.parent.name == dbm.MEMBERS else dbout / m.name)
+                    here.mkdir(parents=True, exist_ok=True)
+                    (here / "construct.html").write_text(redirect_page(
+                        Path(os.path.relpath(there / "construct.html", here)).as_posix()), encoding="utf-8")
                 made = dest / "live"
             elif (src / "construct.html").is_file():   # an original render kept in the gallery (see its README)
                 shutil.copyfile(src / "construct.html", dest / "construct.html")
@@ -212,8 +235,19 @@ def _build_one(job):
 def build_live(recs, out, jobs=3, cache=None, log=sys.stdout):
     """Every record's live page, `jobs` at a time in separate processes. Returns {page folder: error}."""
     stamp = _engine_stamp()
-    work = [("world" if r["kind"] == "world" else r["kind"], str(r["source"]), str(Path(out) / r["path"]),
-             str(cache) if cache else None, stamp) for r in recs if r.get("live", True)]
+    work = []
+    for r in recs:
+        if not r.get("live", True):
+            continue
+        job = ("world" if r["kind"] == "world" else r["kind"], str(r["source"]), str(Path(out) / r["path"]),
+               str(cache) if cache else None, stamp)
+        if r["kind"] != "world":
+            work.append(job)
+            continue
+        wdest = str(Path(out) / r["path"])
+        for pg in r.get("pages") or [None]:   # a world published as several pages: each one, the first its own
+            work.append(job[:2] + (str(Path(out) / pg["path"]) if pg else job[2],) + job[3:] + (
+                str(r["folder"]), pg["index"] if pg else None, wdest, str(Path(out) / "db")))
     work.sort(key=lambda j: j[0] != "world")   # the worlds first: the longest
     failed = {}
     with concurrent.futures.ProcessPoolExecutor(max_workers=max(1, jobs)) as pool:
@@ -452,6 +486,8 @@ def entry_page(rec, extra=None, nav=""):
     more = []
     if ent.get("notes"):
         more.append("<section><h2>Notes</h2><p>%s</p></section>" % e(ent["notes"]))
+    if rec["kind"] == "world" and len(rec.get("pages") or []) > 1:
+        more.append(pages_section(rec, up))
     if rec["kind"] == "world" and rec["members"]:
         more.append("<section><h2>Its constructs <span>%d</span></h2><div class=\"grid\">%s</div></section>" % (
             len(rec["members"]), "".join(card(m["rec"], up) for m in rec["members"])))
@@ -491,6 +527,68 @@ def entry_page(rec, extra=None, nav=""):
                 script=ENTRY_JS, robots="noai, noimageai" if prop else None)
 
 
+def _page_card(pg, up, here=False):
+    row, still = pg["entry"], pg["entry"].get("still")
+    src = ("%s%s%s" % (up, pg["path"], still)) if still else None
+    img = ('<img src="%s" alt="" loading="lazy" decoding="async" width="1200" height="750">' % e(src)) if src else \
+        '<span class="noimg">no still yet</span>'
+    sub = "%d placements%s" % (row.get("placements") or 0, ", overview" if row.get("detail") == "overview" else "")
+    return ('<a class="card%s" href="%s%s"%s><span class="img">%s</span><span class="body"><span class="t">%s</span>'
+            '<span class="s">%s</span><span class="m">%s</span></span></a>'
+            % (" here" if here else "", up, pg["path"], ' aria-current="page"' if here else "", img, e(row["title"]),
+               e(sub), e("the world's own page" if pg["index"] == 0 else "a district page")))
+
+
+def pages_section(world, up, current=None):
+    """A world published as several pages: each page as a card, the one being read marked."""
+    return "<section><h2>Its pages <span>%d</span></h2><div class=\"grid\">%s</div></section>" % (
+        len(world["pages"]), "".join(_page_card(pg, up, pg is current) for pg in world["pages"]))
+
+
+def page_page(pg, nav=""):
+    """A district page of a world published as several: its still with its live page a click away, what it draws,
+    and the world's other pages."""
+    world, row = pg["world"], pg["entry"]
+    went = world["entry"]
+    up = "../" * pg["path"].count("/")
+    prop = licence_of(world) == dbm.PROPRIETARY
+    still = row.get("still")
+    title = row["title"]
+    if not pg.get("live", True):
+        stage = ('<div class="stage nostill">%s<p class="notice">Live view not built here: the scene of this '
+                 'proprietary world is not in the public repository.</p></div>'
+                 % ('<img src="%s" alt="%s, a still" width="1440" height="900">' % (e(still), e(title)) if still else ""))
+        actions = []
+    else:
+        stage = ('<div class="stage%s" id="stage" data-src="live/index.html">%s<button type="button" class="play" '
+                 'id="play"><span>Load the live page</span><small>drag to turn it · R replays the assembly · S shows it '
+                 'solid</small></button></div>' % ("" if still else " nostill", '<img src="%s" alt="%s, a still" '
+                                                   'width="1440" height="900">' % (e(still), e(title)) if still else ""))
+        actions = ['<a class="btn primary" href="live/index.html" id="open">Open full screen</a>']
+    actions.append('<a class="btn" href="%s%s">The whole world</a>' % (up, world["path"]))
+    rows = [_row("World", '<a href="%s%s">%s</a>' % (up, world["path"], e(went.get("title") or world["id"]))),
+            _row("Draws", e("%d of the world's placements%s" % (row.get("placements") or 0, ", as an overview (each "
+                            "construct without its detail parts; a double-click opens it whole)"
+                            if row.get("detail") == "overview" else ", at full detail"))),
+            _row("Author", e(went.get("author") or "")),
+            _row("Licence", ('<b class="prop">All rights reserved</b> (proprietary: <a href="%s/blob/main/database/'
+                             'LICENSE-PROPRIETARY">licence</a>)' % REPO_URL) if prop else e(licence_of(world)))]
+    record = ("<aside class=\"record\"><p class=\"crumbs\"><a href=\"%s\">Constructs</a> / <a href=\"%s%s\">%s</a></p>"
+              "<h1>%s</h1>%s<div class=\"actions\">%s</div><dl class=\"rec\">%s</dl></aside>"
+              % (up, up, world["path"], e(went.get("title") or world["id"]), e(title),
+                 '<p class="notice">%s</p>' % e(PROPRIETARY_NOTE) if prop else "", "".join(actions), "".join(rows)))
+    more = ["<section><h2>Notes</h2><p>%s</p></section>" % e(row["note"])] if row.get("note") else []
+    more.append(pages_section(world, up, pg))
+    body = ("<header class=\"top\"><div class=\"wrap\"><a class=\"mark\" href=\"%s\">Construct <b>database</b></a>"
+            "<nav>%s<a href=\"%s\">All constructs</a></nav></div></header><main class=\"wrap\"><div class=\"entry\">%s%s"
+            "</div>%s</main><footer class=\"wrap foot\">%s</footer>"
+            % (up, nav.replace('href="', 'href="' + up) if nav else "", up, stage, record, "".join(more),
+               e(PROPRIETARY_NOTE) if prop else "%s, a page of %s by %s, from the Construct database, %s." % (
+                   e(title), e(went.get("title") or ""), e(went.get("author") or ""), e(licence_of(world)))))
+    return _doc("%s, Construct database" % title, body, up, "%s: a page of %s, in the Construct database." % (
+        title, went.get("title") or world["id"]), script=ENTRY_JS, robots="noai, noimageai" if prop else None)
+
+
 def write_pages(recs, out, extras=None, nav="", failed=None):
     """Each record's page, stills and (an open entry's) scene, into out/db/."""
     extras, failed = extras or {}, failed or {}
@@ -507,6 +605,13 @@ def write_pages(recs, out, extras=None, nav="", failed=None):
         if is_open(rec) and rec["kind"] != "world":
             shutil.copyfile(rec["folder"] / "scene.json", dest / "scene.json")
         (dest / "index.html").write_text(entry_page(rec, extras.get(rec["path"]), nav), encoding="utf-8")
+        for pg in rec.get("pages") or []:   # a world's pages: each one's still, and a page for each but its own
+            pdest = Path(out) / pg["path"]
+            pdest.mkdir(parents=True, exist_ok=True)
+            if pg["entry"].get("still") and (rec["folder"] / pg["entry"]["still"]).is_file():
+                shutil.copyfile(rec["folder"] / pg["entry"]["still"], pdest / pg["entry"]["still"])
+            if pg["index"]:
+                (pdest / "index.html").write_text(page_page(pg, nav), encoding="utf-8")
 
 
 def write_assets(out):
@@ -598,6 +703,7 @@ input:focus-visible, select:focus-visible, button:focus-visible, a:focus-visible
 .card { display: flex; flex-direction: column; background: var(--bg2); border: 1px solid var(--rule); border-radius: var(--r);
   overflow: hidden; color: inherit; text-decoration: none; transition: border-color .14s, transform .14s; }
 .card:hover, .card:focus-visible { border-color: var(--accent); transform: translateY(-2px); }
+.card.here { border-color: var(--accent); }
 .card .img { position: relative; aspect-ratio: 16 / 10; background: #000; border-bottom: 1px solid var(--rule2); }
 .card .img img { width: 100%; height: 100%; object-fit: cover; }
 .noimg { position: absolute; inset: 0; display: grid; place-items: center; color: var(--ink3); font: .7rem var(--mono);

@@ -53,6 +53,16 @@ the brief to 627 parts with one source (the request) and no facts, and nothing s
   run met the masterpiece floor. Not in it yet (docs/DATABASE.md): Golden Lane, which twelve unresearched
   second-author pieces keep from passing the check; Canticle itself, 2.7 million solid triangles even as an
   overview, over the 2 million a world's page holds; and the whole city.
+- **The database publishes a world too big for one page as several pages** (for the whole Canticle city: 401
+  placements, over a page's 2 million solid triangles and 65,535 styles). A world's `pages.json` lists its pages
+  (the placements each draws, at full or overview detail, its views); the first is the world's own page, the others
+  get `db/worlds/<id>/pages/<page>/`, each in pieces that load nearest first, all linked from each other. `check`
+  holds the pages to `world.json` (every placement on a page, no stray one) and to the entry's `pages` rows. An
+  overview page's double-click opens the construct's database page, and the site no longer builds members' pages
+  twice (`world.build(member_pages=False)`).
+- **A proprietary world finds the single entries it names.** In the private folder a world sits one level higher
+  than in `database/worlds/`, so its `../../<id>/scene.json` left the folder and `check` (and the site) could not
+  load a shared single entry; the database now reads `members/<id>` and `../../<id>` from each entry's own folder.
 - **`rounds stop` never discards unjudged work silently.** Stopping puts the best judged round back into the scene
   file, as a lost round is reverted (the run's result is a judged version); canticle-2's world.json, grown by 92
   placements through `world place` after its best round, went from 116 placements to 24 without a word. The working

@@ -491,6 +491,97 @@ class Worlds(unittest.TestCase):
                           'id="period"', 'id="model"', 'id="sort"'):
                 self.assertIn(words, page)
 
+    def proprietary_yard(self, d):
+        """garden-pipe and a-yard, both proprietary: the yard places the pipe as a single entry it names."""
+        db = Path(d, "database")
+        db.mkdir()
+        shutil.copyfile(ROOT / "database" / "LICENSE-PROPRIETARY", db / "LICENSE-PROPRIETARY")
+        DB.add(project(d), db, group="Furniture", author="A. Builder", licence="proprietary", added="2026-11-24")
+        dest, e, _ = DB.add(yard(d), db, "a-yard", author="A. Builder", licence="proprietary", added="2026-11-24")
+        return db, dest, e
+
+    def test_a_proprietary_world_reads_the_single_entry_it_names_from_the_private_folder(self):
+        with tempfile.TemporaryDirectory() as d, mock.patch.dict(os.environ, {DB.PRIVATE_ENV: str(Path(d, "vault", "private"))}):
+            db, dest, e = self.proprietary_yard(d)
+            self.assertEqual(e["members"][0]["entry"], "../../garden-pipe")
+            private = Path(d, "vault", "private", "a-yard", "world.json")
+            self.assertTrue(private.is_file())
+            # read beside the private copy, ../../garden-pipe would leave the private folder
+            self.assertFalse(Path(d, "vault", "garden-pipe", "scene.json").exists())
+            self.assertEqual(DB.resolver(dest)("../../garden-pipe/scene.json", str(private.parent)),
+                             Path(d, "vault", "private", "garden-pipe", "scene.json"))
+            self.assertEqual(DB.resolver(dest)("members/gable/scene.json", str(private.parent)),
+                             Path(d, "vault", "private", "a-yard", "members", "gable", "scene.json"))
+            self.assertEqual(self.check(db), {})   # construct check of world.json finds the single it names
+
+    def paged(self, d, detail="overview"):
+        """The proprietary yard published as two pages: the whole yard as an overview, and the gables alone."""
+        db, dest, e = self.proprietary_yard(d)
+        src = DB.source_folder(dest)
+        ids = [p["id"] for p in json.loads((src / "world.json").read_text())["placements"]]
+        (src / "pages.json").write_text(json.dumps({"format": "construct-world-pages", "version": 1, "pages": [
+            {"id": "whole-yard", "title": "The yard", "detail": detail},
+            {"id": "gables", "title": "The gables", "placements": ids[1:], "views": []}]}))
+        (dest / "gables.jpg").write_bytes(JPG)
+        e["pages"] = [{"id": "whole-yard", "title": "The yard", "placements": 3, "detail": detail},
+                      {"id": "gables", "title": "The gables", "placements": 2, "still": "gables.jpg"}]
+        DB.write_entry(dest, e)
+        return db, dest, e, ids
+
+    def test_a_world_published_as_pages_lists_them_and_the_check_holds_them_to_world_json(self):
+        with tempfile.TemporaryDirectory() as d, mock.patch.dict(os.environ, {DB.PRIVATE_ENV: str(Path(d, "vault", "private"))}):
+            db, dest, e, ids = self.paged(d)
+            self.assertEqual(self.check(db, gate=False), {})
+            self.assertEqual(DB.schema_errors(e, DB.load_schema(world=True)), [])
+            doc = DB.page_world(dest, DB.pages(dest)[1])
+            self.assertEqual([p["id"] for p in doc["placements"]], ids[1:])
+            self.assertTrue(all(Path(p["construct"]).is_absolute() for p in doc["placements"]))
+            self.assertEqual(doc["presentation"]["world_detail"], "full")
+            src = DB.source_folder(dest)
+            pages = json.loads((src / "pages.json").read_text())
+            pages["pages"][1]["placements"] = ids[1:] + ["nowhere"]
+            pages["pages"][0]["placements"] = ids[1:]
+            (src / "pages.json").write_text(json.dumps(pages))
+            e["pages"][1]["placements"] = 9
+            DB.write_entry(dest, e)
+            text = "\n".join(self.check(db, gate=False)["worlds/a-yard"])
+            for words in ("page gables draws nowhere, which world.json does not place",
+                          "placement %s is on no page" % ids[0], "pages: whole-yard says 3 placements, pages.json has 2",
+                          "pages: gables says 9 placements, pages.json has 3"):
+                self.assertIn(words, text)
+            shutil.copyfile(src / "pages.json", dest / "pages.json")   # a proprietary world's pages stay private
+            self.assertIn("pages.json: a proprietary world's files are in the private folder",
+                          "\n".join(self.check(db, gate=False)["worlds/a-yard"]))
+
+    def test_a_world_published_as_pages_has_a_page_for_each_linked_from_the_others(self):
+        with tempfile.TemporaryDirectory() as d, mock.patch.dict(os.environ, {DB.PRIVATE_ENV: str(Path(d, "vault", "private"))}):
+            db, dest, e, ids = self.paged(d)
+            sys.path.insert(0, str(ROOT / "scripts"))
+            import database_site
+            out = Path(d, "site")
+            with contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(database_site.main(db, out, jobs=1), 0)
+            world = out / "db" / "worlds" / "a-yard"
+            page = (world / "index.html").read_text()
+            self.assertIn('data-src="live/index.html"', page)   # the first page is the world's own
+            self.assertIn('href="../../../db/worlds/a-yard/pages/gables/"', page)
+            gables = (world / "pages" / "gables" / "index.html").read_text()
+            self.assertIn('data-src="live/index.html"', gables)
+            self.assertIn('href="../../../../../db/worlds/a-yard/"', gables)   # back to the world, and its first page
+            self.assertIn('aria-current="page"', gables)
+            self.assertIn("All rights reserved", gables)
+            self.assertTrue((world / "pages" / "gables" / "gables.jpg").is_file())
+            for live in (world / "live", world / "pages" / "gables" / "live"):   # each page in pieces, nearest first
+                self.assertTrue((live / "index.html").is_file(), live)
+                self.assertTrue(any((live / "pieces").glob("p*.bin")), live)
+            # the overview page opens a construct whole on a double-click: the database's own page of it
+            for here, there in (("garden-pipe", out / "db" / "garden-pipe"), ("gable", world / "members" / "gable")):
+                hop = re.search(r'url=([^"]+)"', (world / "live/members" / here / "construct.html").read_text()).group(1)
+                self.assertEqual(os.path.normpath(world / "live/members" / here / hop), str(there / "construct.html"))
+            self.assertTrue((out / "db" / "garden-pipe" / "construct.html").is_file())
+            self.assertTrue((world / "members" / "gable" / "construct.html").is_file())
+            self.assertFalse((world / "pages" / "gables" / "live" / "members").exists())   # full detail: none
+
     def test_the_shipped_gallery_opens_on_dresden_then_the_parthenon(self):
         sys.path.insert(0, str(ROOT / "scripts"))
         import database_site

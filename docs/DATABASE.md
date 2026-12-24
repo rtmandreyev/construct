@@ -37,7 +37,19 @@ stills, `refs/`, `LICENSE` when it needs one, and `members/<id>/` for each const
 own as above (with `"world": "<id>"`). A construct that is also a single entry is not copied: the world places it by
 name, `../../<id>/scene.json`, so every construct is in the database once. `world.json` places only
 `members/<id>/scene.json` and `../../<id>/scene.json`, and builds as it is (`construct build
-database/worlds/<id>/world.json`).
+database/worlds/<id>/world.json`). The database reads those two kinds of path itself (`database.resolver`), each from
+its entry's own folder, so a proprietary world in the private folder finds the single entries it names there too.
+
+**A world too big for one page** (over the 2 million solid triangles a world's page holds, or the 65,535 styles one
+page can index: a city) is published as several pages. Its `pages.json`, beside `world.json` (in the private folder for
+a proprietary world), lists them: `{"format": "construct-world-pages", "version": 1, "pages": [{id, title, summary,
+detail, whole, placements, views}]}`, where `placements` are the ids of the world's placements the page draws, in the
+order it draws them (all of them when absent), `detail` is `full` or `overview` (each construct without its detail
+parts, whole on a double-click), `whole` builds a page over the solid budget anyway, and `views` are view objects or
+the ids of the world's own views. The first page is the world's own (a city's overview); the others are its district
+pages. Every placement is on at least one page. The entry lists the same pages, in the same order, as `pages`:
+`{id, title, placements (how many), detail, still, note}`, each `still` a file in the world's folder. `world.json`
+stays the whole world: its members, its check and its audit are the world's.
 
 `entry.json` (schema: [construct_hologram/database-entry.schema.json](../construct_hologram/database-entry.schema.json)):
 
@@ -152,7 +164,9 @@ newest, or oldest period. The view, search and filters stay in the address, so a
 Every entry has a page at `db/<id>/` (a world `db/worlds/<id>/`, its members `db/worlds/<id>/members/<id>/`): its
 still with the live construct one click away (a world's page loads in pieces, nearest first), its record beside it
 (author, licence, model, tier and rounds, the critic's verdict and scores, period, place), then its notes, members,
-stills, sources and photographs with their credits. On a phone the still comes first and the construct loads on
+stills, sources and photographs with their credits. A world published as several pages has its first page there, and
+each other page at `db/worlds/<id>/pages/<page>/` (its still, its live page in pieces, the world's other pages);
+every page lists them all. An overview page's double-click opens the construct's own database page. On a phone the still comes first and the construct loads on
 request. A featured construct's page is built from its gallery folder (its artwork, any original render); the
 gallery's old addresses (`examples/<slug>/`, `worlds/rain-harbour/`, `worlds/stortorget/`) send the reader on to it.
 The films, the model kits, the full pipeline and the models that come alive keep their pages, gathered in the tour
