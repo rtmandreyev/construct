@@ -54,6 +54,9 @@ MAX_PATH = 64
 MAX_CURVE = 256
 MAX_PATHS = 4000         # polylines in one `paths` shape
 MAX_PATH_POINTS = 30000  # points in all of them
+MAX_MESH_VERTICES = 20000   # in one `mesh` shape; the page's line and triangle budgets hold as well
+MAX_MESH_TRIS = 20000
+MIN_TRI_HEIGHT = 1e-5   # metres, the step compiled coordinates are rounded to: a thinner triangle has no area there
 MAX_EXTENT = 500.0          # metres from the origin: from a ring to a cathedral
 MIN_SIZE = 1e-4             # 0.1 mm
 # A view's lens: `fov`, its vertical field of view in degrees. Without one a view is drawn with the house lens, 34
@@ -211,7 +214,7 @@ LONG_ASSEMBLY_S = 1200  # film mode: an assembly that spans a track
 LIFE = ("off", "calm", "alive")
 SHAPE_TYPES = ("box", "cylinder", "cone", "sphere", "torus", "lathe", "extrude", "tube",
                "curve", "paths", "plane", "grid", "points", "marker", "terrain", "globe", "loft",
-               "tower", "roof", "dormer", "facade", "battlements", "buttress", "shell")
+               "tower", "roof", "dormer", "facade", "battlements", "buttress", "shell", "mesh")
 MAX_TERRAIN = 128
 MAX_GLOBE_POINTS = 20000
 ARTICULATIONS = ("hinge", "slide", "lift", "turn")
@@ -675,6 +678,8 @@ def _shape_check(c, shape, where):
                 last = sec[0]
         if "round" in shape:
             c.num(shape["round"], where + ".round", 0, 1)
+    elif t == "mesh":
+        _mesh_check(c, shape, where)
     elif t == "globe":
         c.num(shape.get("radius"), where + ".radius", **pos)
         ps = shape.get("paths")
@@ -736,6 +741,55 @@ def _shape_check(c, shape, where):
             c.num(shape["size_px"], where + ".size_px", 2, 48)
 
 
+def _mesh_check(c, shape, where):
+    """An explicit mesh: the first problem in each list is reported, and nothing is repaired."""
+    vs, ts, es = shape.get("vertices"), shape.get("triangles"), shape.get("edges")
+    if not isinstance(vs, list) or not 3 <= len(vs) <= MAX_MESH_VERTICES:
+        c.err(where + ".vertices", "expected 3..%d [x, y, z] points" % MAX_MESH_VERTICES, "type")
+        return
+    for i, v in enumerate(vs):
+        if not (isinstance(v, list) and len(v) == 3 and all(
+                isinstance(x, (int, float)) and not isinstance(x, bool) and math.isfinite(x)
+                and -MAX_EXTENT <= x <= MAX_EXTENT for x in v)):
+            c.err("%s.vertices[%d]" % (where, i), "expected [x, y, z] numbers of at most %g m" % MAX_EXTENT, "type")
+            return
+
+    def indices(row, n):
+        return (isinstance(row, list) and len(row) == n and len(set(map(str, row))) == n and all(
+            isinstance(i, int) and not isinstance(i, bool) and 0 <= i < len(vs) for i in row))
+
+    if not isinstance(ts, list) or not 1 <= len(ts) <= MAX_MESH_TRIS:
+        c.err(where + ".triangles", "expected 1..%d [i, j, k] vertex indices" % MAX_MESH_TRIS, "type")
+        return
+    used, seen = set(), {}
+    for n, t in enumerate(ts):
+        w = "%s.triangles[%d]" % (where, n)
+        if not indices(t, 3):
+            c.err(w, "expected three different vertex indices, 0..%d" % (len(vs) - 1), "type")
+            return
+        key = tuple(sorted(t))
+        if key in seen:
+            c.err(w, "the same three vertices as triangles[%d]" % seen[key], "rule", "Keep one of them.")
+            return
+        seen[key] = n
+        if shapes.triangle_height(*(vs[i] for i in t)) < MIN_TRI_HEIGHT:
+            c.err(w, "has no area (under %g m high)" % MIN_TRI_HEIGHT, "range",
+                  "Remove it, or correct its vertices: a mesh is drawn as written, never repaired.")
+            return
+        used.update(t)
+    if "edges" in shape:
+        if not isinstance(es, list) or len(es) > MAX_LINES:
+            c.err(where + ".edges", "expected at most %d [i, j] vertex indices" % MAX_LINES, "type")
+            return
+        for n, e in enumerate(es):
+            if not indices(e, 2):
+                c.err("%s.edges[%d]" % (where, n), "expected two different vertex indices, 0..%d" % (len(vs) - 1), "type")
+                return
+    if len(used) < len(vs):
+        c.err("%s.vertices[%d]" % (where, next(i for i in range(len(vs)) if i not in used)),
+              "no triangle uses this vertex", "rule", "Remove it, or draw it as a marker of its own.")
+
+
 _SHAPE_KEYS = {
     "box": {"type", "size", "ribs", "anchor"},
     "cylinder": {"type", "radius", "height", "segments", "ribs", "rings", "caps"},
@@ -760,6 +814,7 @@ _SHAPE_KEYS = {
     "battlements": {"type", "height", "merlon", "gap", "thickness", "radius", "path"},
     "buttress": {"type", "width", "depth", "height", "steps"},
     "shell": {"type", "span", "height", "reach", "bulge", "ribs", "rows"},
+    "mesh": {"type", "vertices", "triangles", "edges"},
     "points": {"type", "count", "region", "sprite", "size_px"},
     "marker": {"type", "sprite", "size_px"},
 }
@@ -1736,6 +1791,8 @@ def _local_mesh(shape, seed, fine=False):
         return archkit.buttress(shape["width"], shape["depth"], shape["height"], shape.get("steps", 2))
     if t == "loft":
         return shapes.loft([list(x) for x in shape["sections"]], shape.get("round", 0.35), fine)
+    if t == "mesh":
+        return shapes.mesh(shape["vertices"], shape["triangles"], shape.get("edges"))
     if t == "globe":
         return shapes.globe(shape["radius"], shape["paths"], shape.get("graticule", 30), shape.get("faces", True))
     if t == "terrain":

@@ -292,6 +292,17 @@ The shape `paths` `{paths: [[[x, y, z], ...], ...], detail?: bool}` draws up to 
 compiles to ordinary lines; readers need nothing new. `detail` draws them as detail lines (thinner,
 fading first with distance). The NetLogo bridge (`construct netlogo`) writes it.
 
+## Mesh (an addition within 0.2)
+
+The shape `mesh` `{vertices: [[x, y, z], ...], triangles: [[i, j, k], ...], edges?: [[i, j], ...]}`
+draws a surface exactly as written: up to 20,000 vertices and 20,000 triangles, indices from 0,
+counterclockwise seen from outside. It compiles to ordinary lines and triangles; readers need nothing
+new. Validation refuses an index out of range, a repeated triangle, a triangle under 0.01 mm high and
+a vertex no triangle uses; nothing is welded, smoothed, filled, turned or closed. `edges` names the
+lines to draw; without it every edge is drawn, rims and creases (over 30 degrees) as outline and the
+rest as detail. A valid mesh is not a claim that the surface is closed, free of self-intersections or
+true to its subject: a part's certainty and sources say that, for the whole part.
+
 ## Globe (an addition within 0.2)
 
 The shape `globe` `{radius, paths: [[[lon, lat], ...], ...], graticule?: 0|10|15|20|30|45,

@@ -259,9 +259,11 @@ def outline_points(shape):
     extrusion's profile, a tube's or a battlement's path, a curve's points, a set of paths, a loft's sections), read
     from the form of its values, never from a list of types. 0 for a shape made from its dimensions alone (a box, a
     cylinder, a tower, a facade...), whose shape is its dimensions, and for terrain, a sampled height grid from data
-    rather than an outline."""
+    rather than an outline. A mesh counts its vertices: its triangles and edges are indices, not points."""
     if not isinstance(shape, dict) or shape.get("type") == "terrain":
         return 0
+    if shape.get("type") == "mesh":
+        return len(shape.get("vertices") or [])
     n = 0
     for v in shape.values():
         if not isinstance(v, list) or not v:
