@@ -3630,6 +3630,111 @@ class Likeness(unittest.TestCase):
 
 
 
+def sheet(nx=6, ny=4, dz=0.3):
+    """A gently warped open sheet standing on y = 0."""
+    vs = [[i * 1.0, j * 1.0, round(dz * math.sin(i * 0.9) * math.cos(j * 0.7), 4)] for j in range(ny + 1) for i in range(nx + 1)]
+    ts = []
+    for j in range(ny):
+        for i in range(nx):
+            a = j * (nx + 1) + i
+            ts += [[a, a + 1, a + nx + 2], [a, a + nx + 2, a + nx + 1]]
+    return {"type": "mesh", "vertices": vs, "triangles": ts}
+
+
+class MeshShape(unittest.TestCase):
+    """A surface given point by point is drawn as written, or refused: never repaired."""
+
+    CUBE = {"type": "mesh", "vertices": [[x, y, z] for x in (0, 1) for y in (0, 1) for z in (0, 1)],
+            "triangles": [[0, 1, 3], [0, 3, 2], [4, 6, 7], [4, 7, 5], [0, 4, 5], [0, 5, 1],
+                          [2, 3, 7], [2, 7, 6], [0, 2, 6], [0, 6, 4], [1, 5, 7], [1, 7, 3]]}
+
+    def one(self, shape, **part):
+        return base(parts=[dict({"id": "p", "role": "mass", "certainty": "inferred", "stage": 0, "shape": shape}, **part)])
+
+    def test_every_vertex_and_triangle_is_kept_as_written(self):
+        sh = sheet()
+        geo = scene.compile_scene(self.one(sh))
+        st = geo["fill_stride"] if "fill_stride" in geo else 5
+        got = [tuple(geo["fills"][i:i + 3]) for i in range(0, len(geo["fills"]), st)]
+        self.assertEqual(got, [tuple(float(x) for x in sh["vertices"][i]) for t in sh["triangles"] for i in t])
+
+    def test_it_compiles_to_the_same_bytes_and_leaves_its_input_alone(self):
+        s = self.one(sheet())
+        before = copy.deepcopy(s)
+        a, b = (json.dumps(scene.compile_scene(s), sort_keys=True) for _ in range(2))
+        self.assertEqual(a, b)
+        self.assertEqual(s, before)
+
+    def test_an_open_sheet_draws_each_edge_once_with_its_rim_strongest(self):
+        m = shapes_mod.mesh(sheet()["vertices"], sheet()["triangles"])
+        self.assertEqual(len(m.lines), 6 * 5 + 7 * 4 + 24)   # rows, columns, diagonals
+        self.assertEqual(sum(1 for _, _, c in m.lines if c == shapes_mod.OUTLINE), 2 * (6 + 4))
+        self.assertTrue(diagnose.diagnose(self.one(sheet()))["ok"])
+
+    def test_creases_are_outline_and_a_flat_diagonal_is_not_however_it_is_wound(self):
+        for tris in (self.CUBE["triangles"], [t[::-1] if n % 2 else t for n, t in enumerate(self.CUBE["triangles"])]):
+            m = shapes_mod.mesh(self.CUBE["vertices"], tris)
+            self.assertEqual((len(m.lines), sum(1 for _, _, c in m.lines if c == shapes_mod.OUTLINE)), (18, 12))
+
+    def test_named_edges_are_the_only_lines(self):
+        self.assertEqual(len(shapes_mod.mesh(self.CUBE["vertices"], self.CUBE["triangles"], [[0, 1], [1, 3]]).lines), 2)
+        self.assertEqual(shapes_mod.mesh(self.CUBE["vertices"], self.CUBE["triangles"], []).lines, [])
+
+    def test_a_bad_mesh_is_refused_where_it_is_wrong(self):
+        v, t = [[0, 0, 0], [1, 0, 0], [0, 1, 0], [1, 1, 0]], [[0, 1, 2], [1, 3, 2]]
+        bad = [
+            ({"vertices": v[:2], "triangles": t}, ".vertices"), ({"triangles": t}, ".vertices"),
+            ({"vertices": v, "triangles": []}, ".triangles"), ({"vertices": v}, ".triangles"),
+            ({"vertices": [[0, 0]] + v[1:], "triangles": t}, ".vertices[0]"),
+            ({"vertices": [[0, 0, float("nan")]] + v[1:], "triangles": t}, ".vertices[0]"),
+            ({"vertices": [[0, 0, float("inf")]] + v[1:], "triangles": t}, ".vertices[0]"),
+            ({"vertices": [[0, 0, True]] + v[1:], "triangles": t}, ".vertices[0]"),
+            ({"vertices": [[0, 0, scene.MAX_EXTENT + 1]] + v[1:], "triangles": t}, ".vertices[0]"),
+            ({"vertices": v, "triangles": [[0, 1, 4], t[1]]}, ".triangles[0]"),
+            ({"vertices": v, "triangles": [[0, 1, -1], t[1]]}, ".triangles[0]"),
+            ({"vertices": v, "triangles": [[0, 1, 2.0], t[1]]}, ".triangles[0]"),
+            ({"vertices": v, "triangles": [[0, True, 2], t[1]]}, ".triangles[0]"),
+            ({"vertices": v, "triangles": [[0, 1, 1], t[1]]}, ".triangles[0]"),
+            ({"vertices": v, "triangles": [[0, 1, [2]], t[1]]}, ".triangles[0]"),
+            ({"vertices": v, "triangles": t + [[2, 0, 1]]}, ".triangles[2]"),
+            ({"vertices": [[0, 0, 0], [1, 0, 0], [2, 0, 0], [1, 1, 0]], "triangles": t}, ".triangles[0]"),
+            ({"vertices": v + [[5, 5, 5]], "triangles": t}, ".vertices[4]"),
+            ({"vertices": v, "triangles": t, "edges": [[0, 9]]}, ".edges[0]"),
+            ({"vertices": v, "triangles": t, "edges": None}, ".edges"),
+            ({"vertices": v, "triangles": t, "smooth": True}, ".shape"),
+        ]
+        for sh, where in bad:
+            items = scene.validate_items(self.one(dict(sh, type="mesh")))
+            self.assertTrue(any(i["where"].endswith(where) for i in items), (sh, items))
+
+    def test_a_verified_mesh_needs_a_source_that_gives_its_shape(self):
+        codes = lambda s: [w["code"] for w in audit.audit(s, scene.compile_scene(s))["warnings"]]
+        s = self.one(sheet(), certainty="verified", source="spec")
+        s["sources"].append({"id": "spec", "kind": "document", "title": "A spec page", "rights": "synthetic"})
+        self.assertIn("shape-overclaim", codes(s))
+        s["parts"][0]["certainty"] = "inferred"
+        self.assertNotIn("shape-overclaim", codes(s))
+
+    def test_a_mirrored_copy_keeps_its_outside_out(self):
+        geo = scene.compile_scene(self.one(self.CUBE, at=[1, 0, 0], mirror="x"), solid=True)
+        f, vol = geo["fills"], [0.0, 0.0]
+        for n in range(24):
+            a, b, c = (f[n * 15 + k * 5:n * 15 + k * 5 + 3] for k in range(3))
+            vol[n // 12] += sum(a[i] * (b[(i + 1) % 3] * c[(i + 2) % 3] - b[(i + 2) % 3] * c[(i + 1) % 3]) for i in range(3)) / 6
+        self.assertAlmostEqual(vol[0], vol[1], places=6)
+        self.assertAlmostEqual(abs(vol[0]), 1.0, places=6)
+
+    def test_it_exports_with_all_its_triangles(self):
+        from . import export
+        s = self.one(sheet())
+        self.assertEqual(len(scene.compile_scene(s, solid=True)["fills"]) // 15, 48)
+        obj, *_ = export.to_obj(scene.compile_scene(s, solid=True), "t", wire="none")
+        vs = [[float(x) for x in line.split()[1:]] for line in obj.splitlines() if line.startswith("v ")]
+        faces = [[vs[int(c.split("/")[0]) - 1] for c in line.split()[1:]] for line in obj.splitlines() if line.startswith("f ")]
+        sh = s["parts"][0]["shape"]
+        self.assertEqual(faces, [[sh["vertices"][i] for i in t] for t in sh["triangles"]])   # never merged into quads
+
+
 class ArchitectureKit(unittest.TestCase):
     """Towers, roofs, dormers, facades, battlements and buttresses: every variant compiles clean."""
 

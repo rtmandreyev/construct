@@ -286,7 +286,10 @@ ranked defects, most severe first, in a refine pass.
   height, reach, bulge, ribs` (a ribbed sail rising back from a base edge: concert-hall roofs);
   terrain `size [w,d], heights [[...rows back to front...]]` — real relief comes from
   `construct terrain` and elevation data (MEASURED TERRAIN, verified); a small hand-made grid
-  is `inferred` (SKETCHED TERRAIN).
+  is `inferred` (SKETCHED TERRAIN);
+  mesh `vertices [[x,y,z], ...], triangles [[i,j,k], ...]` (indices from 0, counterclockwise seen
+  from outside), `edges [[i,j], ...]` for the lines to draw: a surface a program computed or a scan
+  gave, drawn as written; never type one by hand where another shape fits.
 - Copies: `"repeat": {{"count": n, "step": {{"at": [dx,dy,dz]}}}}` or
   `{{"count": n, "radial": {{"axis": "y", "center": [x,y,z]}}}}`; `"mirror": "x"`. A step repeat's `at` is its FIRST
   copy; `"anchor": "centre"` makes it the middle of the run (openings centred on a gable or bay).

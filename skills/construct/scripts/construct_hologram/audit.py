@@ -246,7 +246,7 @@ def audit(scene, geometry, base=None, verify_traces=False, materials=None):
         if r <= 0.02 * size and length >= 0.25 * size:
             wires.append(sp["id"])
     surfaces = [sp for sp in scene["parts"] if sp["role"] == "mass" and sp["shape"]["type"] in
-                ("box", "loft", "extrude", "lathe", "sphere", "cylinder", "cone")]
+                ("box", "loft", "extrude", "lathe", "sphere", "cylinder", "cone", "mesh")]
     # a vehicle whose body is built of surfaces keeps its real rods and rails (a T1's drip rail, bumpers, tie-rods)
     if (scene["subject"]["category"] == "vehicle" and len(wires) >= 6 and len(wires) > len(surfaces)) or \
             (len(wires) >= 8 and len(surfaces) <= 1):
@@ -261,7 +261,7 @@ def audit(scene, geometry, base=None, verify_traces=False, materials=None):
             continue
         b = by_id[sp["id"]]["instances"][0]
         diag = math.sqrt(sum((b["max"][k] - b["min"][k]) ** 2 for k in range(3)))
-        if sp["role"] == "mass" or (sp["shape"]["type"] in ("loft", "extrude") and diag >= 0.25 * size):
+        if sp["role"] == "mass" or (sp["shape"]["type"] in ("loft", "extrude", "mesh") and diag >= 0.25 * size):
             add(warnings, "bare-surface", sp["id"],
                 "a main surface drawn with line \"none\": with no contour it reads as a flat cardboard shape. Keep a "
                 "faint contour wire over its dark fill (look weight about 0.4-0.5, alpha about 0.5-0.6); line \"none\" "
@@ -1619,6 +1619,8 @@ def _freeform_points(shape):
             return len(shape[k])
     if shape.get("type") == "terrain":
         return sum(len(r) for r in shape.get("heights", []))  # relief is a shape: verified only from data
+    if shape.get("type") == "mesh":
+        return len(shape.get("vertices", []))  # given point by point: verified only from what gives the points
     if shape.get("type") == "loft":
         return len(shape.get("sections", [])) * 4  # a loft's sections are a traced or designed shape
     if shape.get("type") == "globe":

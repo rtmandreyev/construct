@@ -698,3 +698,42 @@ def scatter(count, region, size, seed, shape=3):
             p = (r * math.sin(ph) * math.cos(th), r * math.cos(ph), r * math.sin(ph) * math.sin(th))
         m.points.append((p, shape))
     return m
+
+
+# ---------------------------------------------------------------------------- explicit meshes
+
+CREASE_DEG = 30.0   # two faces that bend by more than this meet at a drawn crease
+
+
+def triangle_height(a, b, c):
+    """A triangle's smallest height in metres: 0 when its corners coincide or stand in one line."""
+    longest = max(math.dist(a, b), math.dist(b, c), math.dist(c, a))
+    n = _cross(_sub(b, a), _sub(c, a))
+    return math.sqrt(_dot(n, n)) / longest if longest > 0 else 0.0
+
+
+def mesh(vertices, triangles, edges=None):
+    """A surface given point by point: every vertex and triangle exactly as written, never welded, smoothed, filled,
+    turned or closed. `edges` names the lines to draw. Without it every edge is drawn once: a rim (an edge of one
+    triangle), an edge shared by more than two and a crease as outline, the rest as fine detail."""
+    m = Mesh()
+    pts = [tuple(float(x) for x in v) for v in vertices]
+    m.tris = [(pts[i], pts[j], pts[k]) for i, j, k in triangles]
+    if edges is not None:
+        for i, j in edges:
+            m.line(pts[i], pts[j])
+        return m
+    faces = {}   # edge -> [(normal, whether the triangle runs it low to high)], in the order the edges first appear
+    for t, tri in zip(triangles, m.tris):
+        n = _norm(_cross(_sub(tri[1], tri[0]), _sub(tri[2], tri[0])))
+        for i, j in ((t[0], t[1]), (t[1], t[2]), (t[2], t[0])):
+            faces.setdefault((min(i, j), max(i, j)), []).append((n, i < j))
+    flat = math.cos(math.radians(CREASE_DEG))
+    for (i, j), near in faces.items():
+        cls = OUTLINE
+        if len(near) == 2:
+            (n0, up0), (n1, up1) = near
+            bend = _dot(n0, n1) * (1 if up0 != up1 else -1)   # neighbours wound opposite ways: compare them as one side
+            cls = DETAIL if bend >= flat else OUTLINE
+        m.line(pts[i], pts[j], cls)
+    return m

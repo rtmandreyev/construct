@@ -589,7 +589,9 @@ class ShapeClaims(unittest.TestCase):
                  {"type": "lathe", "profile": [[0.1, 0], [0.2, 1]]}, {"type": "tube", "path": [[0, 0, 0], [1, 0, 0]], "radius": 0.1},
                  {"type": "curve", "points": [[0, 0, 0], [1, 1, 0]]}, {"type": "paths", "paths": [[[0, 0, 0], [1, 0, 0]]]},
                  {"type": "loft", "sections": [[-1, 0.5, 0, 1], [1, 0.4, 0, 0.8]]},
-                 {"type": "battlements", "height": 1, "path": [[0, 0], [1, 0], [1, 1]]}]
+                 {"type": "battlements", "height": 1, "path": [[0, 0], [1, 0], [1, 1]]},
+                 {"type": "mesh", "vertices": [[0, 0, 0], [1, 0, 0], [0, 1, 0]], "triangles": [[0, 1, 2]]}]
+        self.assertEqual(evidence.outline_points(drawn[-1]), 3)   # its vertices, never its indices
         sized = [{"type": "box", "size": [1, 2, 3]}, {"type": "cylinder", "radius": 1, "height": 2},
                  {"type": "torus", "major": 1, "minor": 0.1}, {"type": "tower", "radius": 1, "height": 9, "profile": "parabolic"},
                  {"type": "facade", "size": [4, 6], "rows": 2, "cols": 3}, {"type": "battlements", "height": 1, "radius": 4},
