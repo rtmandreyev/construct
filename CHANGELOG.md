@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+**A surface given point by point: the shape `mesh`.** A scene can carry a computed or scanned surface as `vertices`
+and `triangles` (and `edges`, the lines to draw) instead of approximating it with other shapes. It is drawn exactly as
+written: a bad index, a repeated or flat triangle or an unused vertex is an error, and nothing is welded, smoothed,
+filled or closed. The provenance checks read it as a free-form shape: a `verified` mesh needs a source that gives its
+shape (`shape-overclaim`), and a `traced` one its trace. It compiles to ordinary lines and triangles, and the OBJ
+export writes its triangles as given (other shapes' triangle pairs still go out as quads).
+
 ## 1.4.5 — 2026-12-20
 
 **Hermes's usage is read only with Hermes's own yes, for the profile it was given in** (review of the Hermes

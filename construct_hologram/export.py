@@ -1510,9 +1510,10 @@ def to_obj(g, name, wire="edges", pose="closed", materials=None, frame="y-up", w
             for n in normals:
                 out.append("vn %.5f %.5f %.5f" % placen(n, jt))
             k = 0
+            whole = part["shape"] != "mesh"   # a mesh's triangles go out as written: a warped quad has no one diagonal
             while k < len(tris):   # a quad the construct drew as (a, b, c) and (a, c, d) is one face again
                 a, b, c = corner[k]
-                if k + 1 < len(tris):
+                if whole and k + 1 < len(tris):
                     a2, c2, d = corner[k + 1]
                     if a2 == a and c2 == c and len({a, b, c, d}) == 4:
                         out.append("f " + " ".join("%d/%d/%d" % (nv + v + 1, nt + 3 * kk + j + 1, nn + 3 * kk + j + 1)
