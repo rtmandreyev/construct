@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.4.6 — unreleased
+## 1.4.6 — 2026-12-27
 
 **Research comes first, in every mode** (owner, 2026-12-21: "Research is the core of construct, the most important
 part"). A masterpiece commission of an original eight-wheeled car "in the language of" real cars went straight from

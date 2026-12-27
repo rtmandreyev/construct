@@ -1515,14 +1515,18 @@ def _glows(path, g, cache, resolver, solid):
     return out
 
 
-def build(world_path, out_dir, resolver=None, force=True, blind=False, detail=None, pieces=False):
+def build(world_path, out_dir, resolver=None, force=True, blind=False, detail=None, pieces=False, doc=None,
+          member_pages=True):
     """A world's page, like a construct's (construct.html, geometry.json, audit.json and audit.txt). A world drawn
     as an overview (presentation.world_detail) also gets each member's own page, whole, in members/<its folder>/:
     the world's page opens it over the world when a member is double-clicked. `pieces`: the page also written as
-    a folder a static web host serves (site/: index.html and one piece a placement, render.write_pieces)."""
+    a folder a static web host serves (site/: index.html and one piece a placement, render.write_pieces). `doc`: the
+    world document itself, read as if it were world_path (a page of a world published as several, its constructs
+    named by full paths); `member_pages` false leaves the members' own pages to whoever publishes them (the database
+    site, which has a page for each)."""
     from . import render
     path = Path(world_path)
-    doc = load(path)
+    doc = load(path) if doc is None else doc
     if blind:
         from .critic import blind_scene
         doc = blind_scene(doc)
@@ -1568,7 +1572,7 @@ def build(world_path, out_dir, resolver=None, force=True, blind=False, detail=No
     for name, text in (("geometry.json", json.dumps(g, separators=(",", ":")) + "\n"), ("construct.html", html),
                        ("audit.json", json.dumps(report, indent=2) + "\n")):
         _write(out / name, text, force)
-    if g["world"].get("detail") == "overview":   # each member whole, on its own page beside the world's (and checked so)
+    if g["world"].get("detail") == "overview" and member_pages:   # each member whole, on its own page (and checked so)
         from . import studio
         done = set()
         for r in g["world"]["placements"]:
