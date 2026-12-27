@@ -1,0 +1,57 @@
+{
+ "format": "construct-database-entry",
+ "version": 1,
+ "id": "canticle-planter-holo-tree",
+ "title": "Canticle · Zeleň / fictional lumen graft",
+ "author": "the Construct project",
+ "world": "canticle",
+ "licence": "proprietary",
+ "training": false,
+ "category": "fictional",
+ "accuracy": "original",
+ "made_with": {
+  "model": "a Canticle card (Gemini 4 Neon / GPT-6.1 Sol; last critic gemini-4-neon)",
+  "tier": "masterpiece",
+  "rounds": 3
+ },
+ "verdict": "good",
+ "scores": {
+  "silhouette": 2,
+  "proportions": 2,
+  "identity": 2,
+  "depth": 2,
+  "composition": 3,
+  "assembly": 2,
+  "motion": 2,
+  "density": 2,
+  "honesty": 3
+ },
+ "period": null,
+ "place": null,
+ "sources": [
+  {
+   "id": "request",
+   "title": "Canticle planter commission and actual C10 socket dimensions",
+   "kind": "user_request"
+  },
+  {
+   "id": "florium",
+   "title": "Hurban mmcité Florium construction precedent",
+   "url": "dossier/pages/hurbanco.com-en-product-page-maceta-florium.txt",
+   "kind": "document"
+  },
+  {
+   "id": "rhs",
+   "title": "RHS tree staking principles; analogy only for static retained deadwood",
+   "url": "dossier/pages/www.rhs.org.uk-plants-types-trees-how-to-stake-a-tree.txt",
+   "kind": "document"
+  }
+ ],
+ "photos": [],
+ "stills": [
+  "hero.jpg",
+  "thumb.jpg"
+ ],
+ "featured": false,
+ "added": "2026-12-24"
+}

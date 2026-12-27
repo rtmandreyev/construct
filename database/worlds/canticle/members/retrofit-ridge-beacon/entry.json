@@ -1,0 +1,53 @@
+{
+ "format": "construct-database-entry",
+ "version": 1,
+ "id": "retrofit-ridge-beacon",
+ "title": "Retrofit ridge beacon",
+ "author": "the Construct project",
+ "world": "canticle",
+ "licence": "proprietary",
+ "training": false,
+ "category": "machine",
+ "accuracy": "original",
+ "made_with": {
+  "model": "Claude (second author)",
+  "tier": "quick",
+  "rounds": 0
+ },
+ "verdict": null,
+ "scores": null,
+ "period": null,
+ "place": null,
+ "sources": [
+  {
+   "id": "request",
+   "title": "The owner's 22 Dec 2026 direction for Golden Lane: cheap, creative cyberpunk retrofits bolted to the houses (signs, cable runs, shutters, AC, gallery add-ons)",
+   "kind": "user_request"
+  },
+  {
+   "id": "wp-aviation-obstruction-lighting",
+   "title": "Wikipedia: Aviation obstruction lighting",
+   "url": "https://en.wikipedia.org/wiki/Aviation_obstruction_lighting",
+   "kind": "document"
+  },
+  {
+   "id": "wp-solar-panel",
+   "title": "Wikipedia: Solar panel",
+   "url": "https://en.wikipedia.org/wiki/Solar_panel",
+   "kind": "document"
+  },
+  {
+   "id": "wp-lightning-rod",
+   "title": "Wikipedia: Lightning rod",
+   "url": "https://en.wikipedia.org/wiki/Lightning_rod",
+   "kind": "document"
+  }
+ ],
+ "photos": [],
+ "stills": [
+  "hero.jpg",
+  "thumb.jpg"
+ ],
+ "featured": false,
+ "added": "2026-12-24"
+}

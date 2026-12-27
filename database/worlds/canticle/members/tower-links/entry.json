@@ -1,0 +1,59 @@
+{
+ "format": "construct-database-entry",
+ "version": 1,
+ "id": "tower-links",
+ "title": "Golden Lane links: the Daliborka bridge and the White Tower wall and gallery joins",
+ "author": "the Construct project",
+ "world": "canticle",
+ "licence": "proprietary",
+ "training": false,
+ "category": "architecture",
+ "accuracy": "approximate",
+ "made_with": {
+  "model": "Claude (second author)",
+  "tier": "masterpiece",
+  "rounds": 0
+ },
+ "verdict": null,
+ "scores": null,
+ "period": null,
+ "place": null,
+ "sources": [
+  {
+   "id": "request",
+   "title": "Owner's Safari review relayed by the overseer, 22 Dec 2026",
+   "kind": "user_request"
+  },
+  {
+   "id": "wp-daliborka",
+   "title": "Wikipedia: Daliborka",
+   "url": "https://cs.wikipedia.org/wiki/Daliborka",
+   "kind": "document"
+  },
+  {
+   "id": "wp-golden-lane",
+   "title": "Wikipedia: Golden Lane",
+   "url": "https://en.wikipedia.org/wiki/Golden_Lane",
+   "kind": "document"
+  },
+  {
+   "id": "wp-footbridge",
+   "title": "Wikipedia: Footbridge",
+   "url": "https://en.wikipedia.org/wiki/Footbridge",
+   "kind": "document"
+  },
+  {
+   "id": "wp-guard-rail",
+   "title": "Wikipedia: Guard rail",
+   "url": "https://en.wikipedia.org/wiki/Guard_rail",
+   "kind": "document"
+  }
+ ],
+ "photos": [],
+ "stills": [
+  "hero.jpg",
+  "thumb.jpg"
+ ],
+ "featured": false,
+ "added": "2026-12-24"
+}

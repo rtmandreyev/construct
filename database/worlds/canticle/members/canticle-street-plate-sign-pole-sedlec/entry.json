@@ -1,0 +1,51 @@
+{
+ "format": "construct-database-entry",
+ "version": 1,
+ "id": "canticle-street-plate-sign-pole-sedlec",
+ "title": "Canticle Street Plate Sign Pole",
+ "author": "the Construct project",
+ "world": "canticle",
+ "licence": "proprietary",
+ "training": false,
+ "category": "object",
+ "accuracy": "original",
+ "made_with": {
+  "model": "Gemini 4 Neon (a Canticle card)",
+  "tier": "masterpiece",
+  "rounds": 3
+ },
+ "verdict": "good",
+ "scores": {
+  "silhouette": 2,
+  "proportions": 2,
+  "identity": 2,
+  "depth": 2,
+  "composition": 3,
+  "assembly": 3,
+  "motion": 3,
+  "density": 2,
+  "honesty": 3
+ },
+ "period": null,
+ "place": null,
+ "sources": [
+  {
+   "id": "request",
+   "title": "The user's request",
+   "kind": "user_request"
+  },
+  {
+   "id": "charnwood",
+   "title": "Charnwood street name plate installation — UK precedent only",
+   "url": "https://charnwood.gov.uk/pages/street_name_plate_installation",
+   "kind": "document"
+  }
+ ],
+ "photos": [],
+ "stills": [
+  "hero.jpg",
+  "thumb.jpg"
+ ],
+ "featured": false,
+ "added": "2026-12-24"
+}

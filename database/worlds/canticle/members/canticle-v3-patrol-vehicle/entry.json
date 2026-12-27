@@ -1,0 +1,81 @@
+{
+ "format": "construct-database-entry",
+ "version": 1,
+ "id": "canticle-v3-patrol-vehicle",
+ "title": "Canticle · HLÍDKA compact civic crossover",
+ "author": "the Construct project",
+ "world": "canticle",
+ "licence": "proprietary",
+ "training": false,
+ "category": "vehicle",
+ "accuracy": "original",
+ "made_with": {
+  "model": "a Canticle card (Gemini 4 Neon / GPT-6.1 Sol; last critic gemini-4-neon)",
+  "tier": "masterpiece",
+  "rounds": 2
+ },
+ "verdict": "improve",
+ "scores": {
+  "silhouette": 1,
+  "proportions": 1,
+  "identity": 2,
+  "depth": 2,
+  "composition": 2,
+  "assembly": 2,
+  "motion": 2,
+  "density": 1,
+  "honesty": 3
+ },
+ "period": null,
+ "place": null,
+ "sources": [
+  {
+   "id": "request",
+   "title": "V3 current commission, four pocket-sliding doors and compact patrol crossover envelope",
+   "kind": "user_request"
+  },
+  {
+   "id": "civilian-package",
+   "title": "Škoda Karoq 4×4 technical data 17 January 2023, civilian analogy only",
+   "url": "dossier/pages/cdn.skoda-storyboard.com-2023-01-Technical_data_Karoq_4-4_41291e63.pdf.txt",
+   "kind": "document"
+  },
+  {
+   "id": "door-principle",
+   "title": "US6189265B1 pocket door rail and guide principle",
+   "url": "dossier/pages/patents.google.com-patent-US6189265B1-en.txt",
+   "kind": "document"
+  },
+  {
+   "id": "hub-principle",
+   "title": "US7121632B2 shaft/hub axial retention principle",
+   "url": "dossier/pages/patents.google.com-patent-US7121632B2-en.txt",
+   "kind": "document"
+  },
+  {
+   "id": "package-photo",
+   "title": "Civilian crossover near-side rear three-quarter, perspective reference only",
+   "url": "dossier/photos/57_KAROQ_ML_Style-768x512.jpg",
+   "kind": "reference_image"
+  },
+  {
+   "id": "patrol-photo",
+   "title": "European municipal patrol crossover front three-quarter reference",
+   "url": "dossier/photos/karoq-police-front-3q.jpg",
+   "kind": "reference_image"
+  },
+  {
+   "id": "lightbar-photo",
+   "title": "Hänsch DBS 5000 low-profile LED patrol lightbar reference",
+   "url": "dossier/photos/haensch-dbs5000-lightbar.jpg",
+   "kind": "reference_image"
+  }
+ ],
+ "photos": [],
+ "stills": [
+  "hero.jpg",
+  "thumb.jpg"
+ ],
+ "featured": false,
+ "added": "2026-12-24"
+}

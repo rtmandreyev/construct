@@ -1,0 +1,81 @@
+{
+ "format": "construct-database-entry",
+ "version": 1,
+ "id": "canticle-neon-sign-frame-lane",
+ "title": "Neon sign frame (Kavárna Signál / Café)",
+ "author": "the Construct project",
+ "world": "canticle",
+ "licence": "proprietary",
+ "training": false,
+ "category": "machine",
+ "accuracy": "original",
+ "made_with": {
+  "model": "DeepSeek V4.1 Flash (in Hermes)",
+  "tier": "masterpiece",
+  "rounds": 2
+ },
+ "verdict": "improve",
+ "scores": {
+  "silhouette": 2,
+  "proportions": 2,
+  "identity": 2,
+  "depth": 2,
+  "composition": 1,
+  "assembly": 2,
+  "motion": 3,
+  "density": 2,
+  "honesty": 2
+ },
+ "period": null,
+ "place": null,
+ "sources": [
+  {
+   "id": "card",
+   "title": "CANTICLE Card canticle-neon-sign-frame (CARD.md & PLAN-SOL.data.json)",
+   "kind": "user_request"
+  },
+  {
+   "id": "mcmahan-10t3",
+   "title": "FMS Sign Products — McMahan Model 10T3 Neon Tube Supports",
+   "url": "https://www.brillite.com/products/sub_products/mcmahan_neon_tube_supports.php",
+   "kind": "document"
+  },
+  {
+   "id": "neonpro-nt120",
+   "title": "NeonPro Co. — NT UL 2161 Series Neon Transformer (T30-075)",
+   "url": "https://neonpro.com/docc/Product-NT120.htm",
+   "kind": "document"
+  },
+  {
+   "id": "hyrite-gto15",
+   "title": "HYRiTE — Neon GTO-10/15 High-Voltage Silicone Cable UL",
+   "url": "https://www.hyrite.com/ul-cable-gto-10-gto-15.html",
+   "kind": "document"
+  },
+  {
+   "id": "en10056-angle",
+   "title": "Engineering Toolbox — EN 10056-1 Equal Leg Steel Angles (25 x 25 x 3 mm)",
+   "url": "https://sketchup.engineeringtoolbox.com/equal-leg-angles-c_40.html",
+   "kind": "document"
+  },
+  {
+   "id": "photo-open-frame-neon",
+   "title": "Wikimedia Commons — Open-frame exterior neon lettering (Foreigners Everywhere, 2005)",
+   "url": "https://commons.wikimedia.org/wiki/File:Foreigners_Everywhere_(Italian),_2005.jpg",
+   "kind": "reference_image"
+  },
+  {
+   "id": "photo-mong-kok-brackets",
+   "title": "Wikimedia Commons — Projecting exterior neon sign frames & brackets",
+   "url": "https://commons.wikimedia.org/wiki/File:Mong_Kok_Neon_Signs_Night_(48127904386).jpg",
+   "kind": "reference_image"
+  }
+ ],
+ "photos": [],
+ "stills": [
+  "hero.jpg",
+  "thumb.jpg"
+ ],
+ "featured": false,
+ "added": "2026-12-24"
+}

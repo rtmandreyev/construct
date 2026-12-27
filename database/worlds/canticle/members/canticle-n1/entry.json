@@ -1,0 +1,57 @@
+{
+ "format": "construct-database-entry",
+ "version": 1,
+ "id": "canticle-n1",
+ "title": "KAVÁRNA SIGNÁL — the listening house",
+ "author": "the Construct project",
+ "world": "canticle",
+ "licence": "proprietary",
+ "training": false,
+ "category": "architecture",
+ "accuracy": "original",
+ "made_with": {
+  "model": "a Canticle card (Gemini 4 Neon / GPT-6.1 Sol; last critic gemini-4-neon)",
+  "tier": "masterpiece",
+  "rounds": 3
+ },
+ "verdict": "improve",
+ "scores": {
+  "silhouette": 2,
+  "proportions": 2,
+  "identity": 2,
+  "depth": 2,
+  "composition": 3,
+  "assembly": 2,
+  "motion": 2,
+  "density": 1,
+  "honesty": 3
+ },
+ "period": null,
+ "place": null,
+ "sources": [
+  {
+   "id": "request",
+   "title": "N1 commissioned frame, house and genuine mechanisms",
+   "kind": "user_request"
+  },
+  {
+   "id": "telc",
+   "title": "Houses on the square, Town of Telč",
+   "url": "dossier/pages/www.telc.eu-tourist_attractions-houses_on_the_square.txt",
+   "kind": "document"
+  },
+  {
+   "id": "goerlitz",
+   "title": "Das Görlitzer Hallenhaus",
+   "url": "dossier/pages/www.goerlitz.de-Das_Goerlitzer_Hallenhaus.html.txt",
+   "kind": "document"
+  }
+ ],
+ "photos": [],
+ "stills": [
+  "hero.jpg",
+  "thumb.jpg"
+ ],
+ "featured": false,
+ "added": "2026-12-24"
+}

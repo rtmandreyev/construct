@@ -1,0 +1,51 @@
+{
+ "format": "construct-database-entry",
+ "version": 1,
+ "id": "canticle-crossing-signal",
+ "title": "Canticle · Crossing signal",
+ "author": "the Construct project",
+ "world": "canticle",
+ "licence": "proprietary",
+ "training": false,
+ "category": "machine",
+ "accuracy": "original",
+ "made_with": {
+  "model": "a Canticle card (Gemini 4 Neon / GPT-6.1 Sol; last critic gemini-4-neon)",
+  "tier": "masterpiece",
+  "rounds": 3
+ },
+ "verdict": "good",
+ "scores": {
+  "silhouette": 2,
+  "proportions": 2,
+  "identity": 2,
+  "depth": 2,
+  "composition": 2,
+  "assembly": 3,
+  "motion": 3,
+  "density": 2,
+  "honesty": 3
+ },
+ "period": null,
+ "place": null,
+ "sources": [
+  {
+   "id": "request",
+   "title": "Canticle crossing-signal commission and exact local envelope",
+   "kind": "user_request"
+  },
+  {
+   "id": "helios",
+   "title": "Yunex Helios Traffic Signals public datasheet",
+   "url": "https://uk.yunextraffic.com/wp-content/uploads/sites/3/2023/08/Datasheet-Helios-Traffic-Signals.pdf",
+   "kind": "document"
+  }
+ ],
+ "photos": [],
+ "stills": [
+  "hero.jpg",
+  "thumb.jpg"
+ ],
+ "featured": false,
+ "added": "2026-12-24"
+}

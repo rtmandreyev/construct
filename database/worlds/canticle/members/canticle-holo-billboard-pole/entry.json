@@ -1,0 +1,63 @@
+{
+ "format": "construct-database-entry",
+ "version": 1,
+ "id": "canticle-holo-billboard-pole",
+ "title": "LINKA C — two-sided information pole",
+ "author": "the Construct project",
+ "world": "canticle",
+ "licence": "proprietary",
+ "training": false,
+ "category": "machine",
+ "accuracy": "original",
+ "made_with": {
+  "model": "a Canticle card (Gemini 4 Neon / GPT-6.1 Sol; last critic gpt-6.1-sol)",
+  "tier": "masterpiece",
+  "rounds": 1
+ },
+ "verdict": "good",
+ "scores": {
+  "silhouette": 3,
+  "proportions": 3,
+  "identity": 2,
+  "depth": 3,
+  "composition": 3,
+  "assembly": 3,
+  "motion": 3,
+  "density": 2,
+  "honesty": 3
+ },
+ "period": null,
+ "place": null,
+ "sources": [
+  {
+   "id": "request",
+   "title": "Holo pole commission and fixed local frame",
+   "kind": "user_request"
+  },
+  {
+   "id": "panel-precedent",
+   "title": "JCDecaux real freestanding illuminated panel scale precedent",
+   "url": "dossier/pages/www.rtsdecaux.com-en-our-formats.txt",
+   "kind": "document"
+  },
+  {
+   "id": "frame-precedent",
+   "title": "Clig steel/aluminium frame and safety glass principle, not copied dimensions or buried anchorage",
+   "url": "dossier/pages/www.mmcite.com-us-clig.txt",
+   "kind": "document"
+  },
+  {
+   "id": "ballast-precedent",
+   "title": "Outdoor Flex actual retained double-sided frame and separate ballast base; not structural certification",
+   "url": "dossier/pages/www.showdowndisplays.com-cdn-Resources-Instructions-Inst_Outdoor-Flex-with-Balla.txt",
+   "kind": "document"
+  }
+ ],
+ "photos": [],
+ "stills": [
+  "hero.jpg",
+  "thumb.jpg"
+ ],
+ "featured": false,
+ "added": "2026-12-24"
+}

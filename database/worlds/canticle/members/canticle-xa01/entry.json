@@ -1,0 +1,75 @@
+{
+ "format": "construct-database-entry",
+ "version": 1,
+ "id": "canticle-xa01",
+ "title": "Canticle Annex — Podium Structural Frame and Occupied Floors (XA01)",
+ "author": "the Construct project",
+ "world": "canticle",
+ "licence": "proprietary",
+ "training": false,
+ "category": "architecture",
+ "accuracy": "original",
+ "made_with": {
+  "model": "a Canticle card (Gemini 4 Neon / GPT-6.1 Sol; last critic gemini-4-neon)",
+  "tier": "masterpiece",
+  "rounds": 2
+ },
+ "verdict": "improve",
+ "scores": {
+  "silhouette": 3,
+  "proportions": 3,
+  "identity": 2,
+  "depth": 2,
+  "composition": 2,
+  "assembly": 1,
+  "motion": 2,
+  "density": 2,
+  "honesty": 3
+ },
+ "period": null,
+ "place": null,
+ "sources": [
+  {
+   "id": "card-xa01",
+   "title": "CANTICLE card XA01 specification and 45 component boxes (CARD.md / PLAN-SOL.data.json)",
+   "kind": "user_request"
+  },
+  {
+   "id": "en-10365-heb400",
+   "title": "HE 400 B European Wide-Flange Steel Section Properties (EN 10365:2017)",
+   "url": "https://structuralsteelcomponents.com/steelspec-data-hub/european-sections/heb/400/",
+   "kind": "document"
+  },
+  {
+   "id": "scot-stairs-2022",
+   "title": "Building Standards Technical Handbook 2022: Non-Domestic, Section 4.3 Stairs and Ramps",
+   "url": "https://www.gov.scot/publications/building-standards-technical-handbook-2022-non-domestic/4-safety/4-3-stairs-ramps/",
+   "kind": "document"
+  },
+  {
+   "id": "sci-p300-slabs",
+   "title": "SCI P300 Composite Slabs and Beams Using Steel Decking",
+   "url": "https://steelconstruction.info/upload/Wiki-Files/b/b8/SCI_P300.pdf",
+   "kind": "document"
+  },
+  {
+   "id": "scot-barriers-2022",
+   "title": "Building Standards Technical Handbook 2022: Non-Domestic, Section 4.4 Pedestrian Protective Barriers & BS 6180",
+   "url": "https://www.gov.scot/publications/building-standards-technical-handbook-2022-non-domestic/4-safety/4-4-pedestrian-protective-barriers/",
+   "kind": "document"
+  },
+  {
+   "id": "en-81-20-lifts",
+   "title": "EN 81-20:2020 Safety Rules for the Construction and Installation of Lifts (Guide Rails & Pit)",
+   "url": "https://www.thenbs.com/knowledge/new-standards-for-lifts-en-81-20-and-en-81-50",
+   "kind": "document"
+  }
+ ],
+ "photos": [],
+ "stills": [
+  "hero.jpg",
+  "thumb.jpg"
+ ],
+ "featured": false,
+ "added": "2026-12-24"
+}

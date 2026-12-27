@@ -1,0 +1,69 @@
+{
+ "format": "construct-database-entry",
+ "version": 1,
+ "id": "canticle-steam-manhole",
+ "title": "Steam manhole",
+ "author": "the Construct project",
+ "world": "canticle",
+ "licence": "proprietary",
+ "training": false,
+ "category": "object",
+ "accuracy": "original",
+ "made_with": {
+  "model": "a Canticle card (Gemini 4 Neon / GPT-6.1 Sol; last critic gemini-4-neon)",
+  "tier": "masterpiece",
+  "rounds": 3
+ },
+ "verdict": "good",
+ "scores": {
+  "silhouette": 2,
+  "proportions": 2,
+  "identity": 2,
+  "depth": 2,
+  "composition": 2,
+  "assembly": 3,
+  "motion": 3,
+  "density": 2,
+  "honesty": 2
+ },
+ "period": null,
+ "place": null,
+ "sources": [
+  {
+   "id": "request",
+   "title": "CANTICLE card canticle-steam-manhole (CARD.md and PLAN-SOL.data.json)",
+   "kind": "user_request"
+  },
+  {
+   "id": "photo-pamrex-600-round",
+   "title": "Saint-Gobain PAMREX 600 Operation D400 ventilated round manhole cover (CDPA60BF)",
+   "url": "https://www.pamline.com/products/manhole-cover-pamrex-600-operation-d400-class-round-frame-ventilated",
+   "kind": "reference_image"
+  },
+  {
+   "id": "photo-brio-vented",
+   "title": "EJ BRIO D400 hinged vented ductile-iron cover and frame (600 Dia 100H)",
+   "url": "https://www.murdockbuildersmerchants.ie/brio-di-manhole-cover-600-dia-100h-d400",
+   "kind": "reference_image"
+  },
+  {
+   "id": "photo-round-frame-850",
+   "title": "850 mm EN 124 D400 ductile-iron round frame side profile with radial stiffening gussets",
+   "url": "https://vietnamcastiron.com/product/mc36-extractor-manhole-cover/",
+   "kind": "reference_image"
+  },
+  {
+   "id": "photo-chamber-section",
+   "title": "EN 1917 concrete manhole chamber section and bedding ring stack",
+   "url": "https://condronconcrete.ie/concrete/manholes/",
+   "kind": "reference_image"
+  }
+ ],
+ "photos": [],
+ "stills": [
+  "hero.jpg",
+  "thumb.jpg"
+ ],
+ "featured": false,
+ "added": "2026-12-24"
+}

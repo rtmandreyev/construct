@@ -1,0 +1,57 @@
+{
+ "format": "construct-database-entry",
+ "version": 1,
+ "id": "canticle-c6-west-front",
+ "title": "CANTICLE — The Custodians’ Gate",
+ "author": "the Construct project",
+ "world": "canticle",
+ "licence": "proprietary",
+ "training": false,
+ "category": "architecture",
+ "accuracy": "original",
+ "made_with": {
+  "model": "a Canticle card (Gemini 4 Neon / GPT-6.1 Sol; last critic gpt-6.1-sol)",
+  "tier": "masterpiece",
+  "rounds": 5
+ },
+ "verdict": "good",
+ "scores": {
+  "silhouette": 3,
+  "proportions": 3,
+  "identity": 2,
+  "depth": 2,
+  "composition": 3,
+  "assembly": 2,
+  "motion": 3,
+  "density": 2,
+  "honesty": 3
+ },
+ "period": null,
+ "place": null,
+ "sources": [
+  {
+   "id": "request",
+   "title": "Owner-approved C6 local-frame component reservations and first-round commission",
+   "kind": "user_request"
+  },
+  {
+   "id": "lorenz",
+   "title": "St Lorenz Church as Architecture",
+   "url": "https://nuremberg.museum/projects/show/1039-st-lorenz-church-as-architecture",
+   "kind": "document"
+  },
+  {
+   "id": "glass-joints",
+   "title": "Integration of Structural Glass in Historic Religious Buildings — Facade Tectonics",
+   "url": "https://www.facadetectonics.org/articles/integration-of-structural-glass-in-historic-religious-buildings",
+   "kind": "document"
+  }
+ ],
+ "photos": [],
+ "stills": [
+  "hero.jpg",
+  "thumb.jpg"
+ ],
+ "featured": false,
+ "added": "2026-12-24"
+}

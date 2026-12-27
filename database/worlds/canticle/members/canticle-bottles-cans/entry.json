@@ -1,0 +1,75 @@
+{
+ "format": "construct-database-entry",
+ "version": 1,
+ "id": "canticle-bottles-cans",
+ "title": "Bottles and cans",
+ "author": "the Construct project",
+ "world": "canticle",
+ "licence": "proprietary",
+ "training": false,
+ "category": "object",
+ "accuracy": "generic",
+ "made_with": {
+  "model": "a Canticle card (Gemini 4 Neon / GPT-6.1 Sol; last critic gemini-4-neon)",
+  "tier": "masterpiece",
+  "rounds": 3
+ },
+ "verdict": "good",
+ "scores": {
+  "silhouette": 2,
+  "proportions": 3,
+  "identity": 2,
+  "depth": 2,
+  "composition": 2,
+  "assembly": 2,
+  "motion": 3,
+  "density": 2,
+  "honesty": 3
+ },
+ "period": null,
+ "place": null,
+ "sources": [
+  {
+   "id": "request",
+   "title": "Canticle card canticle-bottles-cans (PLAN-SOL)",
+   "kind": "user_request"
+  },
+  {
+   "id": "alucan-standard-can",
+   "title": "ALUCAN Standard Aluminum Can Specifications (330 ml & Sleek 330 ml)",
+   "url": "https://www.aluminum-can.com/products/standard-can.html",
+   "kind": "document"
+  },
+  {
+   "id": "baixi-can-structure",
+   "title": "Baixi Cans — Basic Structure of Two-Piece Aluminum Beverage Cans",
+   "url": "https://baixicans.com/info-detail/basic-structure-of-aluminum-cans",
+   "kind": "document"
+  },
+  {
+   "id": "berlin-longneck-330ml",
+   "title": "Berlin Packaging EMEA — Long Neck SE 330 ml CR 26 Glass Bottle",
+   "url": "https://berlinpackaging.eu/en-international/products/long-neck-se-330ml-cr-26-champagne-green",
+   "kind": "document"
+  },
+  {
+   "id": "vetropack-31748",
+   "title": "Vetropack Catalogue — 33cl Longneck EW KK (Art. No. 31748)",
+   "url": "https://katalog.vetropack.com/catalogue/detail/31748",
+   "kind": "document"
+  },
+  {
+   "id": "iso-12821-crown",
+   "title": "ISO 12821:2013 / EN 14634 — 26 H 180 Crown Finish Dimensions",
+   "url": "https://cdn.standards.iteh.ai/samples/62017/552c9d1facdc43869c802756767dce6b/ISO-12821-2013.pdf",
+   "kind": "document"
+  }
+ ],
+ "photos": [],
+ "stills": [
+  "hero.jpg",
+  "thumb.jpg"
+ ],
+ "featured": false,
+ "added": "2026-12-24"
+}

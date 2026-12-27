@@ -1,0 +1,87 @@
+{
+ "format": "construct-database-entry",
+ "version": 1,
+ "id": "canticle-g2-paving",
+ "title": "Canticle — dressed civic paving and maintainable drains",
+ "author": "the Construct project",
+ "world": "canticle",
+ "licence": "proprietary",
+ "training": false,
+ "category": "architecture",
+ "accuracy": "original",
+ "made_with": {
+  "model": "a Canticle card (Gemini 4 Neon / GPT-6.1 Sol; last critic gpt-6.1-sol)",
+  "tier": "masterpiece",
+  "rounds": 8
+ },
+ "verdict": "good",
+ "scores": {
+  "silhouette": 3,
+  "proportions": 2,
+  "identity": 2,
+  "depth": 2,
+  "composition": 2,
+  "assembly": 2,
+  "motion": 3,
+  "density": 2,
+  "honesty": 3
+ },
+ "period": null,
+ "place": null,
+ "sources": [
+  {
+   "id": "request",
+   "title": "Approved G2 paving and interface contract",
+   "kind": "user_request"
+  },
+  {
+   "id": "aco",
+   "title": "ACO Brickslot New Zealand leaflet 2020",
+   "url": "https://askaco.nz/wp-content/uploads/2021/08/Brickslot-new-NZ2020.pdf",
+   "kind": "document"
+  },
+  {
+   "id": "stone",
+   "title": "Marshalls Natural Stone Paving Installation Guide",
+   "url": "https://media.marshalls.co.uk/image/upload/v1680084210/Installation-Guides/Natural-Stone-Paving-Installation-Guidelines.pdf",
+   "kind": "document"
+  },
+  {
+   "id": "photo-0",
+   "title": "06 olomouc pekar street stop",
+   "url": "dossier/photos/06-olomouc-pekar-street-stop.jpg",
+   "kind": "reference_image"
+  },
+  {
+   "id": "photo-1",
+   "title": "09 dresden rothenburger street",
+   "url": "dossier/photos/09-dresden-rothenburger-street.jpg",
+   "kind": "reference_image"
+  },
+  {
+   "id": "photo-2",
+   "title": "09_pattaya_practical_lit_checkpoint",
+   "url": "dossier/photos/09_pattaya_practical_lit_checkpoint.jpg",
+   "kind": "reference_image"
+  },
+  {
+   "id": "photo-3",
+   "title": "15_prague_sparse_warm_alley_lights",
+   "url": "dossier/photos/15_prague_sparse_warm_alley_lights.jpg",
+   "kind": "reference_image"
+  },
+  {
+   "id": "photo-4",
+   "title": "21 prague republic metro stairs",
+   "url": "dossier/photos/21-prague-republic-metro-stairs.jpg",
+   "kind": "reference_image"
+  }
+ ],
+ "photos": [],
+ "stills": [
+  "hero.jpg",
+  "thumb.jpg"
+ ],
+ "featured": false,
+ "added": "2026-12-24"
+}

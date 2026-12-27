@@ -235,17 +235,15 @@ entry, what is published and what is withheld.
   proprietary, the Kagerō, the LYRA studio (22 constructs), The Complex (18 constructs, its layout reconstructed
   from a website's plan) and the album film Uneen:Seen's frozen constructs (the group "Uneen:Seen film", 22
   constructs; their solid-view warnings are lines the film draws as light lines, answered in `defects.md`).
-- **Added for 1.4.6 (unreleased), proprietary:** two districts of Canticle, the author's invented 2070s Central
-  European old town, as worlds: Kostnice Sedlec 2070 (11 constructs) and SŌRIN pagoda HQ (10), as their final builds
-  of 22 December stand; and the finished street pieces and vehicles made for Canticle (13 props, the VELDRUN SÁL 08
-  car and the VŘETEN SVOR 72 motorcycle). Their records say what their runs say: no masterpiece run of theirs met the
-  masterpiece floor, the fast props were self-reviewed with no critic, and the changes made after the rounds are
-  named.
-- **Not yet:** Golden Lane 2071, Canticle itself and the whole city. Golden Lane fails the check: twelve of its 49
-  constructs (the second author's retrofit kits and tower links) record no research, which `construct check` refuses
-  since 1.4.6; and the six Canticle street props it places are the same scenes Sedlec places, so once it comes in
-  they become single entries both worlds name (a proprietary world's `../../<id>/scene.json` does not yet resolve
-  in the private folder, whose worlds sit one level higher than in `database/worlds/`). Canticle's own district
-  compiles to 2.7 million solid triangles even as an overview (4.0 million whole), over the 2 million a world's page
-  holds, and the whole city of 384 placements is past the 65,535 styles one page can index, so neither has a page
-  the site can build; they wait for that. Prague's Old Town Square is not in 1.4.
+- **Added for 1.4.6 (unreleased), proprietary:** Canticle, the author's invented 2070s Central European old town,
+  as one city: Canticle itself and its districts Golden Lane 2071, Kostnice Sedlec 2070 and SŌRIN pagoda HQ, all
+  touching, with the stitches that join them (401 placements of 193 constructs: 176 members and 17 single entries it
+  names). It is a world published as six pages (the whole city as an overview; Canticle's civic half and its
+  quarters; each district), each loading in pieces, nearest first. The earlier separate Sedlec and SŌRIN worlds (23
+  Dec) are folded into it. With it, as single entries the city names: the finished street pieces (13 props), the
+  VELDRUN SÁL 08 car, the VŘETEN SVOR 72 motorcycle and the three Sol vehicles (LÍSKORN MEZÍK / 047, DVOJLOM ŽÁRNICE
+  76/41, Vřeten Průnos C72). Their records say what their runs say: no masterpiece run of theirs met the masterpiece
+  floor, the fast props were self-reviewed with no critic, the second author's later pieces have no judged rounds,
+  and the research twelve of Golden Lane's later pieces and Canticle's five hall cards recorded after the build (24
+  Dec 2026, from fetched references) is named as such.
+- **Not yet:** Prague's Old Town Square is not in 1.4.

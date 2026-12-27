@@ -1,0 +1,75 @@
+{
+ "format": "construct-database-entry",
+ "version": 1,
+ "id": "canticle-xh01",
+ "title": "XH01: Metro-to-east collector lobby and stationward seam",
+ "author": "the Construct project",
+ "world": "canticle",
+ "licence": "proprietary",
+ "training": false,
+ "category": "architecture",
+ "accuracy": "original",
+ "made_with": {
+  "model": "a Canticle card (Gemini 4 Neon / GPT-6.1 Sol; last critic gemini-4-neon)",
+  "tier": "masterpiece",
+  "rounds": 2
+ },
+ "verdict": "good",
+ "scores": {
+  "silhouette": 2,
+  "proportions": 2,
+  "identity": 2,
+  "depth": 2,
+  "composition": 2,
+  "assembly": 2,
+  "motion": 3,
+  "density": 2,
+  "honesty": 3
+ },
+ "period": null,
+ "place": null,
+ "sources": [
+  {
+   "id": "request",
+   "title": "CANTICLE card XH01 (CARD.md & PLAN-SOL.data.json)",
+   "kind": "user_request"
+  },
+  {
+   "id": "obo-rksm60",
+   "title": "OBO Bettermann RKS-Magic 60 (RKSM 620), LG 60 & AW 15 Cantilever Bracket Datasheets",
+   "url": "https://kz.obo-bettermann.com/datasheet/?file=RKSM_620_A4-6047641-en_GB.pdf",
+   "kind": "document"
+  },
+  {
+   "id": "trilux-oleveon",
+   "title": "Trilux Oleveon Fit IP66 Damp-Proof Linear LED Luminaire",
+   "url": "https://www.trilux.com/products/en/OleveonF-12-B-2300-840-ET-PC",
+   "kind": "document"
+  },
+  {
+   "id": "aco-multiline-v100",
+   "title": "ACO Drain Multiline V100 Polymer Concrete Drainage Channel",
+   "url": "https://www.aco.com.hk/products/aco-surface-water-drainage/aco-multiline",
+   "kind": "document"
+  },
+  {
+   "id": "kingstop-waterstop",
+   "title": "KingStop 1000 Elastomeric PVC Expansion-Joint Waterstop",
+   "url": "https://www.kingkrete.com/product.php?code=KINGSTOP-1000",
+   "kind": "document"
+  },
+  {
+   "id": "bilco-roof-hatch",
+   "title": "BILCO Type S / Type E Industrial Steel Roof Access Hatch Specifications",
+   "url": "https://www.bilco.com/ProductDetail/Type-S-Roof-Hatch-Ladder-Access-69",
+   "kind": "document"
+  }
+ ],
+ "photos": [],
+ "stills": [
+  "hero.jpg",
+  "thumb.jpg"
+ ],
+ "featured": false,
+ "added": "2026-12-24"
+}

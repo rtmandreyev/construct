@@ -1,0 +1,99 @@
+{
+ "format": "construct-database-entry",
+ "version": 1,
+ "id": "canticle-c9b-aisle-roofs",
+ "title": "CANTICLE C9b — Aisle roofs, service ascent, antenna farm and drone nest",
+ "author": "the Construct project",
+ "world": "canticle",
+ "licence": "proprietary",
+ "training": false,
+ "category": "architecture",
+ "accuracy": "original",
+ "made_with": {
+  "model": "a Canticle card (Gemini 4 Neon / GPT-6.1 Sol; last critic gemini-4-neon)",
+  "tier": "masterpiece",
+  "rounds": 3
+ },
+ "verdict": "good",
+ "scores": {
+  "silhouette": 3,
+  "proportions": 3,
+  "identity": 2,
+  "depth": 2,
+  "composition": 2,
+  "assembly": 3,
+  "motion": 2,
+  "density": 2,
+  "honesty": 3
+ },
+ "period": null,
+ "place": null,
+ "sources": [
+  {
+   "id": "card-c9b",
+   "title": "CANTICLE Card C9b & PLAN-SOL.data.json specification",
+   "kind": "user_request"
+  },
+  {
+   "id": "rheinzink-seam",
+   "title": "RHEINZINK Double Lock Standing Seams Roofing Systems",
+   "url": "https://www.rheinzink.us/products/roofing/double-lock-standing-seam/",
+   "kind": "document"
+  },
+  {
+   "id": "en-14122-3",
+   "title": "EN ISO 14122-3 Industrial Stairs & Guardrails / Kee Safety Kee Walk & Gate",
+   "url": "https://www.keesafety.com/roof-railings/kee-walk-w-guardrail",
+   "kind": "document"
+  },
+  {
+   "id": "andrew-rf-mw8",
+   "title": "Andrew/Amphenol RF-MW8-B Rooftop Non-Penetrating Ballast Mount",
+   "url": "https://www.tessco.com/product/rooftop-microwave-non-penetrating-ballast-mount-275946",
+   "kind": "document"
+  },
+  {
+   "id": "rohn-brm4",
+   "title": "ROHN BRM4/BRM6 Non-Penetrating Roof Mount Ballast Tray & Rubber Pad Specifications",
+   "url": "https://rohnnet.com/brm4/",
+   "kind": "document"
+  },
+  {
+   "id": "dji-dock-2",
+   "title": "DJI Dock 2 Technical Specifications (compact autonomous drone dock precedent)",
+   "url": "https://enterprise.dji.com/dock-2/specs",
+   "kind": "document"
+  },
+  {
+   "id": "photo-standing-seam",
+   "title": "Kiasma east facade double-lock standing-seam zinc cladding (Wikimedia Commons)",
+   "url": "dossier/photos/standing-seam-zinc.jpg",
+   "kind": "reference_image"
+  },
+  {
+   "id": "photo-kee-walk",
+   "title": "Kee Walk rooftop grating walkway with guardrail on standing-seam metal roof",
+   "url": "dossier/photos/kee-walk-rooftop.jpg",
+   "kind": "reference_image"
+  },
+  {
+   "id": "photo-kee-gate",
+   "title": "Kee Gate EN 14122-3 self-closing industrial safety gate",
+   "url": "dossier/photos/kee-gate-safety.jpg",
+   "kind": "reference_image"
+  },
+  {
+   "id": "photo-microwave-dish",
+   "title": "Parabolic microwave dish antenna with feedhorn boom (Wikimedia Commons)",
+   "url": "dossier/photos/microwave-dish.jpg",
+   "kind": "reference_image"
+  }
+ ],
+ "photos": [],
+ "stills": [
+  "hero.jpg",
+  "thumb.jpg"
+ ],
+ "featured": false,
+ "added": "2026-12-24"
+}

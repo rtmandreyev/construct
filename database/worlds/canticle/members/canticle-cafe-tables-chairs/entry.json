@@ -1,0 +1,69 @@
+{
+ "format": "construct-database-entry",
+ "version": 1,
+ "id": "canticle-cafe-tables-chairs",
+ "title": "Café tables and chairs (Kavárna Signál)",
+ "author": "the Construct project",
+ "world": "canticle",
+ "licence": "proprietary",
+ "training": false,
+ "category": "object",
+ "accuracy": "original",
+ "made_with": {
+  "model": "a Canticle card (Gemini 4 Neon / GPT-6.1 Sol; last critic gemini-4-neon)",
+  "tier": "masterpiece",
+  "rounds": 3
+ },
+ "verdict": "good",
+ "scores": {
+  "silhouette": 2,
+  "proportions": 2,
+  "identity": 2,
+  "depth": 3,
+  "composition": 2,
+  "assembly": 3,
+  "motion": 3,
+  "density": 2,
+  "honesty": 3
+ },
+ "period": null,
+ "place": null,
+ "sources": [
+  {
+   "id": "card-spec",
+   "title": "CANTICLE card canticle-cafe-tables-chairs (CARD.md & PLAN-SOL.data.json)",
+   "kind": "user_request"
+  },
+  {
+   "id": "fermob-chair",
+   "title": "Fermob — Bistro Metal Chair (Official Product Page)",
+   "url": "https://www.fermob.com/us/chair-bistro-metal-chair.html",
+   "kind": "document"
+  },
+  {
+   "id": "fermob-table-60",
+   "title": "Fermob — Bistro Round Table Ø 24 in. / 60 cm (Official Product Page)",
+   "url": "https://www.fermob.com/us/table-bistro-table-o-24-in.html",
+   "kind": "document"
+  },
+  {
+   "id": "photo-chair-side",
+   "title": "Fermob Bistro Metal Chair studio photograph (Finnish Design Shop)",
+   "url": "dossier/photos/fermob-bistro-chair-side.jpg",
+   "kind": "reference_image"
+  },
+  {
+   "id": "photo-table-60",
+   "title": "Fermob Bistro Ø 60 cm Round Folding Table studio photograph",
+   "url": "dossier/photos/fermob-bistro-table-60cm.jpg",
+   "kind": "reference_image"
+  }
+ ],
+ "photos": [],
+ "stills": [
+  "hero.jpg",
+  "thumb.jpg"
+ ],
+ "featured": false,
+ "added": "2026-12-24"
+}

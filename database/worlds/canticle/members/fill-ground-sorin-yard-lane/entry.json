@@ -1,0 +1,53 @@
+{
+ "format": "construct-database-entry",
+ "version": 1,
+ "id": "fill-ground-sorin-yard-lane",
+ "title": "City ground, sorin yard lane (canticle-full)",
+ "author": "the Construct project",
+ "world": "canticle",
+ "licence": "proprietary",
+ "training": false,
+ "category": "architecture",
+ "accuracy": "original",
+ "made_with": {
+  "model": "Claude (second author)",
+  "tier": "standard",
+  "rounds": null
+ },
+ "verdict": null,
+ "scores": null,
+ "period": null,
+ "place": null,
+ "sources": [
+  {
+   "id": "canticle-full",
+   "title": "canticle-full: fill the gaps between the districts with city fabric (owner, 23 Dec 2026)",
+   "kind": "user_request"
+  },
+  {
+   "id": "excellent-stone",
+   "title": "Excellent Stone — Granite Cobblestones, Setts, Cubes and Pavers Sizes Guide",
+   "url": "https://www.excellentstone.com/blog/granite-cobblestones-setts-cubes-and-pavers-product-forms-sizes-and-quantity-guide_b64",
+   "kind": "document"
+  },
+  {
+   "id": "keystone-setts",
+   "title": "Keystone Hardscapes — Granette Setts Product Data Sheet",
+   "url": "https://www.keystonehardscapes.com/edit/pdf/dataSheetsPavers/Granette%20Setts%20Series-Product%20Data%20Sheet.pdf",
+   "kind": "document"
+  },
+  {
+   "id": "photo-prague-granite-setts",
+   "title": "Wikimedia Commons — Praha Cobblestone Pattern Valdštejnská",
+   "url": "https://commons.wikimedia.org/wiki/File:Praha_Cobblestone_Pattern_Vald%C5%A1tejnsk%C3%A1.jpg",
+   "kind": "reference_image"
+  }
+ ],
+ "photos": [],
+ "stills": [
+  "hero.jpg",
+  "thumb.jpg"
+ ],
+ "featured": false,
+ "added": "2026-12-24"
+}

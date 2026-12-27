@@ -1,0 +1,99 @@
+{
+ "format": "construct-database-entry",
+ "version": 1,
+ "id": "canticle-xh02",
+ "title": "CANTICLE XH02 — East collector trunk and yard turn",
+ "author": "the Construct project",
+ "world": "canticle",
+ "licence": "proprietary",
+ "training": false,
+ "category": "architecture",
+ "accuracy": "original",
+ "made_with": {
+  "model": "a Canticle card (Gemini 4 Neon / GPT-6.1 Sol; last critic gemini-4-neon)",
+  "tier": "masterpiece",
+  "rounds": 2
+ },
+ "verdict": "good",
+ "scores": {
+  "silhouette": 2,
+  "proportions": 3,
+  "identity": 2,
+  "depth": 2,
+  "composition": 2,
+  "assembly": 2,
+  "motion": 3,
+  "density": 2,
+  "honesty": 3
+ },
+ "period": null,
+ "place": null,
+ "sources": [
+  {
+   "id": "card",
+   "title": "CANTICLE card XH02 specification and PLAN-SOL component-box envelope",
+   "kind": "user_request"
+  },
+  {
+   "id": "photo-kolektory",
+   "title": "Kolektory Praha utility collector interior (Wikimedia Commons)",
+   "url": "dossier/photos/kolektory-praha-interior.jpg",
+   "kind": "reference_image"
+  },
+  {
+   "id": "photo-precast-box",
+   "title": "Precast reinforced-concrete box-culvert utility tunnel (Wikimedia Commons)",
+   "url": "dossier/photos/utility-tunnel-precast-box.jpg",
+   "kind": "reference_image"
+  },
+  {
+   "id": "obo-sks630",
+   "title": "OBO Bettermann Cable Tray SKS 630 FS (300 x 60 mm)",
+   "url": "https://www.obo-bettermann.com/en-xi/products/cable-tray-sks-60-fs-3000-300-yes-1-5-strip-galvanised-steel-6056296.html",
+   "kind": "document"
+  },
+  {
+   "id": "obo-awg15",
+   "title": "OBO Bettermann AW G 15 cantilever wall bracket dimensional drawing",
+   "url": "dossier/photos/obo-wall-bracket.jpg",
+   "kind": "reference_image"
+  },
+  {
+   "id": "en-10220",
+   "title": "DIN EN 10220 Seamless and Welded Steel Tube Outside Diameters",
+   "url": "https://www.eastern-steels.com/newsdetail/din-en10220-seamless-steel-pipes.html",
+   "kind": "document"
+  },
+  {
+   "id": "rittal-ax",
+   "title": "Rittal AX 1058.000 IP66 Sheet-Steel Wall Enclosure (600 x 800 x 250 mm)",
+   "url": "dossier/photos/rittal-ax-cabinet.jpg",
+   "kind": "reference_image"
+  },
+  {
+   "id": "hormann-t30",
+   "title": "Hörmann Steel Multi-Function Fire-Rated Door (T30 H3 / E55)",
+   "url": "https://exportpagescdn.net/v2/pdfs/product/aa759eac-b0f0-11e6-90ca-3a6bba99afcb/protipo%C5%BEarna-okna-od-h%C3%B6rmann-kg-verkaufsgesellschaft.pdf",
+   "kind": "document"
+  },
+  {
+   "id": "philips-wt120c",
+   "title": "Philips CoreLine Waterproof WT120C G2 L1200 IP65 LED Luminaire",
+   "url": "https://www.assets.signify.com/is/content/Signify/910505100044_EU.en_AE.PROF.FP",
+   "kind": "document"
+  },
+  {
+   "id": "eagle-sump",
+   "title": "Eagle Group Industrial Floor Troughs and Bar Grating",
+   "url": "https://eaglegrp.com/wp-content/uploads/2022/05/eg25.00.pdf",
+   "kind": "document"
+  }
+ ],
+ "photos": [],
+ "stills": [
+  "hero.jpg",
+  "thumb.jpg"
+ ],
+ "featured": false,
+ "added": "2026-12-24"
+}

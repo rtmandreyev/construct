@@ -1,0 +1,53 @@
+{
+ "format": "construct-database-entry",
+ "version": 1,
+ "id": "vreten-prunos-c72",
+ "title": "Vřeten Průnos C72, a courier scooter (Canticle)",
+ "author": "the Construct project",
+ "licence": "proprietary",
+ "training": false,
+ "category": "vehicle",
+ "accuracy": "original",
+ "made_with": {
+  "model": "GPT-6.2 Sol (builder; last critic GPT-6.2 Sol)",
+  "tier": "masterpiece",
+  "rounds": 6,
+  "construct": "1.4.6"
+ },
+ "verdict": "good",
+ "scores": {
+  "silhouette": 2,
+  "proportions": 2,
+  "identity": 2,
+  "depth": 2,
+  "composition": 2,
+  "assembly": 2,
+  "motion": 2,
+  "density": 2,
+  "honesty": 3
+ },
+ "period": null,
+ "place": null,
+ "sources": [
+  {
+   "id": "insulated-cargo",
+   "title": "Insulated 100 L front-loader: category reference only",
+   "url": "https://thermo-future-box.com/en/insulated-food-boxes/pizza-boxes/frontloader-pizza-100-l",
+   "kind": "document"
+  },
+  {
+   "id": "canticle-brief",
+   "title": "Canticle World LOOKDEV.md and PLAN.md §§1, 7",
+   "kind": "user_supplied"
+  }
+ ],
+ "photos": [],
+ "stills": [
+  "hero.jpg",
+  "thumb.jpg"
+ ],
+ "featured": false,
+ "added": "2026-12-24",
+ "notes": "Made for Canticle, the author's invented 2070s Central European old town, and placed in its streets (four in the city: at the kerb chargers, the square's food stall, the parcel lockers, SŌRIN's yard). Masterpiece rounds built by GPT-6.2 Sol and judged by critics (the last recorded, GPT-6.2 Sol, round 6: verdict good). The masterpiece floor (every criterion at 3) was not met: its kept round scores silhouette 2, proportions 2, identity 2, depth 2, composition 2, assembly 2, motion 2, density 2. An original design; its research is in its project's dossier.",
+ "group": "Cars and motorcycles"
+}

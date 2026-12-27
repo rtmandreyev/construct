@@ -1,0 +1,82 @@
+{
+ "format": "construct-database-entry",
+ "version": 1,
+ "id": "canticle-a2",
+ "title": "CANTICLE A2: Cable Alley Electronics Repair Stall",
+ "author": "the Construct project",
+ "world": "canticle",
+ "licence": "proprietary",
+ "training": false,
+ "category": "architecture",
+ "accuracy": "original",
+ "made_with": {
+  "model": "a Canticle card (Gemini 4 Neon / GPT-6.1 Sol; last critic gemini-4-neon)",
+  "tier": "masterpiece",
+  "rounds": 3
+ },
+ "verdict": "good",
+ "scores": {
+  "silhouette": 3,
+  "proportions": 3,
+  "identity": 2,
+  "depth": 2,
+  "composition": 3,
+  "assembly": 2,
+  "motion": 3,
+  "density": 2,
+  "honesty": 2
+ },
+ "period": null,
+ "place": null,
+ "sources": [
+  {
+   "id": "card-a2",
+   "title": "CANTICLE CARD A2 specification (footprint, seam planes, rules)",
+   "url": "CARD.md",
+   "kind": "document"
+  },
+  {
+   "id": "research-notes",
+   "title": "Measured component specifications and stall research",
+   "url": "research.md",
+   "kind": "document"
+  },
+  {
+   "id": "photo-akihabara-shop",
+   "title": "Tokyo Akihabara electronic parts shop (Wikimedia Commons, CC BY-SA 3.0)",
+   "url": "dossier/photos/akihabara-shop.jpg",
+   "kind": "reference_image"
+  },
+  {
+   "id": "photo-workbench",
+   "title": "Electronics repair workbench (Wikimedia Commons, CC BY-SA 2.0)",
+   "url": "dossier/photos/workbench.jpg",
+   "kind": "reference_image"
+  },
+  {
+   "id": "photo-rigol-ds1054z",
+   "title": "Rigol DS1054Z digital oscilloscope (Wikimedia Commons, CC BY-SA 4.0)",
+   "url": "dossier/photos/rigol-ds1054z.jpg",
+   "kind": "reference_image"
+  },
+  {
+   "id": "photo-akro-mils-10164",
+   "title": "Akro-Mils 10164 64-drawer parts storage cabinet",
+   "url": "dossier/photos/akro-mils-10164.jpg",
+   "kind": "reference_image"
+  },
+  {
+   "id": "photo-shutter-box",
+   "title": "Roll-A-Shield commercial kiosk roller shutter box and guide rails",
+   "url": "dossier/photos/shutter-box.jpg",
+   "kind": "reference_image"
+  }
+ ],
+ "photos": [],
+ "stills": [
+  "hero.jpg",
+  "thumb.jpg"
+ ],
+ "featured": false,
+ "added": "2026-12-24"
+}

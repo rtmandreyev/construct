@@ -1,0 +1,120 @@
+{
+ "format": "construct-database-entry",
+ "version": 1,
+ "id": "canticle-c5-dais",
+ "title": "canticle-c5-dais",
+ "author": "the Construct project",
+ "world": "canticle",
+ "licence": "proprietary",
+ "training": false,
+ "category": "architecture",
+ "accuracy": "original",
+ "made_with": {
+  "model": null,
+  "tier": "standard",
+  "rounds": 0
+ },
+ "verdict": null,
+ "scores": null,
+ "period": null,
+ "place": null,
+ "sources": [
+  {
+   "id": "request",
+   "title": "The artist's request (via the coordinator)",
+   "kind": "user_request"
+  },
+  {
+   "id": "console-request",
+   "title": "Original scientific instrument commission",
+   "url": "User commission, 6 November 2026; scope record in COMMISSION.md",
+   "kind": "user_request"
+  },
+  {
+   "id": "console-that",
+   "title": "The Analog Thing: Modes",
+   "url": "https://the-analog-thing.org/wiki/Modes",
+   "kind": "document"
+  },
+  {
+   "id": "console-hybrid",
+   "title": "Analog Paradigm Model-1.1 handbook",
+   "url": "https://analogparadigm.com/downloads/handbook.pdf; search-extracted control-unit and hybrid-controller sections; PDF fetch unavailable",
+   "kind": "document"
+  },
+  {
+   "id": "console-xy",
+   "title": "Tektronix XYZs of Oscilloscopes",
+   "url": "https://download.tek.com/document/XYZs-of-Oscilloscopes_Primer_03W-8605-8.pdf; XY and acquisition sections returned by search",
+   "kind": "document"
+  },
+  {
+   "id": "console-victor",
+   "title": "Bret Victor: Kill Math",
+   "url": "https://worrydream.com/KillMath/",
+   "kind": "document"
+  },
+  {
+   "id": "console-human",
+   "title": "NASA Crew Interfaces, volume 2",
+   "url": "https://www.nasa.gov/reference/10-0-crew-interfaces-vol-2/",
+   "kind": "document"
+  },
+  {
+   "id": "console-stage",
+   "title": "Thorlabs crossed-roller XY translation stages",
+   "url": "https://www.thorlabs.us/NewGroupPage9.cfm?ObjectGroup_ID=1908",
+   "kind": "document"
+  },
+  {
+   "id": "console-duffing",
+   "title": "Takashi Kanamaru: Duffing oscillator, Scholarpedia",
+   "url": "https://www.scholarpedia.org/article/Duffing_equation; doi:10.4249/scholarpedia.6327; mathematical content returned by search",
+   "kind": "document"
+  },
+  {
+   "id": "console-encoder",
+   "title": "Dynapar encoder technology overview",
+   "url": "https://www.dynapar.com/products/technology_overview/",
+   "kind": "document"
+  },
+  {
+   "id": "console-design",
+   "title": "State Bench original operating and hardware design",
+   "url": "INSTRUMENT_CONCEPT.md; INTERACTION_MODEL.md; HARDWARE_ARCHITECTURE.md",
+   "kind": "document"
+  },
+  {
+   "id": "console-numerics",
+   "title": "Reproducible unforced tilted Duffing numerical experiment",
+   "url": "science/experiment.json; science/trajectories.json; scripts/generate.py",
+   "kind": "dataset"
+  },
+  {
+   "id": "wp-analog-computer",
+   "title": "Wikipedia: Analog computer",
+   "url": "https://en.wikipedia.org/wiki/Analog_computer",
+   "kind": "document"
+  },
+  {
+   "id": "wp-oscilloscope",
+   "title": "Wikipedia: Oscilloscope",
+   "url": "https://en.wikipedia.org/wiki/Oscilloscope",
+   "kind": "document"
+  },
+  {
+   "id": "wp-linear-stage",
+   "title": "Wikipedia: Linear stage",
+   "url": "https://en.wikipedia.org/wiki/Linear_stage",
+   "kind": "document"
+  }
+ ],
+ "photos": [],
+ "stills": [
+  "hero.jpg",
+  "thumb.jpg"
+ ],
+ "featured": false,
+ "added": "2026-12-24",
+ "notes": "one of Canticle's five hall cards, a mechanical split of CANTICLE's hall (the entry canticle-hall), whose maker is not recorded; no judged rounds of its own; its research recorded 24 Dec 2026 from fetched references"
+}

@@ -1,0 +1,69 @@
+{
+ "format": "construct-database-entry",
+ "version": 1,
+ "id": "canticle-c7b-south-tower",
+ "title": "Canticle — Bell and the Clear Ascent",
+ "author": "the Construct project",
+ "world": "canticle",
+ "licence": "proprietary",
+ "training": false,
+ "category": "architecture",
+ "accuracy": "original",
+ "made_with": {
+  "model": "a Canticle card (Gemini 4 Neon / GPT-6.1 Sol; last critic gpt-6.1-sol)",
+  "tier": "masterpiece",
+  "rounds": 12
+ },
+ "verdict": "good",
+ "scores": {
+  "silhouette": 3,
+  "proportions": 3,
+  "identity": 2,
+  "depth": 2,
+  "composition": 2,
+  "assembly": 3,
+  "motion": 3,
+  "density": 2,
+  "honesty": 3
+ },
+ "period": null,
+ "place": null,
+ "sources": [
+  {
+   "id": "request",
+   "title": "C7b owner-approved local footprint and historic tower with external glass lift",
+   "kind": "user_request"
+  },
+  {
+   "id": "reina",
+   "title": "Ritchie Studio — Reina Sofia Museum of Modern Art",
+   "url": "https://www.ritchie.studio/projects/reina_sofia/",
+   "kind": "document"
+  },
+  {
+   "id": "lorenz",
+   "title": "Nuremberg Museum — St Lorenz Church as Architecture",
+   "url": "https://nuremberg.museum/projects/show/1039-st-lorenz-church-as-architecture",
+   "kind": "document"
+  },
+  {
+   "id": "lorenz-photo",
+   "title": "St Lorenz west front — supplied research photograph",
+   "url": "dossier/photos/17-nuremberg-lorenz-west-rose.jpg",
+   "kind": "reference_image"
+  },
+  {
+   "id": "reina-photo",
+   "title": "Reina Sofia external glazed tower — supplied research photograph",
+   "url": "dossier/photos/12_reina_sofia_lift_against_stone.jpg",
+   "kind": "reference_image"
+  }
+ ],
+ "photos": [],
+ "stills": [
+  "hero.jpg",
+  "thumb.jpg"
+ ],
+ "featured": false,
+ "added": "2026-12-24"
+}

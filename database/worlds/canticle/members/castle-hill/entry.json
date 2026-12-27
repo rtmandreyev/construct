@@ -1,0 +1,35 @@
+{
+ "format": "construct-database-entry",
+ "version": 1,
+ "id": "castle-hill",
+ "title": "Castle hill ground and the Stag Moat",
+ "author": "the Construct project",
+ "world": "canticle",
+ "licence": "proprietary",
+ "training": false,
+ "category": "architecture",
+ "accuracy": "approximate",
+ "made_with": {
+  "model": "Claude (second author)",
+  "tier": "masterpiece",
+  "rounds": 0
+ },
+ "verdict": null,
+ "scores": null,
+ "period": null,
+ "place": null,
+ "sources": [
+  {
+   "id": "dmr-anchors",
+   "title": "ČÚZK DMR 5G, map sheet Praha 7-1 (spot heights already sampled in data/survey.json)",
+   "kind": "dataset"
+  }
+ ],
+ "photos": [],
+ "stills": [
+  "hero.jpg",
+  "thumb.jpg"
+ ],
+ "featured": false,
+ "added": "2026-12-24"
+}

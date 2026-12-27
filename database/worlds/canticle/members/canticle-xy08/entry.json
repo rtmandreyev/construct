@@ -1,0 +1,75 @@
+{
+ "format": "construct-database-entry",
+ "version": 1,
+ "id": "canticle-xy08",
+ "title": "Yard lateral fences, service gate and pedestrian bypass",
+ "author": "the Construct project",
+ "world": "canticle",
+ "licence": "proprietary",
+ "training": false,
+ "category": "architecture",
+ "accuracy": "original",
+ "made_with": {
+  "model": "a Canticle card (Gemini 4 Neon / GPT-6.1 Sol; last critic gemini-4-neon)",
+  "tier": "masterpiece",
+  "rounds": 2
+ },
+ "verdict": "improve",
+ "scores": {
+  "silhouette": 2,
+  "proportions": 2,
+  "identity": 2,
+  "depth": 2,
+  "composition": 1,
+  "assembly": 2,
+  "motion": 2,
+  "density": 2,
+  "honesty": 3
+ },
+ "period": null,
+ "place": null,
+ "sources": [
+  {
+   "id": "request",
+   "title": "CANTICLE card XY08 specification (CARD.md & PLAN-SOL.data.json)",
+   "kind": "user_request"
+  },
+  {
+   "id": "jacksons-358",
+   "title": "Jacksons Security Fencing — 358 Securi-Mesh Welded Mesh Panel",
+   "url": "https://www.jacksons-security.co.uk/welded-mesh-panels/358-securi-mesh-fencing",
+   "kind": "document"
+  },
+  {
+   "id": "jacksons-sliding",
+   "title": "Jacksons Security Fencing — How Do Sliding Gates Work?",
+   "url": "https://www.jacksons-security.co.uk/blog/how-do-sliding-gates-work",
+   "kind": "document"
+  },
+  {
+   "id": "jacksons-gates",
+   "title": "Jacksons Security Fencing — Welded Mesh Gates",
+   "url": "https://www.jacksons-security.co.uk/gates-and-gate-automation/welded-mesh-gates",
+   "kind": "document"
+  },
+  {
+   "id": "alumission-vtrack",
+   "title": "Alumission — 8-ft 304 Stainless Steel Sliding Gate V-Track",
+   "url": "https://alumission.com/product/stainless-steel-v-track-10/",
+   "kind": "document"
+  },
+  {
+   "id": "gravel-board",
+   "title": "Timber Services UK — 3.0m 50 x 150 Concrete Gravel Board",
+   "url": "https://www.timberservices.com/product/concrete-gravel-boards-d0301/3-0m-50-x-150-concrete-gravel-board-c000037/C000037",
+   "kind": "document"
+  }
+ ],
+ "photos": [],
+ "stills": [
+  "hero.jpg",
+  "thumb.jpg"
+ ],
+ "featured": false,
+ "added": "2026-12-24"
+}

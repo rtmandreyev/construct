@@ -1,0 +1,63 @@
+{
+ "format": "construct-database-entry",
+ "version": 1,
+ "id": "canticle-c8b-right-flank",
+ "title": "C8b | Counterforts and sealed observatory dock",
+ "author": "the Construct project",
+ "world": "canticle",
+ "licence": "proprietary",
+ "training": false,
+ "category": "architecture",
+ "accuracy": "original",
+ "made_with": {
+  "model": "a Canticle card (Gemini 4 Neon / GPT-6.1 Sol; last critic gemini-4-neon)",
+  "tier": "masterpiece",
+  "rounds": 3
+ },
+ "verdict": "good",
+ "scores": {
+  "silhouette": 2,
+  "proportions": 2,
+  "identity": 2,
+  "depth": 2,
+  "composition": 2,
+  "assembly": 2,
+  "motion": 3,
+  "density": 2,
+  "honesty": 3
+ },
+ "period": null,
+ "place": null,
+ "sources": [
+  {
+   "id": "request",
+   "title": "Active C8b commission and supplied receiving faces/interfaces",
+   "kind": "user_request"
+  },
+  {
+   "id": "barbara-repair",
+   "title": "GEMAART St Barbara conservation account",
+   "url": "dossier/pages/www.gemaart.cz-en-chram-sv-barbory-kutna-hora-2.txt",
+   "kind": "document"
+  },
+  {
+   "id": "reina",
+   "title": "Ritchie Studio Reina Sofia",
+   "url": "dossier/pages/www.ritchie.studio-projects-reina_sofia.txt",
+   "kind": "document"
+  },
+  {
+   "id": "glass-joints",
+   "title": "Facade Tectonics glass and integrated drainage",
+   "url": "dossier/pages/www.facadetectonics.org-articles-integration-of-structural-glass-in-historic-rel.txt",
+   "kind": "document"
+  }
+ ],
+ "photos": [],
+ "stills": [
+  "hero.jpg",
+  "thumb.jpg"
+ ],
+ "featured": false,
+ "added": "2026-12-24"
+}

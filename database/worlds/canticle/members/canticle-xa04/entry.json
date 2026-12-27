@@ -1,0 +1,75 @@
+{
+ "format": "construct-database-entry",
+ "version": 1,
+ "id": "canticle-xa04",
+ "title": "CANTICLE Annex — Podium east and south glazed envelopes (XA04)",
+ "author": "the Construct project",
+ "world": "canticle",
+ "licence": "proprietary",
+ "training": false,
+ "category": "architecture",
+ "accuracy": "original",
+ "made_with": {
+  "model": "a Canticle card (Gemini 4 Neon / GPT-6.1 Sol; last critic gemini-4-neon)",
+  "tier": "masterpiece",
+  "rounds": 2
+ },
+ "verdict": "good",
+ "scores": {
+  "silhouette": 2,
+  "proportions": 3,
+  "identity": 3,
+  "depth": 2,
+  "composition": 2,
+  "assembly": 2,
+  "motion": 3,
+  "density": 3,
+  "honesty": 3
+ },
+ "period": null,
+ "place": null,
+ "sources": [
+  {
+   "id": "card-xa04",
+   "title": "CANTICLE CARD XA04 & PLAN-SOL.data.json specification",
+   "kind": "user_request"
+  },
+  {
+   "id": "schueco-fws50",
+   "title": "Schuco Facade System FWS 50 technical specification",
+   "url": "https://arthomegmbh.com/product/schuco-facade-system-fws-50/",
+   "kind": "document"
+  },
+  {
+   "id": "schueco-ads70",
+   "title": "Schuco Door System ADS 70 HD technical specification",
+   "url": "https://germansystemwindows.com/schueco-products/schueco-doors/schuco-door-ads-70-hd/",
+   "kind": "document"
+  },
+  {
+   "id": "pirros-cw",
+   "title": "Pirros — Curtain Wall Details: Slab Edge Anchors & Fire Safing",
+   "url": "https://www.pirros.com/blog/curtain-wall-details",
+   "kind": "document"
+  },
+  {
+   "id": "glazier-louver",
+   "title": "GlazierGuide / Colman — Glazed-In Aluminium Curtain Wall Louvers",
+   "url": "https://glazierguide.com/aluminium-channels/aluminium-louver-spacing-chart/",
+   "kind": "document"
+  },
+  {
+   "id": "bega-luminaire",
+   "title": "BEGA IP65 Directed-Light Architectural Wall Luminaire",
+   "url": "https://www.bega-us.com/categories/exterior/wall/directed-light-110056",
+   "kind": "document"
+  }
+ ],
+ "photos": [],
+ "stills": [
+  "hero.jpg",
+  "thumb.jpg"
+ ],
+ "featured": false,
+ "added": "2026-12-24"
+}

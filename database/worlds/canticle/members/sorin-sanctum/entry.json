@@ -1,0 +1,62 @@
+{
+ "format": "construct-database-entry",
+ "version": 1,
+ "id": "sorin-sanctum",
+ "title": "SŌRIN sanctum — shrine hall turned server sanctum",
+ "author": "the Construct project",
+ "world": "canticle",
+ "licence": "proprietary",
+ "training": false,
+ "category": "architecture",
+ "accuracy": "original",
+ "made_with": {
+  "model": "DeepSeek V4.1 Flash (in Hermes)",
+  "tier": "masterpiece",
+  "rounds": 10
+ },
+ "verdict": "improve",
+ "scores": {
+  "silhouette": 1,
+  "proportions": 1,
+  "identity": 1,
+  "depth": 2,
+  "composition": 2,
+  "assembly": 2,
+  "motion": 2,
+  "density": 1,
+  "honesty": 3
+ },
+ "period": null,
+ "place": null,
+ "sources": [
+  {
+   "id": "horyuji-official-kondo",
+   "title": "Hōryū-ji official site: Main Hall (Kondō) — the shrine-hall type adapted here",
+   "kind": "document"
+  },
+  {
+   "id": "commons-photos",
+   "title": "Wikimedia Commons photographs of the Kondō, Hōryū-ji (ONO Masanobu CC0; 663highland CC BY 2.5) — references/pagoda/",
+   "url": "references/pagoda/",
+   "kind": "reference_image"
+  },
+  {
+   "id": "canticle-plan",
+   "title": "Canticle PLAN.md: compute-hall society, signage style, CZ/EN bilingual mix",
+   "url": "../PLAN.md",
+   "kind": "document"
+  },
+  {
+   "id": "request",
+   "title": "Owner brief: a shrine turned into a server sanctum; Canticle look",
+   "kind": "user_request"
+  }
+ ],
+ "photos": [],
+ "stills": [
+  "hero.jpg",
+  "thumb.jpg"
+ ],
+ "featured": false,
+ "added": "2026-12-24"
+}

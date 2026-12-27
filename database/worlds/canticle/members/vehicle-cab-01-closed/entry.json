@@ -1,0 +1,76 @@
+{
+ "format": "construct-database-entry",
+ "version": 1,
+ "id": "vehicle-cab-01-closed",
+ "title": "LÍSKORN — MEZÍK / 047",
+ "author": "the Construct project",
+ "world": "canticle",
+ "licence": "proprietary",
+ "training": false,
+ "category": "vehicle",
+ "accuracy": "original",
+ "made_with": {
+  "model": "GPT-6.2 Sol",
+  "tier": "masterpiece",
+  "rounds": 6
+ },
+ "verdict": "good",
+ "scores": {
+  "silhouette": 2,
+  "proportions": 2,
+  "identity": 2,
+  "depth": 2,
+  "composition": 2,
+  "assembly": 2,
+  "motion": 2,
+  "density": 2,
+  "honesty": 3
+ },
+ "period": null,
+ "place": null,
+ "sources": [
+  {
+   "id": "commission",
+   "title": "Original Canticle cab commission",
+   "url": "PROMPT.md",
+   "kind": "user_request"
+  },
+  {
+   "id": "microcar",
+   "title": "Compact electric urban size benchmark",
+   "url": "dossier/pages/en.wikipedia.org-wiki-Citro-n_Ami_-electric_vehicle.txt",
+   "kind": "document"
+  },
+  {
+   "id": "autonomy",
+   "title": "Public overview of vehicle sensing",
+   "url": "dossier/pages/en.wikipedia.org-wiki-Autonomous_bus.txt",
+   "kind": "document"
+  },
+  {
+   "id": "struts",
+   "title": "Wheel upright, damper and lower arm",
+   "url": "dossier/pages/en.wikipedia.org-wiki-MacPherson_strut.txt",
+   "kind": "document"
+  },
+  {
+   "id": "electric",
+   "title": "Electric drive components",
+   "url": "dossier/pages/afdc.energy.gov-vehicles-electric-basics-ev.txt",
+   "kind": "document"
+  },
+  {
+   "id": "gullwing",
+   "title": "Roof-mounted door pivot",
+   "url": "dossier/pages/en.wikipedia.org-wiki-Gull-wing_door.txt",
+   "kind": "document"
+  }
+ ],
+ "photos": [],
+ "stills": [
+  "hero.jpg",
+  "thumb.jpg"
+ ],
+ "featured": false,
+ "added": "2026-12-24"
+}

@@ -1,0 +1,82 @@
+{
+ "format": "construct-database-entry",
+ "version": 1,
+ "id": "canticle-xl03",
+ "title": "East Annex promenade and collector roof landscape (XL03)",
+ "author": "the Construct project",
+ "world": "canticle",
+ "licence": "proprietary",
+ "training": false,
+ "category": "architecture",
+ "accuracy": "original",
+ "made_with": {
+  "model": "a Canticle card (Gemini 4 Neon / GPT-6.1 Sol; last critic gemini-4-neon)",
+  "tier": "masterpiece",
+  "rounds": 2
+ },
+ "verdict": "improve",
+ "scores": {
+  "silhouette": 2,
+  "proportions": 2,
+  "identity": 2,
+  "depth": 2,
+  "composition": 1,
+  "assembly": 2,
+  "motion": 2,
+  "density": 2,
+  "honesty": 2
+ },
+ "period": null,
+ "place": null,
+ "sources": [
+  {
+   "id": "card-xl03",
+   "title": "CANTICLE CARD XL03 — East Annex promenade and collector roof landscape",
+   "url": "CARD.md",
+   "kind": "document"
+  },
+  {
+   "id": "zinco-roof-garden",
+   "title": "ZinCo Green Roof Systems — Intensive Roof Garden & Walkways",
+   "url": "https://zinco-usa.com/systems/roof-garden",
+   "kind": "document"
+  },
+  {
+   "id": "aco-brickslot",
+   "title": "ACO Drain Brickslot 100 — Discreet Linear Slot Drain",
+   "url": "https://www.acousa.com/products/stormwater-management/commercial-trench-drains/slotted-paver-drains/brickslot-100/",
+   "kind": "document"
+  },
+  {
+   "id": "mmcite-blocq",
+   "title": "mmcité Blocq — Outdoor Hardwood & Galvanized Steel Promenade Bench",
+   "url": "https://source.thenbs.com/product/blocq-seating/iF6Tqgnx6U17RNcsBwKrAg/4i4TKrXv6yodT3eekwtBZH",
+   "kind": "document"
+  },
+  {
+   "id": "bega-85221",
+   "title": "BEGA 85 221 Pole-Top Pedestrian Luminaire & 3.5 m Pole",
+   "url": "https://manuals.plus/m/6b47ce765198c1eb442ab5906cc7595fd50b0b3f01f41855bdeefb259b3454c7",
+   "kind": "document"
+  },
+  {
+   "id": "kent-klhr2000",
+   "title": "Kent Stainless KLHR2000 — 1100 mm Grade 316L Stainless Balustrade",
+   "url": "https://www.kentstainless.com/wp-content/uploads/2020/09/stainless-steel-balustrade-railing-KLHR2000.pdf",
+   "kind": "document"
+  },
+  {
+   "id": "gdl-turret-louvre",
+   "title": "GDL Air Systems — Penthouse & Turret Weather Louvres",
+   "url": "https://www.gdl.co.uk/turret-penthouse-louvres/",
+   "kind": "document"
+  }
+ ],
+ "photos": [],
+ "stills": [
+  "hero.jpg",
+  "thumb.jpg"
+ ],
+ "featured": false,
+ "added": "2026-12-24"
+}

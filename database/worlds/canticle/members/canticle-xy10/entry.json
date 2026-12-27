@@ -1,0 +1,87 @@
+{
+ "format": "construct-database-entry",
+ "version": 1,
+ "id": "canticle-xy10",
+ "title": "CANTICLE XY10 — Yard ground, drainage and rear-hatch approach",
+ "author": "the Construct project",
+ "world": "canticle",
+ "licence": "proprietary",
+ "training": false,
+ "category": "architecture",
+ "accuracy": "original",
+ "made_with": {
+  "model": "a Canticle card (Gemini 4 Neon / GPT-6.1 Sol; last critic gemini-4-neon)",
+  "tier": "masterpiece",
+  "rounds": 2
+ },
+ "verdict": "good",
+ "scores": {
+  "silhouette": 3,
+  "proportions": 3,
+  "identity": 3,
+  "depth": 2,
+  "composition": 2,
+  "assembly": 2,
+  "motion": 3,
+  "density": 2,
+  "honesty": 3
+ },
+ "period": null,
+ "place": null,
+ "sources": [
+  {
+   "id": "card-xy10",
+   "title": "CANTICLE CARD XY10 and PLAN-SOL.data.json component-box specification",
+   "kind": "user_request"
+  },
+  {
+   "id": "aco-multidrain",
+   "title": "ACO MultiDrain MD D400 Channel Drainage Brochure",
+   "url": "https://www.barbourproductsearch.info/ACO%20MultiDrain%20brochure-file065255.pdf",
+   "kind": "document"
+  },
+  {
+   "id": "wrekin-d400",
+   "title": "Wrekin Highway D400 Ductile Iron Manhole Cover DMT0D6/6060/KH (BS EN 124-2)",
+   "url": "https://www.wrekinproducts.com/products/highway/manhole-covers/d400/dmt0d66060kh",
+   "kind": "document"
+  },
+  {
+   "id": "aci-joints",
+   "title": "Concrete Slab Thickness, Isolation Joints and Control Joint Spacing (ACI 302.1R-15 / ACI 360R-10)",
+   "url": "https://allconcretecalculator.com/calculators/advanced/concrete-expansion-joint-spacing-calculator",
+   "kind": "document"
+  },
+  {
+   "id": "bs7533-setts",
+   "title": "BS 7533-101:2021 / DIN EN 1342 Granite Sett Paving Dimensions",
+   "url": "https://www.ang.co.za/articles/granite-landscaping-products-uk-germany-standards",
+   "kind": "document"
+  },
+  {
+   "id": "photo-manhole",
+   "title": "Square DIN EN 124 D400 cast-iron manhole cover in granite setts (Wikimedia Commons)",
+   "url": "dossier/photos/square-manhole-cover.jpg",
+   "kind": "reference_image"
+  },
+  {
+   "id": "photo-cobble",
+   "title": "Concrete slab paving with cropped granite sett kerb border (Wikimedia Commons)",
+   "url": "dossier/photos/concrete-cobble-edge.jpg",
+   "kind": "reference_image"
+  },
+  {
+   "id": "photo-stairs",
+   "title": "Exterior cast-in-place industrial concrete access stairs (Wikimedia Commons)",
+   "url": "dossier/photos/exterior-concrete-stairs.png",
+   "kind": "reference_image"
+  }
+ ],
+ "photos": [],
+ "stills": [
+  "hero.jpg",
+  "thumb.jpg"
+ ],
+ "featured": false,
+ "added": "2026-12-24"
+}

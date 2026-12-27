@@ -1,0 +1,75 @@
+{
+ "format": "construct-database-entry",
+ "version": 1,
+ "id": "canticle-xa03",
+ "title": "Podium west and north glazed envelopes",
+ "author": "the Construct project",
+ "world": "canticle",
+ "licence": "proprietary",
+ "training": false,
+ "category": "architecture",
+ "accuracy": "original",
+ "made_with": {
+  "model": "a Canticle card (Gemini 4 Neon / GPT-6.1 Sol; last critic gemini-4-neon)",
+  "tier": "masterpiece",
+  "rounds": 2
+ },
+ "verdict": "improve",
+ "scores": {
+  "silhouette": 3,
+  "proportions": 3,
+  "identity": 2,
+  "depth": 2,
+  "composition": 1,
+  "assembly": 2,
+  "motion": 2,
+  "density": 2,
+  "honesty": 3
+ },
+ "period": null,
+ "place": null,
+ "sources": [
+  {
+   "id": "request",
+   "title": "CANTICLE card XA03 and PLAN-SOL.data.json component-box envelope",
+   "kind": "user_request"
+  },
+  {
+   "id": "schuco-fws50",
+   "title": "Schuco FWS 50 / FWS 60 Aluminium Mullion-Transom Curtain Wall",
+   "url": "https://alumproof.com/en/product/schuco-fws-50/",
+   "kind": "reference_image"
+  },
+  {
+   "id": "intertek-spandrel",
+   "title": "Intertek STI/BPF 120-26 Curtain Wall Slab-Edge Anchor and Spandrel Assembly",
+   "url": "https://bpdirectory.intertek.com/controls/SDDocumentViewer.aspx?document_id=943211&name=STI%2FBPF+120-26",
+   "kind": "document"
+  },
+  {
+   "id": "dormakaba-es200",
+   "title": "dormakaba ES 200 Automatic Sliding Door Operator",
+   "url": "https://www.dormakaba.com/ie-en/offering/products/entrance-systems/sliding-door-operators/es-200--do_172",
+   "kind": "reference_image"
+  },
+  {
+   "id": "jansen-viss",
+   "title": "Jansen VISS Fire Facade EI60 Glazed Steel Fire Portal System",
+   "url": "https://www.jansen.com/en/building-systems-profile-systems-steel/products/detail/viss-fire-facade-ei60-1.html",
+   "kind": "reference_image"
+  },
+  {
+   "id": "schuco-aws114",
+   "title": "Schuco AWS 114 Motorized Concealed Curtain-Wall Insert Vent",
+   "url": "https://www.schueco.com/cu/architects/products/facades/insert-element/aws-114",
+   "kind": "reference_image"
+  }
+ ],
+ "photos": [],
+ "stills": [
+  "hero.jpg",
+  "thumb.jpg"
+ ],
+ "featured": false,
+ "added": "2026-12-24"
+}

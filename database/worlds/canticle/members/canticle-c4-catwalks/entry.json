@@ -1,0 +1,48 @@
+{
+ "format": "construct-database-entry",
+ "version": 1,
+ "id": "canticle-c4-catwalks",
+ "title": "canticle-c4-catwalks",
+ "author": "the Construct project",
+ "world": "canticle",
+ "licence": "proprietary",
+ "training": false,
+ "category": "architecture",
+ "accuracy": "original",
+ "made_with": {
+  "model": null,
+  "tier": "standard",
+  "rounds": 0
+ },
+ "verdict": null,
+ "scores": null,
+ "period": null,
+ "place": null,
+ "sources": [
+  {
+   "id": "request",
+   "title": "The artist's request (via the coordinator)",
+   "kind": "user_request"
+  },
+  {
+   "id": "wp-guard-rail",
+   "title": "Wikipedia: Guard rail",
+   "url": "https://en.wikipedia.org/wiki/Guard_rail",
+   "kind": "document"
+  },
+  {
+   "id": "wp-data-center",
+   "title": "Wikipedia: Data center",
+   "url": "https://en.wikipedia.org/wiki/Data_center",
+   "kind": "document"
+  }
+ ],
+ "photos": [],
+ "stills": [
+  "hero.jpg",
+  "thumb.jpg"
+ ],
+ "featured": false,
+ "added": "2026-12-24",
+ "notes": "one of Canticle's five hall cards, a mechanical split of CANTICLE's hall (the entry canticle-hall), whose maker is not recorded; no judged rounds of its own; its research recorded 24 Dec 2026 from fetched references"
+}

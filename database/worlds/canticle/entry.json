@@ -1,0 +1,1439 @@
+{
+ "format": "construct-database-world",
+ "version": 1,
+ "id": "canticle",
+ "title": "Canticle",
+ "author": "the Construct project",
+ "licence": "proprietary",
+ "training": false,
+ "made_with": {
+  "model": "Gemini 4 Neon, GPT-6.1 Sol, DeepSeek V4.1 Flash, GPT-6.2 Sol; assembled by Claude",
+  "tier": "masterpiece",
+  "rounds": null
+ },
+ "verdict": null,
+ "scores": null,
+ "period": null,
+ "place": null,
+ "sources": [
+  {
+   "id": "owner-sol-brief",
+   "title": "Owner-approved phase brief; Phase1 owner amendment supersedes local-frame, lens and stop rules",
+   "url": "~/Canticle World/SOL-BRIEF.md",
+   "kind": "document"
+  },
+  {
+   "id": "original-plan",
+   "title": "CANTICLE site, originality, routes and signage",
+   "url": "~/Canticle World/PLAN.md",
+   "kind": "document"
+  },
+  {
+   "id": "slice-corrections",
+   "title": "First-block list and owner corrections",
+   "url": "~/Canticle World/PLAN-SLICE-DRAFT.md",
+   "kind": "document"
+  },
+  {
+   "id": "accepted-hall",
+   "title": "Accepted five-piece hall; unchanged owned geometry imported",
+   "url": "~/Canticle World/STEP1.md",
+   "kind": "document"
+  },
+  {
+   "id": "lookdev",
+   "title": "Approved cool-dusk look and route reservations",
+   "url": "~/Canticle World/LOOKDEV.md",
+   "kind": "document"
+  },
+  {
+   "id": "approved-cameras",
+   "title": "Approved A-D eyes, targets and FOV; kept exact, per-view native lens support pending",
+   "url": "cameras.json",
+   "kind": "document"
+  },
+  {
+   "id": "reference-research",
+   "title": "Reviewed real-world construction references; game images mood/navigation only",
+   "url": "~/Canticle World/references/index.html",
+   "kind": "document"
+  },
+  {
+   "id": "sol-whole-site-plan",
+   "title": "Owner-approved whole-site plan with Phase1 local-frame/one-item amendment",
+   "url": "PLAN-SOL.md",
+   "kind": "document"
+  },
+  {
+   "id": "phase1-checks",
+   "title": "Exact hall-alone native baseline, before any new pilot placement",
+   "url": "verification/hall-baseline.json",
+   "kind": "document"
+  },
+  {
+   "id": "owner-brief",
+   "title": "Owner brief for the SŌRIN Prague HQ world",
+   "url": "PROMPT.md",
+   "kind": "user_request"
+  },
+  {
+   "id": "canticle-plan",
+   "title": "CANTICLE PLAN.md — world frame, society, technology, signage",
+   "url": "../Canticle World/PLAN.md",
+   "kind": "document"
+  },
+  {
+   "id": "site-plan",
+   "title": "Designed site plan of the SORIN Prague HQ (world frame, coordinates, open edges)",
+   "url": "survey/site-plan.md",
+   "kind": "drawing"
+  },
+  {
+   "id": "canticle-lookdev",
+   "title": "CANTICLE LOOKDEV.md — palette and grade",
+   "url": "../Canticle World/LOOKDEV.md",
+   "kind": "document"
+  },
+  {
+   "id": "canticle-world",
+   "title": "CANTICLE world.json — frame, views, presentation",
+   "url": "../Canticle World/world/world.json",
+   "kind": "document"
+  },
+  {
+   "id": "pagoda-survey",
+   "title": "Survey of the Hōryū-ji five-storey pagoda and Chūmon: sizes and how each is known",
+   "url": "survey/pagoda-survey.json",
+   "kind": "dataset"
+  },
+  {
+   "id": "survey-sources",
+   "title": "Survey sources and quotations",
+   "url": "survey/sources.json",
+   "kind": "dataset"
+  },
+  {
+   "id": "reference-credits",
+   "title": "Photograph and reference credits with licences",
+   "url": "references/CREDITS.md",
+   "kind": "document"
+  },
+  {
+   "id": "mood-note",
+   "title": "Atmosphere-only note for the private Deus Ex mood screenshots (never copied)",
+   "url": "references/mood-deus-ex/NOTE.md",
+   "kind": "document"
+  },
+  {
+   "id": "cuzk-inspire",
+   "title": "ČÚZK INSPIRE Buildings WFS, bu:Building BU.1732360",
+   "url": "https://services.cuzk.cz/wfs/inspire-bu-wfs.asp",
+   "kind": "dataset"
+  },
+  {
+   "id": "cuzk-dmr5g",
+   "title": "ČÚZK DMR 5G digital terrain model",
+   "url": "https://ags.cuzk.gov.cz/arcgis2/rest/services/dmr5g/ImageServer",
+   "kind": "dataset"
+  },
+  {
+   "id": "osm-wall",
+   "title": "OpenStreetMap cemetery wall way 32964439 (source cuzk:km)",
+   "url": "https://www.openstreetmap.org/way/32964439",
+   "kind": "dataset"
+  },
+  {
+   "id": "wikimedia-references",
+   "title": "Photographs of Sedlec Ossuary exterior, interior and cemetery",
+   "url": "references/CREDITS.md",
+   "kind": "reference_image"
+  },
+  {
+   "id": "cuzk-inspire-buildings",
+   "title": "ČÚZK INSPIRE Buildings (bu:Building), WFS 2.0.0, bbox 50.0905,14.4005,50.0945,14.4075",
+   "url": "data/footprints.geojson",
+   "kind": "dataset"
+  },
+  {
+   "id": "gl-cuzk-dmr5g",
+   "title": "ČÚZK DMR 5G digital relief model, S-JTSK LAZ sheet Praha 7-1",
+   "url": "data/source/PRAH71.laz",
+   "kind": "dataset"
+  },
+  {
+   "id": "ipr-praha",
+   "title": "IPR Praha / Geoportál Praha open data: relative and absolute building heights and terrain, 1 m classified rasters",
+   "url": "data/survey.json",
+   "kind": "dataset"
+  },
+  {
+   "id": "ref-callejon",
+   "title": "Callejón del oro, Praga, República Checa, 2022-07-02, DD 139 — Diego Delso, CC BY-SA 4.0",
+   "url": "references/Callej_n_del_oro_Praga_Rep_blica_Checa_2022-07-02_DD_139.jpg",
+   "kind": "reference_image"
+  },
+  {
+   "id": "ref-kafka-22",
+   "title": "CZ-Prag-hrad-goldene-gasse-22 — Balou46, CC BY-SA 3.0",
+   "url": "references/CZ-Prag-hrad-goldene-gasse-22.jpg",
+   "kind": "reference_image"
+  },
+  {
+   "id": "cuzk-data",
+   "title": "ČÚZK Otevřená data (Open Data): INSPIRE Buildings and DMR 5G",
+   "url": "https://www.cuzk.gov.cz/Uvod/Produkty-a-sluzby/Otevrena-data/Otevrena-data-zakladni-informace.aspx",
+   "kind": "dataset"
+  },
+  {
+   "id": "ipr-geoportal",
+   "title": "IPR Praha Geoportál Praha — data and services (3D buildings, heights, terrain)",
+   "url": "https://geoportalpraha.cz/en/data-and-services",
+   "kind": "dataset"
+  }
+ ],
+ "photos": [],
+ "stills": [
+  "hero.jpg",
+  "thumb.jpg"
+ ],
+ "featured": false,
+ "added": "2026-12-24",
+ "notes": "Canticle, the author's invented 2070s Central European old town, as one city: Canticle itself (its hall, Canticle Street, its rows, closing blocks and next block: 103 cards, with the street pieces and vehicles commissioned for it) and its districts, all touching: Golden Lane 2071 on its castle terrace at the west gate, Kostnice Sedlec 2070 on the rear lane, SŌRIN pagoda HQ straight on from Canticle Street's east gate, joined by a square, a lane and a row of houses (401 placements of 193 constructs). Too big for one page (about 4 million solid triangles and 200,000 styles whole), it is published as pages: the whole city as an overview (each construct whole on a double-click) and the districts at full detail, each loading in pieces, nearest first. Who made what: Canticle's cards by Gemini 4 Neon and GPT-6.1 Sol (their rounds judged by independent critics); Golden Lane, Sedlec, SŌRIN and the fast props by DeepSeek V4.1 Flash in Hermes; the vehicles by GPT-6.2 Sol; the assembly into one city, the joins, Golden Lane's later pieces (castle hill, tower links, retrofit kits, plaza) and the polish by Claude. Each member's record names its maker. No masterpiece run of Canticle, its districts or its pieces met the masterpiece floor (every criterion at 3): each stopped at a round cap or a plateau, as the runs' own records say. Twelve of Golden Lane's later pieces and Canticle's five hall cards recorded their research after the build (24 Dec 2026), from real references fetched into their dossiers; their geometry is unchanged. Earlier entries folded in: Kostnice Sedlec 2070 and SŌRIN pagoda HQ (23 Dec), now districts of this one. Canticle's hall built as one construct earlier, the Compute Nave, is its own entry (canticle-hall).",
+ "members": [
+  {
+   "id": "canticle-c1-shell",
+   "title": "canticle-c1-shell",
+   "entry": "members/canticle-c1-shell",
+   "placements": 1,
+   "note": "a mechanical split of CANTICLE's hall (canticle-hall); maker not recorded"
+  },
+  {
+   "id": "canticle-c2-rose",
+   "title": "canticle-c2-rose",
+   "entry": "members/canticle-c2-rose",
+   "placements": 1,
+   "note": "a mechanical split of CANTICLE's hall (canticle-hall); maker not recorded"
+  },
+  {
+   "id": "canticle-c3-racks",
+   "title": "canticle-c3-racks",
+   "entry": "members/canticle-c3-racks",
+   "placements": 1,
+   "note": "a mechanical split of CANTICLE's hall (canticle-hall); maker not recorded"
+  },
+  {
+   "id": "canticle-c4-catwalks",
+   "title": "canticle-c4-catwalks",
+   "entry": "members/canticle-c4-catwalks",
+   "placements": 1,
+   "note": "a mechanical split of CANTICLE's hall (canticle-hall); maker not recorded"
+  },
+  {
+   "id": "canticle-c5-dais",
+   "title": "canticle-c5-dais",
+   "entry": "members/canticle-c5-dais",
+   "placements": 1,
+   "note": "a mechanical split of CANTICLE's hall (canticle-hall); maker not recorded"
+  },
+  {
+   "id": "canticle-c6-west-front",
+   "title": "CANTICLE — The Custodians’ Gate",
+   "entry": "members/canticle-c6-west-front",
+   "placements": 1
+  },
+  {
+   "id": "canticle-c7a-north-tower",
+   "title": "Canticle · North relay tower",
+   "entry": "members/canticle-c7a-north-tower",
+   "placements": 1
+  },
+  {
+   "id": "canticle-c7b-south-tower",
+   "title": "Canticle — Bell and the Clear Ascent",
+   "entry": "members/canticle-c7b-south-tower",
+   "placements": 1
+  },
+  {
+   "id": "canticle-c10-parvis",
+   "title": "Canticle — Parvis of the Listener",
+   "entry": "members/canticle-c10-parvis",
+   "placements": 1
+  },
+  {
+   "id": "canticle-c10b-checkpoint",
+   "title": "Canticle · Public inspection checkpoint",
+   "entry": "members/canticle-c10b-checkpoint",
+   "placements": 1
+  },
+  {
+   "id": "canticle-g1-street",
+   "title": "G1 · Civic rail street / dlážděná trať",
+   "entry": "members/canticle-g1-street",
+   "placements": 1
+  },
+  {
+   "id": "canticle-g2-paving",
+   "title": "Canticle — dressed civic paving and maintainable drains",
+   "entry": "members/canticle-g2-paving",
+   "placements": 1
+  },
+  {
+   "id": "canticle-lamp-post",
+   "title": "Canticle — heritage post / LED lantern",
+   "entry": "members/canticle-lamp-post",
+   "placements": 12
+  },
+  {
+   "id": "canticle-bollards",
+   "title": "CANTICLE — civic cast-iron bollard",
+   "entry": "members/canticle-bollards",
+   "placements": 6
+  },
+  {
+   "id": "canticle-queue-rails",
+   "title": "canticle-queue-rails",
+   "entry": "members/canticle-queue-rails",
+   "placements": 2
+  },
+  {
+   "id": "canticle-arrival-bay",
+   "title": "Canticle Street — empty civic arrival bay",
+   "entry": "members/canticle-arrival-bay",
+   "placements": 1
+  },
+  {
+   "id": "canticle-holo-billboard-pole",
+   "title": "LINKA C — two-sided information pole",
+   "entry": "members/canticle-holo-billboard-pole",
+   "placements": 1
+  },
+  {
+   "id": "canticle-police-drone-pylon",
+   "title": "DOHLED · Police drone and ballasted pylon",
+   "entry": "members/canticle-police-drone-pylon",
+   "placements": 1
+  },
+  {
+   "id": "kvhi-kagero-gtx-2077",
+   "title": "2077 KVHI Kagerō GT-X 'Tachikaze' — Cryo-Hydrogen Ground-Effect Hypercar",
+   "entry": "members/kvhi-kagero-gtx-2077",
+   "placements": 1,
+   "note": "the Kagerō as Canticle placed it (16 Dec 2026): an earlier state of the entry kagero, before its side glazing was split from the rear quarter glass"
+  },
+  {
+   "id": "canticle-vending-machine",
+   "title": "Canticle · Nápoje",
+   "entry": "members/canticle-vending-machine",
+   "placements": 1
+  },
+  {
+   "id": "canticle-newsstand-kiosk",
+   "title": "TISK — Ulice Kantika newsstand",
+   "entry": "members/canticle-newsstand-kiosk",
+   "placements": 1
+  },
+  {
+   "id": "canticle-n2",
+   "title": "Lékárna 24 — the stepped-gable pharmacy",
+   "entry": "members/canticle-n2",
+   "placements": 1
+  },
+  {
+   "id": "canticle-n3",
+   "title": "NUDLE VOLTA · scratched-plaster noodle house",
+   "entry": "members/canticle-n3",
+   "placements": 2
+  },
+  {
+   "id": "canticle-n1",
+   "title": "KAVÁRNA SIGNÁL — the listening house",
+   "entry": "members/canticle-n1",
+   "placements": 2
+  },
+  {
+   "id": "canticle-n4",
+   "title": "OPRAVNA ELEKTRO — merchant house and public passage",
+   "entry": "members/canticle-n4",
+   "placements": 2
+  },
+  {
+   "id": "canticle-street-plate-sign-pole",
+   "title": "Canticle Street Plate Sign Pole",
+   "entry": "members/canticle-street-plate-sign-pole",
+   "placements": 2
+  },
+  {
+   "id": "canticle-n5",
+   "title": "Dům vrstev — retained merchant shell",
+   "entry": "members/canticle-n5",
+   "placements": 1
+  },
+  {
+   "id": "canticle-bike-rack-scooters",
+   "title": "Canticle Bike Rack Scooters",
+   "entry": "members/canticle-bike-rack-scooters",
+   "placements": 1
+  },
+  {
+   "id": "canticle-v3-patrol-vehicle",
+   "title": "Canticle · HLÍDKA compact civic crossover",
+   "entry": "members/canticle-v3-patrol-vehicle",
+   "placements": 1
+  },
+  {
+   "id": "canticle-crossing-signal",
+   "title": "Canticle · Crossing signal",
+   "entry": "members/canticle-crossing-signal",
+   "placements": 2
+  },
+  {
+   "id": "canticle-m1-metro",
+   "title": "Canticle M1 Metro — Entrance Pavilion, Two-Stage Descent & Controlled Lower Mouth",
+   "entry": "members/canticle-m1-metro",
+   "placements": 1
+  },
+  {
+   "id": "canticle-n6",
+   "title": "DŮM OBZOR — merged burgherhouse and setback roof studio",
+   "entry": "members/canticle-n6",
+   "placements": 3
+  },
+  {
+   "id": "canticle-e1",
+   "title": "DŮM MEZNÍ — east corner house",
+   "entry": "members/canticle-e1",
+   "placements": 1
+  },
+  {
+   "id": "canticle-planter-holo-tree",
+   "title": "Canticle · Zeleň / fictional lumen graft",
+   "entry": "members/canticle-planter-holo-tree",
+   "placements": 16
+  },
+  {
+   "id": "canticle-t1",
+   "title": "Lichthof — West tenement, north half",
+   "entry": "members/canticle-t1",
+   "placements": 1
+  },
+  {
+   "id": "canticle-g5-tram-stop",
+   "title": "Kantikl — Transparent Civic Tram Stop",
+   "entry": "members/canticle-g5-tram-stop",
+   "placements": 1
+  },
+  {
+   "id": "canticle-g6-tram",
+   "title": "Canticle · 4 NÁDRAŽÍ · original articulated tram",
+   "entry": "members/canticle-g6-tram",
+   "placements": 1
+  },
+  {
+   "id": "canticle-g4-catenary",
+   "title": "Canticle Street Tramway Catenary (G4)",
+   "entry": "members/canticle-g4-catenary",
+   "placements": 1
+  },
+  {
+   "id": "canticle-n5b",
+   "title": "Gutted house: independent glass box inside N5",
+   "entry": "members/canticle-n5b",
+   "placements": 1
+  },
+  {
+   "id": "canticle-c8a-left-flank",
+   "title": "CANTICLE · West service flank / Západní servisní opěry",
+   "entry": "members/canticle-c8a-left-flank",
+   "placements": 1
+  },
+  {
+   "id": "canticle-c9b-aisle-roofs",
+   "title": "CANTICLE C9b — Aisle roofs, service ascent, antenna farm and drone nest",
+   "entry": "members/canticle-c9b-aisle-roofs",
+   "placements": 1
+  },
+  {
+   "id": "canticle-trash-unit",
+   "title": "Canticle Trash Unit",
+   "entry": "members/canticle-trash-unit",
+   "placements": 1
+  },
+  {
+   "id": "canticle-bench",
+   "title": "CANTICLE Parvis Bench Pair (Original Civic Design)",
+   "entry": "members/canticle-bench",
+   "placements": 1
+  },
+  {
+   "id": "canticle-c9-nave-roof",
+   "title": "CANTICLE C9 — Nave roof, radiators and access hatch",
+   "entry": "members/canticle-c9-nave-roof",
+   "placements": 1
+  },
+  {
+   "id": "canticle-cafe-tables-chairs",
+   "title": "Café tables and chairs (Kavárna Signál)",
+   "entry": "members/canticle-cafe-tables-chairs",
+   "placements": 1
+  },
+  {
+   "id": "canticle-c8b-right-flank",
+   "title": "C8b | Counterforts and sealed observatory dock",
+   "entry": "members/canticle-c8b-right-flank",
+   "placements": 1
+  },
+  {
+   "id": "canticle-cones-barriers",
+   "title": "Cones and barriers",
+   "entry": "members/canticle-cones-barriers",
+   "placements": 1
+  },
+  {
+   "id": "canticle-c11-rear",
+   "title": "CANTICLE C11 — Rear exterior, louvres, coolant headers and maintenance sleeve",
+   "entry": "members/canticle-c11-rear",
+   "placements": 1
+  },
+  {
+   "id": "canticle-c3b-containment",
+   "title": "CANTICLE C3b — Outer-Aisle Containment, Surface Raceways & Cable Management",
+   "entry": "members/canticle-c3b-containment",
+   "placements": 1
+  },
+  {
+   "id": "canticle-a1",
+   "title": "Cable Alley: supported cables, escape stair and AC",
+   "entry": "members/canticle-a1",
+   "placements": 1
+  },
+  {
+   "id": "canticle-g3-ground",
+   "title": "Alley, service-court/rear-lane and north-alley ground",
+   "entry": "members/canticle-g3-ground",
+   "placements": 1
+  },
+  {
+   "id": "canticle-k1-annex-site",
+   "title": "Annex Construction Site: Complete Temporary Worksite",
+   "entry": "members/canticle-k1-annex-site",
+   "placements": 1
+  },
+  {
+   "id": "canticle-delivery-drone",
+   "title": "Delivery drone",
+   "entry": "members/canticle-delivery-drone",
+   "placements": 1
+  },
+  {
+   "id": "canticle-cable-span-sag",
+   "title": "Cable span with sag",
+   "entry": "members/canticle-cable-span-sag",
+   "placements": 1
+  },
+  {
+   "id": "canticle-crates-pallets",
+   "title": "Crates and pallets",
+   "entry": "members/canticle-crates-pallets",
+   "placements": 1
+  },
+  {
+   "id": "canticle-trash-bags-litter",
+   "title": "Trash bags and litter",
+   "entry": "members/canticle-trash-bags-litter",
+   "placements": 1
+  },
+  {
+   "id": "canticle-bottles-cans",
+   "title": "Bottles and cans",
+   "entry": "members/canticle-bottles-cans",
+   "placements": 1
+  },
+  {
+   "id": "canticle-steam-manhole",
+   "title": "Steam manhole",
+   "entry": "members/canticle-steam-manhole",
+   "placements": 1
+  },
+  {
+   "id": "canticle-a2",
+   "title": "CANTICLE A2: Cable Alley Electronics Repair Stall",
+   "entry": "members/canticle-a2",
+   "placements": 1
+  },
+  {
+   "id": "canticle-ac-unit",
+   "title": "Wall-Mounted Split-System Outdoor AC Unit",
+   "entry": "members/canticle-ac-unit",
+   "placements": 1
+  },
+  {
+   "id": "canticle-cable-tray-run",
+   "title": "Cable tray run",
+   "entry": "members/canticle-cable-tray-run",
+   "placements": 1
+  },
+  {
+   "id": "canticle-v2-delivery-van",
+   "title": "CANTICLE V2 · Compact Urban Delivery Van",
+   "entry": "members/canticle-v2-delivery-van",
+   "placements": 1
+  },
+  {
+   "id": "canticle-junction-cabinet",
+   "title": "Junction cabinet",
+   "entry": "members/canticle-junction-cabinet",
+   "placements": 1
+  },
+  {
+   "id": "canticle-t2",
+   "title": "West Tenement (South Half) — CANTICLE T2",
+   "entry": "members/canticle-t2",
+   "placements": 1
+  },
+  {
+   "id": "canticle-dish-antenna-set",
+   "title": "Dish and antenna set",
+   "entry": "members/canticle-dish-antenna-set",
+   "placements": 1
+  },
+  {
+   "id": "canticle-n8",
+   "title": "CANTICLE N8 — Back Courtyard (Paving, Sheds, Supported Rear Stairs & Washing Lines)",
+   "entry": "members/canticle-n8",
+   "placements": 1
+  },
+  {
+   "id": "canticle-v1-compact-car",
+   "title": "Canticle V1 | Compact Five-Door Electric Hatchback",
+   "entry": "members/canticle-v1-compact-car",
+   "placements": 1
+  },
+  {
+   "id": "canticle-n7",
+   "title": "Hotel Železná Růže: street-front range",
+   "entry": "members/canticle-n7",
+   "placements": 1
+  },
+  {
+   "id": "canticle-n7b",
+   "title": "Hotel Železná Růže — Rear Wing, Courtyard Façades & Court (N7b)",
+   "entry": "members/canticle-n7b",
+   "placements": 1
+  },
+  {
+   "id": "canticle-posters-flyers",
+   "title": "Street Noticeboard — Posters and Flyers",
+   "entry": "members/canticle-posters-flyers",
+   "placements": 1
+  },
+  {
+   "id": "canticle-camera-cluster",
+   "title": "Camera cluster (DOHLED / MONITORING)",
+   "entry": "members/canticle-camera-cluster",
+   "placements": 1
+  },
+  {
+   "id": "canticle-ge",
+   "title": "Canticle Card GE — East Occupied Bridge Building (Mostní dům)",
+   "entry": "members/canticle-ge",
+   "placements": 1
+  },
+  {
+   "id": "canticle-r1",
+   "title": "CANTICLE R1: Rear yard wall, working gate and rear-lane edge",
+   "entry": "members/canticle-r1",
+   "placements": 1
+  },
+  {
+   "id": "canticle-gw",
+   "title": "West Town-Gate Tower with Real Tram Portal (GW)",
+   "entry": "members/canticle-gw",
+   "placements": 1
+  },
+  {
+   "id": "canticle-neon-sign-frame",
+   "title": "Neon sign frame (Kavárna Signál / Café)",
+   "entry": "members/canticle-neon-sign-frame",
+   "placements": 1
+  },
+  {
+   "id": "canticle-xa01",
+   "title": "Canticle Annex — Podium Structural Frame and Occupied Floors (XA01)",
+   "entry": "members/canticle-xa01",
+   "placements": 1
+  },
+  {
+   "id": "canticle-xa02",
+   "title": "CANTICLE XA02 — Annex setback upper frame and occupied floors",
+   "entry": "members/canticle-xa02",
+   "placements": 1
+  },
+  {
+   "id": "canticle-xa04",
+   "title": "CANTICLE Annex — Podium east and south glazed envelopes (XA04)",
+   "entry": "members/canticle-xa04",
+   "placements": 1
+  },
+  {
+   "id": "canticle-xa03",
+   "title": "Podium west and north glazed envelopes",
+   "entry": "members/canticle-xa03",
+   "placements": 1
+  },
+  {
+   "id": "canticle-xa05",
+   "title": "CANTICLE XA05 — Upper west and north glazed envelopes",
+   "entry": "members/canticle-xa05",
+   "placements": 1
+  },
+  {
+   "id": "canticle-xa06",
+   "title": "Canticle Annex — Upper East and South Glazed Envelopes (XA06)",
+   "entry": "members/canticle-xa06",
+   "placements": 1
+  },
+  {
+   "id": "canticle-xa07",
+   "title": "Annex Paired Glass Lifts and Landing System (XA07)",
+   "entry": "members/canticle-xa07",
+   "placements": 1
+  },
+  {
+   "id": "canticle-xa08",
+   "title": "Annex Preserved Stone Fragment and Lobby Interior (XA08)",
+   "entry": "members/canticle-xa08",
+   "placements": 1
+  },
+  {
+   "id": "canticle-xa09",
+   "title": "Annex exposed setback roofs and maintenance terraces (XA09)",
+   "entry": "members/canticle-xa09",
+   "placements": 1
+  },
+  {
+   "id": "canticle-xa10",
+   "title": "CANTICLE XA10 — Annex roof, drone pad, screen crown and maintenance davit",
+   "entry": "members/canticle-xa10",
+   "placements": 1
+  },
+  {
+   "id": "canticle-xy01",
+   "title": "Paired accessible cooling towers (XY01)",
+   "entry": "members/canticle-xy01",
+   "placements": 1
+  },
+  {
+   "id": "canticle-xb01",
+   "title": "CANTICLE XB01 — Annex–hall enclosed skybridge",
+   "entry": "members/canticle-xb01",
+   "placements": 1
+  },
+  {
+   "id": "canticle-xy02",
+   "title": "CANTICLE XY02 — Rear Coolant Headers, Pump Skid and Isolation Racks",
+   "entry": "members/canticle-xy02",
+   "placements": 1
+  },
+  {
+   "id": "canticle-xy03",
+   "title": "Loading house and pit-supported dock (XY03)",
+   "entry": "members/canticle-xy03",
+   "placements": 1
+  },
+  {
+   "id": "canticle-xy04",
+   "title": "CANTICLE XY04 — Autonomous Counterbalance Forklift Robot",
+   "entry": "members/canticle-xy04",
+   "placements": 1
+  },
+  {
+   "id": "canticle-xy05",
+   "title": "20ft Unbranded Cargo Container (ISO 1CC / 22G1)",
+   "entry": "members/canticle-xy05",
+   "placements": 1
+  },
+  {
+   "id": "canticle-xy06",
+   "title": "CANTICLE XY06 — Yard Delivery Pad and Charging Equipment",
+   "entry": "members/canticle-xy06",
+   "placements": 1
+  },
+  {
+   "id": "canticle-xy08",
+   "title": "Yard lateral fences, service gate and pedestrian bypass",
+   "entry": "members/canticle-xy08",
+   "placements": 1
+  },
+  {
+   "id": "canticle-xy09",
+   "title": "Grounded Guard Camera Mast (XY09)",
+   "entry": "members/canticle-xy09",
+   "placements": 1
+  },
+  {
+   "id": "canticle-xy10",
+   "title": "CANTICLE XY10 — Yard ground, drainage and rear-hatch approach",
+   "entry": "members/canticle-xy10",
+   "placements": 1
+  },
+  {
+   "id": "canticle-xh01",
+   "title": "XH01: Metro-to-east collector lobby and stationward seam",
+   "entry": "members/canticle-xh01",
+   "placements": 1
+  },
+  {
+   "id": "canticle-xh02",
+   "title": "CANTICLE XH02 — East collector trunk and yard turn",
+   "entry": "members/canticle-xh02",
+   "placements": 1
+  },
+  {
+   "id": "canticle-xh03",
+   "title": "XH03: Yard Escape Stair and Actual Ground Opening",
+   "entry": "members/canticle-xh03",
+   "placements": 1
+  },
+  {
+   "id": "canticle-xl01",
+   "title": "West tenement back gardens and planted terraces",
+   "entry": "members/canticle-xl01",
+   "placements": 1
+  },
+  {
+   "id": "canticle-xl02",
+   "title": "Southwest walled orchard and rain court (XL02)",
+   "entry": "members/canticle-xl02",
+   "placements": 1
+  },
+  {
+   "id": "canticle-xl03",
+   "title": "East Annex promenade and collector roof landscape (XL03)",
+   "entry": "members/canticle-xl03",
+   "placements": 1
+  },
+  {
+   "id": "canticle-xl04",
+   "title": "Southeast stormwater garden and rear-lane closure",
+   "entry": "members/canticle-xl04",
+   "placements": 1
+  },
+  {
+   "id": "canticle-xl05",
+   "title": "CANTICLE XL05: South Annex garden and rear-hall transition court",
+   "entry": "members/canticle-xl05",
+   "placements": 1
+  },
+  {
+   "id": "canticle-xl06",
+   "title": "CANTICLE XL06: Hall–Annex slot ground and bridge-under garden",
+   "entry": "members/canticle-xl06",
+   "placements": 1
+  },
+  {
+   "id": "canticle-hydrant",
+   "title": "KANTIKA H-04 — retrofitted Czech street hydrant, Canticle Prague 2070s",
+   "entry": "../../canticle-hydrant",
+   "placements": 10
+  },
+  {
+   "id": "canticle-implant-cart",
+   "title": "DÍLNA HAVRAN — implant-repair street cart, Canticle Prague 2070s",
+   "entry": "../../canticle-implant-cart",
+   "placements": 3
+  },
+  {
+   "id": "vreten-svor-72",
+   "title": "VŘETEN / SVOR 72",
+   "entry": "../../vreten-svor-72",
+   "placements": 5
+  },
+  {
+   "id": "veldrun-sal-08",
+   "title": "VELDRUN / SÁL 08",
+   "entry": "../../veldrun-sal-08",
+   "placements": 3
+  },
+  {
+   "id": "canticle-drone-dock",
+   "title": "Cable-relay drone dock bolted to an old castle wall (Canticle, 2070s Prague) — original design",
+   "entry": "../../canticle-drone-dock",
+   "placements": 1
+  },
+  {
+   "id": "sorin-pagoda",
+   "title": "SŌRIN 001 — Hōryū-ji five-storey pagoda, relocated and retrofitted",
+   "entry": "members/sorin-pagoda",
+   "placements": 1
+  },
+  {
+   "id": "sorin-gate",
+   "title": "SŌRIN gate — Hōryū-ji Chūmon (Middle Gate) as security checkpoint",
+   "entry": "members/sorin-gate",
+   "placements": 1
+  },
+  {
+   "id": "sorin-sanctum",
+   "title": "SŌRIN sanctum — shrine hall turned server sanctum",
+   "entry": "members/sorin-sanctum",
+   "placements": 1
+  },
+  {
+   "id": "sorin-cloister",
+   "title": "SŌRIN cloister — kairō ranges and inner courtyard",
+   "entry": "members/sorin-cloister",
+   "placements": 1
+  },
+  {
+   "id": "sorin-tower",
+   "title": "SŌRIN tower, annex wing, plant podium and skybridges",
+   "entry": "members/sorin-tower",
+   "placements": 1
+  },
+  {
+   "id": "sorin-roofplant",
+   "title": "SŌRIN roof-tier plant — compute decks, cooling platform, beacon ring",
+   "entry": "members/sorin-roofplant",
+   "placements": 1
+  },
+  {
+   "id": "sorin-yard",
+   "title": "SŌRIN service yard — plant, container, cable tray and lane gate",
+   "entry": "members/sorin-yard",
+   "placements": 1
+  },
+  {
+   "id": "sorin-forecourt",
+   "title": "SORIN forecourt — court arch, visitor pavilion, checkpoint",
+   "entry": "members/sorin-forecourt",
+   "placements": 1
+  },
+  {
+   "id": "sorin-street-row",
+   "title": "Street row — old-town houses and SORIN shop corner",
+   "entry": "members/sorin-street-row",
+   "placements": 1
+  },
+  {
+   "id": "sorin-street-ground",
+   "title": "Sorinova tram street — road, rails, stop, pavements",
+   "entry": "members/sorin-street-ground",
+   "placements": 1
+  },
+  {
+   "id": "cemetery-grounds",
+   "title": "Kostnice Sedlec 2070 - Cemetery Grounds and Wall",
+   "entry": "members/cemetery-grounds",
+   "placements": 1
+  },
+  {
+   "id": "church-and-ossuary",
+   "title": "Kostnice Sedlec 2070 - Church of All Saints and Ossuary",
+   "entry": "members/church-and-ossuary",
+   "placements": 1
+  },
+  {
+   "id": "memorial-data-pillar",
+   "title": "Memorial data pillar, Sedlec reliquary cemetery (2070s)",
+   "entry": "members/memorial-data-pillar",
+   "placements": 7
+  },
+  {
+   "id": "canticle-lamp-post-sedlec",
+   "title": "Canticle — heritage post / LED lantern",
+   "entry": "members/canticle-lamp-post-sedlec",
+   "placements": 4
+  },
+  {
+   "id": "canticle-street-plate-sign-pole-sedlec",
+   "title": "Canticle Street Plate Sign Pole",
+   "entry": "members/canticle-street-plate-sign-pole-sedlec",
+   "placements": 2
+  },
+  {
+   "id": "canticle-bollards-sedlec",
+   "title": "CANTICLE — civic cast-iron bollard",
+   "entry": "members/canticle-bollards-sedlec",
+   "placements": 4
+  },
+  {
+   "id": "canticle-planter-holo-tree-sedlec",
+   "title": "Canticle · Zeleň / fictional lumen graft",
+   "entry": "members/canticle-planter-holo-tree-sedlec",
+   "placements": 1
+  },
+  {
+   "id": "canticle-cones-barriers-sedlec",
+   "title": "Cones and barriers",
+   "entry": "members/canticle-cones-barriers-sedlec",
+   "placements": 3
+  },
+  {
+   "id": "canticle-camera-cluster-sedlec",
+   "title": "Camera cluster (DOHLED / MONITORING)",
+   "entry": "members/canticle-camera-cluster-sedlec",
+   "placements": 19
+  },
+  {
+   "id": "canticle-ac-unit-sedlec",
+   "title": "Wall-Mounted Split-System Outdoor AC Unit",
+   "entry": "members/canticle-ac-unit-sedlec",
+   "placements": 18
+  },
+  {
+   "id": "canticle-junction-cabinet-sedlec",
+   "title": "Junction cabinet",
+   "entry": "members/canticle-junction-cabinet-sedlec",
+   "placements": 11
+  },
+  {
+   "id": "castle-hill",
+   "title": "Castle hill ground and the Stag Moat",
+   "entry": "members/castle-hill",
+   "placements": 1,
+   "note": "made by a second author, Claude, after the owner's review of 22-23 Dec 2026; no judged rounds"
+  },
+  {
+   "id": "tower-links",
+   "title": "Golden Lane links: the Daliborka bridge and the White Tower wall and gallery joins",
+   "entry": "members/tower-links",
+   "placements": 1,
+   "note": "made by a second author, Claude, after the owner's review of 22-23 Dec 2026; no judged rounds; research recorded 24 Dec 2026 from fetched references"
+  },
+  {
+   "id": "cobbled-lane",
+   "title": "Golden Lane cobbles, terraces and the No. 27 scanner gate, 2071",
+   "entry": "members/cobbled-lane",
+   "placements": 1
+  },
+  {
+   "id": "house-12",
+   "title": "Golden Lane No. 12 — two-storey end house; black-market firmware booth, 2070s",
+   "entry": "members/house-12",
+   "placements": 1
+  },
+  {
+   "id": "house-13",
+   "title": "Golden Lane No. 13 — tiny arch-inset house; optics grinder, 2070s",
+   "entry": "members/house-13",
+   "placements": 1
+  },
+  {
+   "id": "house-14",
+   "title": "Golden Lane No. 14 — shallow kiosk; used-implant pawn window, 2070s",
+   "entry": "members/house-14",
+   "placements": 1
+  },
+  {
+   "id": "house-15",
+   "title": "Golden Lane No. 15 — shallow arch house; anti-rejection pharmacy, 2070s",
+   "entry": "members/house-15",
+   "placements": 1
+  },
+  {
+   "id": "house-16",
+   "title": "Golden Lane No. 16 — long house; prosthetic-limb repair bench, 2070s",
+   "entry": "members/house-16",
+   "placements": 1
+  },
+  {
+   "id": "house-17",
+   "title": "Golden Lane No. 17 — shallow workshop; cable and antenna repair, 2070s",
+   "entry": "members/house-17",
+   "placements": 1
+  },
+  {
+   "id": "house-18",
+   "title": "Golden Lane No. 18 — long house; neural-port fitter, 2070s",
+   "entry": "members/house-18",
+   "placements": 1
+  },
+  {
+   "id": "house-19",
+   "title": "Golden Lane No. 19 — blue house with steep roof and dormer; ocular optics, 2070s",
+   "entry": "members/house-19",
+   "placements": 1
+  },
+  {
+   "id": "house-20",
+   "title": "Golden Lane No. 20 — half-timbered house; implant pawn shop, 2070s",
+   "entry": "members/house-20",
+   "placements": 1
+  },
+  {
+   "id": "house-21",
+   "title": "Golden Lane No. 21 — salmon house; anti-rejection pharmacy, 2070s",
+   "entry": "members/house-21",
+   "placements": 1
+  },
+  {
+   "id": "house-22",
+   "title": "Golden Lane No. 22 — Kafka's blue house No. 22; neural-port clinic in Kafka's room, 2070s",
+   "entry": "members/house-22",
+   "placements": 1
+  },
+  {
+   "id": "house-23",
+   "title": "Golden Lane No. 23 — wide house; coolant bar, 2070s",
+   "entry": "members/house-23",
+   "placements": 1
+  },
+  {
+   "id": "house-24",
+   "title": "Golden Lane No. 24 — shallow house; wire and fuse shop, 2070s",
+   "entry": "members/house-24",
+   "placements": 1
+  },
+  {
+   "id": "house-25",
+   "title": "Golden Lane No. 25 — shallow house; fibre splicing, 2070s",
+   "entry": "members/house-25",
+   "placements": 1
+  },
+  {
+   "id": "house-26",
+   "title": "Golden Lane No. 26 — shallow house; cell swap, 2070s",
+   "entry": "members/house-26",
+   "placements": 1
+  },
+  {
+   "id": "house-27",
+   "title": "Golden Lane No. 27 — west-end house by the White Tower; gate control, 2070s",
+   "entry": "members/house-27",
+   "placements": 1
+  },
+  {
+   "id": "north-wall-gallery",
+   "title": "Northern fortification wall and covered gallery — server and cooling corridor, 2071",
+   "entry": "members/north-wall-gallery",
+   "placements": 1
+  },
+  {
+   "id": "south-frontage",
+   "title": "Castle buildings and wall south of Golden Lane, 2071",
+   "entry": "members/south-frontage",
+   "placements": 1
+  },
+  {
+   "id": "white-tower",
+   "title": "White Tower (Bílá věž) at the west end of Golden Lane, 2071",
+   "entry": "members/white-tower",
+   "placements": 1
+  },
+  {
+   "id": "daliborka",
+   "title": "Daliborka Tower — signal relay D-96, 2071",
+   "entry": "members/daliborka",
+   "placements": 1
+  },
+  {
+   "id": "canticle-trash-bags-litter-lane",
+   "title": "Trash bags and litter",
+   "entry": "members/canticle-trash-bags-litter-lane",
+   "placements": 3
+  },
+  {
+   "id": "canticle-crates-pallets-lane",
+   "title": "Crates and pallets",
+   "entry": "members/canticle-crates-pallets-lane",
+   "placements": 1
+  },
+  {
+   "id": "canticle-steam-manhole-lane",
+   "title": "Steam manhole",
+   "entry": "members/canticle-steam-manhole-lane",
+   "placements": 2
+  },
+  {
+   "id": "canticle-bike-rack-scooters-lane",
+   "title": "Canticle Bike Rack Scooters",
+   "entry": "members/canticle-bike-rack-scooters-lane",
+   "placements": 1
+  },
+  {
+   "id": "canticle-cafe-tables-chairs-lane",
+   "title": "Café tables and chairs (Kavárna Signál)",
+   "entry": "members/canticle-cafe-tables-chairs-lane",
+   "placements": 1
+  },
+  {
+   "id": "canticle-posters-flyers-lane",
+   "title": "Street Noticeboard — Posters and Flyers",
+   "entry": "members/canticle-posters-flyers-lane",
+   "placements": 2
+  },
+  {
+   "id": "canticle-neon-sign-frame-lane",
+   "title": "Neon sign frame (Kavárna Signál / Café)",
+   "entry": "members/canticle-neon-sign-frame-lane",
+   "placements": 1
+  },
+  {
+   "id": "canticle-dish-antenna-set-lane",
+   "title": "Dish and antenna set",
+   "entry": "members/canticle-dish-antenna-set-lane",
+   "placements": 18
+  },
+  {
+   "id": "canticle-cable-tray-run-lane",
+   "title": "Cable tray run",
+   "entry": "members/canticle-cable-tray-run-lane",
+   "placements": 3
+  },
+  {
+   "id": "retrofit-eave-2m4",
+   "title": "Retrofit eave kit, 2.4 m",
+   "entry": "members/retrofit-eave-2m4",
+   "placements": 3,
+   "note": "made by a second author, Claude, after the owner's review of 22-23 Dec 2026; no judged rounds; research recorded 24 Dec 2026 from fetched references"
+  },
+  {
+   "id": "retrofit-sign-opravy",
+   "title": "Retrofit blade sign OPRAVY",
+   "entry": "members/retrofit-sign-opravy",
+   "placements": 3,
+   "note": "made by a second author, Claude, after the owner's review of 22-23 Dec 2026; no judged rounds; research recorded 24 Dec 2026 from fetched references"
+  },
+  {
+   "id": "retrofit-roof-rack",
+   "title": "Retrofit roof plant rack",
+   "entry": "members/retrofit-roof-rack",
+   "placements": 22,
+   "note": "made by a second author, Claude, after the owner's review of 22-23 Dec 2026; no judged rounds; research recorded 24 Dec 2026 from fetched references"
+  },
+  {
+   "id": "retrofit-roof-mast",
+   "title": "Retrofit rooftop mast",
+   "entry": "members/retrofit-roof-mast",
+   "placements": 7,
+   "note": "made by a second author, Claude, after the owner's review of 22-23 Dec 2026; no judged rounds; research recorded 24 Dec 2026 from fetched references"
+  },
+  {
+   "id": "retrofit-ridge-beacon",
+   "title": "Retrofit ridge beacon",
+   "entry": "members/retrofit-ridge-beacon",
+   "placements": 11,
+   "note": "made by a second author, Claude, after the owner's review of 22-23 Dec 2026; no judged rounds; research recorded 24 Dec 2026 from fetched references"
+  },
+  {
+   "id": "retrofit-chimney-scrubber",
+   "title": "Retrofit chimney scrubber and cowl",
+   "entry": "members/retrofit-chimney-scrubber",
+   "placements": 4,
+   "note": "made by a second author, Claude, after the owner's review of 22-23 Dec 2026; no judged rounds; research recorded 24 Dec 2026 from fetched references"
+  },
+  {
+   "id": "retrofit-sign-vykup",
+   "title": "Retrofit blade sign VÝKUP",
+   "entry": "members/retrofit-sign-vykup",
+   "placements": 2,
+   "note": "made by a second author, Claude, after the owner's review of 22-23 Dec 2026; no judged rounds; research recorded 24 Dec 2026 from fetched references"
+  },
+  {
+   "id": "retrofit-sign-implantaty",
+   "title": "Retrofit blade sign IMPLANTÁTY",
+   "entry": "members/retrofit-sign-implantaty",
+   "placements": 1,
+   "note": "made by a second author, Claude, after the owner's review of 22-23 Dec 2026; no judged rounds; research recorded 24 Dec 2026 from fetched references"
+  },
+  {
+   "id": "retrofit-sign-nonstop",
+   "title": "Retrofit blade sign NONSTOP",
+   "entry": "members/retrofit-sign-nonstop",
+   "placements": 2,
+   "note": "made by a second author, Claude, after the owner's review of 22-23 Dec 2026; no judged rounds; research recorded 24 Dec 2026 from fetched references"
+  },
+  {
+   "id": "retrofit-sign-kabely",
+   "title": "Retrofit blade sign KABELY",
+   "entry": "members/retrofit-sign-kabely",
+   "placements": 1,
+   "note": "made by a second author, Claude, after the owner's review of 22-23 Dec 2026; no judged rounds; research recorded 24 Dec 2026 from fetched references"
+  },
+  {
+   "id": "retrofit-door-kit",
+   "title": "Retrofit door access kit",
+   "entry": "members/retrofit-door-kit",
+   "placements": 1,
+   "note": "made by a second author, Claude, after the owner's review of 22-23 Dec 2026; no judged rounds; research recorded 24 Dec 2026 from fetched references"
+  },
+  {
+   "id": "plaza-paving",
+   "title": "Golden Lane plaza paving (canticle-full)",
+   "entry": "members/plaza-paving",
+   "placements": 1,
+   "note": "made by a second author, Claude, after the owner's review of 22-23 Dec 2026; no judged rounds"
+  },
+  {
+   "id": "canticle-info-pillar",
+   "title": "KANTIKA INFO-PILAR — Canticle public information pillar (Litfasssaeule refit)",
+   "entry": "../../canticle-info-pillar",
+   "placements": 2
+  },
+  {
+   "id": "canticle-food-stall",
+   "title": "NUDLE VOLTA — noční stánek / Canticle night-food cart",
+   "entry": "../../canticle-food-stall",
+   "placements": 4
+  },
+  {
+   "id": "link-kit-road-straight",
+   "title": "Kit: road straight",
+   "entry": "members/link-kit-road-straight",
+   "placements": 3,
+   "note": "a road kit from the Echo Works' kit set, copied for the join; maker not recorded"
+  },
+  {
+   "id": "link-kit-road-end",
+   "title": "Kit: kerb end",
+   "entry": "members/link-kit-road-end",
+   "placements": 1,
+   "note": "a road kit from the Echo Works' kit set, copied for the join; maker not recorded"
+  },
+  {
+   "id": "fill-ground-sorin-square",
+   "title": "City ground, sorin square (canticle-full)",
+   "entry": "members/fill-ground-sorin-square",
+   "placements": 1,
+   "note": "made by Claude when the districts were joined into one city (23 Dec 2026): a stitch or a copy"
+  },
+  {
+   "id": "fill-ground-sorin-yard-lane",
+   "title": "City ground, sorin yard lane (canticle-full)",
+   "entry": "members/fill-ground-sorin-yard-lane",
+   "placements": 1,
+   "note": "made by Claude when the districts were joined into one city (23 Dec 2026): a stitch or a copy"
+  },
+  {
+   "id": "fill-ground-sedlec-edge",
+   "title": "City ground, sedlec edge (canticle-full)",
+   "entry": "members/fill-ground-sedlec-edge",
+   "placements": 1,
+   "note": "made by Claude when the districts were joined into one city (23 Dec 2026): a stitch or a copy"
+  },
+  {
+   "id": "canticle-fountain",
+   "title": "Kantika — the retrofitted old-town fountain",
+   "entry": "../../canticle-fountain",
+   "placements": 1
+  },
+  {
+   "id": "canticle-container-bar",
+   "title": "PŘÍSTAV 20 — pop-up bar in a 20-foot shipping container",
+   "entry": "../../canticle-container-bar",
+   "placements": 1
+  },
+  {
+   "id": "canticle-parcel-lockers",
+   "title": "KANTIKA · BALÍKY 24 — parcel locker wall bolted to an old wall, Canticle 2070s",
+   "entry": "../../canticle-parcel-lockers",
+   "placements": 2
+  },
+  {
+   "id": "canticle-street-shrine",
+   "title": "Světelnička — the neighbours' street shrine",
+   "entry": "../../canticle-street-shrine",
+   "placements": 1
+  },
+  {
+   "id": "canticle-repair-scaffold",
+   "title": "H-07 — Canticle facade repair scaffold with tarps",
+   "entry": "../../canticle-repair-scaffold",
+   "placements": 1
+  },
+  {
+   "id": "canticle-balcony-life",
+   "title": "Balcony life, old-town façade (original Canticle prop)",
+   "entry": "../../canticle-balcony-life",
+   "placements": 6
+  },
+  {
+   "id": "canticle-rooftop-tanks",
+   "title": "K-04 — Canticle rooftop plant cluster",
+   "entry": "../../canticle-rooftop-tanks",
+   "placements": 4
+  },
+  {
+   "id": "canticle-kerb-charger",
+   "title": "KERB 07 — Canticle kerbside EV charger",
+   "entry": "../../canticle-kerb-charger",
+   "placements": 4
+  },
+  {
+   "id": "vehicle-cab-01-city",
+   "title": "LÍSKORN — MEZÍK / 047",
+   "entry": "members/vehicle-cab-01-city",
+   "placements": 1,
+   "note": "the city's copy of vehicle-cab-01: its 8 tyres and rims marked structure so the overview draws them"
+  },
+  {
+   "id": "dvojlom-zarnice-76",
+   "title": "DVOJLOM ŽÁRNICE 76 / 41",
+   "entry": "../../dvojlom-zarnice-76",
+   "placements": 2
+  },
+  {
+   "id": "vreten-prunos-c72",
+   "title": "Vřeten Průnos C72 · Canticle fleet 046",
+   "entry": "../../vreten-prunos-c72",
+   "placements": 4
+  },
+  {
+   "id": "vehicle-cab-01-closed",
+   "title": "LÍSKORN — MEZÍK / 047",
+   "entry": "members/vehicle-cab-01-closed",
+   "placements": 2,
+   "note": "the city's copy of vehicle-cab-01: without the cab's 12 articulations, closed, for the driving cabs; tyres and rims marked structure"
+  }
+ ],
+ "pages": [
+  {
+   "id": "city",
+   "title": "The whole city",
+   "placements": 188,
+   "detail": "overview",
+   "still": "page-city.jpg",
+   "note": "The whole city at overview detail: every building, ground, street, stitch, street prop and vehicle, each construct without its detail parts and whole on a double-click. The smallest pieces (Canticle's street props and commissioned pieces, the props and retrofit kits Sedlec and Golden Lane borrow) are on the district pages."
+  },
+  {
+   "id": "canticle-civic",
+   "title": "Canticle: hall, street and pieces",
+   "placements": 90,
+   "detail": "full",
+   "still": "page-canticle-civic.jpg",
+   "note": "Canticle at full detail, part 1 of 2: the hall, Canticle Street and its ground, the street props and the commissioned pieces."
+  },
+  {
+   "id": "canticle-quarters",
+   "title": "Canticle: the quarters",
+   "placements": 51,
+   "detail": "full",
+   "still": "page-canticle-quarters.jpg",
+   "note": "Canticle at full detail, part 2 of 2: its rows, closing blocks and next block on the same street and ground."
+  },
+  {
+   "id": "golden-lane",
+   "title": "Golden Lane 2071",
+   "placements": 166,
+   "detail": "full",
+   "still": "page-golden-lane.jpg",
+   "note": "Golden Lane on its castle terrace at Canticle's west gate, at full detail, with its plaza and props."
+  },
+  {
+   "id": "kostnice-sedlec",
+   "title": "Kostnice Sedlec 2070",
+   "placements": 24,
+   "detail": "full",
+   "still": "page-kostnice-sedlec.jpg",
+   "note": "The Sedlec Ossuary and the Cemetery Church of All Saints on Canticle's rear lane, at full detail."
+  },
+  {
+   "id": "sorin-pagoda-hq",
+   "title": "SŌRIN pagoda HQ",
+   "placements": 10,
+   "detail": "full",
+   "still": "page-sorin-pagoda-hq.jpg",
+   "note": "SŌRIN's headquarters round its pagoda, straight on from Canticle Street's east gate, at full detail."
+  }
+ ]
+}

@@ -1,0 +1,87 @@
+{
+ "format": "construct-database-entry",
+ "version": 1,
+ "id": "canticle-dish-antenna-set-lane",
+ "title": "Dish and antenna set",
+ "author": "the Construct project",
+ "world": "canticle",
+ "licence": "proprietary",
+ "training": false,
+ "category": "machine",
+ "accuracy": "original",
+ "made_with": {
+  "model": "DeepSeek V4.1 Flash (in Hermes)",
+  "tier": "masterpiece",
+  "rounds": 3
+ },
+ "verdict": "good",
+ "scores": {
+  "silhouette": 2,
+  "proportions": 3,
+  "identity": 2,
+  "depth": 2,
+  "composition": 2,
+  "assembly": 3,
+  "motion": 3,
+  "density": 2,
+  "honesty": 3
+ },
+ "period": null,
+ "place": null,
+ "sources": [
+  {
+   "id": "request",
+   "title": "CANTICLE card canticle-dish-antenna-set (CARD.md & PLAN-SOL.data.json)",
+   "kind": "user_request"
+  },
+  {
+   "id": "televes-isd630",
+   "title": "Televes ISD 630 aluminium satellite dish 63x57cm product page",
+   "url": "https://www.televes.com/me/7930xx-isd630-isd-630-aluminium-satellite-dish-63x57cm.html",
+   "kind": "document"
+  },
+  {
+   "id": "kathrein-cas60",
+   "title": "Kathrein CAS 60 offset parabolic antenna product page",
+   "url": "https://www.kathrein-ds.com/en/produkt/cas-60/",
+   "kind": "document"
+  },
+  {
+   "id": "photo-dish-front",
+   "title": "Wikimedia Commons: Offset Schotelantenne.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Offset_Schotelantenne.jpg",
+   "kind": "reference_image"
+  },
+  {
+   "id": "photo-dish-side",
+   "title": "Wikimedia Commons: Schotelantenne.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Schotelantenne.jpg",
+   "kind": "reference_image"
+  },
+  {
+   "id": "photo-rooftop-combined",
+   "title": "Wikimedia Commons: Dachantenne und Satellitenschüssel HD.JPG",
+   "url": "https://commons.wikimedia.org/wiki/File:Dachantenne_und_Satellitensch%C3%BCssel_HD.JPG",
+   "kind": "reference_image"
+  },
+  {
+   "id": "photo-mast-clamp",
+   "title": "3 Star Inc SKYUC Antenna to Mast 2 Piece U-Bolt Nest Assembly",
+   "url": "https://www.3starinc.com/tv_antenna_2_u-bolt_and_nest_assembly_to_attach_to_mast_pole_mount",
+   "kind": "reference_image"
+  },
+  {
+   "id": "photo-lnb-bracket",
+   "title": "Televes Ref. 790902 Single-LNB bracket",
+   "url": "https://www.televes.com/uk/790902-single-lnb-bracket-accessory-for-multi-satellite-support.html",
+   "kind": "reference_image"
+  }
+ ],
+ "photos": [],
+ "stills": [
+  "hero.jpg",
+  "thumb.jpg"
+ ],
+ "featured": false,
+ "added": "2026-12-24"
+}

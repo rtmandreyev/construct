@@ -1,0 +1,78 @@
+{
+ "format": "construct-database-entry",
+ "version": 1,
+ "id": "liskorn-mezik-047",
+ "title": "LÍSKORN MEZÍK / 047, a gull-wing city cab (Canticle)",
+ "author": "the Construct project",
+ "licence": "proprietary",
+ "training": false,
+ "category": "vehicle",
+ "accuracy": "original",
+ "made_with": {
+  "model": "GPT-6.2 Sol (builder; last critic GPT-6.2 Sol)",
+  "tier": "masterpiece",
+  "rounds": 6,
+  "construct": "1.4.6"
+ },
+ "verdict": "good",
+ "scores": {
+  "silhouette": 2,
+  "proportions": 2,
+  "identity": 2,
+  "depth": 2,
+  "composition": 2,
+  "assembly": 2,
+  "motion": 2,
+  "density": 2,
+  "honesty": 3
+ },
+ "period": null,
+ "place": null,
+ "sources": [
+  {
+   "id": "commission",
+   "title": "Original Canticle cab commission",
+   "url": "PROMPT.md",
+   "kind": "user_request"
+  },
+  {
+   "id": "microcar",
+   "title": "Compact electric urban size benchmark",
+   "url": "dossier/pages/en.wikipedia.org-wiki-Citro-n_Ami_-electric_vehicle.txt",
+   "kind": "document"
+  },
+  {
+   "id": "autonomy",
+   "title": "Public overview of vehicle sensing",
+   "url": "dossier/pages/en.wikipedia.org-wiki-Autonomous_bus.txt",
+   "kind": "document"
+  },
+  {
+   "id": "struts",
+   "title": "Wheel upright, damper and lower arm",
+   "url": "dossier/pages/en.wikipedia.org-wiki-MacPherson_strut.txt",
+   "kind": "document"
+  },
+  {
+   "id": "electric",
+   "title": "Electric drive components",
+   "url": "dossier/pages/afdc.energy.gov-vehicles-electric-basics-ev.txt",
+   "kind": "document"
+  },
+  {
+   "id": "gullwing",
+   "title": "Roof-mounted door pivot",
+   "url": "dossier/pages/en.wikipedia.org-wiki-Gull-wing_door.txt",
+   "kind": "document"
+  }
+ ],
+ "photos": [],
+ "stills": [
+  "hero.jpg",
+  "thumb.jpg"
+ ],
+ "featured": false,
+ "added": "2026-12-24",
+ "notes": "Made for Canticle, the author's invented 2070s Central European old town, and placed in its streets (three in the city: one at SŌRIN street's kerb, two driving, those as a closed copy). Masterpiece rounds built by GPT-6.2 Sol and judged by critics (the last recorded, GPT-6.2 Sol, round 6: verdict good). The masterpiece floor (every criterion at 3) was not met: its kept round scores silhouette 2, proportions 2, identity 2, depth 2, composition 2, assembly 2, motion 2, density 2. An original design; its research is in its project's dossier.",
+ "group": "Cars and motorcycles"
+}

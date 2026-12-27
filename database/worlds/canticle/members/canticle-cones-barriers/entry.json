@@ -1,0 +1,57 @@
+{
+ "format": "construct-database-entry",
+ "version": 1,
+ "id": "canticle-cones-barriers",
+ "title": "Cones and barriers",
+ "author": "the Construct project",
+ "world": "canticle",
+ "licence": "proprietary",
+ "training": false,
+ "category": "object",
+ "accuracy": "original",
+ "made_with": {
+  "model": "a Canticle card (Gemini 4 Neon / GPT-6.1 Sol; last critic gemini-4-neon)",
+  "tier": "masterpiece",
+  "rounds": 3
+ },
+ "verdict": "good",
+ "scores": {
+  "silhouette": 3,
+  "proportions": 2,
+  "identity": 3,
+  "depth": 2,
+  "composition": 2,
+  "assembly": 3,
+  "motion": 3,
+  "density": 2,
+  "honesty": 3
+ },
+ "period": null,
+ "place": null,
+ "sources": [
+  {
+   "id": "request",
+   "title": "CANTICLE card canticle-cones-barriers (CARD.md & PLAN-SOL.data.json)",
+   "kind": "user_request"
+  },
+  {
+   "id": "oxford-avalon",
+   "title": "Oxford Plastics Avalon Barrier Product Page & Technical Guide",
+   "url": "https://www.oxfordplastics.com/en-us/products/barriers-and-fencing/avalon-barrier",
+   "kind": "document"
+  },
+  {
+   "id": "cone-precedent",
+   "title": "JSP Dominator & Melba Swintex Starlite 750 mm 2-Piece Traffic Cone Specs",
+   "url": "https://streetsolutionsuk.co.uk/products/750mm-2-piece-road-cones",
+   "kind": "document"
+  }
+ ],
+ "photos": [],
+ "stills": [
+  "hero.jpg",
+  "thumb.jpg"
+ ],
+ "featured": false,
+ "added": "2026-12-24"
+}

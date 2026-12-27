@@ -44,15 +44,18 @@ the brief to 627 parts with one source (the request) and no facts, and nothing s
   when a sheet could not be drawn). Each browser call of a contact sheet waits at most 120 s and fails with an
   error naming the sheet (`construct: sheet-1b.png was not drawn ...`), and a browser's close no longer waits on a
   hung page. Pair sheets take a third sheet past 22 views instead of a sheet past the limit.
-- **The database: two Canticle districts and Canticle's street pieces** (owner, 23 Dec: Construct's showcase; not
-  published yet). Kostnice Sedlec 2070 and SŌRIN pagoda HQ are proprietary worlds, as their final builds of 22
-  December stand (11 and 10 constructs). With them the finished pieces made for Canticle: the DÍLNA HAVRAN implant
-  cart, the drone dock, the KANTIKA hydrant, the ten fast props now in the city's streets, the VELDRUN SÁL 08 car and
-  the VŘETEN SVOR 72 motorcycle. Each record names who built it (DeepSeek V4.1 Flash, GPT-6.2 Sol, the Canticle
-  cards' Gemini 4 Neon and GPT-6.1 Sol), its last critic, the second author's later edits, and that no masterpiece
-  run met the masterpiece floor. Not in it yet (docs/DATABASE.md): Golden Lane, which twelve unresearched
-  second-author pieces keep from passing the check; Canticle itself, 2.7 million solid triangles even as an
-  overview, over the 2 million a world's page holds; and the whole city.
+- **The database: Canticle, the whole city, as one entry** (owner, 23 Dec: Construct's showcase; not published
+  yet). Canticle and its districts Golden Lane 2071, Kostnice Sedlec 2070 and SŌRIN pagoda HQ, all touching, are
+  one proprietary world (401 placements of 193 constructs) published as six pages: the city's overview and the
+  district pages. The Sedlec and SŌRIN worlds added earlier that day are folded into it. With it, as single entries
+  the city names, the finished pieces made for Canticle: the DÍLNA HAVRAN implant cart, the drone dock, the KANTIKA
+  hydrant, the ten fast props in the city's streets, the VELDRUN SÁL 08 car, the VŘETEN SVOR 72 motorcycle and the
+  three Sol vehicles (LÍSKORN MEZÍK / 047 cab, DVOJLOM ŽÁRNICE 76/41 coupe, Vřeten Průnos C72 scooter). Each record
+  names who built it (the Canticle cards' Gemini 4 Neon and GPT-6.1 Sol, DeepSeek V4.1 Flash, GPT-6.2 Sol, Claude for
+  the assembly and the later pieces), its last critic, and that no masterpiece run met the masterpiece floor. Golden
+  Lane's twelve later pieces, Canticle's five hall cards, CANTICLE's hall and the LYRA studio's Launchkey, which
+  recorded no research, now record the real references they rest on (fetched into their dossiers, cited, with
+  facts from them), named as research recorded after the build.
 - **The database publishes a world too big for one page as several pages** (for the whole Canticle city: 401
   placements, over a page's 2 million solid triangles and 65,535 styles). A world's `pages.json` lists its pages
   (the placements each draws, at full or overview detail, its views); the first is the world's own page, the others

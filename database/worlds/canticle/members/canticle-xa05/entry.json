@@ -1,0 +1,74 @@
+{
+ "format": "construct-database-entry",
+ "version": 1,
+ "id": "canticle-xa05",
+ "title": "CANTICLE XA05 — Upper west and north glazed envelopes",
+ "author": "the Construct project",
+ "world": "canticle",
+ "licence": "proprietary",
+ "training": false,
+ "category": "architecture",
+ "accuracy": "original",
+ "made_with": {
+  "model": "a Canticle card (Gemini 4 Neon / GPT-6.1 Sol; last critic gemini-4-neon)",
+  "tier": "masterpiece",
+  "rounds": 2
+ },
+ "verdict": "good",
+ "scores": {
+  "silhouette": 2,
+  "proportions": 3,
+  "identity": 2,
+  "depth": 2,
+  "composition": 2,
+  "assembly": 2,
+  "motion": 3,
+  "density": 2,
+  "honesty": 3
+ },
+ "period": null,
+ "place": null,
+ "sources": [
+  {
+   "id": "card-xa05",
+   "title": "CANTICLE CARD XA05 & PLAN-SOL.data.json component-box specification",
+   "kind": "user_request"
+  },
+  {
+   "id": "host-xa02",
+   "title": "CANTICLE XA02 Annex setback upper frame and occupied floors (placed world construct)",
+   "kind": "user_supplied"
+  },
+  {
+   "id": "schuco-fws50",
+   "title": "Schuco FWS 50 / FWS 50+ SI Mullion-Transom Facade System",
+   "url": "https://www.schueco.com/en-vn/architects/products/facades/mullion-transom-facades/fws-50",
+   "kind": "reference_image"
+  },
+  {
+   "id": "kawneer-2500ut",
+   "title": "Kawneer 2500 UT Unitwall System Architectural Manual (ADMD230EN)",
+   "url": "https://www.kawneer.com/kawneer_files/shared%20files/97911-Arch_Manual/ADMD230EN.pdf",
+   "kind": "document"
+  },
+  {
+   "id": "halfen-hcw",
+   "title": "HALFEN HCW Curtain Wall Support Systems Catalogue (HCW 14-US)",
+   "url": "https://downloads.halfen.com/catalogues/usa/media/catalogues/curtainwall/HCW_14-US.pdf",
+   "kind": "document"
+  },
+  {
+   "id": "mechoshade-s2",
+   "title": "MechoShade Architectural Binder Section 2 & Silent Gliss SG 4910 Catalogue",
+   "url": "https://www.mechoshade.com/siteassets/documents/public/architectural-binder/section-2.pdf",
+   "kind": "document"
+  }
+ ],
+ "photos": [],
+ "stills": [
+  "hero.jpg",
+  "thumb.jpg"
+ ],
+ "featured": false,
+ "added": "2026-12-24"
+}

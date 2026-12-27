@@ -1,0 +1,75 @@
+{
+ "format": "construct-database-entry",
+ "version": 1,
+ "id": "canticle-xl06",
+ "title": "CANTICLE XL06: Hall–Annex slot ground and bridge-under garden",
+ "author": "the Construct project",
+ "world": "canticle",
+ "licence": "proprietary",
+ "training": false,
+ "category": "architecture",
+ "accuracy": "original",
+ "made_with": {
+  "model": "a Canticle card (Gemini 4 Neon / GPT-6.1 Sol; last critic gemini-4-neon)",
+  "tier": "masterpiece",
+  "rounds": 2
+ },
+ "verdict": "improve",
+ "scores": {
+  "silhouette": 2,
+  "proportions": 2,
+  "identity": 2,
+  "depth": 2,
+  "composition": 1,
+  "assembly": 2,
+  "motion": 2,
+  "density": 2,
+  "honesty": 3
+ },
+ "period": null,
+ "place": null,
+ "sources": [
+  {
+   "id": "request",
+   "title": "CARD XL06 specification and world seam constraints",
+   "kind": "user_request"
+  },
+  {
+   "id": "bega-84312",
+   "title": "BEGA 84312 / 84419 LED Bollard Specification (Nostraforma)",
+   "url": "https://www.nostraforma.com/en/bega/84312-84313-84419-84420-bollard-p-26093.html",
+   "kind": "document"
+  },
+  {
+   "id": "escofet-boxland",
+   "title": "Escofet Boxland Modular Concrete Planter & Bench Product Sheet",
+   "url": "https://www.escofet.com/en/producto/boxland-en/",
+   "kind": "document"
+  },
+  {
+   "id": "streetlife-benches",
+   "title": "Streetlife Integrated Planter-Bench Hardwood Slat Specifications",
+   "url": "https://www.archiexpo.com/product-manufacturer/streetlife-public-bench-planter-74467-15690.html",
+   "kind": "document"
+  },
+  {
+   "id": "aco-brickslot",
+   "title": "ACO Drain Brickslot K100/K200 Linear Slot Drainage Overview",
+   "url": "https://www.acousa.com/wp-content/uploads/2026/03/ACO%20Brickslot%20Product%20Line%20Overview.pdf",
+   "kind": "document"
+  },
+  {
+   "id": "granite-pavers",
+   "title": "Exterior Flamed Granite Paver & Tree Grille Standards",
+   "url": "https://www.stonegalleria.in/granite-pavers/",
+   "kind": "document"
+  }
+ ],
+ "photos": [],
+ "stills": [
+  "hero.jpg",
+  "thumb.jpg"
+ ],
+ "featured": false,
+ "added": "2026-12-24"
+}

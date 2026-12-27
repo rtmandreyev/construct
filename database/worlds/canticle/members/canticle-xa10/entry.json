@@ -1,0 +1,88 @@
+{
+ "format": "construct-database-entry",
+ "version": 1,
+ "id": "canticle-xa10",
+ "title": "CANTICLE XA10 — Annex roof, drone pad, screen crown and maintenance davit",
+ "author": "the Construct project",
+ "world": "canticle",
+ "licence": "proprietary",
+ "training": false,
+ "category": "architecture",
+ "accuracy": "original",
+ "made_with": {
+  "model": "a Canticle card (Gemini 4 Neon / GPT-6.1 Sol; last critic gemini-4-neon)",
+  "tier": "masterpiece",
+  "rounds": 2
+ },
+ "verdict": "good",
+ "scores": {
+  "silhouette": 2,
+  "proportions": 2,
+  "identity": 2,
+  "depth": 2,
+  "composition": 2,
+  "assembly": 2,
+  "motion": 3,
+  "density": 2,
+  "honesty": 3
+ },
+ "period": null,
+ "place": null,
+ "sources": [
+  {
+   "id": "card-xa10",
+   "title": "CANTICLE Card XA10 and PLAN-SOL.data.json authoritative component-box envelope",
+   "url": "CARD.md",
+   "kind": "document"
+  },
+  {
+   "id": "carlisle-coping",
+   "title": "Carlisle SynTec SecurEdge CF Snap-On Coping Product Data",
+   "url": "https://www.carlislesyntec.com/en/Roofing-Products/Other-Components/Edge-Metal/SecurEdge-CF-Coping",
+   "kind": "document"
+  },
+  {
+   "id": "zurn-z100",
+   "title": "Zurn Z100 15-inch Diameter Primary Cast Iron Roof Drain",
+   "url": "https://www.zurn.com/products/drainage-interceptors/roof-drains/primary-roof-drains/z100",
+   "kind": "document"
+  },
+  {
+   "id": "bilco-s",
+   "title": "BILCO Type S Ladder Access Roof Hatch Specifications",
+   "url": "https://www.bilco.com/ProductDetail/Type-S-Roof-Hatch-Ladder-Access-69",
+   "kind": "document"
+  },
+  {
+   "id": "daktronics-lvx",
+   "title": "Daktronics LVX-3000 10SMD Outdoor Video Display Specifications",
+   "url": "https://www.daktronics.com/web-documents/hspr-documents/dd5296700.pdf",
+   "kind": "document"
+  },
+  {
+   "id": "taf-frame",
+   "title": "TAF Aluminium Truss LED Support Frame",
+   "url": "dossier/photos/taf-led-support-frame.png",
+   "kind": "reference_image"
+  },
+  {
+   "id": "probel-base",
+   "title": "Pro-Bel 600 Series Cast-In-Place Davit Base Pedestal",
+   "url": "dossier/photos/probel-600-davit-base.jpg",
+   "kind": "reference_image"
+  },
+  {
+   "id": "faa-eb105",
+   "title": "FAA Engineering Brief No. 105 Vertiport Design (TLOF markings and in-pavement perimeter lighting)",
+   "url": "https://nbaa.org/wp-content/uploads/aircraft-operations/emerging-technologies/advanced-air-mobility-aam/20220921-FAA-Engineering-Brief-105-Vertiport-Design.pdf",
+   "kind": "document"
+  }
+ ],
+ "photos": [],
+ "stills": [
+  "hero.jpg",
+  "thumb.jpg"
+ ],
+ "featured": false,
+ "added": "2026-12-24"
+}

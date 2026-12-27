@@ -1,0 +1,63 @@
+{
+ "format": "construct-database-entry",
+ "version": 1,
+ "id": "canticle-n4",
+ "title": "OPRAVNA ELEKTRO — merchant house and public passage",
+ "author": "the Construct project",
+ "world": "canticle",
+ "licence": "proprietary",
+ "training": false,
+ "category": "architecture",
+ "accuracy": "original",
+ "made_with": {
+  "model": "a Canticle card (Gemini 4 Neon / GPT-6.1 Sol; last critic gemini-4-neon)",
+  "tier": "masterpiece",
+  "rounds": 3
+ },
+ "verdict": "good",
+ "scores": {
+  "silhouette": 2,
+  "proportions": 2,
+  "identity": 2,
+  "depth": 2,
+  "composition": 2,
+  "assembly": 2,
+  "motion": 2,
+  "density": 2,
+  "honesty": 3
+ },
+ "period": null,
+ "place": null,
+ "sources": [
+  {
+   "id": "request",
+   "title": "The user's request",
+   "kind": "user_request"
+  },
+  {
+   "id": "telc",
+   "title": "Town of Telč: Houses on the square",
+   "url": "https://www.telc.eu/tourist_attractions/houses_on_the_square",
+   "kind": "document"
+  },
+  {
+   "id": "goerlitz",
+   "title": "Görlitz: Das Görlitzer Hallenhaus",
+   "url": "https://www.goerlitz.de/Das_Goerlitzer_Hallenhaus.html",
+   "kind": "document"
+  },
+  {
+   "id": "slavonice",
+   "title": "Slavonice: Slavonické domy",
+   "url": "https://i.slavonice-mesto.cz/ubytovani-1/turistika/historie-mesta/slavonicke-domy/",
+   "kind": "document"
+  }
+ ],
+ "photos": [],
+ "stills": [
+  "hero.jpg",
+  "thumb.jpg"
+ ],
+ "featured": false,
+ "added": "2026-12-24"
+}

@@ -1,0 +1,35 @@
+{
+ "format": "construct-database-entry",
+ "version": 1,
+ "id": "plaza-paving",
+ "title": "Golden Lane plaza paving (canticle-full)",
+ "author": "the Construct project",
+ "world": "canticle",
+ "licence": "proprietary",
+ "training": false,
+ "category": "architecture",
+ "accuracy": "original",
+ "made_with": {
+  "model": "Claude (second author)",
+  "tier": "standard",
+  "rounds": null
+ },
+ "verdict": null,
+ "scores": null,
+ "period": null,
+ "place": null,
+ "sources": [
+  {
+   "id": "canticle-full",
+   "title": "canticle-full polish: give Golden Lane's plaza paving bands, drains and wear (23 Dec 2026)",
+   "kind": "user_request"
+  }
+ ],
+ "photos": [],
+ "stills": [
+  "hero.jpg",
+  "thumb.jpg"
+ ],
+ "featured": false,
+ "added": "2026-12-24"
+}

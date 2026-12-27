@@ -1,0 +1,59 @@
+{
+ "format": "construct-database-entry",
+ "version": 1,
+ "id": "dvojlom-zarnice-76",
+ "title": "DVOJLOM ŽÁRNICE 76/41, a muscle coupe (Canticle)",
+ "author": "the Construct project",
+ "licence": "proprietary",
+ "training": false,
+ "category": "vehicle",
+ "accuracy": "original",
+ "made_with": {
+  "model": "GPT-6.2 Sol (builder; last critic GPT-6.2 Sol)",
+  "tier": "masterpiece",
+  "rounds": 6,
+  "construct": "1.4.6"
+ },
+ "verdict": "good",
+ "scores": {
+  "silhouette": 2,
+  "proportions": 2,
+  "identity": 2,
+  "depth": 2,
+  "composition": 2,
+  "assembly": 2,
+  "motion": 3,
+  "density": 3,
+  "honesty": 3
+ },
+ "period": null,
+ "place": null,
+ "sources": [
+  {
+   "id": "canticle-lookdev",
+   "title": "Canticle LOOKDEV and PLAN §§1, 7",
+   "kind": "user_supplied"
+  },
+  {
+   "id": "afdc-ev",
+   "title": "US DOE AFDC: How Do All-Electric Cars Work?",
+   "url": "dossier/pages/afdc-ev-components.txt",
+   "kind": "document"
+  },
+  {
+   "id": "mood-private",
+   "title": "Provided game atmosphere notes",
+   "url": "references/mood-deus-ex/NOTE.md",
+   "kind": "user_supplied"
+  }
+ ],
+ "photos": [],
+ "stills": [
+  "hero.jpg",
+  "thumb.jpg"
+ ],
+ "featured": false,
+ "added": "2026-12-24",
+ "notes": "Made for Canticle, the author's invented 2070s Central European old town, and placed in its streets (two in the city: parked behind the cab, and in the lane behind SŌRIN). Masterpiece rounds built by GPT-6.2 Sol and judged by critics (the last recorded, GPT-6.2 Sol, round 5: verdict good). The masterpiece floor (every criterion at 3) was not met: its kept round scores silhouette 2, proportions 2, identity 2, depth 2, composition 2, assembly 2. An original design; its research is in its project's dossier.",
+ "group": "Cars and motorcycles"
+}

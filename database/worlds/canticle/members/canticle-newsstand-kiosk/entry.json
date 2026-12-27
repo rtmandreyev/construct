@@ -1,0 +1,69 @@
+{
+ "format": "construct-database-entry",
+ "version": 1,
+ "id": "canticle-newsstand-kiosk",
+ "title": "TISK — Ulice Kantika newsstand",
+ "author": "the Construct project",
+ "world": "canticle",
+ "licence": "proprietary",
+ "training": false,
+ "category": "architecture",
+ "accuracy": "original",
+ "made_with": {
+  "model": "a Canticle card (Gemini 4 Neon / GPT-6.1 Sol; last critic gemini-4-neon)",
+  "tier": "masterpiece",
+  "rounds": 2
+ },
+ "verdict": "good",
+ "scores": {
+  "silhouette": 2,
+  "proportions": 2,
+  "identity": 2,
+  "depth": 2,
+  "composition": 2,
+  "assembly": 2,
+  "motion": 3,
+  "density": 2,
+  "honesty": 3
+ },
+ "period": null,
+ "place": null,
+ "sources": [
+  {
+   "id": "request",
+   "title": "Canticle newsstand commission and preauthoring mechanism amendment",
+   "kind": "user_request"
+  },
+  {
+   "id": "kiosk",
+   "title": "Coverworx Kiosks & Info Centers",
+   "url": "https://coverworx.com/kiosks",
+   "kind": "document"
+  },
+  {
+   "id": "locking",
+   "title": "London Roller Shutters: steel and locking precedent ONLY; this kiosk has a hinged hatch",
+   "url": "https://londonrollershutters.com/products/roller-shutters/kiosk-roller-shutters/",
+   "kind": "document"
+  },
+  {
+   "id": "larus-arqui",
+   "title": "Larus Design ARQUI Modular Street Kiosk (dimensions & materials)",
+   "url": "https://www.larus.pt/en/products/kiosks-terraces/arqui-3",
+   "kind": "document"
+  },
+  {
+   "id": "urbadis-habana",
+   "title": "URBADIS Microarquitectura Habana Kiosk (structure, HPL panels, visor)",
+   "url": "https://urbadis.com/en/kiosks/kiosk-for-sale-info-havana/",
+   "kind": "document"
+  }
+ ],
+ "photos": [],
+ "stills": [
+  "hero.jpg",
+  "thumb.jpg"
+ ],
+ "featured": false,
+ "added": "2026-12-24"
+}

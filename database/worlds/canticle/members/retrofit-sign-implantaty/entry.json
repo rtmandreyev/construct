@@ -1,0 +1,47 @@
+{
+ "format": "construct-database-entry",
+ "version": 1,
+ "id": "retrofit-sign-implantaty",
+ "title": "Retrofit blade sign IMPLANTÁTY",
+ "author": "the Construct project",
+ "world": "canticle",
+ "licence": "proprietary",
+ "training": false,
+ "category": "machine",
+ "accuracy": "original",
+ "made_with": {
+  "model": "Claude (second author)",
+  "tier": "quick",
+  "rounds": 0
+ },
+ "verdict": null,
+ "scores": null,
+ "period": null,
+ "place": null,
+ "sources": [
+  {
+   "id": "request",
+   "title": "The owner's 22 Dec 2026 direction for Golden Lane: cheap, creative cyberpunk retrofits bolted to the houses (signs, cable runs, shutters, AC, gallery add-ons)",
+   "kind": "user_request"
+  },
+  {
+   "id": "wp-neon-sign",
+   "title": "Wikipedia: Neon sign",
+   "url": "https://en.wikipedia.org/wiki/Neon_sign",
+   "kind": "document"
+  },
+  {
+   "id": "wp-signage",
+   "title": "Wikipedia: Signage",
+   "url": "https://en.wikipedia.org/wiki/Signage",
+   "kind": "document"
+  }
+ ],
+ "photos": [],
+ "stills": [
+  "hero.jpg",
+  "thumb.jpg"
+ ],
+ "featured": false,
+ "added": "2026-12-24"
+}

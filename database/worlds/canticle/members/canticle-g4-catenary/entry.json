@@ -1,0 +1,63 @@
+{
+ "format": "construct-database-entry",
+ "version": 1,
+ "id": "canticle-g4-catenary",
+ "title": "Canticle Street Tramway Catenary (G4)",
+ "author": "the Construct project",
+ "world": "canticle",
+ "licence": "proprietary",
+ "training": false,
+ "category": "architecture",
+ "accuracy": "original",
+ "made_with": {
+  "model": "a Canticle card (Gemini 4 Neon / GPT-6.1 Sol; last critic gemini-4-neon)",
+  "tier": "masterpiece",
+  "rounds": 3
+ },
+ "verdict": "improve",
+ "scores": {
+  "silhouette": 3,
+  "proportions": 2,
+  "identity": 2,
+  "depth": 2,
+  "composition": 2,
+  "assembly": 3,
+  "motion": 3,
+  "density": 1,
+  "honesty": 3
+ },
+ "period": null,
+ "place": null,
+ "sources": [
+  {
+   "id": "card-g4",
+   "title": "CANTICLE Card G4 specification (CARD.md & PLAN-SOL.data.json)",
+   "kind": "user_request"
+  },
+  {
+   "id": "lamifil-en50149",
+   "title": "Lamifil EN 50149 Contact Wire Datasheet",
+   "url": "http://lamifil.be/wp-content/uploads/2011/05/Datasheet-EN_200809.pdf",
+   "kind": "document"
+  },
+  {
+   "id": "kuma-c2380",
+   "title": "Kummler+Matter (KUMA) Tramway KUSYS Line Insulator C2380-01 & Cross-Spans Catalogue",
+   "url": "https://catalogue.kuma-evt.ch/en/catalog/c2380-01-en",
+   "kind": "document"
+  },
+  {
+   "id": "siemens-sicat",
+   "title": "Siemens Contact Line Equipment for Mass Transit and Main-Line Railways",
+   "url": "https://assets.new.siemens.com/siemens/assets/api/uuid:a406c8a0-064d-4c4f-8065-0b6edd53ec48/siemens-contact-line-material-cat-en.pdf",
+   "kind": "document"
+  }
+ ],
+ "photos": [],
+ "stills": [
+  "hero.jpg",
+  "thumb.jpg"
+ ],
+ "featured": false,
+ "added": "2026-12-24"
+}

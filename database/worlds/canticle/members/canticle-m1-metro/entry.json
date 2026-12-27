@@ -1,0 +1,99 @@
+{
+ "format": "construct-database-entry",
+ "version": 1,
+ "id": "canticle-m1-metro",
+ "title": "Canticle M1 Metro — Entrance Pavilion, Two-Stage Descent & Controlled Lower Mouth",
+ "author": "the Construct project",
+ "world": "canticle",
+ "licence": "proprietary",
+ "training": false,
+ "category": "architecture",
+ "accuracy": "original",
+ "made_with": {
+  "model": "a Canticle card (Gemini 4 Neon / GPT-6.1 Sol; last critic gemini-4-neon)",
+  "tier": "masterpiece",
+  "rounds": 3
+ },
+ "verdict": "good",
+ "scores": {
+  "silhouette": 2,
+  "proportions": 3,
+  "identity": 2,
+  "depth": 2,
+  "composition": 2,
+  "assembly": 3,
+  "motion": 3,
+  "density": 2,
+  "honesty": 3
+ },
+ "period": null,
+ "place": null,
+ "sources": [
+  {
+   "id": "request",
+   "title": "CANTICLE Card M1: Metro entrance, two-stage descent and controlled lower mouth",
+   "kind": "user_request"
+  },
+  {
+   "id": "tfl-spsg",
+   "title": "TfL Station Planning Standards and Guidelines (2012)",
+   "url": "dossier/pages/foi.tfl.gov.uk-FOI-0523-2122-SPSG-2012_Redacted.pdf.txt",
+   "kind": "document"
+  },
+  {
+   "id": "networkrail-sfa",
+   "title": "Network Rail Station Facilities & Amenities (2022)",
+   "url": "dossier/pages/www.networkrail.co.uk-wp-content-uploads-2022-03-NR_GN_CIV_200_03-Station-Facili.txt",
+   "kind": "document"
+  },
+  {
+   "id": "schindler-9300",
+   "title": "Schindler Escalators Planning Guide / 9300 Brochure",
+   "url": "dossier/pages/www.schindler.lu-content-dam-website-lu-docs-schindler-escalators-planning-guide.txt",
+   "kind": "document"
+  },
+  {
+   "id": "aritco-cabin",
+   "title": "Aritco PublicLift Cabin Manufacturer Specification",
+   "url": "dossier/pages/aritco.com-uk-products-public-lifts-aritco-publiclift-cabin.txt",
+   "kind": "document"
+  },
+  {
+   "id": "photo-veleslavin",
+   "title": "Prague Metro Nadrazi Veleslavin street entrance",
+   "url": "dossier/photos/veleslavin-metro-entrance.jpg",
+   "kind": "reference_image"
+  },
+  {
+   "id": "photo-bilbao",
+   "title": "Abando metro glass-and-steel entrance canopy",
+   "url": "dossier/photos/bilbao-metro-canopy.jpg",
+   "kind": "reference_image"
+  },
+  {
+   "id": "photo-strizkov",
+   "title": "Prague Metro Strizkov glass-and-steel station pavilion",
+   "url": "dossier/photos/strizkov-metro-glass.jpg",
+   "kind": "reference_image"
+  },
+  {
+   "id": "photo-escalator",
+   "title": "Prague Metro Staromestska escalator bank",
+   "url": "dossier/photos/prague-metro-escalator.jpg",
+   "kind": "reference_image"
+  },
+  {
+   "id": "photo-elevator",
+   "title": "Glazed transit station elevator shaft",
+   "url": "dossier/photos/metro-glass-elevator.jpg",
+   "kind": "reference_image"
+  }
+ ],
+ "photos": [],
+ "stills": [
+  "hero.jpg",
+  "thumb.jpg"
+ ],
+ "featured": false,
+ "added": "2026-12-24"
+}

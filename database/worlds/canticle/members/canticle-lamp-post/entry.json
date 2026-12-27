@@ -1,0 +1,69 @@
+{
+ "format": "construct-database-entry",
+ "version": 1,
+ "id": "canticle-lamp-post",
+ "title": "Canticle — heritage post / LED lantern",
+ "author": "the Construct project",
+ "world": "canticle",
+ "licence": "proprietary",
+ "training": false,
+ "category": "object",
+ "accuracy": "original",
+ "made_with": {
+  "model": "a Canticle card (Gemini 4 Neon / GPT-6.1 Sol; last critic gpt-6.1-sol)",
+  "tier": "masterpiece",
+  "rounds": 4
+ },
+ "verdict": "good",
+ "scores": {
+  "silhouette": 3,
+  "proportions": 3,
+  "identity": 3,
+  "depth": 2,
+  "composition": 3,
+  "assembly": 3,
+  "motion": 3,
+  "density": 2,
+  "honesty": 3
+ },
+ "period": null,
+ "place": null,
+ "sources": [
+  {
+   "id": "request",
+   "title": "CANTICLE Phase 1 one-item lamp brief",
+   "kind": "user_request"
+  },
+  {
+   "id": "lamp-guide",
+   "title": "DW Windsor Heritage Lighting Specification Guide V1.6 June 2026",
+   "url": "https://www.dwwindsor.com/assets/heritage/dww-heritage-lighting-specification-guide-en.pdf",
+   "kind": "document"
+  },
+  {
+   "id": "prague-pole",
+   "title": "Supplied public precedent photograph: prague-pole",
+   "url": "dossier/photos/reference-prague-pole.jpg",
+   "kind": "reference_image"
+  },
+  {
+   "id": "cieszyn-hardware",
+   "title": "Supplied public precedent photograph: cieszyn-hardware",
+   "url": "dossier/photos/reference-cieszyn-hardware.jpg",
+   "kind": "reference_image"
+  },
+  {
+   "id": "prague-night",
+   "title": "Supplied public precedent photograph: prague-night",
+   "url": "dossier/photos/reference-prague-night.jpg",
+   "kind": "reference_image"
+  }
+ ],
+ "photos": [],
+ "stills": [
+  "hero.jpg",
+  "thumb.jpg"
+ ],
+ "featured": false,
+ "added": "2026-12-24"
+}

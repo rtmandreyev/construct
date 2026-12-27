@@ -1,0 +1,81 @@
+{
+ "format": "construct-database-entry",
+ "version": 1,
+ "id": "canticle-crates-pallets",
+ "title": "Crates and pallets",
+ "author": "the Construct project",
+ "world": "canticle",
+ "licence": "proprietary",
+ "training": false,
+ "category": "object",
+ "accuracy": "original",
+ "made_with": {
+  "model": "a Canticle card (Gemini 4 Neon / GPT-6.1 Sol; last critic gemini-4-neon)",
+  "tier": "masterpiece",
+  "rounds": 3
+ },
+ "verdict": "good",
+ "scores": {
+  "silhouette": 3,
+  "proportions": 3,
+  "identity": 3,
+  "depth": 3,
+  "composition": 2,
+  "assembly": 3,
+  "motion": 3,
+  "density": 3,
+  "honesty": 3
+ },
+ "period": null,
+ "place": null,
+ "sources": [
+  {
+   "id": "card",
+   "title": "CANTICLE card canticle-crates-pallets (CARD.md & PLAN-SOL)",
+   "kind": "user_request"
+  },
+  {
+   "id": "epal-spec",
+   "title": "EPAL Euro Pallet (EPAL 1) official specifications",
+   "url": "https://www.epal-pallets.org/eu-en/load-carriers/epal-euro-pallet",
+   "kind": "document"
+  },
+  {
+   "id": "auer-spec",
+   "title": "AUER Packaging Euro container solid EG 64/32 technical datasheet",
+   "url": "https://esd.equipment/en/auer-eg-64-32.html",
+   "kind": "document"
+  },
+  {
+   "id": "epal-photo-diag",
+   "title": "EPAL 1 Euro pallet diagonal studio photograph",
+   "url": "dossier/photos/epal_pallet_diag.jpg",
+   "kind": "reference_image"
+  },
+  {
+   "id": "epal-photo-stack",
+   "title": "Stacked EPAL Euro pallets close-up (Wikimedia Commons)",
+   "url": "dossier/photos/epal_pallet_stack.jpg",
+   "kind": "reference_image"
+  },
+  {
+   "id": "auer-photo-solid",
+   "title": "AUER solid stacked Euro containers studio photograph",
+   "url": "dossier/photos/auer_euro_containers.jpg",
+   "kind": "reference_image"
+  },
+  {
+   "id": "auer-photo-perforated",
+   "title": "AUER Euro containers showing open handgrips and stacking base",
+   "url": "dossier/photos/auer_euro_perforated.jpg",
+   "kind": "reference_image"
+  }
+ ],
+ "photos": [],
+ "stills": [
+  "hero.jpg",
+  "thumb.jpg"
+ ],
+ "featured": false,
+ "added": "2026-12-24"
+}

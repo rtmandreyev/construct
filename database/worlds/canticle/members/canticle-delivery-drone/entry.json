@@ -1,0 +1,93 @@
+{
+ "format": "construct-database-entry",
+ "version": 1,
+ "id": "canticle-delivery-drone",
+ "title": "Delivery drone",
+ "author": "the Construct project",
+ "world": "canticle",
+ "licence": "proprietary",
+ "training": false,
+ "category": "machine",
+ "accuracy": "original",
+ "made_with": {
+  "model": "a Canticle card (Gemini 4 Neon / GPT-6.1 Sol; last critic gemini-4-neon)",
+  "tier": "masterpiece",
+  "rounds": 3
+ },
+ "verdict": "good",
+ "scores": {
+  "silhouette": 3,
+  "proportions": 2,
+  "identity": 3,
+  "depth": 3,
+  "composition": 2,
+  "assembly": 3,
+  "motion": 3,
+  "density": 3,
+  "honesty": 3
+ },
+ "period": null,
+ "place": null,
+ "sources": [
+  {
+   "id": "request",
+   "title": "Canticle card canticle-delivery-drone (CARD.md & PLAN-SOL.data.json)",
+   "kind": "user_request"
+  },
+  {
+   "id": "dji-flycart30-specs",
+   "title": "DJI FlyCart 30 Specifications & Cargo Mode Overview",
+   "url": "https://www.dji.com/flycart-30/specs",
+   "kind": "document"
+  },
+  {
+   "id": "dji-matrice350-specs",
+   "title": "DJI Matrice 350 RTK Specifications & Arm Lock Design",
+   "url": "https://enterprise.dji.com/matrice-350-rtk",
+   "kind": "document"
+  },
+  {
+   "id": "matternet-m2-specs",
+   "title": "Matternet M2 V7 Courier Drone Specifications",
+   "url": "https://www.post.ch/-/media/post/ueber-uns/medienmitteilungen/2017/drohnen/spezifikationen-matternet-m2.pdf",
+   "kind": "document"
+  },
+  {
+   "id": "flycart30-front",
+   "title": "DJI FlyCart 30 front three-quarter photograph",
+   "url": "dossier/photos/flycart30-front-3q.jpg",
+   "kind": "reference_image"
+  },
+  {
+   "id": "flycart30-side",
+   "title": "DJI FlyCart 30 side profile photograph",
+   "url": "dossier/photos/flycart30-side.png",
+   "kind": "reference_image"
+  },
+  {
+   "id": "flycart30-top",
+   "title": "DJI FlyCart 350/FlyCart 30 top plan photograph",
+   "url": "dossier/photos/flycart30-top.png",
+   "kind": "reference_image"
+  },
+  {
+   "id": "flycart30-cargo",
+   "title": "DJI FlyCart 30 EPP cargo pod and aluminum cradle close-up",
+   "url": "dossier/photos/flycart30-cargo-pod.jpg",
+   "kind": "reference_image"
+  },
+  {
+   "id": "matrice350-photo",
+   "title": "DJI Matrice 350 RTK front three-quarter photograph",
+   "url": "dossier/photos/matrice350-front-3q.png",
+   "kind": "reference_image"
+  }
+ ],
+ "photos": [],
+ "stills": [
+  "hero.jpg",
+  "thumb.jpg"
+ ],
+ "featured": false,
+ "added": "2026-12-24"
+}

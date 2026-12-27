@@ -1,0 +1,99 @@
+{
+ "format": "construct-database-entry",
+ "version": 1,
+ "id": "canticle-c3b-containment",
+ "title": "CANTICLE C3b — Outer-Aisle Containment, Surface Raceways & Cable Management",
+ "author": "the Construct project",
+ "world": "canticle",
+ "licence": "proprietary",
+ "training": false,
+ "category": "architecture",
+ "accuracy": "original",
+ "made_with": {
+  "model": "a Canticle card (Gemini 4 Neon / GPT-6.1 Sol; last critic gemini-4-neon)",
+  "tier": "masterpiece",
+  "rounds": 3
+ },
+ "verdict": "improve",
+ "scores": {
+  "silhouette": 2,
+  "proportions": 2,
+  "identity": 2,
+  "depth": 2,
+  "composition": 2,
+  "assembly": 2,
+  "motion": 3,
+  "density": 2,
+  "honesty": 2
+ },
+ "period": null,
+ "place": null,
+ "sources": [
+  {
+   "id": "card-c3b",
+   "title": "CANTICLE Card C3b & PLAN-SOL.data.json component reservations",
+   "kind": "user_request"
+  },
+  {
+   "id": "marenostrum4-glass-aisle",
+   "title": "MareNostrum 4 supercomputer glass aisle doors (Barcelona Supercomputing Center)",
+   "url": "https://commons.wikimedia.org/wiki/File:MareNostrum_4_supercomputer_at_Barcelona_Supercomputing_Center_2.jpg",
+   "kind": "reference_image"
+  },
+  {
+   "id": "apc-sliding-door-acdc2400",
+   "title": "APC NetShelter Aisle Containment Sliding Door ACDC2400",
+   "url": "https://shop.se.com/pro/ae/en/product/acdc2400-apc-netshelter-aisle-containment-aisle-containment-door-sliding/",
+   "kind": "reference_image"
+  },
+  {
+   "id": "cern-cold-aisle-containment",
+   "title": "CERN Data Center cold-aisle containment roof panels",
+   "url": "https://commons.wikimedia.org/wiki/File:Cern_datacenter.jpg",
+   "kind": "reference_image"
+  },
+  {
+   "id": "cable-tray-with-cables",
+   "title": "Overhead galvanized ladder cable tray with organized cable bundles",
+   "url": "https://commons.wikimedia.org/wiki/File:Cable_tray_with_cables.jpg",
+   "kind": "reference_image"
+  },
+  {
+   "id": "cpi-cable-runway-10250",
+   "title": "Chatsworth Products (CPI) Universal Cable Runway 10250-712 & Section 17110",
+   "url": "https://connect.wesco.com/en/ca/products/164166",
+   "kind": "reference_image"
+  },
+  {
+   "id": "cpi-door-spec",
+   "title": "Chatsworth Products (CPI) Aisle Containment Door Assembly Spec Sheet 32770",
+   "url": "https://www.chatsworth.com/en-us/documents/data-sheets/67412501607be80018663209/32770_spec-pdf/",
+   "kind": "document"
+  },
+  {
+   "id": "cablofil-guide",
+   "title": "Legrand Cablofil Wire Mesh Cable Tray Technical Guide",
+   "url": "https://www.anixter.com/content/dam/Suppliers/Cablofil/Cablofil_Legrand_wiremeshtray_techguide.pdf",
+   "kind": "document"
+  },
+  {
+   "id": "panduit-fiberrunner",
+   "title": "Panduit FiberRunner 6x4 Routing System Specification Sheet",
+   "url": "https://www.panduit.com/content/dam/panduit/en/products/media/0/40/740/7740/110097740.pdf",
+   "kind": "document"
+  },
+  {
+   "id": "wiremold-ofr",
+   "title": "Legrand Wiremold OFR Series Overfloor Raceway Specification Sheet",
+   "url": "https://www.mainelectricsupply.com/customer/docs/skudocs/wirofrbc8-spec-sheet.pdf",
+   "kind": "document"
+  }
+ ],
+ "photos": [],
+ "stills": [
+  "hero.jpg",
+  "thumb.jpg"
+ ],
+ "featured": false,
+ "added": "2026-12-24"
+}

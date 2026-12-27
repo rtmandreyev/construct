@@ -1,0 +1,99 @@
+{
+ "format": "construct-database-entry",
+ "version": 1,
+ "id": "canticle-xl02",
+ "title": "Southwest walled orchard and rain court (XL02)",
+ "author": "the Construct project",
+ "world": "canticle",
+ "licence": "proprietary",
+ "training": false,
+ "category": "architecture",
+ "accuracy": "original",
+ "made_with": {
+  "model": "a Canticle card (Gemini 4 Neon / GPT-6.1 Sol; last critic gemini-4-neon)",
+  "tier": "masterpiece",
+  "rounds": 2
+ },
+ "verdict": "good",
+ "scores": {
+  "silhouette": 2,
+  "proportions": 2,
+  "identity": 2,
+  "depth": 2,
+  "composition": 2,
+  "assembly": 3,
+  "motion": 3,
+  "density": 2,
+  "honesty": 3
+ },
+ "period": null,
+ "place": null,
+ "sources": [
+  {
+   "id": "card-xl02",
+   "title": "CANTICLE CARD.md & PLAN-SOL.data.json entry XL02",
+   "kind": "user_request"
+  },
+  {
+   "id": "stone-coping-guide",
+   "title": "Stone & Surfaces Direct — Coping Stones: A Complete Guide",
+   "url": "https://www.stoneandsurfaces.co.uk/blog/coping-stones-a-complete-guide",
+   "kind": "document"
+  },
+  {
+   "id": "scbs-saddleback",
+   "title": "SCBS — Twice Weathered (Saddleback) Coping Stone Specifications",
+   "url": "https://scbs.ltd/products/twice-weathered-coping-600-x-125mm-cop125",
+   "kind": "document"
+  },
+  {
+   "id": "paving-direct",
+   "title": "Paving Direct — Patio Paving Slab Sizes & Joint Widths",
+   "url": "https://www.pavingdirect.com/info/how-wide-should-the-pointing-on-patio-paving-slabs-joints-be/",
+   "kind": "document"
+  },
+  {
+   "id": "rhs-orchard-spacing",
+   "title": "Leaftide — Home Orchard Layout & Fruit Tree Spacing Guide (RHS rootstock tables)",
+   "url": "https://leaftide.com/learn/home-orchard-layout-tree-spacing/",
+   "kind": "document"
+  },
+  {
+   "id": "wroughtworks-hinge",
+   "title": "WroughtWorks — 25 inch Wrought Iron Flush Mounted Gate Strap Hinge",
+   "url": "https://wroughtworks.com/strap-hinge-black-wrought-iron-gate-hinge-wrought-iron-black-25-inch/",
+   "kind": "document"
+  },
+  {
+   "id": "keystone-bench",
+   "title": "Keystone Ridge Designs — Standard Outdoor Bench Dimensions",
+   "url": "https://www.keystoneridgedesigns.com/blogs/standard-bench-dimensions/",
+   "kind": "document"
+  },
+  {
+   "id": "esi-channel-drain",
+   "title": "ESI.info — Outdoor Channel Drainage Specifications",
+   "url": "https://www.esi.info/outdoor-channel-drainage/",
+   "kind": "document"
+  },
+  {
+   "id": "manufactum-watering-can",
+   "title": "Manufactum — Traditional Galvanized 9L Garden Watering Can",
+   "url": "https://www.manufactum.com/watering-can-galvanized-a27012/",
+   "kind": "document"
+  },
+  {
+   "id": "bootstrap-1020",
+   "title": "Bootstrap Farmer — Standard 1020 Seed Tray Dimensions",
+   "url": "https://www.bootstrapfarmer.com/collections/1020-trays-and-flats",
+   "kind": "document"
+  }
+ ],
+ "photos": [],
+ "stills": [
+  "hero.jpg",
+  "thumb.jpg"
+ ],
+ "featured": false,
+ "added": "2026-12-24"
+}

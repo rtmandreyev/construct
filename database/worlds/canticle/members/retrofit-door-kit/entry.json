@@ -1,0 +1,59 @@
+{
+ "format": "construct-database-entry",
+ "version": 1,
+ "id": "retrofit-door-kit",
+ "title": "Retrofit door access kit",
+ "author": "the Construct project",
+ "world": "canticle",
+ "licence": "proprietary",
+ "training": false,
+ "category": "machine",
+ "accuracy": "original",
+ "made_with": {
+  "model": "Claude (second author)",
+  "tier": "quick",
+  "rounds": 0
+ },
+ "verdict": null,
+ "scores": null,
+ "period": null,
+ "place": null,
+ "sources": [
+  {
+   "id": "request",
+   "title": "The owner's 22 Dec 2026 direction for Golden Lane: cheap, creative cyberpunk retrofits bolted to the houses (signs, cable runs, shutters, AC, gallery add-ons)",
+   "kind": "user_request"
+  },
+  {
+   "id": "wp-intercom",
+   "title": "Wikipedia: Intercom",
+   "url": "https://en.wikipedia.org/wiki/Intercom",
+   "kind": "document"
+  },
+  {
+   "id": "wp-keypad",
+   "title": "Wikipedia: Keypad",
+   "url": "https://en.wikipedia.org/wiki/Keypad",
+   "kind": "document"
+  },
+  {
+   "id": "wp-access-control",
+   "title": "Wikipedia: Access control",
+   "url": "https://en.wikipedia.org/wiki/Access_control",
+   "kind": "document"
+  },
+  {
+   "id": "wp-closed-circuit-television-camera",
+   "title": "Wikipedia: Closed-circuit television camera",
+   "url": "https://en.wikipedia.org/wiki/Closed-circuit_television_camera",
+   "kind": "document"
+  }
+ ],
+ "photos": [],
+ "stills": [
+  "hero.jpg",
+  "thumb.jpg"
+ ],
+ "featured": false,
+ "added": "2026-12-24"
+}

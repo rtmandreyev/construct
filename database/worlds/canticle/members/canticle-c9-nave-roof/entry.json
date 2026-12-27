@@ -1,0 +1,69 @@
+{
+ "format": "construct-database-entry",
+ "version": 1,
+ "id": "canticle-c9-nave-roof",
+ "title": "CANTICLE C9 — Nave roof, radiators and access hatch",
+ "author": "the Construct project",
+ "world": "canticle",
+ "licence": "proprietary",
+ "training": false,
+ "category": "architecture",
+ "accuracy": "original",
+ "made_with": {
+  "model": "a Canticle card (Gemini 4 Neon / GPT-6.1 Sol; last critic gemini-4-neon)",
+  "tier": "masterpiece",
+  "rounds": 3
+ },
+ "verdict": "good",
+ "scores": {
+  "silhouette": 2,
+  "proportions": 2,
+  "identity": 2,
+  "depth": 2,
+  "composition": 2,
+  "assembly": 2,
+  "motion": 2,
+  "density": 2,
+  "honesty": 3
+ },
+ "period": null,
+ "place": null,
+ "sources": [
+  {
+   "id": "card-c9",
+   "title": "CANTICLE Card C9 specification and PLAN-SOL.data.json component reservations",
+   "kind": "user_request"
+  },
+  {
+   "id": "bilco-nb",
+   "title": "The BILCO Company — Type NB Roof Hatch Guide Specifications",
+   "url": "https://www.bilco.com/ProductDetail/Type-NB-Roof-Hatch-Ship-Stair-Access-50",
+   "kind": "document"
+  },
+  {
+   "id": "iso-14122-3",
+   "title": "ISO 14122-3 Rooftop Guardrail Standard (via Ypsos Safety)",
+   "url": "https://ypsossafety.com/en/guardrail-slope-and-installation-under-standard-iso-14122-3/",
+   "kind": "document"
+  },
+  {
+   "id": "kelvion-alfalaval",
+   "title": "Kelvion Flatbed Drycooler & Alfa Laval ABC Liquid Cooler Manual",
+   "url": "https://www.kelvion.com/products/heat-rejection-heat-recovery-solutions/flatbed-condensers-/-drycooler",
+   "kind": "document"
+  },
+  {
+   "id": "rheinzink-ss",
+   "title": "RHEINZINK Standing Seam Roof Technical Guide",
+   "url": "https://www.rheinzink.us/fileadmin/redaktion/RHEINZINK_US/Downloads/Technical-Documents/Division_7_binder_Volume_10_Chapter_3_Standing_Seam_Roof_09_2024.pdf",
+   "kind": "document"
+  }
+ ],
+ "photos": [],
+ "stills": [
+  "hero.jpg",
+  "thumb.jpg"
+ ],
+ "featured": false,
+ "added": "2026-12-24"
+}

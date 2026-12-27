@@ -1,0 +1,75 @@
+{
+ "format": "construct-database-entry",
+ "version": 1,
+ "id": "canticle-queue-rails",
+ "title": "canticle-queue-rails",
+ "author": "the Construct project",
+ "world": "canticle",
+ "licence": "proprietary",
+ "training": false,
+ "category": "object",
+ "accuracy": "original",
+ "made_with": {
+  "model": "a Canticle card (Gemini 4 Neon / GPT-6.1 Sol; last critic gpt-6.1-sol)",
+  "tier": "masterpiece",
+  "rounds": 4
+ },
+ "verdict": "good",
+ "scores": {
+  "silhouette": 3,
+  "proportions": 3,
+  "identity": 3,
+  "depth": 3,
+  "composition": 3,
+  "assembly": 2,
+  "motion": 3,
+  "density": 3,
+  "honesty": 3
+ },
+ "period": null,
+ "place": null,
+ "sources": [
+  {
+   "id": "request",
+   "title": "Approved local single-item queue-rail brief",
+   "kind": "user_request"
+  },
+  {
+   "id": "steel-precedent",
+   "title": "StalPoint steel guard rail 48.3 mm — construction precedent, not replica",
+   "url": "https://stalpoint.com/product/steel-guard-rail-48-3-mm/",
+   "kind": "document"
+  },
+  {
+   "id": "queue-precedent",
+   "title": "889 Advance queue post product sheet — scale context only",
+   "url": "https://tensabarrier.com/wp-content/uploads/2021/03/889-Advance-Post-product-sheet-UK-1.pdf",
+   "kind": "document"
+  },
+  {
+   "id": "base-precedent",
+   "title": "ProWeld 132-4 base plate — construction precedent",
+   "url": "https://proweld.ie/product/base-plate-132-4/",
+   "kind": "document"
+  },
+  {
+   "id": "port-photo",
+   "title": "W.carter: Uddevalla port turnstile and gate, supplied local photograph",
+   "url": "references/11_uddevalla_turnstile_gate_hardware.jpg",
+   "kind": "reference_image"
+  },
+  {
+   "id": "checkpoint-photo",
+   "title": "Supplied Pattaya night checkpoint photograph",
+   "url": "references/09_pattaya_practical_lit_checkpoint.jpg",
+   "kind": "reference_image"
+  }
+ ],
+ "photos": [],
+ "stills": [
+  "hero.jpg",
+  "thumb.jpg"
+ ],
+ "featured": false,
+ "added": "2026-12-24"
+}

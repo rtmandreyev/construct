@@ -1,0 +1,69 @@
+{
+ "format": "construct-database-entry",
+ "version": 1,
+ "id": "canticle-xa06",
+ "title": "Canticle Annex — Upper East and South Glazed Envelopes (XA06)",
+ "author": "the Construct project",
+ "world": "canticle",
+ "licence": "proprietary",
+ "training": false,
+ "category": "architecture",
+ "accuracy": "original",
+ "made_with": {
+  "model": "a Canticle card (Gemini 4 Neon / GPT-6.1 Sol; last critic gemini-4-neon)",
+  "tier": "masterpiece",
+  "rounds": 2
+ },
+ "verdict": "good",
+ "scores": {
+  "silhouette": 2,
+  "proportions": 2,
+  "identity": 2,
+  "depth": 2,
+  "composition": 2,
+  "assembly": 2,
+  "motion": 2,
+  "density": 2,
+  "honesty": 3
+ },
+ "period": null,
+ "place": null,
+ "sources": [
+  {
+   "id": "card-xa06",
+   "title": "CANTICLE Card XA06 (CARD.md and PLAN-SOL.data.json)",
+   "kind": "user_request"
+  },
+  {
+   "id": "schuco-fws50",
+   "title": "Schuco FWS 50 Aluminium Mullion-Transom Facade (Alumproof spec)",
+   "url": "https://alumproof.com/en/product/schuco-fws-50/",
+   "kind": "document"
+  },
+  {
+   "id": "kawneer-2500ut",
+   "title": "Kawneer 2500 UT Unitwall System Product Summary",
+   "url": "https://www.kawneer.com/kawneer_files/shared%20files/97911-Arch_Manual/ADMD230EN.pdf",
+   "kind": "document"
+  },
+  {
+   "id": "pirros-details",
+   "title": "Pirros — Curtain Wall Details: Sections and Fire Safing",
+   "url": "https://www.pirros.com/blog/curtain-wall-details",
+   "kind": "document"
+  },
+  {
+   "id": "learnglazing-anchorage",
+   "title": "LearnGlazing — Introduction to Curtain Wall Anchorage",
+   "url": "https://learnglazing.com/intro-curtain-wall-anchorage/",
+   "kind": "document"
+  }
+ ],
+ "photos": [],
+ "stills": [
+  "hero.jpg",
+  "thumb.jpg"
+ ],
+ "featured": false,
+ "added": "2026-12-24"
+}

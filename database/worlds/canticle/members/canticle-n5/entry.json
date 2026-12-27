@@ -1,0 +1,63 @@
+{
+ "format": "construct-database-entry",
+ "version": 1,
+ "id": "canticle-n5",
+ "title": "Dům vrstev — retained merchant shell",
+ "author": "the Construct project",
+ "world": "canticle",
+ "licence": "proprietary",
+ "training": false,
+ "category": "architecture",
+ "accuracy": "original",
+ "made_with": {
+  "model": "a Canticle card (Gemini 4 Neon / GPT-6.1 Sol; last critic gemini-4-neon)",
+  "tier": "masterpiece",
+  "rounds": 3
+ },
+ "verdict": "good",
+ "scores": {
+  "silhouette": 2,
+  "proportions": 2,
+  "identity": 2,
+  "depth": 2,
+  "composition": 2,
+  "assembly": 2,
+  "motion": 3,
+  "density": 2,
+  "honesty": 3
+ },
+ "period": null,
+ "place": null,
+ "sources": [
+  {
+   "id": "request",
+   "title": "N5 commissioned interfaces and dimensions",
+   "kind": "user_request"
+  },
+  {
+   "id": "uar",
+   "title": "EUmies: Romanian architects shell and insertion",
+   "url": "dossier/pages/eumiesawards.com-heritageobject-office-building-for-the-union-of-the-romanian-ar.txt",
+   "kind": "document"
+  },
+  {
+   "id": "goerlitz",
+   "title": "Görlitzer Hallenhaus: merchant passage and court",
+   "url": "dossier/pages/www.goerlitz.de-Das_Goerlitzer_Hallenhaus.html.txt",
+   "kind": "document"
+  },
+  {
+   "id": "slavonice",
+   "title": "Slavonické domy: gabled merchant fabric",
+   "url": "dossier/pages/i.slavonice-mesto.cz-ubytovani-1-turistika-historie-mesta-slavonicke-domy.txt",
+   "kind": "document"
+  }
+ ],
+ "photos": [],
+ "stills": [
+  "hero.jpg",
+  "thumb.jpg"
+ ],
+ "featured": false,
+ "added": "2026-12-24"
+}

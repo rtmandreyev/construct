@@ -1,0 +1,81 @@
+{
+ "format": "construct-database-entry",
+ "version": 1,
+ "id": "canticle-bench",
+ "title": "CANTICLE Parvis Bench Pair (Original Civic Design)",
+ "author": "the Construct project",
+ "world": "canticle",
+ "licence": "proprietary",
+ "training": false,
+ "category": "object",
+ "accuracy": "original",
+ "made_with": {
+  "model": "a Canticle card (Gemini 4 Neon / GPT-6.1 Sol; last critic gemini-4-neon)",
+  "tier": "masterpiece",
+  "rounds": 3
+ },
+ "verdict": "good",
+ "scores": {
+  "silhouette": 3,
+  "proportions": 3,
+  "identity": 3,
+  "depth": 3,
+  "composition": 2,
+  "assembly": 2,
+  "motion": 3,
+  "density": 3,
+  "honesty": 3
+ },
+ "period": null,
+ "place": null,
+ "sources": [
+  {
+   "id": "card",
+   "title": "CANTICLE card canticle-bench (CARD.md and PLAN-SOL.data.json)",
+   "kind": "user_request"
+  },
+  {
+   "id": "furnitubes-ribbon",
+   "title": "Furnitubes Ribbon Seating Range Technical Brochure (2024)",
+   "url": "https://www.furnitubes.com/wp-content/uploads/2022/11/Furnitubes-Ribbon-Range-2024_compressed.pdf",
+   "kind": "document"
+  },
+  {
+   "id": "mmcite-vera",
+   "title": "mmcité Vera Park Bench Product Specification",
+   "url": "https://www.mmcite.com/us/vera",
+   "kind": "document"
+  },
+  {
+   "id": "photo-ribbon-xl",
+   "title": "Furnitubes Ribbon XL Seat photograph (3/4 front-left)",
+   "url": "dossier/photos/ribbon-xl-seat.jpg",
+   "kind": "reference_image"
+  },
+  {
+   "id": "photo-mmcite-vera",
+   "title": "mmcité Vera timber-and-steel bench photograph (3/4 front-right)",
+   "url": "dossier/photos/mmcite-vera-bench.jpg",
+   "kind": "reference_image"
+  },
+  {
+   "id": "photo-mmcite-emau",
+   "title": "mmcité Emau park bench side elevation photograph",
+   "url": "dossier/photos/mmcite-emau-bench.jpg",
+   "kind": "reference_image"
+  },
+  {
+   "id": "photo-garden-bench",
+   "title": "Timber-slat and metal-frame bench front elevation (Wikimedia Commons)",
+   "url": "dossier/photos/garden-bench-slats.jpg",
+   "kind": "reference_image"
+  }
+ ],
+ "photos": [],
+ "stills": [
+  "hero.jpg",
+  "thumb.jpg"
+ ],
+ "featured": false,
+ "added": "2026-12-24"
+}

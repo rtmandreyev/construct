@@ -1,0 +1,87 @@
+{
+ "format": "construct-database-entry",
+ "version": 1,
+ "id": "canticle-xy01",
+ "title": "Paired accessible cooling towers (XY01)",
+ "author": "the Construct project",
+ "world": "canticle",
+ "licence": "proprietary",
+ "training": false,
+ "category": "machine",
+ "accuracy": "original",
+ "made_with": {
+  "model": "a Canticle card (Gemini 4 Neon / GPT-6.1 Sol; last critic gemini-4-neon)",
+  "tier": "masterpiece",
+  "rounds": 2
+ },
+ "verdict": "good",
+ "scores": {
+  "silhouette": 2,
+  "proportions": 2,
+  "identity": 2,
+  "depth": 2,
+  "composition": 2,
+  "assembly": 2,
+  "motion": 3,
+  "density": 2,
+  "honesty": 3
+ },
+ "period": null,
+ "place": null,
+ "sources": [
+  {
+   "id": "request",
+   "title": "CANTICLE CARD XY01: Paired accessible cooling towers",
+   "kind": "user_request"
+  },
+  {
+   "id": "marley-nc",
+   "title": "SPX Cooling Technologies — Marley NC8400 Engineering Data",
+   "url": "https://lelcritical.com/wp-content/uploads/2024/04/LEL_8400_Series_Engineering_Data_Brand_Marley.pdf",
+   "kind": "document"
+  },
+  {
+   "id": "bac-3000",
+   "title": "Baltimore Aircoil Company — Series 3000 Cooling Tower & Pre-Assembled Platforms",
+   "url": "https://baltimoreaircoil.com/products/cooling-towers/series-3000-cooling-tower",
+   "kind": "document"
+  },
+  {
+   "id": "evapco-at",
+   "title": "EVAPCO — Advanced Technology (AT) Series Cooling Tower Catalog",
+   "url": "https://www.evapco.com/products/cooling-towers-factory-assembled/cooling-tower",
+   "kind": "document"
+  },
+  {
+   "id": "osha-1910",
+   "title": "OSHA 29 CFR 1910.23 & 1910.29 — Ladders and Fall Protection Systems",
+   "url": "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.29",
+   "kind": "document"
+  },
+  {
+   "id": "bac-platforms-louvers",
+   "title": "BAC Series 3000 pre-assembled maintenance platforms, louvers and caged ladder",
+   "url": "https://baltimoreaircoil.com/parts/accessories-hardware/preasembled-platforms",
+   "kind": "reference_image"
+  },
+  {
+   "id": "evapco-cutaway",
+   "title": "EVAPCO induced-draft cooling tower internal cutaway diagram",
+   "url": "https://www.evapco.com/products/cooling-towers-factory-assembled/cooling-tower",
+   "kind": "reference_image"
+  },
+  {
+   "id": "frp-fan-stack",
+   "title": "Molded FRP flared venturi cooling tower fan stack",
+   "url": "https://newinmachine.en.made-in-china.com/product/oOQmqcLHngkw/China-SMC-Moled-FRP-Cooling-Tower-Fan-Stack-Fan-Guard.html",
+   "kind": "reference_image"
+  }
+ ],
+ "photos": [],
+ "stills": [
+  "hero.jpg",
+  "thumb.jpg"
+ ],
+ "featured": false,
+ "added": "2026-12-24"
+}

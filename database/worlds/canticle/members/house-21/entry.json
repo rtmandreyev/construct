@@ -1,0 +1,63 @@
+{
+ "format": "construct-database-entry",
+ "version": 1,
+ "id": "house-21",
+ "title": "Golden Lane No. 21 — salmon house; anti-rejection pharmacy, 2070s",
+ "author": "the Construct project",
+ "world": "canticle",
+ "licence": "proprietary",
+ "training": false,
+ "category": "architecture",
+ "accuracy": "approximate",
+ "made_with": {
+  "model": "DeepSeek V4.1 Flash (in Hermes)",
+  "tier": "masterpiece",
+  "rounds": 19
+ },
+ "verdict": "good",
+ "scores": {
+  "silhouette": 2,
+  "proportions": 2,
+  "identity": 2,
+  "depth": 2,
+  "composition": 2,
+  "assembly": 2,
+  "motion": 2,
+  "density": 2,
+  "honesty": 3
+ },
+ "period": null,
+ "place": null,
+ "sources": [
+  {
+   "id": "request",
+   "title": "The owner's brief: Golden Lane (Zlatá ulička) at Prague Castle as it might stand in the 2070s, 70% cyberpunk, 30% historical",
+   "kind": "user_request"
+  },
+  {
+   "id": "cuzk-buildings",
+   "title": "ČÚZK INSPIRE Buildings (bu:Building) WFS, CC BY 4.0, credit ČÚZK",
+   "url": "data/source/bu-4326.gml",
+   "kind": "dataset"
+  },
+  {
+   "id": "cuzk-dmr5g",
+   "title": "ČÚZK DMR 5G digital relief model, S-JTSK LAZ sheet Praha 7-1, CC BY 4.0, credit ČÚZK",
+   "url": "data/source/PRAH71.laz",
+   "kind": "dataset"
+  },
+  {
+   "id": "ipr-praha",
+   "title": "IPR Praha / Geoportál Praha open data: relative and absolute building heights, terrain (CC BY)",
+   "url": "data/survey.json",
+   "kind": "dataset"
+  }
+ ],
+ "photos": [],
+ "stills": [
+  "hero.jpg",
+  "thumb.jpg"
+ ],
+ "featured": false,
+ "added": "2026-12-24"
+}

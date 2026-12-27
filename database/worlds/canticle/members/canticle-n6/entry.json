@@ -1,0 +1,63 @@
+{
+ "format": "construct-database-entry",
+ "version": 1,
+ "id": "canticle-n6",
+ "title": "DŮM OBZOR — merged burgherhouse and setback roof studio",
+ "author": "the Construct project",
+ "world": "canticle",
+ "licence": "proprietary",
+ "training": false,
+ "category": "architecture",
+ "accuracy": "original",
+ "made_with": {
+  "model": "a Canticle card (Gemini 4 Neon / GPT-6.1 Sol; last critic gemini-4-neon)",
+  "tier": "masterpiece",
+  "rounds": 3
+ },
+ "verdict": "good",
+ "scores": {
+  "silhouette": 2,
+  "proportions": 2,
+  "identity": 2,
+  "depth": 2,
+  "composition": 3,
+  "assembly": 2,
+  "motion": 3,
+  "density": 2,
+  "honesty": 3
+ },
+ "period": null,
+ "place": null,
+ "sources": [
+  {
+   "id": "request",
+   "title": "N6 commission and local-frame requirements",
+   "kind": "user_request"
+  },
+  {
+   "id": "slavonice",
+   "title": "Horní náměstí 518 — architectural listing",
+   "url": "https://www.archmap.cz/cs/objekt/53952",
+   "kind": "document"
+  },
+  {
+   "id": "falkestrasse",
+   "title": "Rooftop Remodelling Falkestrasse — architect project text via Archilovers",
+   "url": "https://www.archilovers.com/projects/69384/rooftop-remodelling-falkestrasse.html",
+   "kind": "document"
+  },
+  {
+   "id": "louviers",
+   "title": "Music School Louviers — Opus 5 via Metalocus",
+   "url": "https://www.metalocus.es/en/news/music-school-louviers-renovation-opus-5-architectes",
+   "kind": "document"
+  }
+ ],
+ "photos": [],
+ "stills": [
+  "hero.jpg",
+  "thumb.jpg"
+ ],
+ "featured": false,
+ "added": "2026-12-24"
+}

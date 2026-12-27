@@ -1,0 +1,75 @@
+{
+ "format": "construct-database-entry",
+ "version": 1,
+ "id": "canticle-c10b-checkpoint",
+ "title": "Canticle · Public inspection checkpoint",
+ "author": "the Construct project",
+ "world": "canticle",
+ "licence": "proprietary",
+ "training": false,
+ "category": "architecture",
+ "accuracy": "original",
+ "made_with": {
+  "model": "a Canticle card (Gemini 4 Neon / GPT-6.1 Sol; last critic gpt-6.1-sol)",
+  "tier": "masterpiece",
+  "rounds": 9
+ },
+ "verdict": "good",
+ "scores": {
+  "silhouette": 3,
+  "proportions": 2,
+  "identity": 2,
+  "depth": 2,
+  "composition": 2,
+  "assembly": 3,
+  "motion": 3,
+  "density": 2,
+  "honesty": 3
+ },
+ "period": null,
+ "place": null,
+ "sources": [
+  {
+   "id": "request",
+   "title": "C10b approved local checkpoint and rail ownership amendment",
+   "kind": "user_request"
+  },
+  {
+   "id": "boom",
+   "title": "FAAC B680H installation manual, construction reference only",
+   "url": "https://faac.blob.core.windows.net/web/1/root/b680h-732719-rev-g-en.pdf",
+   "kind": "document"
+  },
+  {
+   "id": "containment",
+   "title": "APC NetShelter containment catalogue, sliding support principle only",
+   "url": "https://assets.gordonelectricsupply.com/datasheets/ts/SchneiderElectric-APC_08087_22_23_CAT.pdf",
+   "kind": "document"
+  },
+  {
+   "id": "night-photo",
+   "title": "Pattaya working guard booth and separate side passage",
+   "url": "dossier/photos/09_pattaya_practical_lit_checkpoint.jpg",
+   "kind": "reference_image"
+  },
+  {
+   "id": "day-photo",
+   "title": "Slagboom bij afvalverwerkingsbedrijf, layered booth and barrier",
+   "url": "dossier/photos/10_day_checkpoint_booth_barrier_signal.jpg",
+   "kind": "reference_image"
+  },
+  {
+   "id": "rotor-photo",
+   "title": "Uddevalla port rotor, frame and adjacent gate",
+   "url": "dossier/photos/11_uddevalla_turnstile_gate_hardware.jpg",
+   "kind": "reference_image"
+  }
+ ],
+ "photos": [],
+ "stills": [
+  "hero.jpg",
+  "thumb.jpg"
+ ],
+ "featured": false,
+ "added": "2026-12-24"
+}

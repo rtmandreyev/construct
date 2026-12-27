@@ -1,0 +1,69 @@
+{
+ "format": "construct-database-entry",
+ "version": 1,
+ "id": "canticle-a1",
+ "title": "Cable Alley: supported cables, escape stair and AC",
+ "author": "the Construct project",
+ "world": "canticle",
+ "licence": "proprietary",
+ "training": false,
+ "category": "architecture",
+ "accuracy": "original",
+ "made_with": {
+  "model": "a Canticle card (Gemini 4 Neon / GPT-6.1 Sol; last critic gemini-4-neon)",
+  "tier": "masterpiece",
+  "rounds": 3
+ },
+ "verdict": "good",
+ "scores": {
+  "silhouette": 2,
+  "proportions": 2,
+  "identity": 2,
+  "depth": 2,
+  "composition": 2,
+  "assembly": 2,
+  "motion": 2,
+  "density": 2,
+  "honesty": 3
+ },
+ "period": null,
+ "place": null,
+ "sources": [
+  {
+   "id": "request",
+   "title": "CANTICLE Card A1 specification (CARD.md & PLAN-SOL.data.json)",
+   "kind": "user_request"
+  },
+  {
+   "id": "mitsubishi-ap",
+   "title": "Mitsubishi Electric MSZ-AP / MUZ-AP25VGD2 Split System Air Conditioner Specification",
+   "url": "https://www.mitsubishielectric.com.au/product/msz-ap25-80vgd-split-system-air-conditioner/",
+   "kind": "document"
+  },
+  {
+   "id": "obo-kts",
+   "title": "OBO Bettermann MAH 60 300 FS Cable Tray Support Specification",
+   "url": "https://www.electricautomationnetwork.com/en/obo-bettermann/kts-mounting-accessories-obo-bettermann-mah-60-300-fs-6358717",
+   "kind": "document"
+  },
+  {
+   "id": "iso-14122-3",
+   "title": "EN ISO 14122-3:2016 Safety of machinery — Stairs, stepladders and guard-rails",
+   "url": "https://zakon.isu.net.ua/sites/default/files/normdocs/dstu_en_iso_14122-3_2016.pdf",
+   "kind": "document"
+  },
+  {
+   "id": "gratingshop-30-2",
+   "title": "Gratingshop Standard Galvanized Steel Bar Grating 300x1000 mm 30/2",
+   "url": "https://gratingshop.com/product/standaard-rooster-300x1000mm-30-2/",
+   "kind": "document"
+  }
+ ],
+ "photos": [],
+ "stills": [
+  "hero.jpg",
+  "thumb.jpg"
+ ],
+ "featured": false,
+ "added": "2026-12-24"
+}

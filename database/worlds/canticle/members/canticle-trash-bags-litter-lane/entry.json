@@ -1,0 +1,75 @@
+{
+ "format": "construct-database-entry",
+ "version": 1,
+ "id": "canticle-trash-bags-litter-lane",
+ "title": "Trash bags and litter",
+ "author": "the Construct project",
+ "world": "canticle",
+ "licence": "proprietary",
+ "training": false,
+ "category": "object",
+ "accuracy": "generic",
+ "made_with": {
+  "model": "DeepSeek V4.1 Flash (in Hermes)",
+  "tier": "masterpiece",
+  "rounds": 3
+ },
+ "verdict": "improve",
+ "scores": {
+  "silhouette": 1,
+  "proportions": 2,
+  "identity": 2,
+  "depth": 1,
+  "composition": 2,
+  "assembly": 3,
+  "motion": 3,
+  "density": 2,
+  "honesty": 3
+ },
+ "period": null,
+ "place": null,
+ "sources": [
+  {
+   "id": "request",
+   "title": "CARD canticle-trash-bags-litter specification",
+   "kind": "user_request"
+  },
+  {
+   "id": "cromwell-ruk",
+   "title": "Cromwell Polythene — The rUK Sack Range (90L CHSA Black BK090CK)",
+   "url": "https://www.cromwellpolythene.co.uk/the-ruk-sack/",
+   "kind": "document"
+  },
+  {
+   "id": "bin-liner-product",
+   "title": "Pacific Packaging Australia — Heavy Duty 120L Black Bin Liners",
+   "url": "https://www.pacificpackaging.com.au/products/120-litre-heavy-duty-black-bin-liner-garbage-bags-150-rolls-carton",
+   "kind": "reference_image"
+  },
+  {
+   "id": "black-bags-pile",
+   "title": "Wikimedia Commons — Garbage bags near No Dumping sign (Tomwsulcer, 2013)",
+   "url": "https://commons.wikimedia.org/wiki/File:Brooklyn_NY_assorted_photos_12_garbage_bags_near_No_Dumping_sign.jpg",
+   "kind": "reference_image"
+  },
+  {
+   "id": "thermal-receipt",
+   "title": "Wikimedia Commons — Thermal POS sales receipt (Solomon203, 2016)",
+   "url": "https://commons.wikimedia.org/wiki/File:McDonald%27s_Kunming_Restaurant_sales_receipt_20160717.jpg",
+   "kind": "reference_image"
+  },
+  {
+   "id": "xianhe-receipt-spec",
+   "title": "Xianhe Paper — Receipt Paper Roll Sizes (57mm & 80mm Guide)",
+   "url": "https://xianhepaper.net/receipt-paper-roll-sizes/",
+   "kind": "document"
+  }
+ ],
+ "photos": [],
+ "stills": [
+  "hero.jpg",
+  "thumb.jpg"
+ ],
+ "featured": false,
+ "added": "2026-12-24"
+}

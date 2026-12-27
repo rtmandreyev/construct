@@ -1,0 +1,99 @@
+{
+ "format": "construct-database-entry",
+ "version": 1,
+ "id": "canticle-xy05",
+ "title": "20ft Unbranded Cargo Container (ISO 1CC / 22G1)",
+ "author": "the Construct project",
+ "world": "canticle",
+ "licence": "proprietary",
+ "training": false,
+ "category": "object",
+ "accuracy": "generic",
+ "made_with": {
+  "model": "a Canticle card (Gemini 4 Neon / GPT-6.1 Sol; last critic gemini-4-neon)",
+  "tier": "masterpiece",
+  "rounds": 2
+ },
+ "verdict": "good",
+ "scores": {
+  "silhouette": 2,
+  "proportions": 3,
+  "identity": 2,
+  "depth": 2,
+  "composition": 3,
+  "assembly": 3,
+  "motion": 3,
+  "density": 3,
+  "honesty": 3
+ },
+ "period": null,
+ "place": null,
+ "sources": [
+  {
+   "id": "request",
+   "title": "CANTICLE card XY05 specification and PLAN-SOL.data.json component bounds",
+   "kind": "user_request"
+  },
+  {
+   "id": "scs-20ft",
+   "title": "SCS Global — 20ft Standard GP Shipping Container Specifications",
+   "url": "https://shippingcontainers.net/standard-shipping-containers/20ft-container/",
+   "kind": "document"
+  },
+  {
+   "id": "hz-iso1161",
+   "title": "HZ Containers — Complete Guide to ISO 1161 Corner Castings",
+   "url": "https://hz-containers.com/en/news/complete-guide-to-container-corner-casting-types-iso-1161-classifications-materials-and-applications/",
+   "kind": "document"
+  },
+  {
+   "id": "shipped-20dv",
+   "title": "Shipped.com — Type 1A 20ft GP ISO Shipping Container Technical Drawings",
+   "url": "https://shipped.com/tech/20DV2_ISO_shipping_container_techincal_drawings_specifications_SHIPPED.pdf",
+   "kind": "drawing"
+  },
+  {
+   "id": "bullbox-22g1",
+   "title": "Bullbox — 20ft Container ISO 22G1 Technical Specification",
+   "url": "https://bullbox.com/wp-content/uploads/2019/02/TEC-SPEC-20STANDARD-Oct17_rev4.pdf",
+   "kind": "document"
+  },
+  {
+   "id": "photo-side",
+   "title": "20ft ISO 22G1 dry container exterior side elevation",
+   "url": "https://www.allisonshippingcontainers.com/product/new-one-trip-20-shipping-container-standard",
+   "kind": "reference_image"
+  },
+  {
+   "id": "photo-doors",
+   "title": "20ft ISO dry container door end with locking gear",
+   "url": "https://www.jakecontainers.com/shipping-container-parts/",
+   "kind": "reference_image"
+  },
+  {
+   "id": "photo-roof",
+   "title": "ISO container corrugated steel roof and corner protection plate",
+   "url": "https://getsimplebox.com/roof-underside-of-shipping-container/",
+   "kind": "reference_image"
+  },
+  {
+   "id": "photo-underside",
+   "title": "ISO container underside crossmembers and bottom corner castings",
+   "url": "https://hz-containers.com/en/technical-information/steel-cross-members-of-a-shipping-container/",
+   "kind": "reference_image"
+  },
+  {
+   "id": "photo-corner-casting",
+   "title": "ISO 1161 cast-steel bottom corner casting",
+   "url": "https://www.myteeproducts.com/container-corner-casting-steel-bottom-right-iso-1161.html",
+   "kind": "reference_image"
+  }
+ ],
+ "photos": [],
+ "stills": [
+  "hero.jpg",
+  "thumb.jpg"
+ ],
+ "featured": false,
+ "added": "2026-12-24"
+}

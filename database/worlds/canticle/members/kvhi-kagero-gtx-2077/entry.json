@@ -1,0 +1,45 @@
+{
+ "format": "construct-database-entry",
+ "version": 1,
+ "id": "kvhi-kagero-gtx-2077",
+ "title": "2077 KVHI Kagerō GT-X 'Tachikaze' — Cryo-Hydrogen Ground-Effect Hypercar",
+ "author": "the Construct project",
+ "world": "canticle",
+ "licence": "proprietary",
+ "training": false,
+ "category": "vehicle",
+ "accuracy": "original",
+ "made_with": {
+  "model": "Gemini 4 Argon (builder and critic); windows and dorsal fin edited by Claude",
+  "tier": "unbounded",
+  "rounds": 14
+ },
+ "verdict": "improve",
+ "scores": {
+  "silhouette": 2,
+  "proportions": 2,
+  "identity": 2,
+  "depth": 2,
+  "composition": 2,
+  "assembly": 2,
+  "motion": 2,
+  "density": 2,
+  "honesty": 3
+ },
+ "period": null,
+ "place": null,
+ "sources": [
+  {
+   "id": "req",
+   "title": "KVHI Kagerō GT-X 'Tachikaze' (2077) Magnum Opus Specification & Brief",
+   "kind": "user_request"
+  }
+ ],
+ "photos": [],
+ "stills": [
+  "hero.jpg",
+  "thumb.jpg"
+ ],
+ "featured": false,
+ "added": "2026-12-24"
+}

@@ -735,10 +735,15 @@ class Seeded(unittest.TestCase):
 
     def test_the_worlds_are_worlds_made_as_worlds(self):
         found = {w.name: json.loads((w / "entry.json").read_text()) for w in DB.worlds()}
-        self.assertEqual(sorted(found), ["dresden-neumarkt", "kostnice-sedlec", "lyra-studio", "rain-harbour",
-                                         "sorin-pagoda-hq", "stortorget-at-christmas", "the-complex"])
-        for e in found.values():   # every member built for its world
-            self.assertTrue(all(m["entry"].startswith("members/") for m in e["members"]), e["id"])
+        self.assertEqual(sorted(found), ["canticle", "dresden-neumarkt", "lyra-studio", "rain-harbour",
+                                         "stortorget-at-christmas", "the-complex"])
+        for e in found.values():   # built for its world, but for the single entries Canticle names (its street pieces)
+            named = sorted(m["id"] for m in e["members"] if not m["entry"].startswith("members/"))
+            self.assertTrue(any(m["entry"].startswith("members/") for m in e["members"]), e["id"])
+            if e["id"] != "canticle":
+                self.assertEqual(named, [], e["id"])
+            for m in named:
+                self.assertTrue((DB.DB / m / "entry.json").is_file(), m)
 
     def test_one_entry_per_construct(self):
         self.assertEqual(DB.duplicates(), {})

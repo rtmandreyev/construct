@@ -1,0 +1,88 @@
+{
+ "format": "construct-database-entry",
+ "version": 1,
+ "id": "canticle-xy06",
+ "title": "CANTICLE XY06 — Yard Delivery Pad and Charging Equipment",
+ "author": "the Construct project",
+ "world": "canticle",
+ "licence": "proprietary",
+ "training": false,
+ "category": "machine",
+ "accuracy": "original",
+ "made_with": {
+  "model": "a Canticle card (Gemini 4 Neon / GPT-6.1 Sol; last critic gemini-4-neon)",
+  "tier": "masterpiece",
+  "rounds": 2
+ },
+ "verdict": "good",
+ "scores": {
+  "silhouette": 2,
+  "proportions": 2,
+  "identity": 2,
+  "depth": 2,
+  "composition": 2,
+  "assembly": 3,
+  "motion": 2,
+  "density": 2,
+  "honesty": 3
+ },
+ "period": null,
+ "place": null,
+ "sources": [
+  {
+   "id": "card-xy06",
+   "title": "CANTICLE CARD XY06 — Yard delivery pad and charging equipment",
+   "url": "CARD.md",
+   "kind": "document"
+  },
+  {
+   "id": "skycharge-spec",
+   "title": "Skycharge Contact Charging System Specifications (750W/1500W Source & Inox Tiles)",
+   "url": "https://www.skycharge.de/charging-system",
+   "kind": "document"
+  },
+  {
+   "id": "skycharge-pad-photo",
+   "title": "Skycharge Elevated Octagonal Drone Charging Pad",
+   "url": "dossier/photos/skycharge-pad.jpg",
+   "kind": "reference_image"
+  },
+  {
+   "id": "skycharge-tiles-photo",
+   "title": "Skycharge Stainless-Steel Contact Charging Tile Matrix",
+   "url": "dossier/photos/skycharge-tiles.jpg",
+   "kind": "reference_image"
+  },
+  {
+   "id": "endura-frp",
+   "title": "Endura FRP Industrial Drone Landing Platform Specifications",
+   "url": "https://endurafrp.com/projects/drone-landing-platform/",
+   "kind": "document"
+  },
+  {
+   "id": "helipad-light-photo",
+   "title": "HL-692L / PRL-97004 Semi-Flush Helipad Inset Perimeter LED Light",
+   "url": "dossier/photos/helipad-inset-light.png",
+   "kind": "reference_image"
+  },
+  {
+   "id": "rittal-spec",
+   "title": "Rittal Outdoor IP65 Electrical Enclosures & 100 mm Plinth Specifications",
+   "url": "https://www.rittal.com/imf/none/5_935/Rittal_Outdoor_enclosures_5_935/",
+   "kind": "document"
+  },
+  {
+   "id": "cabinet-photo",
+   "title": "Outdoor IP-Rated Pedestal Electrical Cabinet with CEE Isolator",
+   "url": "dossier/photos/outdoor-power-cabinet.jpg",
+   "kind": "reference_image"
+  }
+ ],
+ "photos": [],
+ "stills": [
+  "hero.jpg",
+  "thumb.jpg"
+ ],
+ "featured": false,
+ "added": "2026-12-24"
+}

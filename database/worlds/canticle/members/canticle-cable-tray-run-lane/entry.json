@@ -1,0 +1,69 @@
+{
+ "format": "construct-database-entry",
+ "version": 1,
+ "id": "canticle-cable-tray-run-lane",
+ "title": "Cable tray run",
+ "author": "the Construct project",
+ "world": "canticle",
+ "licence": "proprietary",
+ "training": false,
+ "category": "machine",
+ "accuracy": "generic",
+ "made_with": {
+  "model": "DeepSeek V4.1 Flash (in Hermes)",
+  "tier": "masterpiece",
+  "rounds": 3
+ },
+ "verdict": "good",
+ "scores": {
+  "silhouette": 3,
+  "proportions": 3,
+  "identity": 2,
+  "depth": 2,
+  "composition": 2,
+  "assembly": 2,
+  "motion": 2,
+  "density": 2,
+  "honesty": 3
+ },
+ "period": null,
+ "place": null,
+ "sources": [
+  {
+   "id": "request",
+   "title": "CARD.md — canticle-cable-tray-run world envelope and integration notes",
+   "kind": "user_request"
+  },
+  {
+   "id": "photo-cablofil-cf105",
+   "title": "Legrand Cablofil CF105/300 wire mesh cable tray product photograph",
+   "url": "https://www.legrand.us/wire-and-cable-management/cable-tray-and-reels/wire-mesh-trays/cablofil-cable-tray-painted-4d12w120l/p/934163",
+   "kind": "reference_image"
+  },
+  {
+   "id": "photo-cablofil-swk",
+   "title": "Legrand Cablofil SWK splice washer kit product photograph",
+   "url": "https://www.legrand.us/wire-and-cable-management/cable-tray-and-reels/wire-mesh-trays/splice-washer-kit-ez-50-pcs-943215/p/943215",
+   "kind": "reference_image"
+  },
+  {
+   "id": "photo-wire-tray-installed",
+   "title": "Wikimedia Commons — Wire cable tray with cables (Leotard, 2011, Public Domain)",
+   "url": "https://commons.wikimedia.org/wiki/File:Wire_cable_tray02.jpg",
+   "kind": "reference_image"
+  },
+  {
+   "id": "photo-cable-tray-loaded",
+   "title": "Wikimedia Commons — Cable tray with cables (Santeri Viinamäki, 2017, CC BY-SA 4.0)",
+   "url": "https://commons.wikimedia.org/wiki/File:Cable_tray_with_cables_20170514.jpg",
+   "kind": "reference_image"
+  }
+ ],
+ "photos": [],
+ "stills": [
+  "hero.jpg",
+  "thumb.jpg"
+ ],
+ "featured": false,
+ "added": "2026-12-24"
+}

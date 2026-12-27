@@ -1,0 +1,53 @@
+{
+ "format": "construct-database-entry",
+ "version": 1,
+ "id": "retrofit-eave-2m4",
+ "title": "Retrofit eave kit, 2.4 m",
+ "author": "the Construct project",
+ "world": "canticle",
+ "licence": "proprietary",
+ "training": false,
+ "category": "machine",
+ "accuracy": "original",
+ "made_with": {
+  "model": "Claude (second author)",
+  "tier": "quick",
+  "rounds": 0
+ },
+ "verdict": null,
+ "scores": null,
+ "period": null,
+ "place": null,
+ "sources": [
+  {
+   "id": "request",
+   "title": "The owner's 22 Dec 2026 direction for Golden Lane: cheap, creative cyberpunk retrofits bolted to the houses (signs, cable runs, shutters, AC, gallery add-ons)",
+   "kind": "user_request"
+  },
+  {
+   "id": "wp-rain-gutter",
+   "title": "Wikipedia: Rain gutter",
+   "url": "https://en.wikipedia.org/wiki/Rain_gutter",
+   "kind": "document"
+  },
+  {
+   "id": "wp-fascia-architecture",
+   "title": "Wikipedia: Fascia (architecture)",
+   "url": "https://en.wikipedia.org/wiki/Fascia_(architecture)",
+   "kind": "document"
+  },
+  {
+   "id": "wp-soffit",
+   "title": "Wikipedia: Soffit",
+   "url": "https://en.wikipedia.org/wiki/Soffit",
+   "kind": "document"
+  }
+ ],
+ "photos": [],
+ "stills": [
+  "hero.jpg",
+  "thumb.jpg"
+ ],
+ "featured": false,
+ "added": "2026-12-24"
+}

@@ -1,0 +1,75 @@
+{
+ "format": "construct-database-entry",
+ "version": 1,
+ "id": "canticle-xa09",
+ "title": "Annex exposed setback roofs and maintenance terraces (XA09)",
+ "author": "the Construct project",
+ "world": "canticle",
+ "licence": "proprietary",
+ "training": false,
+ "category": "architecture",
+ "accuracy": "original",
+ "made_with": {
+  "model": "a Canticle card (Gemini 4 Neon / GPT-6.1 Sol; last critic gemini-4-neon)",
+  "tier": "masterpiece",
+  "rounds": 2
+ },
+ "verdict": "good",
+ "scores": {
+  "silhouette": 3,
+  "proportions": 2,
+  "identity": 2,
+  "depth": 2,
+  "composition": 2,
+  "assembly": 3,
+  "motion": 3,
+  "density": 3,
+  "honesty": 3
+ },
+ "period": null,
+ "place": null,
+ "sources": [
+  {
+   "id": "card-xa09",
+   "title": "CANTICLE Card XA09 & PLAN-SOL.data.json component-box specification",
+   "kind": "user_request"
+  },
+  {
+   "id": "buzon-pb",
+   "title": "Buzon Pedestal International PB Series Technical Data Sheet & ICC-ES ESR-3985",
+   "url": "https://www.buzoni.net/wp-content/uploads/2019/05/TDS-Pedestals-PB-Series_2019.pdf",
+   "kind": "document"
+  },
+  {
+   "id": "bauder-inverted",
+   "title": "Bauder UK Hot Melt & Inverted Paved Flat Roof Systems Technical Guide",
+   "url": "https://www.bauder.co.uk/flat-roof-solutions/hot-melt-systems",
+   "kind": "document"
+  },
+  {
+   "id": "sita-drain",
+   "title": "Sita Bauelemente SitaTrendy & SitaDrain Terra Technical Guide",
+   "url": "https://guttercentre.co.uk/sita-drain-box-channels-technical-guide.pdf",
+   "kind": "document"
+  },
+  {
+   "id": "qrailing-qline",
+   "title": "Q-railing Q-line Grade 316 Stainless Steel & Glass Balustrade System",
+   "url": "https://q-railing.com/en-us/railings/systems/q-line/",
+   "kind": "document"
+  },
+  {
+   "id": "alumasc-skyline",
+   "title": "Alumasc Skyline Powder-Coated Aluminium Flat Roof Parapet Coping",
+   "url": "https://www.roofgiant.com/aluminium-coping-fascia/alumasc-skyline-aluminium-flat-roof-wall-coping-3m/",
+   "kind": "document"
+  }
+ ],
+ "photos": [],
+ "stills": [
+  "hero.jpg",
+  "thumb.jpg"
+ ],
+ "featured": false,
+ "added": "2026-12-24"
+}

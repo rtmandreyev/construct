@@ -1,0 +1,51 @@
+{
+ "format": "construct-database-entry",
+ "version": 1,
+ "id": "canticle-vending-machine",
+ "title": "Canticle · Nápoje",
+ "author": "the Construct project",
+ "world": "canticle",
+ "licence": "proprietary",
+ "training": false,
+ "category": "machine",
+ "accuracy": "original",
+ "made_with": {
+  "model": "a Canticle card (Gemini 4 Neon / GPT-6.1 Sol; last critic gemini-4-neon)",
+  "tier": "masterpiece",
+  "rounds": 1
+ },
+ "verdict": "improve",
+ "scores": {
+  "silhouette": 1,
+  "proportions": 1,
+  "identity": 1,
+  "depth": 1,
+  "composition": 1,
+  "assembly": 2,
+  "motion": 2,
+  "density": 1,
+  "honesty": 3
+ },
+ "period": null,
+ "place": null,
+ "sources": [
+  {
+   "id": "request",
+   "title": "Canticle vending commission and fixed own-frame interfaces",
+   "kind": "user_request"
+  },
+  {
+   "id": "dr6",
+   "title": "DR6 public distributor precedent, not this original machine",
+   "url": "https://vending-machine.com.au/spec-sheet/vendo-g-drink-dr6.pdf",
+   "kind": "document"
+  }
+ ],
+ "photos": [],
+ "stills": [
+  "hero.jpg",
+  "thumb.jpg"
+ ],
+ "featured": false,
+ "added": "2026-12-24"
+}

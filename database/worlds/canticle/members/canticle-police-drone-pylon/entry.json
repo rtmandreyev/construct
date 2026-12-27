@@ -1,0 +1,57 @@
+{
+ "format": "construct-database-entry",
+ "version": 1,
+ "id": "canticle-police-drone-pylon",
+ "title": "DOHLED · Police drone and ballasted pylon",
+ "author": "the Construct project",
+ "world": "canticle",
+ "licence": "proprietary",
+ "training": false,
+ "category": "machine",
+ "accuracy": "original",
+ "made_with": {
+  "model": "a Canticle card (Gemini 4 Neon / GPT-6.1 Sol; last critic gpt-6.1-sol)",
+  "tier": "masterpiece",
+  "rounds": 1
+ },
+ "verdict": "improve",
+ "scores": {
+  "silhouette": 2,
+  "proportions": 3,
+  "identity": 1,
+  "depth": 2,
+  "composition": 2,
+  "assembly": 3,
+  "motion": 3,
+  "density": 1,
+  "honesty": 3
+ },
+ "period": null,
+ "place": null,
+ "sources": [
+  {
+   "id": "request",
+   "title": "Canticle police-drone-pylon commission and actual G2/C10 preflight",
+   "kind": "user_request"
+  },
+  {
+   "id": "dock3",
+   "title": "DJI Dock 3 official specifications, precedent principles only",
+   "url": "dossier/pages/enterprise.dji.com-dock-3-specs.txt",
+   "kind": "document"
+  },
+  {
+   "id": "catch-principle",
+   "title": "JW Winco GN4470 magnetic catches — operating principle only, no geometry or force copied",
+   "url": "dossier/pages/live-catalog.jwwinco.com-pdf-winco-us-4470.pdf.txt",
+   "kind": "document"
+  }
+ ],
+ "photos": [],
+ "stills": [
+  "hero.jpg",
+  "thumb.jpg"
+ ],
+ "featured": false,
+ "added": "2026-12-24"
+}

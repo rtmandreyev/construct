@@ -1,0 +1,69 @@
+{
+ "format": "construct-database-entry",
+ "version": 1,
+ "id": "canticle-n5b",
+ "title": "Gutted house: independent glass box inside N5",
+ "author": "the Construct project",
+ "world": "canticle",
+ "licence": "proprietary",
+ "training": false,
+ "category": "architecture",
+ "accuracy": "original",
+ "made_with": {
+  "model": "a Canticle card (Gemini 4 Neon / GPT-6.1 Sol; last critic gemini-4-neon)",
+  "tier": "masterpiece",
+  "rounds": 3
+ },
+ "verdict": "good",
+ "scores": {
+  "silhouette": 3,
+  "proportions": 3,
+  "identity": 2,
+  "depth": 2,
+  "composition": 2,
+  "assembly": 3,
+  "motion": 3,
+  "density": 2,
+  "honesty": 3
+ },
+ "period": null,
+ "place": null,
+ "sources": [
+  {
+   "id": "card-n5b",
+   "title": "CANTICLE Card N5b & PLAN-SOL.data.json specification",
+   "kind": "user_request"
+  },
+  {
+   "id": "schuco-fws50",
+   "title": "Schüco FWS 50 Aluminium Mullion-Transom Curtain Wall Specifications",
+   "url": "https://alumproof.com/en/product/schuco-fws-50/",
+   "kind": "document"
+  },
+  {
+   "id": "en-10365-steel",
+   "title": "EN 10365 European Hot-Rolled Steel Beam and Column Tables (HEB, IPE)",
+   "url": "https://alternametals.com/guides/steel-beam-sizes-weights",
+   "kind": "document"
+  },
+  {
+   "id": "uar-bucharest",
+   "title": "Union of Romanian Architects Headquarters (Bucharest) — Glass Insertion Precedent",
+   "url": "https://www.re-thinkingthefuture.com/architectural-styles/a9061-timeline-of-restoration-the-union-of-romanian-architects-bucharest-romania/",
+   "kind": "document"
+  },
+  {
+   "id": "louviers-opus5",
+   "title": "Louviers Music School Rehabilitation and Extension (Opus 5 Architectes)",
+   "url": "https://www.archdaily.com/359050/louviers-music-school-rehabilitation-and-extension-opus-5-architectes",
+   "kind": "document"
+  }
+ ],
+ "photos": [],
+ "stills": [
+  "hero.jpg",
+  "thumb.jpg"
+ ],
+ "featured": false,
+ "added": "2026-12-24"
+}

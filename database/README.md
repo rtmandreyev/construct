@@ -141,7 +141,7 @@ The featured entries, in the site's order: the worlds first, then each group.
 
 ## Every entry
 
-99 constructs and 7 worlds, grouped as the site groups them. Each links to its live page; the record is the folder
+102 constructs and 6 worlds, grouped as the site groups them. Each links to its live page; the record is the folder
 here. A world's own constructs are entries too, listed on the world's page.
 
 ### Worlds
@@ -153,8 +153,7 @@ here. A world's own constructs are entries too, listed on the world's page.
 | [LYRA studio](https://rtmandreyev.github.io/construct/db/worlds/lyra-studio/), 22 constructs built for it | All rights reserved | [`worlds/lyra-studio`](worlds/lyra-studio/) |
 | [Rain Harbour](https://rtmandreyev.github.io/construct/db/worlds/rain-harbour/), 21 constructs built for it | CC BY 4.0 | [`worlds/rain-harbour`](worlds/rain-harbour/) |
 | [Stortorget at Christmas](https://rtmandreyev.github.io/construct/db/worlds/stortorget-at-christmas/), 13 constructs built for it | CC BY-SA 4.0 | [`worlds/stortorget-at-christmas`](worlds/stortorget-at-christmas/) |
-| [Kostnice Sedlec 2070, a Canticle district](https://rtmandreyev.github.io/construct/db/worlds/kostnice-sedlec/), 11 constructs built for it | All rights reserved | [`worlds/kostnice-sedlec`](worlds/kostnice-sedlec/) |
-| [SŌRIN pagoda HQ, Prague, 2071, a Canticle district](https://rtmandreyev.github.io/construct/db/worlds/sorin-pagoda-hq/), 10 constructs built for it | All rights reserved | [`worlds/sorin-pagoda-hq`](worlds/sorin-pagoda-hq/) |
+| [Canticle](https://rtmandreyev.github.io/construct/db/worlds/canticle/), 176 constructs built for it and 17 single entries it names | All rights reserved | [`worlds/canticle`](worlds/canticle/) |
 
 ### Buildings and places
 
@@ -197,14 +196,17 @@ here. A world's own constructs are entries too, listed on the world's page.
 | Entry | Licence | Record |
 | --- | --- | --- |
 | [Aston Martin DB5](https://rtmandreyev.github.io/construct/db/aston-martin-db5/) | CC BY 4.0 | [`aston-martin-db5`](aston-martin-db5/) |
+| [DVOJLOM ŽÁRNICE 76/41, a muscle coupe (Canticle)](https://rtmandreyev.github.io/construct/db/dvojlom-zarnice-76/) | All rights reserved | [`dvojlom-zarnice-76`](dvojlom-zarnice-76/) |
 | [Ferrari F40](https://rtmandreyev.github.io/construct/db/ferrari-f40/) | CC BY 4.0 | [`ferrari-f40`](ferrari-f40/) |
 | [Kagerō GT-X](https://rtmandreyev.github.io/construct/db/kagero/) | All rights reserved | [`kagero`](kagero/) |
+| [LÍSKORN MEZÍK / 047, a gull-wing city cab (Canticle)](https://rtmandreyev.github.io/construct/db/liskorn-mezik-047/) | All rights reserved | [`liskorn-mezik-047`](liskorn-mezik-047/) |
 | [Nissan Skyline GT-R R34](https://rtmandreyev.github.io/construct/db/nissan-skyline-gt-r-r34/) | CC BY 4.0 | [`nissan-skyline-gt-r-r34`](nissan-skyline-gt-r-r34/) |
 | [Porsche 911 (964)](https://rtmandreyev.github.io/construct/db/porsche-911-964/) | CC BY 4.0 | [`porsche-911-964`](porsche-911-964/) |
 | [Toyota Land Cruiser FJ62](https://rtmandreyev.github.io/construct/db/toyota-land-cruiser-fj62/) | CC BY 4.0 | [`toyota-land-cruiser-fj62`](toyota-land-cruiser-fj62/) |
 | [VELDRUN SÁL 08, an eight-wheel grand tourer (Canticle)](https://rtmandreyev.github.io/construct/db/veldrun-sal-08/) | All rights reserved | [`veldrun-sal-08`](veldrun-sal-08/) |
 | [Vespa GS 150](https://rtmandreyev.github.io/construct/db/vespa-gs150/) | CC BY 4.0 | [`vespa-gs150`](vespa-gs150/) |
 | [VW T1 Samba](https://rtmandreyev.github.io/construct/db/volkswagen-t1-samba/) | CC BY 4.0 | [`volkswagen-t1-samba`](volkswagen-t1-samba/) |
+| [Vřeten Průnos C72, a courier scooter (Canticle)](https://rtmandreyev.github.io/construct/db/vreten-prunos-c72/) | All rights reserved | [`vreten-prunos-c72`](vreten-prunos-c72/) |
 | [VŘETEN SVOR 72, an electric motorcycle (Canticle)](https://rtmandreyev.github.io/construct/db/vreten-svor-72/) | All rights reserved | [`vreten-svor-72`](vreten-svor-72/) |
 
 ### Spacecraft

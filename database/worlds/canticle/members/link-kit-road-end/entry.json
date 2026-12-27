@@ -1,0 +1,36 @@
+{
+ "format": "construct-database-entry",
+ "version": 1,
+ "id": "link-kit-road-end",
+ "title": "Kit: kerb end",
+ "author": "the Construct project",
+ "world": "canticle",
+ "licence": "proprietary",
+ "training": false,
+ "category": "architecture",
+ "accuracy": "original",
+ "made_with": {
+  "model": null,
+  "tier": "standard",
+  "rounds": 1
+ },
+ "verdict": null,
+ "scores": null,
+ "period": null,
+ "place": null,
+ "sources": [
+  {
+   "id": "plan",
+   "title": "ENV_KIT_PLAN (agreed with the artist, 21 Nov 2026)",
+   "kind": "document"
+  }
+ ],
+ "photos": [],
+ "stills": [
+  "hero.jpg",
+  "thumb.jpg"
+ ],
+ "featured": false,
+ "added": "2026-12-24",
+ "notes": "a road kit from the Echo Works' treated kit set (canticle-full/complex-canticle/treated), copied by Claude for the lane that joins Canticle's rear lane to Sedlec (23 Dec 2026); who made the kit is not recorded"
+}

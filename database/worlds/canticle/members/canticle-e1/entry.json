@@ -1,0 +1,57 @@
+{
+ "format": "construct-database-entry",
+ "version": 1,
+ "id": "canticle-e1",
+ "title": "DŮM MEZNÍ — east corner house",
+ "author": "the Construct project",
+ "world": "canticle",
+ "licence": "proprietary",
+ "training": false,
+ "category": "architecture",
+ "accuracy": "original",
+ "made_with": {
+  "model": "a Canticle card (Gemini 4 Neon / GPT-6.1 Sol; last critic gemini-4-neon)",
+  "tier": "masterpiece",
+  "rounds": 3
+ },
+ "verdict": "good",
+ "scores": {
+  "silhouette": 3,
+  "proportions": 2,
+  "identity": 3,
+  "depth": 2,
+  "composition": 2,
+  "assembly": 3,
+  "motion": 3,
+  "density": 2,
+  "honesty": 3
+ },
+ "period": null,
+ "place": null,
+ "sources": [
+  {
+   "id": "request",
+   "title": "E1 current commission: independent four-sided corner house",
+   "kind": "user_request"
+  },
+  {
+   "id": "riehmer",
+   "title": "Riehmers Hofgarten, visitBerlin",
+   "url": "dossier/pages/www.visitberlin.de-en-riehmers-hofgarten.txt",
+   "kind": "document"
+  },
+  {
+   "id": "wekerle",
+   "title": "Wekerle Estate, Kós Károly Virtual Archive",
+   "url": "dossier/pages/kos.bparchiv.hu-en-topics-wekerle-workers-and-officials-housing-estate-central-s.txt",
+   "kind": "document"
+  }
+ ],
+ "photos": [],
+ "stills": [
+  "hero.jpg",
+  "thumb.jpg"
+ ],
+ "featured": false,
+ "added": "2026-12-24"
+}
