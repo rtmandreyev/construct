@@ -2346,7 +2346,23 @@ void main() {
         viewsBar.appendChild(b);
         return b;
       };
-      [{ id: "hero", label: "Whole" }].concat(own).forEach((v) => add(v));
+      add({ id: "hero", label: "Whole" });
+      if (own.length > 6) {
+        const shown = own.slice(0, 5), rest = own.slice(5);
+        shown.forEach((v) => add(v));
+        const activeRest = rest.find((v) => v.id === opt.view);
+        if (activeRest) add(activeRest);
+        const hiddenOwn = rest.filter((v) => v !== activeRest);
+        const vt = el("button", "fold", "VIEWS (" + hiddenOwn.length + ") ▾");
+        vt.type = "button"; vt.setAttribute("aria-expanded", "false");
+        const items = hiddenOwn.map((v) => { const b = add(v, "own"); b.hidden = true; return b; });
+        vt.addEventListener("click", () => {
+          const open = vt.getAttribute("aria-expanded") !== "true";
+          vt.setAttribute("aria-expanded", String(open)); vt.textContent = "VIEWS (" + hiddenOwn.length + ") " + (open ? "▴" : "▾");
+          items.forEach((b) => { b.hidden = !open; });
+        });
+        viewsBar.insertBefore(vt, items[0]);
+      } else own.forEach((v) => add(v));
       if (each.length > 4) {
         const t = el("button", "fold", "CONSTRUCTS (" + each.length + ") ▾");
         t.type = "button"; t.setAttribute("aria-expanded", "false");

@@ -643,6 +643,16 @@ class PageSource(unittest.TestCase):
         self.assertIn("if (under) m.depthFunc = T.GreaterDepth;", src)       # a line behind a surface: faint, by depth alone
         self.assertIn("const SEEN_THROUGH = .14, BEHIND = 1.006;", src)
 
+    def test_every_external_href_checks_its_url_scheme(self):
+        src = (HERE / "viewer" / "board.html").read_text(encoding="utf-8")
+        self.assertIn("const safeUrl = u => (typeof u === 'string' && /^https?:\\/\\//i.test(u.trim())) ? u.trim() : '';", src)
+        hrefs = re.findall(r'href="([^"]+)"', src)
+        self.assertTrue(hrefs)
+        for h in hrefs:
+            if h == "#":
+                continue
+            self.assertIn("safeUrl(", h, "board.html external href does not use safeUrl(): %r" % h)
+
 
 @unittest.skipUnless(CAPTURE, "needs a Chromium-family browser")
 class TurningTheParthenon(unittest.TestCase):

@@ -58080,7 +58080,8 @@
  },
  "authoring": {
   "tier": "masterpiece",
-  "research": "not_needed",
+  "research": "off",
+  "provenance_note": "Pre-1.4.6 fictional concept made without web research.",
   "sources": [
    "request"
   ],

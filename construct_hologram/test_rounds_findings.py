@@ -332,5 +332,29 @@ class ManualStopIsUnfinished(Run):
         self.assertIn("NOT FINISHED", rounds.gate_text(g))
 
 
+class WorldCheckpointExcludes(Run):
+    def test_world_files_deduplicates_and_excludes_artifacts(self):
+        member = self.folder / "constructs" / "a"
+        (member / "builds" / "old").mkdir(parents=True)
+        (member / "review").mkdir(parents=True)
+        (member / "checkpoints" / "round-01").mkdir(parents=True)
+        (member / "scene.json").write_text(json.dumps(_doc()), encoding="utf-8")
+        (member / "builds" / "old" / "construct.html").write_text("x", encoding="utf-8")
+        (member / "review" / "hero.png").write_text("x", encoding="utf-8")
+        (member / "checkpoints" / "round-01" / "scene.json").write_text("{}", encoding="utf-8")
+        (member / "scene.json.before-stop-20261201-000000").write_text("{}", encoding="utf-8")
+        wdoc = {"format": "construct-world", "version": 1, "id": "w", "title": "W",
+                "placements": [{"id": "p1", "construct": "constructs/a/scene.json"},
+                               {"id": "p2", "construct": "constructs/a/scene.json"}]}
+        dst = self.folder / "cp"
+        dst.mkdir()
+        rounds._world_files(wdoc, self.folder, dst, materials=False)
+        self.assertTrue((dst / "constructs" / "a" / "scene.json").is_file())
+        self.assertFalse((dst / "constructs" / "a" / "builds").exists())
+        self.assertFalse((dst / "constructs" / "a" / "review").exists())
+        self.assertFalse((dst / "constructs" / "a" / "checkpoints").exists())
+        self.assertFalse((dst / "constructs" / "a" / "scene.json.before-stop-20261201-000000").exists())
+
+
 if __name__ == "__main__":
     unittest.main()

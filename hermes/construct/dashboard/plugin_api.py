@@ -522,7 +522,7 @@ def board(root, project, build=None):
         if not _is_board(target):
             raise NotFound("not an evidence board")
     state = _board_state(folder)
-    return dict(_page(target / "construct.html", target / "loader.html"), card=_card(target), kind="board",
+    return dict(_page(target / "construct.html", target / "loader.html", target), card=_card(target), kind="board",
                 stale=bool(state and state["build"] == target.name and state["stale"]))
 
 
@@ -530,10 +530,55 @@ GZ_FROM = 1024 * 1024          # a page larger than this travels gzipped (a worl
 _gz_cache = {}                 # (path, mtime, size) -> base64 of the gzipped page; the last few, in memory only
 
 
-def _page(path, loader):
+def _inside_no_symlink(path, allowed_roots):
+    """True when `path` is a regular file (never a symlink, nor through a symlink inside an allowed root) lying under
+    one of `allowed_roots`."""
+    path = Path(path)
+    if path.is_symlink() or not path.is_file():
+        return False
+    try:
+        path_r = path.resolve()
+    except OSError:
+        return False
+    for base in allowed_roots:
+        if base is None:
+            continue
+        base = Path(base)
+        try:
+            base_r = base.resolve()
+            if not path_r.is_relative_to(base_r):
+                continue
+        except OSError:
+            continue
+        # Reject any symlink component between the allowed root and the target file.
+        matched = False
+        for root_cand in (base, base_r):
+            try:
+                rel = path.relative_to(root_cand)
+            except ValueError:
+                continue
+            cur = root_cand
+            ok = True
+            for part in rel.parts:
+                cur = cur / part
+                if cur.is_symlink():
+                    ok = False
+                    break
+            if ok:
+                matched = True
+                break
+        if matched:
+            return True
+    return False
+
+
+def _page(path, loader, root_dir=None):
     """A page and its loader: {"html"} as text, or {"html_gz"} (gzip, base64) when it is large, which the Desktop
     half unpacks; a world's page is mostly numbers and shrinks about seven times."""
-    if not path.is_file() or not loader.is_file():
+    path, loader = Path(path), Path(loader)
+    if path.is_symlink() or loader.is_symlink() or not path.is_file() or not loader.is_file():
+        raise NotFound("the page is not there")
+    if root_dir is not None and not (_inside_no_symlink(path, [root_dir]) and _inside_no_symlink(loader, [root_dir])):
         raise NotFound("the page is not there")
     st = path.stat()
     if st.st_size > PAGE_MAX:
@@ -572,16 +617,16 @@ def view(root, project, build=None, member=None):
     folder = build_dir(root, project, build)
     if member is None:
         if _in_pieces(folder):   # its page in pieces: the card asks for each through /piece, nearest first
-            return dict(_page(folder / "site" / "index.html", folder / "loader.html"), card=_card(folder), kind="construct",
+            return dict(_page(folder / "site" / "index.html", folder / "loader.html", folder), card=_card(folder), kind="construct",
                         pieces={"project": project, "build": folder.name})
-        return dict(_page(folder / "construct.html", folder / "loader.html"), card=_card(folder),
+        return dict(_page(folder / "construct.html", folder / "loader.html", folder), card=_card(folder),
                     kind="board" if _is_board(folder) else "construct")
     if not isinstance(member, str) or not MEMBER.match(member) or ".." in member:
         raise NotFound("no such member")
-    page = (folder / "members" / member / "construct.html").resolve()
-    if page.parent.parent != (folder / "members").resolve():
+    page = folder / "members" / member / "construct.html"
+    if not _inside_no_symlink(page, [folder / "members"]):
         raise NotFound("no such member")
-    return dict(_page(page, folder / "loader.html"), card=_card(folder), kind="construct", member=member)
+    return dict(_page(page, folder / "loader.html", folder), card=_card(folder), kind="construct", member=member)
 
 
 def _in_pieces(folder):
@@ -617,20 +662,41 @@ def kit(root, project, kit_id, page="assembly"):
     if not folder.is_dir():
         raise NotFound("no kit")
     target = _child(folder, kit_id)
-    return dict(_page(target / (page + ".html"), target / "loader.html"), card=_kit_card(target), kind=page)
+    return dict(_page(target / (page + ".html"), target / "loader.html", target), card=_kit_card(target), kind=page)
 
 
 def thumb(root, project, build=None):
     folder = build_dir(root, project, build)
     shot = folder / "thumb.png"
-    if not shot.is_file() or shot.stat().st_size > THUMB_MAX:
+    if not _inside_no_symlink(shot, [folder]) or shot.stat().st_size > THUMB_MAX:
         raise NotFound("no thumbnail")
     return {"data_url": "data:image/png;base64," + base64.b64encode(shot.read_bytes()).decode("ascii")}
 
 
+def _project_roots(root, project, folder):
+    """Folders allowed to hold a project's exported/indexed items: shown/<project>, <data>/projects/<project>, any
+    configured projects_folder/<project>, and a build card's recorded scene home folder when named after `project`."""
+    roots = [folder, Path(root) / "projects" / project]
+    try:
+        from .. import runtime as _rt
+        configured = _rt.setting("projects_folder", "")
+        if isinstance(configured, str) and configured.strip():
+            roots.append(Path(configured.strip()).expanduser() / project)
+    except Exception:
+        pass
+    for p in folder.iterdir():
+        if p.is_dir() and BUILD.match(p.name):
+            sc = _card(p).get("scene")
+            if isinstance(sc, str) and sc:
+                h = home(sc)
+                if h is not None and h.name == project:
+                    roots.append(h)
+    return roots
+
+
 def item(root, project, item_id):
     """A file the project's tools made, by its id in the project's index; only a file inside that project's own
-    folder (a folder named after the project) and of a kind the page shows."""
+    folder (no symlinks) and of a kind the page shows."""
     folder = _project_folder(root, project)
     if not isinstance(item_id, str) or not BUILD.match(item_id):
         raise NotFound("no such file")
@@ -638,10 +704,10 @@ def item(root, project, item_id):
     if not entry or not isinstance(entry.get("path"), str):
         raise NotFound("no such file")
     path = Path(entry["path"])
-    if path.is_symlink() or not path.is_file():
-        raise NotFound("the file is no longer there")
+    if not _inside_no_symlink(path, _project_roots(root, project, folder)):
+        raise NotFound("not a file this page shows")
     path = path.resolve()
-    if project not in path.parts[:-1] or path.suffix.lower() not in ITEM_TYPES:
+    if path.suffix.lower() not in ITEM_TYPES:
         raise NotFound("not a file this page shows")
     if path.stat().st_size > ITEM_MAX:
         raise NotFound("too large to show here (%d MB); open it from its folder" % (path.stat().st_size // 1048576))

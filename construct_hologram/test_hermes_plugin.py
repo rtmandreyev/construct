@@ -2126,6 +2126,45 @@ console.log(JSON.stringify(out))
             self.api.item(self.data, a["project"], "20260101-000000-abcd")
         with self.assertRaises(self.api.NotFound):
             self.api.item(self.data, a["project"], "../x")
+        # a folder elsewhere that happens to share the project's slug is refused too
+        decoy = Path(self.tmp.name) / "decoy-elsewhere" / a["project"] / "secret.glb"
+        decoy.parent.mkdir(parents=True, exist_ok=True)
+        decoy.write_bytes(b"glTF")
+        self.mod.runtime.write_json(index, [{"id": "20260101-000000-abce", "kind": "export", "path": str(decoy),
+                                             "name": "secret.glb"}])
+        with self.assertRaises(self.api.NotFound):
+            self.api.item(self.data, a["project"], "20260101-000000-abce")
+        # symlinks for build pages, thumbs and indexed items are refused
+        bdir = self.api.build_dir(self.data, a["project"])
+        link_thumb = bdir / "thumb.png"
+        real_png = Path(self.tmp.name) / "outside.png"
+        real_png.write_bytes(b"\x89PNG\r\n\x1a\n")
+        if hasattr(os, "symlink"):
+            try:
+                link_thumb.unlink(missing_ok=True)
+                os.symlink(real_png, link_thumb)
+                with self.assertRaises(self.api.NotFound):
+                    self.api.thumb(self.data, a["project"])
+                link_thumb.unlink(missing_ok=True)
+                real_html = Path(self.tmp.name) / "outside.html"
+                real_html.write_text("<!doctype html><html><body>x</body></html>", encoding="utf-8")
+                orig = (bdir / "construct.html").read_bytes()
+                (bdir / "construct.html").unlink()
+                os.symlink(real_html, bdir / "construct.html")
+                try:
+                    with self.assertRaises(self.api.NotFound):
+                        self.api.view(self.data, a["project"])
+                finally:
+                    (bdir / "construct.html").unlink(missing_ok=True)
+                    (bdir / "construct.html").write_bytes(orig)
+                link_item = self.data / "shown" / a["project"] / "link.glb"
+                os.symlink(decoy, link_item)
+                self.mod.runtime.write_json(index, [{"id": "20260101-000000-abcf", "kind": "export", "path": str(link_item),
+                                                     "name": "link.glb"}])
+                with self.assertRaises(self.api.NotFound):
+                    self.api.item(self.data, a["project"], "20260101-000000-abcf")
+            except OSError:
+                pass   # symlink privileges unavailable (e.g. unprivileged Windows)
 
     def test_slash_command(self):
         handle = self.mod.commands.handle

@@ -548,6 +548,28 @@ class Worlds(unittest.TestCase):
             doc["authoring"]["members"] = "old-town-bd3-one"
             self.assertTrue(any("authoring.members" in e for e in world_mod.validate(doc)))
 
+    def test_resume_relinks_stale_packet_path(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td) / "src"
+            dst = Path(td) / "dst"
+            proj, _ = _project(root, "lamp")
+            pkt = proj / "packets" / "round-01"
+            pkt.mkdir(parents=True)
+            (pkt / "packet.md").write_text("# round 1\n", encoding="utf-8")
+            st = {"format": "construct-rounds", "version": 2, "scene": "scene.json", "tier": "masterpiece",
+                  "round": 1, "step": "packet", "status": "running", "packet": str(pkt),
+                  "active_seconds": 10.0, "critic_seconds": 0.0, "last_step_at": 100.0, "history": [], "changes": []}
+            (proj / "state.json").write_text(json.dumps(st), encoding="utf-8")
+            (proj / "ledger.json").write_text(json.dumps({"format": "construct-ledger", "version": 1, "items": []}), encoding="utf-8")
+            (proj / "rounds.md").write_text("# Rounds\n", encoding="utf-8")
+            pack_path = Path(td) / "lamp.zip"
+            portable.pack(proj, pack_path)
+            import shutil
+            shutil.rmtree(root)   # simulate resuming on another machine where the old packet path does not exist
+            portable.resume(pack_path, dst)
+            restored_st = json.loads((dst / "lamp" / "state.json").read_text(encoding="utf-8"))
+            self.assertEqual(Path(restored_st["packet"]).resolve(), (dst / "lamp" / "packets" / "round-01").resolve())
+
 
 if __name__ == "__main__":
     unittest.main()

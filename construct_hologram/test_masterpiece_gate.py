@@ -439,3 +439,46 @@ class ResearchFirst(unittest.TestCase):
         code, text = _cli("check", self.path, "--no-shell", "--json")
         self.assertNotIn("research", [d["code"] for d in json.loads(text)["diagnostics"]])
         rounds.start(self.path, folder=self.folder / "run", now=100)
+
+    def test_nearest_run_prefers_more_progressed_newer_run(self):
+        old_run = self.folder / "run-a"
+        new_run = self.folder / "run-b"
+        doc = self.write("done")
+        doc["sources"].append({"id": "ref", "kind": "document", "title": "Ref", "rights": "synthetic"})
+        doc["facts"].append({"key": "len", "value": 1.0, "unit": "m", "certainty": "verified", "source": "ref"})
+        doc["authoring"]["sources"] = ["ref"]
+        self.path.write_text(json.dumps(doc), encoding="utf-8")
+        rounds.start(self.path, folder=old_run, now=100)
+        _check_in(old_run, doc)
+        rounds.record(old_run, _round_answer(old_run, 1), self.path, compact=False, now=110)
+        rounds.start(self.path, folder=new_run, now=200)
+        _check_in(new_run, doc)
+        rounds.record(new_run, _round_answer(new_run, 1), self.path, compact=False, now=210)
+        _check_in(new_run, doc)
+        rounds.record(new_run, _round_answer(new_run, 2), self.path, compact=False, now=220)
+        # edit the scene slightly so neither run finishes it; gate should pick run-b (2 judged rounds, newer)
+        doc2 = dict(doc, title="Edited")
+        self.path.write_text(json.dumps(doc2), encoding="utf-8")
+        g = rounds.gate(self.path)
+        self.assertEqual(g["subjects"][0]["run"], "run-b")
+
+    def test_research_done_without_cited_non_user_source_warns(self):
+        from . import diagnose
+        doc = self.write("done")
+        doc["sources"].append({"id": "ref", "kind": "document", "title": "Ref", "rights": "synthetic"})
+        doc["authoring"]["sources"] = ["ref"]
+        rep = diagnose.diagnose(doc)
+        self.assertTrue(rep["ok"])
+        self.assertIn("research-uncited", [d["code"] for d in rep["diagnostics"] if d["severity"] == "warning"])
+        # citing the non-user source on a fact clears the warning
+        doc_fact = json.loads(json.dumps(doc))
+        doc_fact["facts"].append({"key": "len", "value": 1.0, "unit": "m", "certainty": "verified", "source": "ref"})
+        rep_fact = diagnose.diagnose(doc_fact)
+        self.assertNotIn("research-uncited", [d["code"] for d in rep_fact["diagnostics"]])
+        # citing it on a part clears the warning
+        doc_part = json.loads(json.dumps(doc))
+        doc_part["parts"][0]["source"] = "ref"
+        rep_part = diagnose.diagnose(doc_part)
+        self.assertNotIn("research-uncited", [d["code"] for d in rep_part["diagnostics"]])
+        # worlds are exempt
+        self.assertIsNone(tiers.research_uncited({"format": "construct-world", "authoring": {"research": "done"}}))

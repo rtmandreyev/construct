@@ -72,6 +72,22 @@ the brief to 627 parts with one source (the request) and no facts, and nothing s
   file is now kept beside itself first (`world.json.before-stop-<time>`, and a member construct the revert
   overwrites likewise), and the stop says what it replaced (placements and parts added, removed and changed against
   the best round) and where the copy is; the copy is named in the run's log and `stop_command.kept_work`.
+- **`research-uncited` warning.** `diagnose` now warns when a construct records `authoring.research: "done"` without
+  any fact, part or part basis citing a non-user source (warning only, so existing scenes keep passing).
+- **Canticle is featured on the default Gallery view.** `database/worlds/canticle/entry.json` now sets
+  `"featured": true` alongside the other database worlds.
+- **Many-view world HUD stays inside the viewport.** In the viewer, `.viewsbar` scrolls and folds views past 6
+  behind `VIEWS (N) ▾`, and `.help` truncates to a single line so neither overlaps `FIT PERIOD` or `.caption`.
+- **Viewer and Hermes plugin security hardening.** `board.html` validates external `href` values to `http://` or
+  `https://` only (`safeUrl`), and `hosts/hermes/construct/dashboard/plugin_api.py` enforces strict root confinement
+  and refuses symlinks in `_page()`, `thumb()` and `item()`.
+- **World checkpoint, masterpiece gate and portable resume fixes.** World checkpointing in `rounds.py` deduplicates
+  member folders and ignores build/review/checkpoint/export/film/round artifact directories; `rounds.py`'s gate
+  ranks `nearest` runs by `(hash match, judged rounds, last_step_at)`; `rounds stop` reminds callers that a manual
+  stop never finishes a masterpiece; and `portable.py` `resume` relinks or drops stale `packet` paths in
+  `construct-rounds` `state.json`.
+- **Three legacy public database entries updated for 1.4.6.** `black-hole`, `skull-cyborg` and `vigil-mask` record
+  `authoring.research: "off"` with a provenance note so `database.py check` passes cleanly.
 
 ## 1.4.5 — 2026-12-20
 

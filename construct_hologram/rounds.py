@@ -442,6 +442,9 @@ def stop(folder, reason=None, scene_path=None, now=None):
         out.append("More time only at the person's request: `construct rounds extend MINUTES`.")
     elif budget and "cap" in budget:
         out.append("More rounds only at the person's request: `construct rounds extend --rounds N`.")
+    elif st["tier"] in FLOOR_TIERS and not budget:
+        out.append("NOTE: A stop by request never finishes a masterpiece and requires the person's explicit words "
+                   "(it stays NOT FINISHED, exit 3).")
     return st, "\n".join(out)
 
 
@@ -716,16 +719,24 @@ def _world_files(doc, src, dst, materials=True, scene_name=None, guard=None):
             if m is not None:
                 shutil.copyfile(m, dst / "scene.materials.json")
         return kept
+    seen = set()
+    skip = shutil.ignore_patterns("builds", "review", "packets", "checkpoints", "exports", "films", "stills",
+                                  "work", "kit", "rounds", "__pycache__", ".DS_Store", "*.before-stop-*",
+                                  "metrics.html")
     for p in doc.get("placements", []):
         c = p.get("construct") if isinstance(p, dict) else None
         if isinstance(c, str) and c.endswith(".json") and not Path(c).is_absolute() and ".." not in Path(c).parts:
             if (src / c).is_file() and (src / c).parent.resolve() != src.resolve():
+                rel_dir = Path(c).parent.as_posix()
                 if guard is not None and (dst / c).is_file() and (Path(guard) / c).is_file() and \
                         _crit(dst / c) != _crit(Path(guard) / c):
-                    if Path(c).parent.as_posix() not in kept:
-                        kept.append(Path(c).parent.as_posix())   # portable: the run files are read on any system
+                    if rel_dir not in kept:
+                        kept.append(rel_dir)   # portable: the run files are read on any system
                     continue
-                shutil.copytree(src / Path(c).parent, dst / Path(c).parent, dirs_exist_ok=True)
+                if rel_dir in seen:
+                    continue
+                seen.add(rel_dir)
+                shutil.copytree(src / Path(c).parent, dst / Path(c).parent, dirs_exist_ok=True, ignore=skip)
     for name in ("world.materials.json", "scene.materials.json") if materials else ():
         if (src / name).is_file():
             shutil.copyfile(src / name, dst / "scene.materials.json")
@@ -2666,17 +2677,19 @@ def _subject(name, path, runs, want, mode, start_cmd, why, base, origin=None, re
     if want in shipped_hashes():
         row.update(finished=True, stop=SHIPPED_TEXT)
         return row
-    nearest = None
+    nearest, best_rank = None, None
     scenes = {Path(path).resolve()} | ({Path(origin).resolve()} if origin else set())
     for folder, st in runs:
         done, text = run_verdict(folder, st, want)
         if done:
             row.update(finished=True, run=_rel(folder, base), stop=text)
             return row
-        if _best_hash(folder, st) == want:
-            nearest = (folder, st, text)
-        elif nearest is None and _run_scene(folder, st) in scenes:
-            nearest = (folder, st, text)
+        match_hash = _best_hash(folder, st) == want
+        if match_hash or _run_scene(folder, st) in scenes:
+            rank = (1 if match_hash else 0, judged_rounds(folder, st), float(st.get("last_step_at") or 0))
+            if best_rank is None or rank > best_rank:
+                best_rank = rank
+                nearest = (folder, st, text)
     if nearest:
         folder, st, text = nearest
         row["run"] = _rel(folder, base)

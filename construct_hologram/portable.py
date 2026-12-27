@@ -1025,7 +1025,18 @@ def resume(pack_path, into=None, member=None):
             for t in tops:
                 for stf in sorted((stage / t).rglob("state.json")):
                     st = _json(stf)
-                    if st and st.get("format") == "construct-rounds" and st.get("status") == "running":
+                    if not (st and st.get("format") == "construct-rounds"):
+                        continue
+                    pkt = st.get("packet")
+                    if isinstance(pkt, str) and pkt and not Path(pkt).is_dir():
+                        pkt_name = Path(pkt.replace("\\", "/")).name
+                        restored_pkt = stf.parent / "packets" / pkt_name
+                        if restored_pkt.is_dir():
+                            st["packet"] = str(dest[t] / stf.parent.relative_to(stage / t) / "packets" / pkt_name)
+                        else:
+                            st.pop("packet", None)
+                        stf.write_text(json.dumps(st, indent=2) + "\n", encoding="utf-8")
+                    if st.get("status") == "running":
                         (stf.parent / RESUMED).write_text(json.dumps(resumed, indent=2) + "\n", encoding="utf-8")
                         report["paused"].append(str(dest[t] / stf.parent.relative_to(stage / t)))
             for t, d in dest.items():

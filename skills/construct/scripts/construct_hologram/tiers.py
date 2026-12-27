@@ -114,6 +114,37 @@ def research_gap(doc, folder=None):
             "authoring.research \"done\" with those sources in authoring.sources; \"off\" only when the user said "
             "so; \"unavailable\" only when this host cannot fetch at all" % said)
 
+
+def research_uncited(doc):
+    """Warning message when a construct records research \"done\" without any fact or part citing a non-user
+    source, or None. Worlds research per building."""
+    if not isinstance(doc, dict) or doc.get("format") == "construct-world":
+        return None
+    a = doc.get("authoring") if isinstance(doc.get("authoring"), dict) else {}
+    if a.get("research") != "done":
+        return None
+    non_user = {s["id"] for s in (doc.get("sources") or [])
+                if isinstance(s, dict) and isinstance(s.get("id"), str)
+                and s.get("kind") not in ("user_request", "user_supplied")}
+    if not non_user:
+        return "research is recorded as \"done\", but no non-user source is listed"
+    fact_src = {f["key"]: f.get("source") for f in (doc.get("facts") or [])
+                if isinstance(f, dict) and isinstance(f.get("key"), str)}
+    if any(src in non_user for src in fact_src.values()):
+        return None
+    for p in doc.get("parts") or []:
+        if not isinstance(p, dict):
+            continue
+        if p.get("source") in non_user:
+            return None
+        for b in p.get("basis") or []:
+            if isinstance(b, str) and fact_src.get(b) in non_user:
+                return None
+            if isinstance(b, dict):
+                if b.get("source") in non_user or fact_src.get(b.get("fact")) in non_user:
+                    return None
+    return "research is recorded as \"done\", but no fact or part cites any non-user source"
+
 # Critics differ in leniency by model family: on the same Parthenon bundles, Gemini 4 Hydrogen critics gave a round
 # eight 3s and a 2 where Claude Opus gave all 2s and a 1, with the same winner both times. A run that asks for it
 # (`rounds start --confirm-family`) has an all-3 verdict confirmed by a critic of another family before it stops; by

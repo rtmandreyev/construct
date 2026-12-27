@@ -475,5 +475,6 @@
       {"id": "polar-outflow", "label": "Upper outflow and helical emission", "yaw": 25, "pitch": 8, "distance": 1.75, "target": "upper-jet-sheath"},
       {"id": "equatorial", "label": "Disk, lensed arcs and opposed jets", "yaw": 0, "pitch": 12, "distance": 1.08}
     ]
-  }
+  },
+  "authoring": {"tier": "standard", "research": "off", "provenance_note": "Pre-1.4.6 fictional concept made without web research."}
 }

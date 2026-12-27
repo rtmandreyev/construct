@@ -256,6 +256,9 @@ def diagnose(scene, prior=(), base=None, verify_traces=False, shell=False):
     gap = tiers_mod.research_gap(scene, base)   # every mode researches first: research is the core of a construct (1.4.6)
     if gap and not _shipped(scene):   # an unchanged shipped example made before the rule passes; an edit is new work
         diags.append(_diag("error", "research", "$.authoring.research", gap, RESEARCH_HINT))
+    uncited = None if gap else tiers_mod.research_uncited(scene)
+    if uncited and not _shipped(scene):
+        diags.append(_diag("warning", "research-uncited", "$.authoring.research", uncited, RESEARCH_UNCITED_HINT))
     geometry = None
     pres = scene.get("presentation") if isinstance(scene, dict) else None
     hint = pres.get("style_hint") if isinstance(pres, dict) else None
@@ -416,6 +419,8 @@ def diagnose_params(doc, prior=(), shell=False):
 RESEARCH_HINT = ("Look up the real things the design rests on (real examples of its kind, their sizes, joints and "
                  "materials), save them with `fetch`, cite them as the scene's sources, and record "
                  "authoring {\"tier\": ..., \"research\": \"done\", \"sources\": [their ids]}.")
+RESEARCH_UNCITED_HINT = ("Cite the non-user sources in the facts, parts or part basis that rest on them, or record "
+                         "authoring.research \"off\" / \"unavailable\" when no fetched source was used.")
 
 
 def _shipped(scene):
