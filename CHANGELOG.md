@@ -26,7 +26,8 @@ the brief to 627 parts with one source (the request) and no facts, and nothing s
   floor, a moulding on its gable) had no rule for which one shows, and fought in stripes as the view moved: only a
   detail sat forward. Each part now sits a few steps of the depth buffer toward the eye by what it is (measured
   terrain, then ground laid on it, then the rest, then details) and, among parts of one kind, by its place in the
-  list, so flush faces resolve the same way every frame. Under a pixel at the distance looked at; every existing
+  list, so flush faces resolve the same way every frame (scaled by viewport size so software WebGL's coarser
+  subpixel rasterizer clears plane tilt too). Under a pixel at the distance looked at; every existing
   world is fixed by rebuilding its page; the hologram's lines and fills are unchanged.
 - **Hermes: every outside program is asked about first** (review of NousResearch/hermes-agent#168940). The approval
   gate missed `construct_inspect` with `board: true` and `board` (a headless browser), `compact` (ffmpeg or the

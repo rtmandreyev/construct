@@ -2049,7 +2049,10 @@ void main() {
         }
       };
       gl.uniform1f(u.uFly, this.opt.fly || 0); gl.uniform2fv(u.uHi, this.opt.highlight || [0, 0]);
-      gl.uniform1f(u.uDepthUnit, this.depthUnit * (this.depthStep || 1));
+      // a smaller viewport has coarser subpixel snapping on large triangles (software WebGL: 4-bit subpixel);
+      // scale by viewport size so every step stays under half a pixel while clearing subpixel plane tilt
+      const vpBias = Math.min(12, Math.max(2, 1800 / Math.max(1, Math.min(w, h))));
+      gl.uniform1f(u.uDepthUnit, this.depthUnit * (this.depthStep || 1) * vpBias);
       gl.uniform1f(u.uReveal, this.opt.reveal || 0.04); gl.uniform1f(u.uFrom, this.opt.from || 0);
       // looking at a part inside (a room, a car in a garage): the surfaces in front of it are cut away
       // (not where the view says "cutaway": false, nor in a world's view from outside: cutaway() above)
