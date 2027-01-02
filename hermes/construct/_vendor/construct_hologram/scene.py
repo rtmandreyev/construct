@@ -755,8 +755,9 @@ def _mesh_check(c, shape, where):
             return
 
     def indices(row, n):
-        return (isinstance(row, list) and len(row) == n and len(set(map(str, row))) == n and all(
-            isinstance(i, int) and not isinstance(i, bool) and 0 <= i < len(vs) for i in row))
+        return (isinstance(row, list) and len(row) == n and all(
+            isinstance(i, int) and not isinstance(i, bool) and 0 <= i < len(vs) for i in row)
+            and len(set(row)) == n)
 
     if not isinstance(ts, list) or not 1 <= len(ts) <= MAX_MESH_TRIS:
         c.err(where + ".triangles", "expected 1..%d [i, j, k] vertex indices" % MAX_MESH_TRIS, "type")
@@ -781,10 +782,17 @@ def _mesh_check(c, shape, where):
         if not isinstance(es, list) or len(es) > MAX_LINES:
             c.err(where + ".edges", "expected at most %d [i, j] vertex indices" % MAX_LINES, "type")
             return
+        seen_e = {}
         for n, e in enumerate(es):
+            ew = "%s.edges[%d]" % (where, n)
             if not indices(e, 2):
-                c.err("%s.edges[%d]" % (where, n), "expected two different vertex indices, 0..%d" % (len(vs) - 1), "type")
+                c.err(ew, "expected two different vertex indices, 0..%d" % (len(vs) - 1), "type")
                 return
+            ekey = (min(e), max(e))
+            if ekey in seen_e:
+                c.err(ew, "the same two vertices as edges[%d]" % seen_e[ekey], "rule", "Keep one of them.")
+                return
+            seen_e[ekey] = n
     if len(used) < len(vs):
         c.err("%s.vertices[%d]" % (where, next(i for i in range(len(vs)) if i not in used)),
               "no triangle uses this vertex", "rule", "Remove it, or draw it as a marker of its own.")

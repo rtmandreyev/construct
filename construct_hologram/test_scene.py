@@ -3723,6 +3723,8 @@ class MeshShape(unittest.TestCase):
             ({"vertices": [[0, 0, 0], [1, 0, 0], [2, 0, 0], [1, 1, 0]], "triangles": t}, ".triangles[0]"),
             ({"vertices": v + [[5, 5, 5]], "triangles": t}, ".vertices[4]"),
             ({"vertices": v, "triangles": t, "edges": [[0, 9]]}, ".edges[0]"),
+            ({"vertices": v, "triangles": t, "edges": [[0, 1], [0, 1]]}, ".edges[1]"),
+            ({"vertices": v, "triangles": t, "edges": [[0, 1], [1, 0]]}, ".edges[1]"),
             ({"vertices": v, "triangles": t, "edges": None}, ".edges"),
             ({"vertices": v, "triangles": t, "smooth": True}, ".shape"),
         ]
@@ -3756,6 +3758,19 @@ class MeshShape(unittest.TestCase):
         faces = [[vs[int(c.split("/")[0]) - 1] for c in line.split()[1:]] for line in obj.splitlines() if line.startswith("f ")]
         sh = s["parts"][0]["shape"]
         self.assertEqual(faces, [[sh["vertices"][i] for i in t] for t in sh["triangles"]])   # never merged into quads
+
+    def test_empty_edges_without_fill_warns_invisible(self):
+        s = self.one(dict(self.CUBE, edges=[]), look={"fill": "none"})
+        codes = [w["code"] for w in audit.audit(s, scene.compile_scene(s))["warnings"]]
+        self.assertIn("invisible", codes)
+
+    def test_it_exports_to_glb_and_stl(self):
+        from . import export, printing
+        s = self.one(self.CUBE)
+        out, _ = export.render(s, fmt="glb")
+        self.assertTrue(out["glb"].startswith(b"glTF"))
+        stl = printing.to_stl(printing.make(s))
+        self.assertGreater(len(stl), 84)
 
 
 class ArchitectureKit(unittest.TestCase):
